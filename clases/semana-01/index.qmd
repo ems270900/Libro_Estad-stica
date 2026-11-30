@@ -57,7 +57,7 @@ Capítulo 7 del libro
 
 ## Qué es la estadística
 
-La estadística es la ciencia que recolecta, organiza, resume y analiza datos, y que saca conclusiones de ellos cuando hay incertidumbre [@montgomery2014applied; @illowsky2013introductory].
+La estadística es la ciencia que recolecta, organiza, resume y analiza datos, y que saca conclusiones de ellos cuando hay incertidumbre [@montgomery2014applied; @illowsky2013introductory]. Como resume @wilks2019statistical [p. 3], "en el fondo, la estadística se ocupa de la incertidumbre".
 
 En ingeniería sirve para medir cuánto varían los datos, cuantificar la incertidumbre y tomar decisiones de diseño con un riesgo conocido.
 
@@ -299,36 +299,39 @@ lluvia[which.max(lluvia$precipitacion_mm), ]   # año del máximo
 
 ## Por qué importa elegir bien el modelo
 
-Para diseñar se busca la lluvia de 100 años: la que se supera, en promedio, una vez cada 100 años (probabilidad 0.01 cada año). Para calcularla se ajusta a los 65 datos un modelo de probabilidad, una curva que dice qué tan frecuente es cada valor de lluvia.
+Para diseñar el puente se busca la lluvia de 100 años ($P_{100}$, en mm): la que se supera, en promedio, una vez cada 100 años (probabilidad 0.01 cada año). Con ella se calcula el caudal de 100 años ($Q_{100}$, en m³/s). Para obtener $P_{100}$ se ajusta a los datos un modelo de probabilidad, una curva que dice qué tan frecuente es cada valor de lluvia.
 
 ```{r}
 #| fig-width: 12
-#| fig-height: 3.3
+#| fig-height: 3.1
 #| out-width: "100%"
-x <- lluvia$precipitacion_mm; m <- mean(x); s <- sd(x); z <- qnorm(0.99)
-a <- s * sqrt(6) / pi
 p100 <- data.frame(
-  modelo = c("Normal", "Log-normal", "Gumbel", "Exponencial (2 parámetros)"),
-  valor = c(m + z * s, exp(mean(log(x)) + z * sd(log(x))),
-            m - 0.5772 * a + a * (-log(-log(0.99))), (m - s) + s * log(100)))
-p100$modelo <- factor(p100$modelo, levels = rev(p100$modelo))
-ggplot(p100, aes(valor, modelo)) +
-  geom_col(fill = serie, width = 0.65) +
-  geom_text(aes(label = sprintf("%.0f mm", valor)), hjust = -0.15, size = 6) +
-  scale_x_continuous(limits = c(0, 175), breaks = seq(0, 175, 25)) +
-  labs(x = "Lluvia de 100 años (mm)", y = NULL) + tema_s1
+  modelo = rep(c("Log-normal", "Exponencial", "Log-Pearson III", "Weibull", "GEV"), 2),
+  medida = rep(c("Lluvia de 100 años, P100 (mm)", "Caudal de 100 años, Q100 (m³/s)"), each = 5),
+  valor = c(150.1, 107.7, 159.5, 118.9, 134.5, 521.2, 310.4, 569.4, 364.8, 442.3))
+p100$modelo <- factor(p100$modelo, levels = rev(unique(p100$modelo)))
+p100$medida <- factor(p100$medida, levels = unique(p100$medida))
+p100$grupo <- ifelse(p100$modelo %in% c("Exponencial", "Log-Pearson III"), "extremo", "otro")
+ggplot(p100, aes(valor, modelo, fill = grupo)) +
+  geom_col(width = 0.65, show.legend = FALSE) +
+  geom_text(aes(label = format(valor, nsmall = 1)), hjust = -0.12, size = 5.5) +
+  scale_fill_manual(values = c(extremo = naranja, otro = serie)) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.22))) +
+  facet_wrap(~medida, scales = "free_x") +
+  labs(x = NULL, y = NULL) + tema_s1 +
+  theme(strip.text = element_text(size = 17, face = "bold", color = petroleo))
 ```
 
-[Ajuste por momentos de la muestra, cálculo propio con el método de factores de frecuencia de @chow1988applied. Cómo se elige el modelo se ve en el Tema 4.]{.nota}
+[Cinco modelos ajustados a la lluvia máxima diaria de una estación; en naranja, el menor y el mayor. Fuente: cálculo del autor del curso, sin publicar. Cómo se elige el modelo se ve en el Tema 4.]{.nota}
 
 ## Los resultados no se promedian
 
 ::: {.idea}
-Los cuatro modelos dan entre 125 y 152 mm para la misma estación: 27 mm de diferencia solo por la elección del modelo. Esa diferencia se arrastra al caudal de diseño y al tamaño del puente.
+Los cinco modelos dan entre 107.7 y 159.5 mm para una misma estación: 52 mm de diferencia solo por la elección del modelo. En el caudal la diferencia crece: de 310 a 569 m³/s, casi el doble, y con él cambia el tamaño del puente.
 :::
 
 - Cada modelo tiene sus propios supuestos sobre la forma de la cola, que es justo la zona de las lluvias grandes.
-- Promediar 125, 134, 142 y 152 mm daría un número que no corresponde a ningún modelo y que no tiene una probabilidad conocida.
+- Promediar los cinco valores daría un número que no corresponde a ningún modelo y que no tiene una probabilidad conocida.
 - Se elige un solo modelo con criterio físico, pruebas de ajuste y, cuando existe, la norma del país, y se informa cuál se usó.
 
 [Fuente: capítulo 15 del libro, sección de la distribución de Gumbel; @chow1988applied.]{.nota}
@@ -655,7 +658,7 @@ Un diagrama de Venn dibuja el espacio muestral como un rectángulo y los eventos
 s1_venn_precipitacion()
 ```
 
-[Las dos formas dicen lo mismo: "no hay precipitación" no se traslapa con nada, y "líquida" y "congelada" pueden ocurrir el mismo día (zona sombreada). Fuente: con base en @wilks2011statistical.]{.nota}
+[Las dos formas dicen lo mismo: "no hay precipitación" no se traslapa con nada, y "líquida" y "congelada" pueden ocurrir el mismo día (zona sombreada). Fuente: con base en @wilks2019statistical [fig. 2.2].]{.nota}
 
 # 1.4 Operaciones con eventos {#clase4 .separador background-color="#0f5560"}
 
