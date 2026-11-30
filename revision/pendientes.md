@@ -121,6 +121,13 @@
 - Palabras finales: la frase "un concreto que a ratos falla" se reemplazó por dos lotes con la misma media de 30 MPa y distinta dispersión, donde el de mayor dispersión deja más cilindros bajo la resistencia especificada (@aci2011guide). Se corrigió el mismo error en el capítulo 12 (errores frecuentes, punto 3). Cambio solo de texto; se compila con el libro completo.
 - Por pedido del autor (2026-11-30), la frase de las palabras finales se hizo general de la ingeniería civil (río irregular y carretera con tránsito concentrado, mismo promedio y distinta variabilidad), sin cita normativa.
 
+## Publicación web y presentaciones de clase
+
+- El libro y las presentaciones se publican solos con `.github/workflows/publicar.yml` en cada cambio de `main` (rama `gh-pages`). Libro: https://ems270900.github.io/Libro_Estad-stica/ ; clases: https://ems270900.github.io/Libro_Estad-stica/clases/
+- Si la página no aparece después de la primera publicación, en el repositorio: Settings → Pages → Source "Deploy from a branch", rama `gh-pages`, carpeta `/ (root)`.
+- Los capítulos que cambien sin actualizar `_freeze/` se vuelven a ejecutar en GitHub Actions; si un capítulo nuevo usa un paquete que no está en la lista del flujo, hay que agregarlo ahí.
+- Presentaciones de los temas 1 a 6 (Semanas 1 a 6): una por carpeta `clases/semana-0N/`, convención en `clases/README.md`.
+
 ## Menos ejemplos de concreto (2026-11-30)
 
-- A pedido del autor se cambiaron siete ejemplos y seis ejercicios de concreto a otras ramas (capítulos 6, 9, 10, 11, 13, 14, 17, 18 y 23), sin cambiar los números. El detalle está en la bitácora de cada capítulo. Siguen con concreto, por ser hilos de datos de varios capítulos, los ensayos del proyecto Edificio (Parte I), los doce cilindros (caps. 7 y 9), los 60 cilindros (cap. 16), el lote de 25 cilindros (caps. 18 a 21), el aditivo (cap. 22) y los 48 cilindros (caps. 24, 26 y 27). Falta compilar esos capítulos en la nube para refrescar `_freeze/`.
+- A pedido del autor se cambiaron siete ejemplos y seis ejercicios de concreto a otras ramas (capítulos 6, 9, 10, 11, 13, 14, 17, 18 y 23), sin cambiar los números. El detalle está en la bitácora de cada capítulo. Siguen con concreto, por ser hilos de datos de varios capítulos, los ensayos del proyecto Edificio (Parte I), los doce cilindros (caps. 7 y 9), los 60 cilindros (cap. 16), el lote de 25 cilindros (caps. 18 a 21), el aditivo (cap. 22) y los 48 cilindros (caps. 24, 26 y 27). `_freeze/` de esos capítulos se refrescó al preparar la publicación web.

@@ -1,0 +1,243 @@
+<!--
+  Botones de arriba a la derecha, con el mismo aspecto que los del libro:
+  Aa (tamaño de letra, alto contraste y fuente legible), modo oscuro,
+  casita (índice de clases), libro (capítulo de la clase), pantalla completa
+  y versión para imprimir o guardar en PDF. El capítulo se toma del atributo
+  data-capitulo de la portada (.portada-clase). Los ajustes se guardan en el
+  navegador de quien mira la presentación.
+-->
+<style>
+  #barra-clase {
+    position: fixed; top: 0.6rem; right: 1rem; z-index: 40;
+    display: flex; gap: 0.35rem; align-items: center;
+  }
+  #barra-clase a, #barra-clase button {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 2.3rem; height: 2.3rem; padding: 0 0.55rem;
+    background: #fff; color: #212529;
+    border: 1px solid #ced4da; border-radius: 0.45rem;
+    font: 600 0.95rem/1 system-ui, sans-serif; cursor: pointer; text-decoration: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  }
+  #barra-clase a:hover, #barra-clase button:hover, #barra-clase button[aria-expanded="true"] { border-color: #1d8a99; color: #1d8a99; }
+  #barra-clase svg { width: 1.05rem; height: 1.05rem; }
+
+  #panel-clase {
+    position: fixed; top: 3.4rem; right: 1rem; z-index: 41; display: none;
+    width: 20rem; background: #fff; color: #212529;
+    border: 1px solid #ced4da; border-radius: 0.6rem;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); padding: 1rem;
+    font: 0.95rem/1.4 system-ui, sans-serif; text-align: left;
+  }
+  #panel-clase.abierto { display: block; }
+  #panel-clase .titulo { font-weight: 700; margin-bottom: 0.5rem; }
+  #panel-clase .fila { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0.6rem 0; }
+  #panel-clase button {
+    min-width: 2.4rem; padding: 0.3rem 0.6rem; border-radius: 0.4rem; cursor: pointer;
+    border: 1px solid #ced4da; background: #fff; color: #212529; font: inherit;
+  }
+  #panel-clase button[aria-pressed="true"] { background: #1d8a99; border-color: #1d8a99; color: #fff; }
+  #panel-clase .restablecer { width: 100%; margin-top: 0.4rem; }
+
+  /* Botón del menú (abajo a la izquierda): visible sobre cualquier fondo */
+  .reveal .slide-menu-button { left: 12px !important; bottom: 10px !important; }
+  .reveal .slide-menu-button > a {
+    display: inline-flex !important; align-items: center; justify-content: center;
+    width: 2.4rem; height: 2.4rem; background: #fff !important; color: #0f5560 !important;
+    border: 1px solid #ced4da; border-radius: 0.45rem; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    opacity: 1 !important; font-size: 1.1rem;
+  }
+  .reveal .slide-menu-button > a:hover { border-color: #1d8a99; color: #1d8a99 !important; }
+  .reveal .slide-menu-button svg, .reveal .slide-menu-button i { color: #0f5560 !important; fill: #0f5560 !important; }
+
+  /* Fuente legible */
+  html.clase-legible .reveal .slides, html.clase-legible .reveal .slides :is(h1, h2, h3, p, li, td, th, figcaption, caption) {
+    font-family: Verdana, Tahoma, "Segoe UI", sans-serif !important; letter-spacing: 0.01em;
+  }
+
+  /* Alto contraste */
+  html.clase-contraste .reveal .slides section:not(.portada-clase):not(.separador) :is(p, li, td, th, h2, h3, span, figcaption, caption) { color: #000 !important; }
+  html.clase-contraste .reveal .slides a { color: #0033cc !important; text-decoration: underline !important; }
+
+  /* Modo oscuro */
+  html.clase-oscuro .reveal-viewport, html.clase-oscuro body { background: #16191f !important; }
+  html.clase-oscuro .reveal { color: #dee2e6; }
+  html.clase-oscuro .reveal .slides section:not(.portada-clase):not(.separador) :is(p, li, td, figcaption, caption, span, div) { color: #dee2e6; }
+  html.clase-oscuro .reveal h2, html.clase-oscuro .reveal h3, html.clase-oscuro .reveal table th { color: #7fd0da !important; border-color: rgba(127, 208, 218, 0.35) !important; }
+  html.clase-oscuro .reveal a { color: #7fd0da; }
+  html.clase-oscuro .reveal table td { border-color: #3a3f47 !important; }
+  html.clase-oscuro .reveal table tr:hover td { background: #1e3a3f; }
+  html.clase-oscuro .reveal .slides img, html.clase-oscuro .reveal .slides svg:not(#barra-clase svg) { background: #fff; border-radius: 6px; }
+  html.clase-oscuro .reveal .explorador svg text { fill: #333; }
+  html.clase-oscuro .reveal div.callout { background: #1f242c !important; }
+  html.clase-oscuro .reveal .pregunta { background: rgba(127, 208, 218, 0.10); }
+  html.clase-oscuro .reveal pre, html.clase-oscuro .reveal pre code, html.clase-oscuro .reveal div.sourceCode { background: #1f242c !important; color: #dee2e6; }
+  html.clase-oscuro .reveal code { color: #f0b37e; }
+  html.clase-oscuro .reveal .explorador input, html.clase-oscuro .reveal .explorador select { background: #1f242c; color: #dee2e6; border: 1px solid #555; }
+  html.clase-oscuro .reveal .footer, html.clase-oscuro .reveal .slide-number { color: #9aa0a6 !important; }
+  html.clase-oscuro.clase-contraste .reveal .slides section:not(.portada-clase):not(.separador) :is(p, li, td, th, h2, h3, span, figcaption, caption) { color: #fff !important; }
+  html.clase-oscuro.clase-contraste .reveal .slides a { color: #ffd84d !important; }
+
+  @media print { #barra-clase, #panel-clase { display: none !important; } }
+</style>
+<script>
+(function () {
+  var CLAVE = "clases-estadistica-lectura";
+  var ESCALAS = [0.9, 1, 1.12, 1.25, 1.4];
+  var ajustes = { escala: 1, contraste: false, legible: false, oscuro: false };
+  try {
+    var guardado = JSON.parse(localStorage.getItem(CLAVE) || "null");
+    if (guardado) Object.assign(ajustes, guardado);
+  } catch (e) { /* sin almacenamiento: valores de fábrica */ }
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(ajustes)); } catch (e) {} }
+
+  var ICONO_LUNA = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg>';
+  var ICONO_SOL = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg>';
+
+  var barra = document.createElement("div");
+  barra.id = "barra-clase";
+  var portada = document.querySelector(".portada-clase");
+  var cap = portada ? portada.getAttribute("data-capitulo") : null;
+  var html = '<button type="button" id="boton-acceso" aria-expanded="false" aria-controls="panel-clase" title="Tamaño de letra, contraste y fuente" aria-label="Opciones de lectura">Aa</button>';
+  html += '<button type="button" id="boton-oscuro" title="Modo claro u oscuro" aria-label="Cambiar entre modo claro y oscuro"></button>';
+  html += '<a href="#/indice" id="boton-indice" title="Índice de clases del tema" aria-label="Índice de clases del tema">' +
+    '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"/></svg></a>';
+  if (cap) {
+    html += '<a href="' + cap + '" target="_blank" rel="noopener" title="Abrir el capítulo del libro" aria-label="Abrir el capítulo del libro">' +
+      '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/></svg></a>';
+  }
+  html += '<button type="button" id="boton-pantalla" title="Pantalla completa (tecla F)" aria-label="Pantalla completa">' +
+    '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.5 1a.5.5 0 0 0-.5.5v4a.5.5 0 0 1-1 0v-4A1.5 1.5 0 0 1 1.5 0h4a.5.5 0 0 1 0 1zM10 .5a.5.5 0 0 1 .5-.5h4A1.5 1.5 0 0 1 16 1.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 1-.5-.5M.5 10a.5.5 0 0 1 .5.5v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 1 0 1h-4A1.5 1.5 0 0 1 0 14.5v-4a.5.5 0 0 1 .5-.5m15 0a.5.5 0 0 1 .5.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a.5.5 0 0 1 0-1h4a.5.5 0 0 0 .5-.5v-4a.5.5 0 0 1 .5-.5"/></svg></button>';
+  html += '<a href="?print-pdf" target="_blank" title="Versión para imprimir o guardar en PDF" aria-label="Versión para imprimir">' +
+    '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"/><path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1"/></svg></a>';
+  barra.innerHTML = html;
+  document.body.appendChild(barra);
+  // La casita lleva a la diapositiva con el índice de clases del mismo archivo,
+  // así funciona también sin conexión y con el archivo descargado.
+  document.getElementById("boton-indice").addEventListener("click", function (e) {
+    var s = document.getElementById("indice");
+    if (s && window.Reveal) {
+      e.preventDefault();
+      var k = Reveal.getIndices(s);
+      Reveal.slide(k.h, k.v);
+    }
+  });
+
+  var panel = document.createElement("div");
+  panel.id = "panel-clase";
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-label", "Opciones de lectura");
+  panel.innerHTML = '<div class="titulo">Opciones de lectura</div>' +
+    '<div class="fila"><span>Tamaño del texto</span><span>' +
+      '<button type="button" id="lect-menos" aria-label="Texto más pequeño">A−</button> ' +
+      '<button type="button" id="lect-tamano" title="Tamaño normal">100 %</button> ' +
+      '<button type="button" id="lect-mas" aria-label="Texto más grande">A+</button></span></div>' +
+    '<div class="fila"><span>Alto contraste</span><button type="button" id="lect-contraste" aria-pressed="false">Activar</button></div>' +
+    '<div class="fila"><span>Fuente más legible</span><button type="button" id="lect-legible" aria-pressed="false">Activar</button></div>' +
+    '<button type="button" class="restablecer" id="lect-restablecer">Restablecer</button>';
+  document.body.appendChild(panel);
+
+  function aplicar() {
+    var raiz = document.documentElement;
+    var reveal = document.querySelector(".reveal");
+    if (reveal) reveal.style.setProperty("--r-main-font-size", (32 * ajustes.escala) + "px");
+    if (reveal) reveal.style.fontSize = ajustes.escala === 1 ? "" : (32 * ajustes.escala) + "px";
+    raiz.classList.toggle("clase-contraste", !!ajustes.contraste);
+    raiz.classList.toggle("clase-legible", !!ajustes.legible);
+    raiz.classList.toggle("clase-oscuro", !!ajustes.oscuro);
+    document.getElementById("lect-contraste").setAttribute("aria-pressed", String(!!ajustes.contraste));
+    document.getElementById("lect-contraste").textContent = ajustes.contraste ? "Activo" : "Activar";
+    document.getElementById("lect-legible").setAttribute("aria-pressed", String(!!ajustes.legible));
+    document.getElementById("lect-legible").textContent = ajustes.legible ? "Activo" : "Activar";
+    document.getElementById("lect-tamano").textContent = Math.round(ajustes.escala * 100) + " %";
+    document.getElementById("boton-oscuro").innerHTML = ajustes.oscuro ? ICONO_SOL : ICONO_LUNA;
+  }
+  function cambiarEscala(paso) {
+    var k = ESCALAS.indexOf(ajustes.escala);
+    if (k < 0) k = 1;
+    ajustes.escala = paso === 0 ? 1 : ESCALAS[Math.min(Math.max(k + paso, 0), ESCALAS.length - 1)];
+    aplicar(); guardar();
+    if (window.Reveal && Reveal.layout) Reveal.layout();
+  }
+  document.getElementById("lect-menos").addEventListener("click", function () { cambiarEscala(-1); });
+  document.getElementById("lect-mas").addEventListener("click", function () { cambiarEscala(1); });
+  document.getElementById("lect-tamano").addEventListener("click", function () { cambiarEscala(0); });
+  document.getElementById("lect-contraste").addEventListener("click", function () { ajustes.contraste = !ajustes.contraste; aplicar(); guardar(); });
+  document.getElementById("lect-legible").addEventListener("click", function () { ajustes.legible = !ajustes.legible; aplicar(); guardar(); });
+  document.getElementById("lect-restablecer").addEventListener("click", function () {
+    ajustes = { escala: 1, contraste: false, legible: false, oscuro: ajustes.oscuro }; aplicar(); guardar();
+  });
+  var botonAcceso = document.getElementById("boton-acceso");
+  botonAcceso.addEventListener("click", function () {
+    var abierto = panel.classList.toggle("abierto");
+    botonAcceso.setAttribute("aria-expanded", String(abierto));
+  });
+  document.addEventListener("click", function (e) {
+    if (panel.classList.contains("abierto") && !panel.contains(e.target) && e.target !== botonAcceso) {
+      panel.classList.remove("abierto"); botonAcceso.setAttribute("aria-expanded", "false");
+    }
+  });
+  // Que las teclas del panel no muevan las diapositivas
+  panel.addEventListener("keydown", function (e) { e.stopPropagation(); });
+  document.getElementById("boton-oscuro").addEventListener("click", function () {
+    ajustes.oscuro = !ajustes.oscuro; aplicar(); guardar();
+  });
+  document.getElementById("boton-pantalla").addEventListener("click", function () {
+    var el = document.documentElement;
+    if (!document.fullscreenElement) { if (el.requestFullscreen) el.requestFullscreen(); }
+    else if (document.exitFullscreen) document.exitFullscreen();
+  });
+  aplicar();
+})();
+</script>
+<!--
+  Ampliar imágenes con un clic: muestra la imagen sobre la diapositiva, al
+  tamaño de la ventana. Se cierra con otro clic o con la tecla Esc.
+  No aplica a la portada ni a los logos.
+-->
+<style>
+  #zoom-clase {
+    position: fixed; inset: 0; z-index: 60; display: none;
+    background: rgba(0, 0, 0, 0.82); cursor: zoom-out;
+    align-items: center; justify-content: center;
+  }
+  #zoom-clase.abierto { display: flex; }
+  #zoom-clase img {
+    max-width: 94vw; max-height: 92vh; width: auto; height: auto;
+    background: #fff; border-radius: 6px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  }
+  #zoom-clase .cerrar {
+    position: absolute; top: 0.8rem; right: 1.1rem; color: #fff;
+    font: 600 1rem/1 system-ui, sans-serif; opacity: 0.85;
+  }
+</style>
+<script>
+(function () {
+  var capa = document.createElement("div");
+  capa.id = "zoom-clase";
+  capa.setAttribute("role", "dialog");
+  capa.setAttribute("aria-label", "Imagen ampliada");
+  capa.innerHTML = '<span class="cerrar">Esc o clic para cerrar</span><img alt="">';
+  document.body.appendChild(capa);
+  var grande = capa.querySelector("img");
+  function cerrar() { capa.classList.remove("abierto"); grande.removeAttribute("src"); }
+  capa.addEventListener("click", cerrar);
+  document.addEventListener("keydown", function (e) {
+    if (capa.classList.contains("abierto")) { e.stopPropagation(); e.preventDefault(); if (e.key === "Escape" || e.key === " " || e.key === "Enter") cerrar(); }
+  }, true);
+  function marcar() {
+    document.querySelectorAll(".reveal .slides section:not(.portada-clase) img").forEach(function (im) {
+      if (im.closest(".logos") || im.classList.contains("ampliable")) return;
+      im.classList.add("ampliable");
+      im.addEventListener("click", function (e) {
+        e.preventDefault(); e.stopPropagation();
+        grande.src = im.currentSrc || im.src;
+        grande.alt = im.alt || "";
+        capa.classList.add("abierto");
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", marcar); else marcar();
+  window.addEventListener("load", marcar);
+})();
+</script>

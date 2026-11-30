@@ -34,3 +34,6 @@ assets/img/Originals/
 /salidas/
 
 **/*.quarto_ipynb
+
+# Presentaciones de clase
+/clases/_site/

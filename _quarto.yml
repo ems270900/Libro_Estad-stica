@@ -41,7 +41,7 @@ book:
       <a href="https://posit.co/download/rstudio-desktop/">RStudio</a>.
 
   repo-url: https://github.com/ems270900/Libro_Estad-stica
-  # Dirección del libro web cuando el autor decida publicarlo (no publicar sin su permiso)
+  # Dirección del libro web (GitHub Pages, publicado con permiso del autor, 2026-11-30)
   site-url: https://ems270900.github.io/Libro_Estad-stica/
 
   chapters:

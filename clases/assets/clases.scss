@@ -1,0 +1,108 @@
+/*-- scss:defaults --*/
+// Tema de las presentaciones: misma paleta del libro (petróleo y ámbar).
+// Petróleo #0f5560 (títulos y separadores), ámbar #a26800 (acentos),
+// serie principal de gráficos #1b7f8c.
+$petroleo: #0f5560;
+$petroleo-claro: #1d8a99;
+$ambar: #a26800;
+$serie-1: #1b7f8c;
+
+$body-bg: #ffffff;
+$body-color: #212529;
+$link-color: $petroleo;
+$presentation-heading-color: $petroleo;
+$presentation-heading-font: "Roboto", "Segoe UI", system-ui, sans-serif;
+$font-family-sans-serif: "Roboto", "Segoe UI", system-ui, -apple-system, sans-serif;
+$presentation-font-size-root: 32px;
+$presentation-h2-font-size: 1.45em;
+$presentation-h3-font-size: 1.15em;
+$presentation-heading-font-weight: 700;
+$code-color: #7f5200;
+$callout-color-note: $petroleo;
+$callout-color-important: $ambar;
+$callout-color-tip: #2e7d4f;
+$callout-color-warning: $ambar;
+
+/*-- scss:rules --*/
+.reveal h2 {
+  padding-right: 290px; /* deja libre la barra de botones de arriba a la derecha */
+  border-bottom: 3px solid $ambar;
+  padding-bottom: 0.15em;
+  margin-bottom: 0.55em;
+}
+.reveal h3 { color: $petroleo-claro; }
+.reveal strong { color: $petroleo; }
+.reveal .slide-number { color: $petroleo; background-color: transparent; }
+.reveal .footer { font-size: 0.42em; color: #6c757d; }
+.reveal .progress { color: $ambar; }
+
+/* Cuadros */
+.reveal table { font-size: 0.78em; }
+.reveal table th { color: $petroleo; border-bottom: 2px solid $petroleo !important; }
+.reveal table tr:hover td { background: rgba(29, 138, 153, 0.07); }
+.reveal .tabla-compacta table { font-size: 0.66em; }
+.reveal .tabla-compacta table td { padding: 0.1em 0.6em !important; }
+.reveal .fila-resultado td { background: rgba(162, 104, 0, 0.12); font-weight: 700; }
+
+/* Portada de la presentación */
+.reveal .slides > section.portada-clase,
+.reveal .slides > section > section.portada-clase { color: #fff; }
+.portada-clase { padding-top: 2.2em !important; }
+.portada-clase h1, .portada-clase h2, .portada-clase p { color: #fff !important; border: 0 !important; }
+.portada-clase .tema { font-size: 0.62em; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; color: #ffd88f !important; }
+.portada-clase .titulo-portada { display: block; font-size: 2.1em; font-weight: 700; line-height: 1.1; margin: 0.6em 0 0.4em; }
+.portada-clase .autor { font-size: 0.8em; margin-top: 1.2em; }
+.portada-clase .afiliacion { font-size: 0.62em; opacity: 0.85; }
+.portada-clase .logos { margin-top: 1.4em; }
+.portada-clase .logos p { display: flex; gap: 1rem; margin: 0; }
+.portada-clase .logos img { height: 64px; width: auto; background: #fff; padding: 6px 10px; border-radius: 6px; box-shadow: none; }
+
+/* Separador de cada clase */
+.reveal .slides section.separador h1,
+.reveal .slides section.separador h2 { color: #fff; border: 0; font-size: 1.9em; }
+.reveal .slides section.separador p { color: #fff; opacity: 0.88; }
+
+/* Recuadros propios */
+.reveal .nota { font-size: 0.72em; color: #555; }
+.reveal .slides section p:has(> span.nota) { text-align: left !important; hyphens: manual !important; }
+.reveal .pregunta {
+  margin: 0.6em 0; padding: 0.6em 0.9em 0.6em 2.6em; position: relative;
+  border-left: 4px solid $petroleo-claro; background: rgba(29, 138, 153, 0.07);
+  border-radius: 0 0.4rem 0.4rem 0; font-weight: 600;
+}
+.reveal .pregunta::before {
+  content: "?"; position: absolute; left: 0.6em; top: 50%; transform: translateY(-50%);
+  width: 1.4em; height: 1.4em; line-height: 1.4em; text-align: center; border-radius: 50%;
+  background: $petroleo-claro; color: #fff; font-weight: 700;
+}
+.reveal .pregunta p { margin: 0; }
+.reveal .idea {
+  margin: 0.6em 0; padding: 0.55em 0.9em; border-left: 4px solid $ambar;
+  background: rgba(162, 104, 0, 0.08); border-radius: 0 0.4rem 0.4rem 0;
+}
+.reveal .idea p { margin: 0; }
+.reveal .formula {
+  margin: 0.5em auto; padding: 0.4em 0.8em; border: 1px solid rgba(15, 85, 96, 0.35);
+  border-radius: 0.5rem; background: rgba(15, 85, 96, 0.04); width: fit-content;
+}
+.reveal a.boton-datos {
+  display: inline-block; padding: 0.2em 0.7em; border: 1px solid $petroleo; border-radius: 6px;
+  color: $petroleo; font-size: 0.7em; text-decoration: none;
+}
+.reveal a.boton-datos:hover { background: $petroleo; color: #fff; }
+
+/* Interactivos (HTML y JS propios, sin bibliotecas externas) */
+.reveal .explorador { border: 1px solid #ddd; border-radius: 6px; padding: 0.4em 0.6em; font-size: 0.66em; }
+.reveal .explorador-controles { display: flex; flex-wrap: wrap; gap: 0.3em 1.1em; align-items: center; margin-bottom: 0.3em; }
+.reveal .explorador input, .reveal .explorador select { font-size: 1em; font-family: inherit; accent-color: $ambar; }
+.reveal .explorador input[type=number] { width: 5.5em; }
+.reveal .explorador input[type=range] { width: 18em; vertical-align: middle; }
+.reveal .explorador table { font-size: 1em; }
+.reveal .explorador svg { max-height: 420px; width: 100%; }
+
+/* Texto justificado fuera de figuras e interactivos */
+.reveal .slides section:not(.portada-clase):not(.separador) :is(p, li):not(figure p):not(.quarto-figure p):not(.cell-output-display p):not(.explorador p):not(.explorador-controles *) {
+  text-align: justify; hyphens: auto;
+}
+.reveal .slides section:not(.portada-clase) img.ampliable { cursor: zoom-in; }
+.reveal figcaption, .reveal .caption { font-size: 0.6em; color: #555; }

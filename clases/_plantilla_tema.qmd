@@ -1,0 +1,62 @@
+---
+# Plantilla de un tema. Copiar a clases/semana-0N/index.qmd y reemplazar lo
+# que está entre < >. Quarto no renderiza este archivo (empieza con "_").
+# Se usa pagetitle (no title) para que Quarto no agregue su propia diapositiva
+# de título: la portada es la primera diapositiva de abajo.
+pagetitle: "Tema <N>. <Título del tema>"
+# El formato (revealjs, tema de colores, barra de botones) viene de clases/_quarto.yml.
+# No se repite aquí; solo se agregan opciones propias si hacen falta.
+bibliography: ../../references.bib
+csl: ../../assets/csl/apa.csl
+---
+
+## {.portada-clase background-gradient="linear-gradient(120deg, #062a30 0%, #0f5560 60%, #2b8a96 100%)" data-capitulo="https://ems270900.github.io/Libro_Estad-stica/<NN-capitulo>.html"}
+
+[Tema <N>]{.tema}
+
+[<Título del tema>]{.titulo-portada}
+
+Presentación de clase basada en el libro *Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil*
+
+[Ing. Edwin Matarrita Segura]{.autor}<br>
+[Escuela de Ingeniería Civil, Universidad de Costa Rica]{.afiliacion}
+
+::: {.logos}
+![](../assets/img/logoeic.png){height=80} ![](../assets/img/logoucr.png){height=80}
+:::
+
+## Clases del tema {#indice}
+
+| Clase | Contenido | Capítulos del libro |
+|:--:|:--|:--:|
+| <N>.1 | [<Primera clase>](#/clase1) | [<NN>](https://ems270900.github.io/Libro_Estad-stica/<NN-capitulo>.html) |
+| <N>.2 | [<Segunda clase>](#/clase2) | [<NN>](https://ems270900.github.io/Libro_Estad-stica/<NN-capitulo>.html) |
+
+# <N>.1 <Primera clase> {#clase1 .separador background-color="#0f5560"}
+
+## Qué es y para qué sirve
+
+Diapositiva que presenta el subtema antes de entrar en él.
+
+::: {.idea}
+Idea central en una o dos líneas.
+:::
+
+## Ejemplo paso a paso
+
+| Paso | Cálculo | Resultado |
+|:--:|:--|--:|
+| 1 | ... | ... |
+
+::: {.pregunta}
+Pregunta para la clase.
+:::
+
+# <N>.2 <Segunda clase> {#clase2 .separador background-color="#0f5560"}
+
+## ...
+
+## Referencias {#referencias .smaller .scrollable}
+
+::: {#refs}
+:::
