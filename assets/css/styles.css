@@ -1328,3 +1328,14 @@ body.quarto-dark .consola-linea input { background: #2e3135; color: #e6e6e6; bor
 ::selection { background: color-mix(in srgb, var(--acento-2) 28%, transparent); }
 body.quarto-dark ::selection { background: color-mix(in srgb, #ffc357 35%, transparent); color: #fff; }
 html { scrollbar-color: color-mix(in srgb, var(--acento) 45%, #c8c8c8) transparent; }
+
+/* Zonas de rechazo (capítulos 20 a 23) */
+.interactivo .area-acepta { fill: var(--serie-1); opacity: 0.16; }
+.interactivo .linea-obs { stroke: #B3541E; stroke-width: 3; }
+.interactivo .texto-obs { fill: #B3541E; font-size: 13px; font-weight: 700; font-family: system-ui, sans-serif; }
+.interactivo .texto-zona { fill: #7f5200; font-size: 12px; font-family: system-ui, sans-serif; }
+.interactivo .texto-acepta { fill: #0f5560; font-size: 12px; font-family: system-ui, sans-serif; }
+body.quarto-dark .interactivo .linea-obs { stroke: #ff9a5c; }
+body.quarto-dark .interactivo .texto-obs { fill: #ff9a5c; }
+body.quarto-dark .interactivo .texto-zona { fill: #ffc357; }
+body.quarto-dark .interactivo .texto-acepta { fill: #7fd0da; }

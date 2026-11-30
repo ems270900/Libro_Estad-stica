@@ -103,6 +103,11 @@
 
 - Todos los diagramas (árboles, flujos, Venn y esquemas) usan `R/diagramas.R`: SVG dentro de la página, petróleo y ámbar, con modo oscuro. Los diagramas nuevos de cualquier capítulo deben usar esas funciones (`dg_jerarquia`, `dg_decision`, `dg_flujo`, `dg_arbol`, `dg_arbol_prob`, `dg_venn`, `dg_venn3`, `dg_particion`, `dg_sistemas`, `dg_pascal`, `dg_espacios`, `dg_poblacion_muestra`, `dg_matriz`, `dg_dianas`, `dg_paneles`, `dg_flujograma` para flujos con rombos de decisión y lazos de regreso; `dg_red` de `R/diagramas_red.R` para redes con coordenadas propias) para mantener el estilo común. Los diagramas SVG propios de la Parte I (`svg.diagrama`) ya siguen la misma paleta y se conservan.
 
+## Ampliación de la Parte V con la presentación de la semana 6 (2026-11-30)
+
+- Capítulo 21: revisar las secciones nuevas de zonas de rechazo y hoja de solución, el interactivo de zonas y los cuatro ejemplos nuevos (todos con datos hipotéticos; el límite de SST del efluente es hipotético, no de un reglamento).
+- `R/zonas_rechazo.R` (`graf_zona()`, `graf_zona_binom()`) queda disponible para los capítulos 20, 22 y 23 y para las presentaciones de `clases/`.
+
 ## Ampliación de la Parte V (2026-11-25)
 
 - Capítulo 23: el ejemplo de velocidades en una ruta rural usa datos hipotéticos generados con semilla; si el autor tiene mediciones reales anonimizadas, se pueden sustituir.
