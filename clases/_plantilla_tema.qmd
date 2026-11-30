@@ -1,7 +1,9 @@
 ---
 # Plantilla de un tema. Copiar a clases/semana-0N/index.qmd y reemplazar lo
 # que está entre < >. Quarto no renderiza este archivo (empieza con "_").
-title: "Tema <N>. <Título del tema>"
+# Se usa pagetitle (no title) para que Quarto no agregue su propia diapositiva
+# de título: la portada es la primera diapositiva de abajo.
+pagetitle: "Tema <N>. <Título del tema>"
 # El formato (revealjs, tema de colores, barra de botones) viene de clases/_quarto.yml.
 # No se repite aquí; solo se agregan opciones propias si hacen falta.
 bibliography: ../../references.bib

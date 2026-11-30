@@ -7,6 +7,8 @@ project:
   render:
     - index.qmd
     - "semana-*/index.qmd"
+  resources:
+    - assets/img/favicon.png
 
 lang: es
 
@@ -40,7 +42,9 @@ format:
     link-external-newwindow: true
     footer: "Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil"
     include-after-body: assets/barra-clase.html
-    favicon: assets/img/favicon.png
+    # Ícono de la pestaña (cada tema está un nivel más abajo que assets/)
+    include-in-header:
+      text: '<link rel="icon" type="image/png" href="../assets/img/favicon.png">'
     code-copy: true
     fig-align: center
     fig-cap-location: bottom

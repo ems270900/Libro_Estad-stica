@@ -25,6 +25,7 @@ $callout-color-warning: $ambar;
 
 /*-- scss:rules --*/
 .reveal h2 {
+  padding-right: 290px; /* deja libre la barra de botones de arriba a la derecha */
   border-bottom: 3px solid $ambar;
   padding-bottom: 0.15em;
   margin-bottom: 0.55em;

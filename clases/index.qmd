@@ -8,7 +8,8 @@ format:
     css: assets/indice.css
     toc: false
     page-layout: article
-    favicon: assets/img/favicon.png
+    include-in-header:
+      text: '<link rel="icon" type="image/png" href="assets/img/favicon.png">'
     include-after-body: []
 ---
 

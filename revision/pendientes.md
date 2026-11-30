@@ -120,3 +120,10 @@
 
 - Palabras finales: la frase "un concreto que a ratos falla" se reemplazó por dos lotes con la misma media de 30 MPa y distinta dispersión, donde el de mayor dispersión deja más cilindros bajo la resistencia especificada (@aci2011guide). Se corrigió el mismo error en el capítulo 12 (errores frecuentes, punto 3). Cambio solo de texto; se compila con el libro completo.
 - Por pedido del autor (2026-11-30), la frase de las palabras finales se hizo general de la ingeniería civil (río irregular y carretera con tránsito concentrado, mismo promedio y distinta variabilidad), sin cita normativa.
+
+## Publicación web y presentaciones de clase
+
+- El libro y las presentaciones se publican solos con `.github/workflows/publicar.yml` en cada cambio de `main` (rama `gh-pages`). Libro: https://ems270900.github.io/Libro_Estad-stica/ ; clases: https://ems270900.github.io/Libro_Estad-stica/clases/
+- Si la página no aparece después de la primera publicación, en el repositorio: Settings → Pages → Source "Deploy from a branch", rama `gh-pages`, carpeta `/ (root)`.
+- Los capítulos que cambien sin actualizar `_freeze/` se vuelven a ejecutar en GitHub Actions; si un capítulo nuevo usa un paquete que no está en la lista del flujo, hay que agregarlo ahí.
+- Presentaciones de los temas 1 a 6 (Semanas 1 a 6): una por carpeta `clases/semana-0N/`, convención en `clases/README.md`.
