@@ -24,3 +24,7 @@ Fecha: 2026-11-25. Estado: borrador.
 
 - La sección del error estándar volvía a presentar como nuevas las fórmulas de σ/√n y de la proporción, y la regla de cuadruplicar n, que ya se deducen en el capítulo 17. Ahora se presentan como recordatorio con referencia a `@sec-muestreo-media` y `@sec-muestreo-proporcion`. Se conservan las ecuaciones `eq-est-ee-media` y `eq-est-ee-proporcion` porque se citan en el ejemplo y en el ejercicio 8.
 - La figura `fig-est-int-ee` se mantiene porque su foco es distinto (desviación de los datos contra error estándar); el texto ahora la distingue de `fig-muestreo-interactivo` y remite a `@sec-muestreo-tlc`.
+
+## Menos ejemplos de concreto (2026-11-30)
+
+- Ejercicio 2: tubos de concreto pasan a hidrantes con fugas. Cambio solo de contexto: los números y el código dan los mismos resultados.

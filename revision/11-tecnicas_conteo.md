@@ -19,3 +19,7 @@ Fecha: 2026-11-25. Estado: borrador.
 - Referencia nueva: @feller1968introduction.
 - No se tocó el recuadro "cilindros escogidos para ensayo", que el hilo de diversificación de ramas va a reemplazar.
 - Diversificación de ramas (2026-11-25): el ejemplo de combinaciones pasa de cilindros escogidos para ensayo a tramos de alcantarillado escogidos para inspección con cámara (mismos números, C(12, 4) = 495).
+
+## Menos ejemplos de concreto (2026-11-30)
+
+- El hilo del principio multiplicativo (pregunta, árbol `fig-conteo-arbol` y ejemplo) pasa de mezclas de concreto a las jarras de una prueba de tratabilidad (coagulante, dosis y velocidad; ambiental). Ejercicio 9 (b): pozos en lugar de cilindros. Cambio solo de contexto: los números y el código dan los mismos resultados.

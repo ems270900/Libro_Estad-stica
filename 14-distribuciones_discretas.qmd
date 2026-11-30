@@ -19,7 +19,7 @@ En el capítulo 13 cada función de probabilidad se armó desde cero, contando r
 
 ## Distribuciones con nombre y parámetros {#sec-disc-parametros}
 
-Una distribución con nombre (o distribución paramétrica) es una familia de funciones de probabilidad que comparten una fórmula. Lo que distingue a un miembro de otro son unos pocos números llamados parámetros. Decir "el número de cilindros que fallan sigue una distribución binomial" no dice mucho. Decir "sigue una binomial con $n = 12$ ensayos y probabilidad de falla $p = 0.10$" basta para calcular cualquier probabilidad.
+Una distribución con nombre (o distribución paramétrica) es una familia de funciones de probabilidad que comparten una fórmula. Lo que distingue a un miembro de otro son unos pocos números llamados parámetros. Decir "el número de soldaduras rechazadas sigue una distribución binomial" no dice mucho. Decir "sigue una binomial con $n = 12$ soldaduras y probabilidad de rechazo $p = 0.10$" basta para calcular cualquier probabilidad.
 
 Se usa la notación $X \sim \text{Bin}(n, p)$, que se lee "$X$ sigue una distribución binomial con parámetros $n$ y $p$". El símbolo $\sim$ significa "se distribuye como".
 
@@ -114,7 +114,7 @@ tibble(
 ## Distribución binomial {#sec-disc-binomial}
 
 ::: {.pregunta}
-Si cada cilindro de una colada tiene un 10 % de probabilidad de no alcanzar la resistencia especificada, ¿qué tan raro es que fallen dos de doce?
+Si cada soldadura de una estructura de acero tiene un 10 % de probabilidad de ser rechazada en la inspección, ¿qué tan raro es que se rechacen dos de doce?
 :::
 
 La distribución binomial cuenta el número de éxitos $X$ en un número fijo $n$ de ensayos de Bernoulli. Para entender su fórmula, conviene volver a las tres monedas del capítulo 13. La probabilidad de una secuencia particular con $x$ éxitos y $n - x$ fracasos, como E, E, C, es $p^x (1 - p)^{n - x}$, porque los ensayos son independientes y las probabilidades se multiplican. Pero hay varias secuencias con el mismo número de éxitos. ¿Cuántas? Tantas como formas de escoger en qué $x$ posiciones de las $n$ caen los éxitos, que es el coeficiente binomial del capítulo 11:
@@ -195,23 +195,23 @@ expand_grid(p = c(0.1, 0.5, 0.8), x = 0:12) %>%
   tema_libro
 ```
 
-::: {.callout-note title="Ejemplo: cilindros de concreto que no cumplen"}
+::: {.callout-note title="Ejemplo: soldaduras rechazadas en una inspección"}
 
-**Planteamiento.** En una obra se moldean 12 cilindros de una misma colada. Con base en el historial de la planta (hipotético), cada cilindro tiene una probabilidad de 0.10 de no alcanzar la resistencia especificada, independientemente de los demás. Sea $X$ el número de cilindros que no cumplen.
+**Planteamiento.** En la estructura de acero de una nave industrial se inspeccionan con ultrasonido 12 soldaduras de penetración completa. Con base en el historial del taller (hipotético), cada soldadura tiene una probabilidad de 0.10 de ser rechazada, independientemente de las demás. Sea $X$ el número de soldaduras rechazadas.
 
-a) Calcule la probabilidad de que exactamente 2 cilindros no cumplan.
-b) Calcule la probabilidad de que 3 o más no cumplan.
+a) Calcule la probabilidad de que se rechacen exactamente 2 soldaduras.
+b) Calcule la probabilidad de que se rechacen 3 o más.
 c) Calcule la media y la desviación estándar de $X$.
 
 **Solución:**
 
-1. Se verifica la estructura binomial: número fijo de ensayos ($n = 12$), dos resultados (cumple o no), $p = 0.10$ constante y ensayos independientes. Entonces $X \sim \text{Bin}(12, 0.10)$.
+1. Se verifica la estructura binomial: número fijo de ensayos ($n = 12$), dos resultados (se acepta o se rechaza), $p = 0.10$ constante y ensayos independientes. Entonces $X \sim \text{Bin}(12, 0.10)$.
 2. Para a), con la @eq-disc-binomial: $\binom{12}{2} = \frac{12 \cdot 11}{2} = 66$, de modo que $P(X = 2) = 66 \cdot 0.10^2 \cdot 0.90^{10} = 66 \cdot 0.01 \cdot 0.3487 = 0.2301$.
 3. Para b), se usa el complemento: $P(X \ge 3) = 1 - [P(X = 0) + P(X = 1) + P(X = 2)]$.
    - $P(X = 0) = 0.90^{12} = 0.2824$.
    - $P(X = 1) = 12 \cdot 0.10 \cdot 0.90^{11} = 12 \cdot 0.10 \cdot 0.3138 = 0.3766$.
    - $P(X \ge 3) = 1 - (0.2824 + 0.3766 + 0.2301) = 1 - 0.8891 = 0.1109$.
-4. Para c), con la @eq-disc-binomial-momentos: $E(X) = 12 \cdot 0.10 = 1.2$ cilindros, $\operatorname{Var}(X) = 12 \cdot 0.10 \cdot 0.90 = 1.08$ y $\sigma = \sqrt{1.08} = 1.04$ cilindros.
+4. Para c), con la @eq-disc-binomial-momentos: $E(X) = 12 \cdot 0.10 = 1.2$ soldaduras, $\operatorname{Var}(X) = 12 \cdot 0.10 \cdot 0.90 = 1.08$ y $\sigma = \sqrt{1.08} = 1.04$ soldaduras.
 
 **Pseudocódigo**
 
@@ -248,7 +248,7 @@ El argumento `lower.tail = FALSE` pide la cola superior, $P(X > x)$, y evita res
 
 ```{r}
 #| label: tbl-disc-cilindros
-#| tbl-cap: "Cilindros que no cumplen (binomial)."
+#| tbl-cap: "Soldaduras rechazadas (binomial)."
 #| echo: false
 
 tibble(x = 0:6, px = dbinom(x, 12, 0.1), Fx = pbinom(x, 12, 0.1)) %>%
@@ -259,7 +259,7 @@ tibble(x = 0:6, px = dbinom(x, 12, 0.1), Fx = pbinom(x, 12, 0.1)) %>%
 
 El @tbl-disc-cilindros muestra las probabilidades hasta $x = 6$; de 7 en adelante son menores que 0.0001.
 
-**Interpretación.** Que fallen dos de doce cilindros no es raro: pasa casi una de cada cuatro veces (23 %), aunque el proceso esté funcionando como siempre. En cambio, tres o más fallas ocurren solo en el 11 % de las coladas. Por eso un criterio de aceptación no debería alarmarse con dos fallas, pero sí investigar si se repiten tres o más con frecuencia.
+**Interpretación.** Que se rechacen dos de doce soldaduras no es raro: pasa casi una de cada cuatro veces (23 %), aunque el taller esté trabajando como siempre. En cambio, tres o más rechazos ocurren solo en el 11 % de las inspecciones. Por eso dos rechazos no deberían alarmar a quien supervisa, pero sí conviene investigar si se repiten tres o más con frecuencia.
 
 :::
 
@@ -273,7 +273,7 @@ Antes de escribir $X \sim \text{Bin}(n, p)$ conviene revisar, una por una, las c
 - **No hay ensayos sino eventos en un intervalo continuo**, como llegadas de vehículos por minuto: Poisson (@sec-disc-poisson).
 
 ::: {.callout-warning title="Cuidado"}
-La falta de independencia es la falla más difícil de ver, porque los datos no la delatan a simple vista. Si las 12 probetas del ejemplo anterior salieron de una misma colada y esa colada tuvo exceso de agua, todas tienen a la vez más probabilidad de fallar. El número de fallas tendrá entonces más dispersión que la binomial: muchas coladas sin fallas y unas pocas con muchas. Cuando la varianza observada del conteo es claramente mayor que $np(1 - p)$, la binomial no describe bien los datos.
+La falta de independencia es la falla más difícil de ver, porque los datos no la delatan a simple vista. Si las 12 soldaduras del ejemplo anterior las hizo el mismo soldador con electrodos que absorbieron humedad, todas tienen a la vez más probabilidad de ser rechazadas. El número de rechazos tendrá entonces más dispersión que la binomial: muchas inspecciones sin rechazos y unas pocas con muchos. Cuando la varianza observada del conteo es claramente mayor que $np(1 - p)$, la binomial no describe bien los datos.
 :::
 
 ## Distribución geométrica {#sec-disc-geometrica}
@@ -692,7 +692,7 @@ En `dhyper()` los nombres de los argumentos confunden: `m` es el número de elem
 ## Distribución de Poisson {#sec-disc-poisson}
 
 ::: {.pregunta}
-Si en promedio llegan 3 camiones cada 10 minutos a una planta de concreto, ¿qué tan probable es que lleguen 6 o más y se forme fila?
+Si en promedio llegan 3 camiones de carga cada 10 minutos a una estación de pesaje, ¿qué tan probable es que lleguen 6 o más y se forme fila?
 :::
 
 La distribución de Poisson cuenta cuántos eventos ocurren en un intervalo de tiempo, de longitud o de área, cuando los eventos ocurren al azar y a una tasa promedio constante. Ejemplos de ingeniería: llegadas de vehículos a una intersección, roturas de tubería por kilómetro de red, fisuras por metro cuadrado de losa, sismos fuertes por año en una región. Para que el modelo sea razonable se piden tres condiciones [@illowsky2018introductory, cap. 4]:
@@ -750,12 +750,12 @@ En R: `1 - ppois(2, lambda = 2)`.
 La Poisson tiene además una propiedad aditiva muy cómoda: si se suman conteos de Poisson independientes, el total también es Poisson, con media igual a la suma de las medias. Si un tramo de red tiene en promedio 2 roturas al año y otro tramo independiente tiene 3, el total de roturas de los dos tramos es Poisson con $\lambda = 5$.
 
 ::: {.callout-tip title="En la práctica"}
-¿Cuándo no usar la Poisson? Cuando los eventos llegan en grupos (los vehículos que salen juntos de un semáforo, las réplicas que siguen a un sismo grande), cuando la tasa cambia mucho dentro del intervalo (las llegadas a una planta de concreto a las 7 de la mañana y a las 2 de la tarde) o cuando hay un máximo físico cercano (no pueden llegar más de 10 camiones si solo hay 10). La señal de alarma en los datos es una varianza mucho mayor que la media. En ese caso se divide el periodo en tramos con tasa parecida o se usa la binomial negativa.
+¿Cuándo no usar la Poisson? Cuando los eventos llegan en grupos (los vehículos que salen juntos de un semáforo, las réplicas que siguen a un sismo grande), cuando la tasa cambia mucho dentro del intervalo (las llegadas a una estación de pesaje a las 7 de la mañana y a las 2 de la madrugada) o cuando hay un máximo físico cercano (no pueden llegar más de 10 camiones si solo hay 10). La señal de alarma en los datos es una varianza mucho mayor que la media. En ese caso se divide el periodo en tramos con tasa parecida o se usa la binomial negativa.
 :::
 
-::: {.callout-note title="Ejemplo: llegadas de camiones a una planta de concreto"}
+::: {.callout-note title="Ejemplo: llegadas de camiones a una estación de pesaje"}
 
-**Planteamiento.** En una planta de concreto se contaron los camiones mezcladores que llegaron a cargar en 120 intervalos de 10 minutos (datos hipotéticos). Se quiere saber si la distribución de Poisson describe bien estos conteos y, con ella, estimar la probabilidad de que lleguen 6 o más camiones en 10 minutos, que es cuando se forma fila.
+**Planteamiento.** En una estación de pesaje de una carretera nacional se contaron los camiones de carga que llegaron a la báscula en 120 intervalos de 10 minutos (datos hipotéticos). Se quiere saber si la distribución de Poisson describe bien estos conteos y, con ella, estimar la probabilidad de que lleguen 6 o más camiones en 10 minutos, que es cuando se forma fila sobre el carril de acceso.
 
 ```{r}
 #| echo: false
@@ -835,7 +835,7 @@ comparacion %>%
   tema_libro
 ```
 
-**Interpretación.** La Poisson sigue de cerca los conteos: las diferencias entre lo observado y lo esperado son de pocos intervalos, del tamaño que se espera por azar (en el capítulo 23 se verá cómo probarlo formalmente con la prueba chi-cuadrado). Con el modelo, se forma fila (6 o más camiones en 10 minutos) en cerca del 8 % de los intervalos, unas cinco veces por cada jornada de 10 horas. Con esa cifra se puede decidir si conviene habilitar una segunda tolva de carga.
+**Interpretación.** La Poisson sigue de cerca los conteos: las diferencias entre lo observado y lo esperado son de pocos intervalos, del tamaño que se espera por azar (en el capítulo 23 se verá cómo probarlo formalmente con la prueba chi-cuadrado). Con el modelo, se forma fila (6 o más camiones en 10 minutos) en cerca del 8 % de los intervalos, unas cinco veces por cada jornada de 10 horas. Con esa cifra se puede decidir si conviene habilitar una segunda báscula o alargar el carril de espera.
 
 :::
 

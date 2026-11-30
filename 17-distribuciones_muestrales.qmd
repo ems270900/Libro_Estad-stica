@@ -528,7 +528,7 @@ sigue una distribución $F$ con $\nu_1 = n_1 - 1$ y $\nu_2 = n_2 - 1$ grados de 
 
 ::: {.callout-note title="Ejemplo: comprobar por simulación la distribución de la varianza muestral"}
 
-**Planteamiento.** La resistencia de un concreto es normal con $\mu = 35$ MPa y $\sigma = 5$ MPa. Compruebe por simulación que, con muestras de 10 cilindros, la cantidad $(n - 1)S^2/\sigma^2$ sigue una chi-cuadrado con 9 grados de libertad, y calcule la probabilidad de que $S$ pase de 7 MPa con la fórmula y con la simulación.
+**Planteamiento.** El límite líquido de la arcilla de un banco de préstamo es normal con $\mu = 35$ % y $\sigma = 5$ % (valores hipotéticos). Compruebe por simulación que, con muestras de 10 ensayos, la cantidad $(n - 1)S^2/\sigma^2$ sigue una chi-cuadrado con 9 grados de libertad, y calcule la probabilidad de que $S$ pase de 7 % con la fórmula y con la simulación.
 
 **Solución:**
 
@@ -539,7 +539,7 @@ sigue una distribución $F$ con $\nu_1 = n_1 - 1$ y $\nu_2 = n_2 - 1$ grados de 
 **Pseudocódigo**
 
 1. Fijar la semilla y los parámetros.
-2. Simular 10 000 muestras de 10 cilindros y calcular la varianza de cada una.
+2. Simular 10 000 muestras de 10 ensayos y calcular la varianza de cada una.
 3. Calcular $(n - 1)S^2/\sigma^2$ y comparar su media, su varianza y su histograma con la chi-cuadrado.
 4. Calcular $P(S > 7)$ con `pchisq()` y con la proporción simulada.
 
@@ -577,7 +577,7 @@ ggplot(tibble(chi2), aes(chi2)) +
   tema_libro
 ```
 
-**Interpretación.** La media (cerca de 9), la varianza (cerca de 18) y la forma del histograma de la @fig-muestreo-chi2 coinciden con la chi-cuadrado. Con 10 cilindros, aunque el concreto tenga $\sigma = 5$ MPa, en un 4 % de las muestras la desviación estándar calculada pasa de 7 MPa. Un valor así, por sí solo, no basta para concluir que la variabilidad del proceso aumentó; el capítulo 21 formaliza esa decisión.
+**Interpretación.** La media (cerca de 9), la varianza (cerca de 18) y la forma del histograma de la @fig-muestreo-chi2 coinciden con la chi-cuadrado. Con 10 ensayos, aunque el banco tenga $\sigma = 5$ %, en un 4 % de las muestras la desviación estándar calculada pasa de 7 %. Un valor así, por sí solo, no basta para concluir que el material del banco se volvió más variable; el capítulo 21 formaliza esa decisión.
 
 :::
 

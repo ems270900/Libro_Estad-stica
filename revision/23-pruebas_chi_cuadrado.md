@@ -16,3 +16,7 @@ Fecha: 2026-11-25. Estado: borrador.
 - Secciones nuevas: origen de la distribución chi-cuadrado (simulación interactiva), bondad de ajuste a la normal con clases equiprobables (velocidades en una ruta rural, datos hipotéticos nuevos), residuos estandarizados, V de Cramér, errores comunes.
 - Datos nuevos: `datos/velocidades_ruta_rural_hipoteticas.csv`. Ejercicios 7 a 10.
 - Leyendas cortas, títulos sin la forma "De X a Y", ejemplos nuevos fuera del concreto.
+
+## Menos ejemplos de concreto (2026-11-30)
+
+- Bondad de ajuste a Poisson: la planta de concreto pasa a camiones recolectores en un relleno sanitario (ambiental); mismo archivo de datos. Cambio solo de contexto: los números y el código dan los mismos resultados.

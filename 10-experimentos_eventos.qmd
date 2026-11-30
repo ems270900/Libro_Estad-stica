@@ -4,16 +4,16 @@ bibliography: references.bib
 suppress-bibliography: true
 ---
 
-Un puente se diseña para una crecida que puede o no llegar durante su vida útil. Un lote de cilindros de concreto puede cumplir o no la resistencia especificada. Una obra puede atrasarse un día cualquiera por lluvia, por una falla del equipo o por ambas cosas. En los tres casos no se sabe de antemano qué va a pasar, pero sí se puede medir qué tan posible es cada resultado. Esa medida es la probabilidad, y este capítulo construye su lenguaje desde cero: qué es un experimento aleatorio, qué es un evento, cómo se combinan los eventos y qué reglas cumple cualquier probabilidad. Al final se comprueba con R, con las simulaciones que se aprendieron en el capítulo 6, que la frecuencia con que ocurre un evento se acerca a su probabilidad.
+Un puente se diseña para una crecida que puede o no llegar durante su vida útil. Una muestra de agua de un pozo puede cumplir o no la norma de calidad. Una obra puede atrasarse un día cualquiera por lluvia, por una falla del equipo o por ambas cosas. En los tres casos no se sabe de antemano qué va a pasar, pero sí se puede medir qué tan posible es cada resultado. Esa medida es la probabilidad, y este capítulo construye su lenguaje desde cero: qué es un experimento aleatorio, qué es un evento, cómo se combinan los eventos y qué reglas cumple cualquier probabilidad. Al final se comprueba con R, con las simulaciones que se aprendieron en el capítulo 6, que la frecuencia con que ocurre un evento se acerca a su probabilidad.
 
 Las ideas de este capítulo siguen a @bertsekas2008introduction [cap. 1] y a @illowsky2018introductory [cap. 3], donde hay muchos más ejemplos resueltos. Para las aplicaciones en ingeniería civil, las referencias clásicas son @benjamin1970probability y @ang2007probability [caps. 1 y 2], que muestran cómo se usan estas mismas reglas en el diseño de obras.
 
 ## Experimentos deterministas y aleatorios {#sec-eventos-experimentos}
 
-Un experimento es cualquier proceso que produce un resultado que se puede observar o medir: ensayar un cilindro, contar los vehículos que pasan por un peaje en una hora, medir la lluvia de un día o lanzar un dado.
+Un experimento es cualquier proceso que produce un resultado que se puede observar o medir: ensayar un suelo, contar los vehículos que pasan por un peaje en una hora, medir la lluvia de un día o lanzar un dado.
 
 - **Experimento determinista.** Si se repite en las mismas condiciones, siempre da el mismo resultado. Calentar agua pura a nivel del mar hasta que hierva da siempre 100 °C; sumar 2 + 3 da siempre 5.
-- **Experimento aleatorio.** Aunque se repita en las mismas condiciones, el resultado cambia de una vez a otra y no se puede predecir con certeza. Sí se conoce, en cambio, la lista de resultados posibles. Lanzar un dado, extraer una carta de una baraja o medir la resistencia de un cilindro de concreto son experimentos aleatorios.
+- **Experimento aleatorio.** Aunque se repita en las mismas condiciones, el resultado cambia de una vez a otra y no se puede predecir con certeza. Sí se conoce, en cambio, la lista de resultados posibles. Lanzar un dado, extraer una carta de una baraja o medir el caudal de un río a mediodía son experimentos aleatorios.
 
 En ingeniería casi todo lo que se mide se comporta como un experimento aleatorio. Dos cilindros hechos con la misma mezcla, el mismo día y por la misma persona no fallan exactamente con la misma carga, porque hay pequeñas diferencias en la compactación, el curado y el ensayo. La probabilidad es el idioma que se usa para describir esa variación.
 
@@ -55,13 +55,13 @@ Los eventos se clasifican así:
 
 Hacer bien la lista del espacio muestral es el primer paso de cualquier problema de probabilidad. Un resultado que falta o que se cuenta dos veces arrastra el error a todos los cálculos siguientes. Para experimentos con varias etapas, como ensayar tres cilindros uno tras otro, la lista se arma combinando los resultados de cada etapa, y en R eso lo hace la función `expand.grid()`.
 
-::: {.callout-note title="Ejemplo: espacio muestral del ensayo de tres cilindros"}
+::: {.callout-note title="Ejemplo: espacio muestral de tres ensayos de compactación"}
 
-**Planteamiento.** Se ensayan tres cilindros de concreto y de cada uno se anota si cumple ($C$) o no cumple ($N$) la resistencia especificada. Escriba el espacio muestral y el evento $A$ = "al menos dos cilindros cumplen".
+**Planteamiento.** En una capa de relleno se hacen tres ensayos de densidad de campo y de cada uno se anota si cumple ($C$) o no cumple ($N$) el grado de compactación especificado. Escriba el espacio muestral y el evento $A$ = "al menos dos ensayos cumplen".
 
 **Solución:**
 
-1. Cada cilindro tiene dos resultados posibles, $C$ o $N$. Para tres cilindros, cada resultado del experimento es una lista de tres letras en orden: la primera para el cilindro 1, la segunda para el 2 y la tercera para el 3.
+1. Cada ensayo tiene dos resultados posibles, $C$ o $N$. Para tres ensayos, cada resultado del experimento es una lista de tres letras en orden: la primera para el ensayo 1, la segunda para el 2 y la tercera para el 3.
 2. Se escriben todas las listas posibles, cambiando primero la última letra:
    $S = \{CCC, CCN, CNC, CNN, NCC, NCN, NNC, NNN\}$. Son $2 \times 2 \times 2 = 8$ resultados.
 3. El evento "al menos dos cumplen" reúne los resultados con dos o tres letras $C$:
@@ -69,21 +69,21 @@ Hacer bien la lista del espacio muestral es el primer paso de cualquier problema
 
 **Pseudocódigo**
 
-1. Definir los dos resultados posibles de un cilindro.
-2. Formar todas las combinaciones para los tres cilindros.
-3. Contar, en cada fila, cuántos cilindros cumplen.
+1. Definir los dos resultados posibles de un ensayo.
+2. Formar todas las combinaciones para los tres ensayos.
+3. Contar, en cada fila, cuántos ensayos cumplen.
 4. Quedarse con las filas en que cumplen dos o más.
 
 ```{r}
-# 1) Resultados posibles de un cilindro
+# 1) Resultados posibles de un ensayo
 resultado <- c("C", "N")
 
-# 2) Espacio muestral: todas las combinaciones de los tres cilindros
-S <- expand.grid(cil1 = resultado, cil2 = resultado, cil3 = resultado)
+# 2) Espacio muestral: todas las combinaciones de los tres ensayos
+S <- expand.grid(ens1 = resultado, ens2 = resultado, ens3 = resultado)
 S
 nrow(S)    # número de resultados del espacio muestral
 
-# 3) Cuántos cilindros cumplen en cada resultado
+# 3) Cuántos ensayos cumplen en cada resultado
 cumplen <- rowSums(S == "C")
 
 # 4) Evento A: al menos dos cumplen
@@ -92,7 +92,7 @@ A
 nrow(A)
 ```
 
-En el código, `S == "C"` compara cada celda con la letra `"C"` y da `TRUE` o `FALSE`; `rowSums()` suma por filas. Como R cuenta cada `TRUE` como 1, el resultado es el número de cilindros que cumplen en cada fila. `expand.grid()` ordena las filas cambiando primero la primera columna, por eso el orden no es el mismo de la lista a mano, pero los 8 resultados son los mismos.
+En el código, `S == "C"` compara cada celda con la letra `"C"` y da `TRUE` o `FALSE`; `rowSums()` suma por filas. Como R cuenta cada `TRUE` como 1, el resultado es el número de ensayos que cumplen en cada fila. `expand.grid()` ordena las filas cambiando primero la primera columna, por eso el orden no es el mismo de la lista a mano, pero los 8 resultados son los mismos.
 
 **Interpretación.** El espacio muestral tiene 8 resultados y el evento $A$ tiene 4. Que $A$ tenga la mitad de los resultados no quiere decir todavía que su probabilidad sea 0.5: eso solo es cierto si los 8 resultados son igual de probables, lo que se discute en la @sec-eventos-clasica.
 
@@ -102,7 +102,7 @@ En el código, `S == "C"` compara cada celda con la letra `"C"` y da `TRUE` o `F
 
 El espacio muestral no siempre es una lista corta. Según el experimento, puede ser de tres clases, que la @fig-eventos-tipos-espacio dibuja una debajo de la otra [@bertsekas2008introduction, sec. 1.1; @ang2007probability, cap. 2]:
 
-- **Finito.** Tiene un número limitado de resultados, que se pueden escribir todos: las seis caras del dado o los ocho resultados del ensayo de tres cilindros.
+- **Finito.** Tiene un número limitado de resultados, que se pueden escribir todos: las seis caras del dado o los ocho resultados de los tres ensayos de compactación.
 - **Infinito numerable.** Los resultados se pueden contar uno por uno (0, 1, 2, …), pero la lista no tiene un final fijo. El número de vehículos que llegan a una intersección en un minuto o el número de sismos sentidos en un año son de este tipo. En la realidad nunca son infinitos, pero no hay un máximo claro que se pueda fijar de antemano.
 - **Continuo.** Los resultados son todos los valores de un intervalo de números reales. La lluvia de un día (cualquier valor desde 0 mm), el tiempo que tarda una bomba en fallar o el asentamiento de una zapata son de este tipo. Entre 20.1 mm y 20.2 mm caben infinitos valores.
 
