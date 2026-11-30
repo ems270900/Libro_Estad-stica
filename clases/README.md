@@ -17,7 +17,7 @@ Presentaciones del curso, una por tema, hechas con Quarto (formato `revealjs`) y
 | 3 | `semana-03/` | Estadística descriptiva |
 | 4 | `semana-04/` | Distribuciones de probabilidad |
 | 5 | `semana-05/` | Distribuciones paramétricas |
-| 6 | `semana-06/` | Prueba de hipótesis |
+| 6 | `semana-06/` | Estimación, intervalos de confianza y pruebas de hipótesis |
 
 ## Convención
 
