@@ -163,6 +163,71 @@ En este libro, $z_{a}$ es el valor de la normal estándar que deja un área $a$ 
 Las funciones de cuantiles de R (`qnorm()`, `qt()`, `qchisq()`) reciben el área a la izquierda, no a la derecha. Por eso $z_{0.025}$ se calcula con `qnorm(1 - 0.025)` y $t_{0.025,\,9}$ con `qt(1 - 0.025, df = 9)`. Algunos libros y tablas usan la convención contraria y escriben $z_{0.975}$ para el mismo 1.960. Antes de usar una tabla conviene revisar qué área indica su encabezado.
 :::
 
+### Procedimiento paso a paso {#sec-ic-procedimiento}
+
+Todos los intervalos de este capítulo se construyen con los mismos seis pasos. Escribirlos en orden, aunque el cálculo sea corto, evita la mayoría de los errores de quien empieza.
+
+1. **Identificar el parámetro.** ¿Se quiere estimar una media $\mu$, una proporción $p$ o una varianza $\sigma^2$? Se dice en palabras: "la resistencia media de todo el lote", "la fracción de viviendas con fugas".
+2. **Escoger la fórmula.** Depende del parámetro y de lo que se sabe: si $\sigma$ se conoce o se estima con $s$, si la muestra es grande o pequeña, si la población es normal. El @tbl-ic-resumen al final del capítulo reúne las opciones.
+3. **Fijar el nivel de confianza y buscar el valor crítico.** Se calcula $\alpha = 1 - \text{confianza}$, se divide entre dos (el intervalo es bilateral) y se busca en la tabla que corresponda.
+4. **Calcular el error estándar y el margen de error.** Primero el error estándar, después el margen $E = \text{valor crítico} \times \text{error estándar}$.
+5. **Obtener los límites.** Límite inferior $= $ estimación $- E$; límite superior $= $ estimación $+ E$.
+6. **Interpretar en el contexto del problema.** Con el nivel de confianza, el parámetro en palabras y las unidades.
+
+El paso 3 es el que más dudas genera al principio. Para la $t$, la tabla del apéndice A (@tbl-apa-t) da el valor que deja un área a la derecha, y se usa así:
+
+1. Se calcula $\alpha = 1 - \text{confianza}$. Para 95 %, $\alpha = 0.05$.
+2. Se divide $\alpha$ entre 2, porque el intervalo deja la mitad del error en cada cola: $\alpha/2 = 0.025$.
+3. Se calculan los grados de libertad, $\nu = n - 1$. Con $n = 10$, $\nu = 9$.
+4. En la tabla se cruza la fila de $\nu$ con la columna de $\alpha/2$: fila 9, columna 0.025, $t_{0.025,\,9} = 2.262$.
+
+Con la normal se sigue el mismo razonamiento, pero la tabla Z da el área a la izquierda: para 95 % se busca 0.975 por dentro de la tabla y se lee $z = 1.96$ (@tbl-ic-criticos).
+
+::: {.callout-warning title="Cuidado"}
+Desviación estándar y error estándar no son lo mismo. La desviación estándar $s$ mide cuánto varían los datos individuales; el error estándar $s/\sqrt{n}$ mide cuánto varía la media de una muestra a otra. Con 16 mediciones de caudal y $s = 4.0$ m³/s, el error estándar es $4.0/\sqrt{16} = 1.0$ m³/s. En el margen de error va el error estándar; poner $s$ en su lugar da un intervalo cuatro veces más ancho de lo que corresponde.
+:::
+
+::: {.callout-note title="Ejemplo: caudal medio de un canal con la tabla t"}
+
+**Planteamiento.** En un canal de riego se hicieron 16 aforos en días escogidos al azar durante la época seca. La media fue $\bar{x} = 24.5$ m³/s y la desviación estándar $s = 4.0$ m³/s. Los datos son hipotéticos. Construya un intervalo de confianza del 95 % para el caudal medio de la época seca, suponiendo que los caudales son aproximadamente normales.
+
+**Solución:**
+
+1. Parámetro: el caudal medio $\mu$ del canal en la época seca.
+2. Fórmula: $\sigma$ es desconocida y la muestra es pequeña, así que se usa la $t$ (@eq-ic-media-t).
+3. Valor crítico: $\alpha = 0.05$, $\alpha/2 = 0.025$ y $\nu = 16 - 1 = 15$. En el @tbl-apa-t, fila 15 y columna 0.025: $t_{0.025,\,15} = 2.131$.
+4. Error estándar: $s/\sqrt{n} = 4.0/\sqrt{16} = 1.0$ m³/s. Margen de error: $E = 2.131 \times 1.0 = 2.131$ m³/s.
+5. Límites: $24.5 - 2.131 = 22.37$ m³/s y $24.5 + 2.131 = 26.63$ m³/s.
+6. Interpretación: con 95 % de confianza, el caudal medio del canal en la época seca está entre 22.37 y 26.63 m³/s.
+
+**Pseudocódigo**
+
+1. Guardar $\bar{x}$, $s$, $n$ y la confianza.
+2. Calcular el valor crítico con `qt(1 - alfa / 2, n - 1)`.
+3. Calcular el error estándar, el margen y los límites.
+
+```{r}
+# 1) Datos (m³/s)
+media <- 24.5
+s <- 4.0
+n <- 16
+alfa <- 0.05
+
+# 2) Valor crítico t con n - 1 grados de libertad
+t_crit <- qt(1 - alfa / 2, df = n - 1)
+
+# 3) Error estándar, margen de error y límites
+ee <- s / sqrt(n)
+E <- t_crit * ee
+c(t = t_crit, ee = ee, E = E, inferior = media - E, superior = media + E)
+```
+
+Como solo se tienen el resumen y no los datos, no se puede usar `t.test()`, que pide el vector de mediciones; el cálculo con `qt()` es el camino directo.
+
+**Interpretación.** El intervalo tiene un ancho de 4.3 m³/s, un 17 % de la media. Si ese margen es demasiado grande para el diseño de una obra de toma, la @sec-ic-tamano muestra cuántos aforos harían falta para reducirlo.
+
+:::
+
 ## Intervalo para la media {#sec-ic-media}
 
 ### Con desviación estándar conocida
@@ -880,6 +945,60 @@ Márgenes de error de los intervalos de confianza y de predicción.
 
 El margen del intervalo de confianza baja hacia cero, porque con más cilindros la media se conoce cada vez mejor. El del intervalo de predicción baja al principio y después se estanca cerca de $1.96\,s = 4.66$ MPa: por muchos cilindros que se ensayen, el próximo seguirá variando como varían los cilindros. Con dos o tres cilindros los dos márgenes son enormes, porque $t_{0.025,\,1} = 12.71$ y $t_{0.025,\,2} = 4.30$.
 
+## Qué hace más ancho o más angosto un intervalo {#sec-ic-ancho}
+
+::: {.pregunta}
+¿Por qué dos estudios del mismo canal pueden dar intervalos de anchos tan distintos?
+:::
+
+El ancho de un intervalo es dos veces su margen de error. En el intervalo para la media, $E = t_{\alpha/2,\,n-1}\,s/\sqrt{n}$, y esa fórmula dice todo lo que lo agranda o lo achica:
+
+- **El nivel de confianza.** Pedir más confianza aumenta el valor crítico. Con 16 datos, el valor de $t$ pasa de 1.753 (90 %) a 2.131 (95 %) y a 2.947 (99 %). La herradura más ancha acierta más veces, pero informa menos.
+- **La variabilidad de los datos.** Si los datos varían el doble, el intervalo es el doble de ancho. La variabilidad depende del fenómeno, pero también de cómo se mide: un procedimiento de ensayo más cuidadoso reduce $s$.
+- **El tamaño de muestra.** El error estándar baja con $\sqrt{n}$. Para reducir el margen a la mitad hay que cuadruplicar la muestra, no duplicarla.
+
+La @fig-ic-ancho lo muestra con el caudal del canal ($\bar{x} = 24.5$ m³/s, $s = 4.0$ m³/s, $n = 16$, 95 %): en cada panel se cambia un solo factor y los otros dos quedan fijos.
+
+```{r}
+#| label: fig-ic-ancho
+#| fig-cap: "Factores que cambian el ancho de un intervalo."
+#| fig-alt: "Tres paneles con intervalos horizontales centrados en 24.5 metros cúbicos por segundo. En el primero, el intervalo se alarga al pasar de 90 a 95 y 99 por ciento de confianza. En el segundo, se alarga al aumentar la desviación estándar de 2 a 4 y 8. En el tercero, se acorta al aumentar n de 4 a 16 y 64."
+#| fig-width: 8
+#| fig-height: 5.5
+#| out-width: "90%"
+#| echo: false
+
+ic_ancho <- function(conf, s, n) 24.5 + c(-1, 1) * qt(1 - (1 - conf) / 2, n - 1) * s / sqrt(n)
+casos <- tibble(
+  panel = rep(c("Nivel de confianza", "Desviación estándar s (m³/s)", "Tamaño de muestra n"), each = 3),
+  etiqueta = c("90 %", "95 %", "99 %", "s = 2", "s = 4", "s = 8", "n = 4", "n = 16", "n = 64"),
+  conf = c(0.90, 0.95, 0.99, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95),
+  s = c(4, 4, 4, 2, 4, 8, 4, 4, 4),
+  n = c(16, 16, 16, 16, 16, 16, 4, 16, 64)
+) %>%
+  rowwise() %>%
+  mutate(li = ic_ancho(conf, s, n)[1], ls = ic_ancho(conf, s, n)[2]) %>%
+  ungroup() %>%
+  mutate(panel = factor(panel, levels = unique(panel)), etiqueta = factor(etiqueta, levels = rev(unique(etiqueta))),
+         texto = sprintf("±%.2f", (ls - li) / 2))
+ggplot(casos, aes(y = etiqueta)) +
+  geom_vline(xintercept = 24.5, colour = "grey60", linetype = "dashed") +
+  geom_errorbarh(aes(xmin = li, xmax = ls), height = 0.25, linewidth = 1.2, colour = "#1C6BA0") +
+  geom_point(aes(x = 24.5), size = 2.8, colour = "#E69F00") +
+  geom_text(aes(x = ls, label = texto), hjust = -0.2, size = 3.6) +
+  facet_wrap(~panel, ncol = 1, scales = "free_y") +
+  scale_x_continuous(expand = expansion(mult = c(0.05, 0.12))) +
+  labs(x = "Caudal medio (m³/s)", y = NULL) +
+  theme_minimal(base_size = 13) +
+  theme(panel.grid.minor = element_blank(), strip.text = element_text(face = "bold", hjust = 0))
+```
+
+De los tres factores, el único que se controla del todo al planear el estudio es $n$. El nivel de confianza lo fija el costo de equivocarse, y la variabilidad viene del fenómeno, aunque un buen procedimiento de medición la reduce. Por eso la pregunta práctica casi siempre es cuántos datos hacen falta para lograr un margen dado, que es el tema de la sección siguiente.
+
+::: {.callout-warning title="Cuidado"}
+Un intervalo angosto indica una estimación precisa, pero no necesariamente correcta. Si la muestra se tomó mal (solo los días de lluvia, solo los cilindros mejor curados) o el instrumento tiene un sesgo, el intervalo puede ser muy angosto y estar lejos del valor verdadero. Aumentar $n$ reduce el error aleatorio, no el sesgo.
+:::
+
 ## Tamaño de muestra {#sec-ic-tamano}
 
 Antes de un muestreo conviene decidir cuántos datos hacen falta. Si se fija el margen de error máximo $E$ que se acepta, se despeja $n$ de la fórmula del intervalo.
@@ -999,6 +1118,16 @@ Las frases del @tbl-ic-errores aparecen con frecuencia en informes y exámenes. 
 
 : Interpretaciones equivocadas de un intervalo de confianza. {#tbl-ic-errores}
 
+Además de los errores de interpretación, hay errores de cálculo que se repiten mucho en los primeros ejercicios:
+
+1. **Usar la $z$ cuando $\sigma$ es desconocida y la muestra es pequeña.** Con 10 datos, el valor crítico de la $t$ es 2.262 y el de la $z$, 1.960: el intervalo sale un 13 % más angosto de lo que corresponde y su confianza real queda por debajo del 95 %.
+2. **Confundir la desviación estándar con el error estándar.** En el margen de error va $s/\sqrt{n}$, no $s$ (@sec-ic-procedimiento).
+3. **Usar $\alpha$ en lugar de $\alpha/2$.** Un intervalo del 95 % con $z_{0.05} = 1.645$ es en realidad un intervalo del 90 %.
+4. **Redondear el tamaño de muestra hacia abajo.** $n = 22.13$ se redondea a 23, nunca a 22, o el margen queda por encima del pedido.
+5. **Omitir las unidades o el nivel de confianza.** "Entre 22.37 y 26.63" no dice nada sin "m³/s" y sin "con 95 % de confianza".
+6. **Presentar los límites sin decir qué parámetro se estima.** El intervalo es para la media, la proporción o la varianza de la población, no para los datos.
+7. **Interpretar el nivel de confianza como el porcentaje de datos dentro del intervalo.** Eso lo hace un intervalo de tolerancia (@sec-ic-prediccion-tolerancia).
+
 ## Resumen de fórmulas {#sec-ic-resumen}
 
 El @tbl-ic-resumen reúne los intervalos del capítulo.
@@ -1029,6 +1158,8 @@ El @tbl-ic-resumen reúne los intervalos del capítulo.
 9. En la @fig-ic-int-cobertura, busque para $n = 50$ un valor de $p$ en el que la cobertura del intervalo de Wald baje de 0.90. Compruebe en R el resultado simulando 10 000 muestras binomiales con esos $n$ y $p$.
 10. La concentración de sólidos suspendidos en diez muestras de la salida de una laguna de estabilización fue de 62, 75, 58, 81, 69, 72, 66, 90, 64 y 71 mg/L. Calcule un límite superior de confianza del 95 % para la concentración media. Si el permiso de vertido fija un máximo de 80 mg/L para la media, ¿qué concluye?
 11. Los tiempos entre fallas (días) de un semáforo fueron 12, 45, 3, 28, 61, 9, 17 y 33. Suponga que son exponenciales y construya un intervalo de confianza del 95 % para el tiempo medio entre fallas con la @eq-ic-exponencial.
+12. Repita el ejemplo del caudal del canal con 90 % y con 99 % de confianza, buscando los valores críticos en el @tbl-apa-t. ¿Cuánto cambia el ancho? Compare con la @fig-ic-ancho.
+13. Un estudio de tiempos de viaje en una ruta urbana midió 36 recorridos y obtuvo $\bar{x} = 27.4$ min y $s = 6.0$ min. a) Construya el intervalo del 95 % siguiendo los seis pasos de la @sec-ic-procedimiento. b) ¿Cuántos recorridos harían falta para un margen de 1 min? c) Explique qué error se cometería si en el margen se usara $s$ en lugar de $s/\sqrt{n}$.
 
 ## Lecturas recomendadas
 

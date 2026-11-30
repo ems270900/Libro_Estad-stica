@@ -21,3 +21,11 @@ Fecha: 2026-11-25. Estado: borrador.
 - Fuente nueva: Hanley y Lippman-Hand (1983). 
 - Leyendas cortas, títulos sin la forma "De X a Y", ejemplos nuevos fuera del concreto.
 - Cita resuelta (2026-11-25): el intervalo exponencial se respalda con el NIST/SEMATECH e-Handbook of Statistical Methods, sec. 8.4.5.1 (verificada en línea), y la relación chi-cuadrado y gamma con Montgomery y Runger (2014). Se agregó la variante para ensayos detenidos en un tiempo fijo.
+
+## Ampliación con la presentación de la semana 6 (2026-11-30)
+
+- Sección nueva: procedimiento paso a paso para construir un intervalo (seis pasos), con la lectura de la tabla t y de la tabla Z, y la diferencia entre desviación estándar y error estándar.
+- Ejemplo nuevo: caudal medio de un canal de riego con la tabla t (16 aforos hipotéticos), a mano y con R.
+- Sección nueva: qué hace más ancho o más angosto un intervalo (confianza, variabilidad y tamaño de muestra), con figura de tres paneles y la advertencia de que un intervalo angosto no corrige el sesgo.
+- Lista de errores de cálculo frecuentes (z con σ desconocida, s en vez de s/√n, α en vez de α/2, redondear n hacia abajo, omitir unidades o parámetro). Ejercicios 12 y 13.
+- Compilación en la nube: hace falta el paquete `tolerance` (`apt-get install r-cran-tolerance`).
