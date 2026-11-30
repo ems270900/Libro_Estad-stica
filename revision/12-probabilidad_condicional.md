@@ -23,3 +23,4 @@ Fecha: 2026-11-25. Estado: borrador.
 ## Observaciones del autor (2026-11-30)
 
 - Errores frecuentes, punto 3: los cilindros de una misma mezcla ya no "fallan independientemente". Ahora se dice que no son independientes porque comparten materiales, dosificación y curado, de modo que si uno queda por debajo de la resistencia especificada es más probable que el otro también.
+- Ejemplo del ensayo de pilotes, paso 5: el segundo ensayo da 0.869 sin redondear los pasos intermedios (antes decía 0.870). Se usa 45/121 exacto y se agrega la comprobación en un solo paso.
