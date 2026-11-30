@@ -23,7 +23,7 @@ Si se ensayan cien cilindros de una misma mezcla de concreto, sus resistencias n
 ¿Por qué los errores de una nivelación, el espesor de una carpeta y el peso de los sacos de cemento tienen el mismo tipo de histograma, si no tienen nada que ver entre sí?
 :::
 
-Porque en los tres casos el valor final es la suma de muchos efectos pequeños e independientes. El error de cierre de una nivelación acumula los pequeños errores de lectura de cada cambio de estación; el espesor de una carpeta suma variaciones de la pavimentadora, del material y de la compactación. Cuando se suman muchos efectos pequeños, ninguno de los cuales domina, el resultado tiene forma de campana, sea cual sea la forma de cada efecto. Es el teorema del límite central, que el capítulo 17 enuncia con precisión.
+Porque en los tres casos el valor final es la suma de muchos efectos pequeños e independientes. El error de cierre de una nivelación acumula los pequeños errores de lectura de cada cambio de estación; el espesor de una carpeta suma variaciones de la pavimentadora, del material y de la compactación. Cuando se suman muchos efectos pequeños, ninguno de los cuales domina, el resultado tiene forma de campana, sea cual sea la forma de cada efecto. Es el teorema del límite central, que se enuncia con precisión y con sus condiciones en la @sec-muestreo-tlc.
 
 La @fig-normal-suma-errores lo muestra con una simulación. Cada error individual es uniforme entre −0.5 y 0.5 mm, es decir, cualquier valor del intervalo es igual de probable y el histograma es plano. Pero la suma de 2 errores ya tiene forma de triángulo, la de 4 se parece a una campana y la de 20 es prácticamente normal.
 
