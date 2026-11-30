@@ -119,3 +119,4 @@
 ## Observaciones de la revisión del autor (2026-11-30)
 
 - Palabras finales: la frase "un concreto que a ratos falla" se reemplazó por dos lotes con la misma media de 30 MPa y distinta dispersión, donde el de mayor dispersión deja más cilindros bajo la resistencia especificada (@aci2011guide). Se corrigió el mismo error en el capítulo 12 (errores frecuentes, punto 3). Cambio solo de texto; se compila con el libro completo.
+- Por pedido del autor (2026-11-30), la frase de las palabras finales se hizo general de la ingeniería civil (río irregular y carretera con tránsito concentrado, mismo promedio y distinta variabilidad), sin cita normativa.
