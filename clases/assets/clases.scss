@@ -25,7 +25,7 @@ $callout-color-warning: $ambar;
 
 /*-- scss:rules --*/
 .reveal h2 {
-  padding-right: 290px; /* deja libre la barra de botones de arriba a la derecha */
+  padding-right: 340px; /* deja libre la barra de botones de arriba a la derecha */
   border-bottom: 3px solid $ambar;
   padding-bottom: 0.15em;
   margin-bottom: 0.55em;
@@ -40,8 +40,8 @@ $callout-color-warning: $ambar;
 .reveal table { font-size: 0.78em; }
 .reveal table th { color: $petroleo; border-bottom: 2px solid $petroleo !important; }
 .reveal table tr:hover td { background: rgba(29, 138, 153, 0.07); }
-.reveal .tabla-compacta table { font-size: 0.66em; }
-.reveal .tabla-compacta table td { padding: 0.1em 0.6em !important; }
+.reveal .tabla-compacta table, .reveal table.tabla-compacta { font-size: 0.66em; }
+.reveal .tabla-compacta table td, .reveal table.tabla-compacta td { padding: 0.1em 0.6em !important; }
 .reveal .fila-resultado td { background: rgba(162, 104, 0, 0.12); font-weight: 700; }
 
 /* Portada de la presentación */
