@@ -28,3 +28,9 @@ Fecha: 2026-11-25. Estado: borrador.
 ## Menos ejemplos de concreto (2026-11-30)
 
 - Ejercicio 2: tubos de concreto pasan a hidrantes con fugas. Cambio solo de contexto: los números y el código dan los mismos resultados.
+
+## Ampliación con la presentación de la semana 6 (2026-11-30)
+
+- Sección nueva: estimar a mano, paso a paso, con el ejemplo de las diez varillas (cuadro de desviaciones y cuadrados, varianza con n − 1, desviación estándar y error estándar, a mano y con R). El ejemplo termina con la pregunta que abren los capítulos 19 y 20.
+- Sección nueva: el error de estimación, con figura de 20 controles simulados y la franja de ± 2 errores estándar que prepara la idea del intervalo de confianza.
+- Ejercicios 11 y 12. `datos/LEEME.md` registra que las varillas se usan también en el capítulo 18.

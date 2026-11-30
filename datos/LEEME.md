@@ -40,7 +40,7 @@ Cada archivo de datos de los ejemplos se describe aquí: qué contiene, columnas
 - `resistencia_obra_60_cilindros_hipotetica.csv`: resistencia a compresión a 28 días de 60 cilindros de una obra. Columnas: `cilindro` (1 a 60) y `resistencia_mpa` (MPa). Normal con media 35 MPa y desviación estándar 3.5 MPa, generado con `herramientas/datos_parte4.R`, semilla `16`. Capítulo 16.
 - `tiempos_viaje_poblacion_hipotetica.csv`: población de 2000 tiempos de viaje en bus de una ruta urbana. Columnas: `viaje` (1 a 2000) y `tiempo_min` (min). Gamma con forma 2 y escala 10 min, generado con `herramientas/datos_parte4.R`, semilla `17`. Capítulo 17.
 
-- `varillas_fluencia_hipoteticas.csv`: esfuerzo de fluencia (MPa) de diez varillas de acero, valores del material del curso IC-0516 usados como hipotéticos. Columnas `varilla` y `fluencia_mpa`. Capítulos 19 y 20.
+- `varillas_fluencia_hipoteticas.csv`: esfuerzo de fluencia (MPa) de diez varillas de acero, valores del material del curso IC-0516 usados como hipotéticos. Columnas `varilla` y `fluencia_mpa`. Capítulos 18, 19 y 20.
 - `lote_cilindros_hipotetico.csv`: resistencia a compresión a 28 días (MPa) de 25 cilindros de un mismo concreto, normal con media 31 y desviación 2.6. Columnas `cilindro` y `resistencia_mpa`. Capítulos 18, 19 y 21.
 - `tiempo_falla_bombas_hipotetico.csv`: horas de operación hasta la falla de 20 bombas, exponencial con media 400 h. Columnas `falla` y `tiempo_h`. Capítulo 18.
 - `espesor_carpeta_hipotetico.csv`: espesor (mm) de la carpeta asfáltica en 12 núcleos; espesor de diseño 50 mm. Columnas `nucleo` y `espesor_mm`. Capítulo 21.
