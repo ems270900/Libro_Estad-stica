@@ -1,0 +1,1588 @@
+---
+pagetitle: "Tema 1. Introducción y conceptos básicos"
+bibliography: ../../references.bib
+csl: ../../assets/csl/apa.csl
+---
+
+```{r}
+#| include: false
+library(ggplot2)
+source("../../R/diagramas.R")
+source("figuras_s1.R")
+petroleo <- "#0f5560"; serie <- "#1b7f8c"; ambar <- "#a26800"; naranja <- "#E69F00"
+tema_s1 <- theme_minimal(base_size = 17) +
+  theme(panel.grid.minor = element_blank(), axis.title = element_text(color = "grey25"))
+libro <- "https://ems270900.github.io/Libro_Estad-stica/"
+```
+
+
+## {.portada-clase background-gradient="linear-gradient(120deg, #062a30 0%, #0f5560 60%, #2b8a96 100%)" data-capitulo="https://ems270900.github.io/Libro_Estad-stica/07-estadistica_ingenieria.html"}
+
+[Tema 1]{.tema}
+
+[Introducción y conceptos básicos]{.titulo-portada}
+
+Presentación de clase basada en el libro *Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil*
+
+[Ing. Edwin Matarrita Segura]{.autor}<br>
+[Escuela de Ingeniería Civil, Universidad de Costa Rica]{.afiliacion}
+
+::: {.logos}
+![](../assets/img/logoeic.png){height=80} ![](../assets/img/logoucr.png){height=80}
+:::
+
+```{=html}
+<style>
+.reveal [id^="s1-"] button { font-size: 1em; font-family: inherit; padding: 0.15em 0.6em; border: 1px solid #0f5560; border-radius: 6px; background: #fff; color: #0f5560; cursor: pointer; }
+.reveal [id^="s1-"] button:hover { background: #0f5560; color: #fff; }
+.reveal div.sourceCode pre code, .reveal .cell-output pre code { font-size: 1em; line-height: 1.35; max-height: none; }
+</style>
+```
+
+## Clases del tema {#indice}
+
+| Clase | Contenido | Capítulos del libro |
+|:--:|:--|:--:|
+| 1.1 | [La estadística en la ingeniería civil](#/clase1) | [7](https://ems270900.github.io/Libro_Estad-stica/07-estadistica_ingenieria.html) |
+| 1.2 | [Tipos de variables](#/clase2) | [7](https://ems270900.github.io/Libro_Estad-stica/07-estadistica_ingenieria.html#sec-est-variables) |
+| 1.3 | [Experimentos, espacio muestral y eventos](#/clase3) | [10](https://ems270900.github.io/Libro_Estad-stica/10-experimentos_eventos.html) |
+| 1.4 | [Operaciones con eventos](#/clase4) | [10](https://ems270900.github.io/Libro_Estad-stica/10-experimentos_eventos.html#sec-eventos-operaciones) |
+| 1.5 | [Axiomas y reglas de la probabilidad](#/clase5) | [10](https://ems270900.github.io/Libro_Estad-stica/10-experimentos_eventos.html#sec-eventos-axiomas) |
+| 1.6 | [Cómo se asigna una probabilidad](#/clase6) | [10](https://ems270900.github.io/Libro_Estad-stica/10-experimentos_eventos.html#sec-eventos-interpretaciones), [12](https://ems270900.github.io/Libro_Estad-stica/12-probabilidad_condicional.html) |
+| 1.7 | [Repaso: ejercicios resueltos](#/clase7) | [10](https://ems270900.github.io/Libro_Estad-stica/10-experimentos_eventos.html) |
+
+# 1.1 La estadística en la ingeniería civil {#clase1 .separador background-color="#0f5560"}
+
+Capítulo 7 del libro
+
+## Qué es la estadística
+
+La estadística es la ciencia que recolecta, organiza, resume y analiza datos, y que saca conclusiones de ellos cuando hay incertidumbre [@montgomery2014applied; @illowsky2013introductory].
+
+En ingeniería sirve para medir cuánto varían los datos, cuantificar la incertidumbre y tomar decisiones de diseño con un riesgo conocido.
+
+::: {.pregunta}
+Si la lluvia máxima diaria promedio de una estación es 76 mm, ¿se puede diseñar un puente para 76 mm?
+:::
+
+::: {.fragment}
+No. En 26 de los 65 años del registro llovió más que el promedio, y en 2010 llovió el doble (151 mm). El diseño necesita saber cuánto varía la lluvia además de su promedio.
+:::
+
+## Los datos varían
+
+Si se mide varias veces lo mismo, casi nunca sale el mismo número. Cada punto es una medición repetida (datos hipotéticos):
+
+```{r}
+#| fig-width: 12
+#| fig-height: 4.1
+#| out-width: "96%"
+set.seed(7)
+repetidas <- data.frame(
+  magnitud = rep(c("Tiempo de viaje en bus (min)", "Asentamiento de zapatas (mm)",
+                   "DBO del efluente (mg/L)", "Caudal de una quebrada (m³/s)"), each = 30),
+  valor = c(round(38 + 6 * rgamma(30, 2, 2), 1), round(rnorm(30, 20, 4), 1),
+            round(rnorm(30, 24, 4.5), 1), round(exp(rnorm(30, log(2), 0.25)), 2)))
+repetidas$magnitud <- factor(repetidas$magnitud, levels = unique(repetidas$magnitud))
+promedios <- aggregate(valor ~ magnitud, data = repetidas, FUN = mean)
+ggplot(repetidas, aes(x = valor, y = 0)) +
+  geom_jitter(width = 0, height = 0.25, color = serie, alpha = 0.75, size = 3) +
+  geom_vline(data = promedios, aes(xintercept = valor), color = ambar, linetype = "dashed", linewidth = 1) +
+  facet_wrap(~ magnitud, scales = "free_x", ncol = 2) +
+  scale_y_continuous(limits = c(-0.6, 0.6), breaks = NULL) +
+  labs(x = NULL, y = NULL) + tema_s1 + theme(strip.text = element_text(size = 17, face = "bold"))
+```
+
+[La línea discontinua es el promedio de cada grupo. DBO: demanda bioquímica de oxígeno, medida de la contaminación orgánica del agua.]{.nota}
+
+## Por qué varían los datos
+
+- **Variación natural.** Dos años nunca tienen la misma lluvia y dos paladas del mismo suelo no tienen la misma humedad.
+- **Variación del ensayo.** El instrumento y la persona que mide agregan diferencias.
+- **Variación por muestreo.** Solo se mide una parte; otra parte habría dado otros números.
+- **Falta de conocimiento.** El asentamiento cambia porque el espesor de arcilla cambia bajo cada zapata, y ese espesor no se conoce punto por punto.
+
+::: {.idea}
+La variación natural (incertidumbre aleatoria) no se elimina: se describe. La falta de conocimiento (incertidumbre epistémica) sí se reduce con más ensayos y mejores modelos [@ang2007probability].
+:::
+
+## Estadística descriptiva e inferencial
+
+:::: {.columns}
+::: {.column width="50%"}
+### Descriptiva
+
+Resume los datos que se tienen con cuadros, gráficos y números como el promedio.
+
+"Los 65 años de registro promedian 75.7 mm de lluvia máxima diaria."
+:::
+::: {.column width="50%"}
+### Inferencial
+
+Usa una muestra para concluir sobre el todo, con una medida de su incertidumbre.
+
+"Con 95 % de confianza, la lluvia máxima diaria media de la estación está entre 70.5 y 81.0 mm."
+:::
+::::
+
+::: {.idea}
+Describir es hablar de lo que se midió. Inferir es hablar de lo que no se midió (por ejemplo, las lluvias de los próximos años). La probabilidad es el puente entre las dos.
+:::
+
+## Población y muestra
+
+```{r}
+#| out-width: "92%"
+dg_poblacion_muestra(tam = 18)
+```
+
+[Población: todo aquello sobre lo que se quiere concluir. Muestra: la parte que de verdad se mide. Fuente: @illowsky2013introductory.]{.nota}
+
+## Parámetro y estadístico
+
+Un parámetro describe a la población: existe, pero casi nunca se conoce. Un estadístico se calcula con la muestra y sirve para estimar el parámetro.
+
+| Medida | Población (parámetro) | Muestra (estadístico) |
+|:--|:--:|:--:|
+| Tamaño | $N$ | $n$ |
+| Media | $\mu$ (mu) | $\bar{x}$ (x barra) |
+| Desviación estándar | $\sigma$ (sigma) | $s$ |
+| Proporción | $p$ | $\hat{p}$ (p sombrero) |
+
+: Notación de parámetros y estadísticos.
+
+[Letras griegas para la población y latinas para la muestra. La media y la desviación estándar se definen en el Tema 3.]{.nota}
+
+## Una muestra no es la población
+
+```{=html}
+<div class="explorador" id="s1-muestreo">
+  <div class="explorador-controles">
+    <label>Tamaño de la muestra <i>n</i>: <output>10</output>
+      <input type="range" min="2" max="100" step="1" value="10"></label>
+    <button type="button">Tomar otra muestra</button>
+  </div>
+  <svg viewBox="0 0 900 300" role="img" aria-label="Tiempos de viaje de la población en gris, viajes de la muestra en color y líneas de la media poblacional y de la muestra"></svg>
+  <p class="resultado" aria-live="polite" style="margin:0.2em 0 0;"></p>
+</div>
+<script>
+(function () {
+  var raiz = document.getElementById("s1-muestreo");
+  var control = raiz.querySelector("input"), salida = raiz.querySelector("output");
+  var boton = raiz.querySelector("button"), texto = raiz.querySelector(".resultado");
+  var svg = raiz.querySelector("svg"), w = 900, m = 40;
+  // Población hipotética fija: 500 tiempos de viaje en bus (min), con cola hacia la derecha
+  var semilla = 20261130;
+  function azar() { semilla = (semilla * 1103515245 + 12345) % 2147483648; return semilla / 2147483648; }
+  function expo() { return -Math.log(azar() || 1e-9); }
+  var pob = [], N = 500, mu = 0;
+  for (var i = 0; i < N; i++) { pob.push(Math.round((38 + 3 * (expo() + expo())) * 10) / 10); mu += pob[i]; }
+  mu = mu / N;
+  var historial = [], xmin = 36, xmax = 68;
+  function sx(x) { return m + (Math.min(Math.max(x, xmin), xmax) - xmin) / (xmax - xmin) * (w - 2 * m); }
+  function linea(x, y1, y2, color, guion) {
+    return '<line x1="' + sx(x).toFixed(1) + '" x2="' + sx(x).toFixed(1) + '" y1="' + y1 + '" y2="' + y2 +
+      '" stroke="' + color + '" stroke-width="3"' + (guion ? ' stroke-dasharray="7 5"' : '') + '/>';
+  }
+  function muestrear() {
+    var n = parseInt(control.value, 10), idx = [], usados = {};
+    salida.textContent = n;
+    while (idx.length < n) { var k = Math.floor(Math.random() * N); if (!usados[k]) { usados[k] = 1; idx.push(k); } }
+    var media = 0; idx.forEach(function (k) { media += pob[k]; }); media = media / n;
+    historial.push(media); if (historial.length > 40) historial.shift();
+    var s = "";
+    for (var j = 0; j < N; j++) s += '<circle cx="' + sx(pob[j]).toFixed(1) + '" cy="' + (60 + (j % 10) * 8) + '" r="3" fill="#6c757d" fill-opacity="0.35"/>';
+    idx.forEach(function (k) { s += '<circle cx="' + sx(pob[k]).toFixed(1) + '" cy="' + (60 + (k % 10) * 8) + '" r="6" fill="#1b7f8c"/>'; });
+    s += linea(mu, 36, 146, "#6c757d", true) + linea(media, 36, 146, "#a26800", false);
+    s += '<text x="' + sx(mu) + '" y="28" text-anchor="middle" font-size="22" fill="#444">μ</text>';
+    s += '<text x="' + sx(media) + '" y="168" text-anchor="middle" font-size="22" fill="#a26800">x̄</text>';
+    s += '<text x="' + m + '" y="196" font-size="18" fill="#444">Medias de las últimas muestras</text>';
+    historial.forEach(function (v, j) {
+      var op = (0.25 + 0.75 * (j + 1) / historial.length).toFixed(2);
+      s += '<line x1="' + sx(v).toFixed(1) + '" x2="' + sx(v).toFixed(1) + '" y1="206" y2="230" stroke="#a26800" stroke-opacity="' + op + '" stroke-width="2.5"/>';
+    });
+    s += linea(mu, 202, 234, "#6c757d", true);
+    s += '<line x1="' + m + '" x2="' + (w - m) + '" y1="248" y2="248" stroke="#888"/>';
+    for (var t = xmin; t <= xmax; t += 4) {
+      s += '<line x1="' + sx(t) + '" x2="' + sx(t) + '" y1="248" y2="254" stroke="#888"/>' +
+        '<text x="' + sx(t) + '" y="274" text-anchor="middle" font-size="17" fill="#444">' + t + '</text>';
+    }
+    s += '<text x="' + (w / 2) + '" y="296" text-anchor="middle" font-size="18" fill="#444">Tiempo de viaje (min)</text>';
+    svg.innerHTML = s;
+    texto.textContent = "μ = " + mu.toFixed(1) + " min (500 viajes)   ·   x̄ = " + media.toFixed(1) +
+      " min (muestra de " + n + ")   ·   diferencia = " + (media - mu).toFixed(1) + " min";
+  }
+  control.addEventListener("input", function () { historial = []; muestrear(); });
+  boton.addEventListener("click", muestrear);
+  muestrear();
+})();
+</script>
+```
+
+[Población hipotética de 500 viajes en bus por la misma ruta. Con $n = 5$ las medias saltan; con $n = 80$ casi caen sobre $\mu$.]{.nota}
+
+## El método de la ingeniería
+
+```{r}
+#| out-width: "100%"
+s1_metodo()
+```
+
+Los pasos del recuadro ámbar forman un ciclo: se propone un modelo, se compara con datos de experimentos o mediciones y se corrige. En ese ciclo trabaja la estadística.
+
+[Fuente: con base en @montgomery2014applied.]{.nota}
+
+## La estadística en cada área
+
+| Área | Pregunta típica |
+|:------|:--------------------|
+| Hidrología e hidráulica | ¿Qué lluvia o caudal se supera, en promedio, una vez cada 100 años? |
+| Estructuras | ¿Con qué probabilidad la carga supera la capacidad de un elemento? |
+| Geotecnia | ¿Cuánto varía la resistencia del suelo en el sitio de una cimentación? |
+| Transportes | ¿Cuántos vehículos pasan en la hora de máxima demanda? |
+| Construcción | ¿Cuántos días de atraso por lluvia conviene prever en el cronograma? |
+| Ambiental | ¿Supera la concentración de un contaminante el límite permitido? |
+
+: Preguntas que se responden con estadística.
+
+[El Código Sísmico de Costa Rica fija la sacudida de diseño por su probabilidad de excedencia en la vida útil [@cfia2016codigo]. La misma estadística está detrás de los navegadores de tránsito y del aprendizaje automático.]{.nota}
+
+## Ejemplo: lluvia máxima para un puente
+
+Para el diseño hidrológico de un puente se tiene la precipitación máxima en 24 h de cada año, de 1956 a 2020, en una estación (datos reales anonimizados).
+
+```{r}
+#| fig-width: 12
+#| fig-height: 4.2
+#| out-width: "100%"
+lluvia <- read.csv("datos/precipitacion_maxima_diaria.csv")
+ggplot(lluvia, aes(anio, precipitacion_mm)) +
+  geom_col(fill = serie, width = 0.8) +
+  geom_hline(yintercept = mean(lluvia$precipitacion_mm), color = ambar, linetype = "dashed", linewidth = 1) +
+  annotate("label", x = 1956, y = 140, label = "línea discontinua: promedio = 75.7 mm", hjust = 0,
+           color = ambar, fill = "white", label.size = 0, size = 5.5) +
+  scale_x_continuous(breaks = seq(1956, 2020, 8)) +
+  labs(x = "Año", y = "Precipitación máxima\ndiaria (mm)") + tema_s1
+```
+
+[Descargar los datos (CSV)](datos/precipitacion_maxima_diaria.csv){.boton-datos download="precipitacion_maxima_diaria.csv"}
+
+## Lluvia máxima: lectura de los datos
+
+| Paso | Pregunta | Respuesta |
+|:--:|:--|:--|
+| 1 | Unidad estadística | Cada año del registro ($n = 65$) |
+| 2 | Variable | Precipitación máxima en 24 h del año (mm) |
+| 3 | Población | Las lluvias máximas anuales de la estación, también las futuras |
+| 4 | Muestra | Los 65 años medidos, de 1956 a 2020 |
+| 5 | Variación | De 44.8 mm (2016) a 151.0 mm (2010): el triple |
+
+: Unidad, variable, población y muestra del registro de lluvia.
+
+::: {.idea}
+Si el puente se diseñara con el promedio (75.7 mm), quedaría corto en 4 de cada 10 años. El diseño usa la distribución completa de los máximos y elige un valor según el riesgo que se acepta.
+:::
+
+## Lluvia máxima en R
+
+```{r}
+#| echo: true
+#| results: hold
+lluvia <- read.csv("datos/precipitacion_maxima_diaria.csv")
+nrow(lluvia)                          # número de años
+range(lluvia$precipitacion_mm)        # mínimo y máximo (mm)
+mean(lluvia$precipitacion_mm)         # promedio (mm)
+lluvia[which.max(lluvia$precipitacion_mm), ]   # año del máximo
+```
+
+[`read.csv()` lee el archivo, `range()` da el mínimo y el máximo y `which.max()` dice en qué fila está el mayor valor. El código completo con el gráfico está en el [capítulo 7](https://ems270900.github.io/Libro_Estad-stica/07-estadistica_ingenieria.html#sec-est-aplicaciones).]{.nota}
+
+## Por qué importa elegir bien el modelo
+
+Para diseñar se busca la lluvia de 100 años: la que se supera, en promedio, una vez cada 100 años (probabilidad 0.01 cada año). Para calcularla se ajusta a los 65 datos un modelo de probabilidad, una curva que dice qué tan frecuente es cada valor de lluvia.
+
+```{r}
+#| fig-width: 12
+#| fig-height: 3.3
+#| out-width: "100%"
+x <- lluvia$precipitacion_mm; m <- mean(x); s <- sd(x); z <- qnorm(0.99)
+a <- s * sqrt(6) / pi
+p100 <- data.frame(
+  modelo = c("Normal", "Log-normal", "Gumbel", "Exponencial (2 parámetros)"),
+  valor = c(m + z * s, exp(mean(log(x)) + z * sd(log(x))),
+            m - 0.5772 * a + a * (-log(-log(0.99))), (m - s) + s * log(100)))
+p100$modelo <- factor(p100$modelo, levels = rev(p100$modelo))
+ggplot(p100, aes(valor, modelo)) +
+  geom_col(fill = serie, width = 0.65) +
+  geom_text(aes(label = sprintf("%.0f mm", valor)), hjust = -0.15, size = 6) +
+  scale_x_continuous(limits = c(0, 175), breaks = seq(0, 175, 25)) +
+  labs(x = "Lluvia de 100 años (mm)", y = NULL) + tema_s1
+```
+
+[Ajuste por momentos de la muestra, cálculo propio con el método de factores de frecuencia de @chow1988applied. Cómo se elige el modelo se ve en el Tema 4.]{.nota}
+
+## Los resultados no se promedian
+
+::: {.idea}
+Los cuatro modelos dan entre 125 y 152 mm para la misma estación: 27 mm de diferencia solo por la elección del modelo. Esa diferencia se arrastra al caudal de diseño y al tamaño del puente.
+:::
+
+- Cada modelo tiene sus propios supuestos sobre la forma de la cola, que es justo la zona de las lluvias grandes.
+- Promediar 125, 134, 142 y 152 mm daría un número que no corresponde a ningún modelo y que no tiene una probabilidad conocida.
+- Se elige un solo modelo con criterio físico, pruebas de ajuste y, cuando existe, la norma del país, y se informa cuál se usó.
+
+[Fuente: capítulo 15 del libro, sección de la distribución de Gumbel; @chow1988applied.]{.nota}
+
+# 1.2 Tipos de variables {#clase2 .separador background-color="#0f5560"}
+
+Capítulo 7 del libro
+
+## Unidad estadística, variable y observación
+
+Antes de hacer un cuadro o un cálculo hay que saber de qué tipo es cada variable, porque de eso depende qué se puede hacer con ella.
+
+- **Unidad estadística:** cada elemento que se estudia (un puente, un año de registro, una muestra de agua).
+- **Variable:** característica que cambia de una unidad a otra (material, longitud, caudal).
+- **Observación o dato:** valor de la variable en una unidad ("concreto", "48.3 m").
+
+::: {.idea}
+Los datos se ordenan en un cuadro con una fila por unidad y una columna por variable, igual que un data frame de R [@wickham2014tidy].
+:::
+
+## Unidades y variables en tres estudios
+
+| Estudio | Unidad | Variables | Observaciones de una unidad |
+|:--|:--|:--|:--|
+| Puentes de una región | Cada puente | Material, estado, longitud (m) | Concreto, regular, 48.3 m |
+| Crecidas de un río | Cada año | Caudal máximo (m³/s), época | 1020 m³/s, lluviosa |
+| Agua potable | Cada muestra | Turbiedad (UNT), cloro (mg/L) | 0.8 UNT, 0.6 mg/L |
+
+: Tres estudios de ingeniería civil (datos hipotéticos).
+
+## Clasificación de las variables
+
+```{r}
+#| out-width: "90%"
+dg_jerarquia(
+  raiz = list(c("Variable", "t0")),
+  ramas = list(
+    list(caja = list(c("Cualitativa", "t1"), c("(categórica)", "t2")),
+         hojas = list(list(c("Nominal", "t1"), c("material", "te")),
+                      list(c("Ordinal", "t1"), c("estado del puente", "te")))),
+    list(caja = list(c("Cuantitativa", "t1"), c("(numérica)", "t2")),
+         hojas = list(list(c("Discreta", "t1"), c("carriles", "te")),
+                      list(c("Continua", "t1"), c("longitud (m)", "te"))))),
+  titulo = "Clasificación de las variables", tam = 24)
+```
+
+[Fuente: con base en @lanesfintroduction.]{.nota}
+
+## Variables cualitativas
+
+Clasifican cada unidad en un grupo. Sus valores son nombres o etiquetas, aunque se codifiquen con números.
+
+- **Nominal.** Las categorías no tienen orden: tipo de suelo (CL, ML, SP), material del puente, provincia de la obra.
+- **Ordinal.** Las categorías tienen un orden, pero la distancia entre ellas no está definida: estado de un puente (bueno, regular, malo), nivel de servicio de una carretera (A a F).
+
+::: {.idea}
+"Regular" está entre "bueno" y "malo", pero no se sabe si de bueno a regular hay la misma distancia que de regular a malo. Por eso con una variable ordinal no se calcula un promedio.
+:::
+
+## Variables cuantitativas
+
+Toman valores que son cantidades, con las que tiene sentido sumar, restar o promediar.
+
+- **Discreta.** Valores que se cuentan uno por uno, casi siempre enteros: número de carriles, grietas en un tramo, días con lluvia en un mes.
+- **Continua.** Cualquier valor dentro de un intervalo; solo el instrumento limita los decimales: longitud de un puente, caudal, asentamiento.
+
+::: {.idea}
+Regla práctica: si la pregunta natural es "¿cuántos?", la variable es discreta. Si es "¿cuánto?", es continua.
+:::
+
+## Escalas de medición
+
+| Escala | Operaciones con sentido | Cero | Ejemplos |
+|:--|:--|:--|:--|
+| Nominal | Igual o distinto | No aplica | Material, tipo de suelo |
+| Ordinal | Además, mayor o menor | No aplica | Estado del puente, nivel de servicio |
+| Intervalo | Además, sumar y restar | Arbitrario | Temperatura en °C, año de construcción |
+| Razón | Además, multiplicar y dividir | Ausencia de la magnitud | Longitud, caudal, temperatura en K |
+
+: Escalas de medición. Fuente: @stevens1946theory.
+
+::: {.idea}
+Un caudal de 600 m³/s es el doble que uno de 300 m³/s (razón: 0 m³/s es no tener caudal). Un día a 30 °C no es "el doble de caliente" que uno a 15 °C (intervalo: 0 °C no es ausencia de temperatura).
+:::
+
+## Casos que confunden
+
+- **Continua redondeada.** La edad en años cumplidos o la lluvia registrada al milímetro siguen siendo continuas: el redondeo es del instrumento, no de la magnitud.
+- **Discreta con muchos valores.** Los vehículos que pasan por una carretera en un día se cuentan, pero en la práctica se tratan como continuos.
+- **Dicotómica.** Una cualitativa con dos categorías (cumple o no cumple) se llama dicotómica o binaria.
+- **Código numérico.** Codificar las provincias del 1 al 7 no las vuelve cuantitativas: "provincia promedio 3.4" no significa nada.
+
+## Ejercicio: clasifique las variables
+
+Indique si cada variable es discreta o continua y por qué.
+
+1. Tiempo de espera de un camión en la fila de una planta de asfalto (min).
+2. Edad de los puentes de una red vial (años).
+3. Altura de los postes de una línea de distribución (m).
+4. Caudal de un río (m³/s).
+5. Cantidad de vehículos que pasan por una autopista en un minuto.
+
+::: {.pregunta}
+Antes de ver la respuesta, piense con qué pregunta se mide cada una: ¿cuántos? o ¿cuánto?
+:::
+
+## Ejercicio: respuesta
+
+| Variable | Tipo | Por qué |
+|:--|:--|:--|
+| Tiempo de espera (min) | Continua | El tiempo puede tomar cualquier valor: 4.37 min |
+| Edad de los puentes (años) | Continua | La edad corre sin saltos; los años cumplidos son un redondeo |
+| Altura de los postes (m) | Continua | Es una longitud medida |
+| Caudal del río (m³/s) | Continua | Es un volumen por unidad de tiempo |
+| Vehículos por minuto | Discreta | Se cuentan: 0, 1, 2, ... no hay 2.5 vehículos |
+
+: Clasificación de las cinco variables.
+
+[La presentación anterior del curso marcaba el tiempo de espera como "continua o discreta": es continua, porque mide "¿cuánto?". Si se registrara en minutos enteros, seguiría siendo continua redondeada.]{.nota}
+
+## Clasifique la variable
+
+```{=html}
+<div class="explorador" id="s1-clasificar" style="font-size:0.8em;">
+  <p class="s1-preg" style="font-weight:600; min-height:2.6em; margin:0.2em 0;"></p>
+  <div class="explorador-controles">
+    <button type="button" data-tipo="nominal">Cualitativa nominal</button>
+    <button type="button" data-tipo="ordinal">Cualitativa ordinal</button>
+    <button type="button" data-tipo="discreta">Cuantitativa discreta</button>
+    <button type="button" data-tipo="continua">Cuantitativa continua</button>
+  </div>
+  <p class="s1-expl" aria-live="polite" style="min-height:2.6em; margin:0.4em 0;"></p>
+  <div class="explorador-controles">
+    <button type="button" class="s1-sig">Siguiente variable</button>
+    <span class="s1-marc"></span>
+  </div>
+</div>
+<script>
+(function () {
+  var raiz = document.getElementById("s1-clasificar");
+  var pregunta = raiz.querySelector(".s1-preg"), explicacion = raiz.querySelector(".s1-expl");
+  var marcador = raiz.querySelector(".s1-marc"), siguiente = raiz.querySelector(".s1-sig");
+  var opciones = raiz.querySelectorAll("button[data-tipo]");
+  var lista = [
+    ["Tipo de suelo según el Sistema Unificado (CL, ML, SP, GW...)", "nominal", "Son clases de suelo sin un orden natural entre ellas."],
+    ["Nivel de servicio de una vía (A, B, C, D, E, F)", "ordinal", "A es mejor que B, pero la distancia entre niveles no está definida."],
+    ["Número de ejes de un camión", "discreta", "Se cuenta: 2, 3, 4 o 5 ejes; no hay camiones de 2.5 ejes."],
+    ["Demanda bioquímica de oxígeno de un efluente (mg/L)", "continua", "Es una concentración: puede tomar cualquier valor en un intervalo."],
+    ["Daño de una edificación tras un sismo (leve, moderado, severo, colapso)", "ordinal", "Las categorías tienen un orden de gravedad, pero no son cantidades."],
+    ["Número de días con lluvia en un mes", "discreta", "Se cuenta de 0 a 31."],
+    ["Asentamiento de una zapata (mm)", "continua", "Es una longitud medida."],
+    ["Sistema constructivo de un muro (mampostería, concreto colado, prefabricado)", "nominal", "Son tipos distintos sin orden entre ellos."],
+    ["Número de accidentes por mes en una intersección", "discreta", "Es un conteo de eventos."],
+    ["Velocidad de un vehículo medida con radar (km/h)", "continua", "Es una magnitud física medida en una escala continua."],
+    ["Resultado de un ensayo de compactación: cumple o no cumple", "nominal", "Dos categorías sin orden: es una variable dicotómica."],
+    ["Calidad de la roca por el índice RQD (muy mala, mala, regular, buena, excelente)", "ordinal", "Son clases ordenadas, aunque se definan a partir de un número."],
+    ["Número de pilotes de una cimentación", "discreta", "Se cuentan uno por uno."],
+    ["Provincia donde se ubica el proyecto", "nominal", "Es una etiqueta; un código del 1 al 7 no la vuelve cuantitativa."],
+    ["Porcentaje de humedad de una muestra de suelo (%)", "continua", "Es una razón entre masas: cualquier valor en un intervalo."]
+  ];
+  var nombres = { nominal: "cualitativa nominal", ordinal: "cualitativa ordinal", discreta: "cuantitativa discreta", continua: "cuantitativa continua" };
+  var orden = lista.map(function (_, i) { return i; }).sort(function () { return Math.random() - 0.5; });
+  var actual = 0, aciertos = 0, intentos = 0, respondida = false;
+  function mostrar() {
+    var q = lista[orden[actual % lista.length]];
+    pregunta.textContent = "Variable " + (actual % lista.length + 1) + " de " + lista.length + ": " + q[0];
+    explicacion.textContent = ""; respondida = false;
+  }
+  for (var i = 0; i < opciones.length; i++) {
+    opciones[i].addEventListener("click", function () {
+      if (respondida) return;
+      var q = lista[orden[actual % lista.length]], elegido = this.getAttribute("data-tipo");
+      respondida = true; intentos++;
+      if (elegido === q[1]) { aciertos++; explicacion.textContent = "Correcto. " + q[2]; }
+      else { explicacion.textContent = "No: es " + nombres[q[1]] + ". " + q[2]; }
+      marcador.textContent = "Aciertos: " + aciertos + " de " + intentos;
+    });
+  }
+  siguiente.addEventListener("click", function () { actual++; mostrar(); });
+  mostrar();
+})();
+</script>
+```
+
+[Elija el tipo de cada variable; las preguntas salen en orden al azar.]{.nota}
+
+## Los tipos de variables en R
+
+R guarda las cuantitativas como números y las cualitativas como texto, que conviene convertir en factores con `factor()`. Si las categorías tienen orden, se usa `ordered = TRUE`.
+
+```{r}
+#| echo: true
+estado <- c("Bueno", "Malo", "Regular", "Bueno", "Regular")
+estado <- factor(estado, levels = c("Malo", "Regular", "Bueno"), ordered = TRUE)
+estado
+table(estado)                     # frecuencia de cada categoría, en su orden
+```
+
+[Con el factor ordenado, los cuadros y gráficos muestran las categorías en el orden Malo < Regular < Bueno y no en orden alfabético. Ejemplo completo con el inventario de puentes en el [capítulo 7](https://ems270900.github.io/Libro_Estad-stica/07-estadistica_ingenieria.html#sec-est-variables).]{.nota}
+
+# 1.3 Experimentos, espacio muestral y eventos {#clase3 .separador background-color="#0f5560"}
+
+Capítulo 10 del libro
+
+## Qué es un experimento
+
+Un experimento es cualquier proceso cuyo resultado se puede observar o medir.
+
+:::: {.columns}
+::: {.column width="50%"}
+### Determinista
+
+Si se repite en las mismas condiciones, da siempre el mismo resultado.
+
+- Calentar agua pura a nivel del mar: hierve a 100 °C.
+- Calcular el área de una losa de 6 m × 4 m: 24 m².
+:::
+::: {.column width="50%"}
+### Aleatorio
+
+El resultado cambia de una vez a otra y no se puede predecir, aunque sí se conoce la lista de resultados posibles.
+
+- Lanzar un dado.
+- Medir la lluvia de mañana.
+:::
+::::
+
+::: {.idea}
+Casi todo lo que se mide en ingeniería se comporta como un experimento aleatorio. La probabilidad es el idioma para describirlo.
+:::
+
+## Espacio muestral
+
+El espacio muestral $S$ (algunos libros escriben $\Omega$, omega) es el conjunto de todos los resultados posibles de un experimento aleatorio. Al lanzar un dado:
+
+$$
+S = \{1, 2, 3, 4, 5, 6\}
+$$
+
+```{r}
+#| out-width: "72%"
+dg_espacios(tam = 21)
+```
+
+[Puede ser finito, infinito numerable (se cuenta 0, 1, 2, ... sin un final fijo) o continuo (cualquier valor de un intervalo). Fuente: @bertsekas2008introduction.]{.nota}
+
+## Eventos
+
+Un evento es cualquier subconjunto del espacio muestral, es decir, un grupo de resultados. Se nombra con mayúsculas: $A$, $B$, $C$. El evento ocurre si el resultado del experimento es uno de sus elementos.
+
+| Tipo | Qué es | Ejemplo con un dado |
+|:--|:--|:--|
+| Simple o elemental | Un solo resultado | "Sale un 6": $\{6\}$ |
+| Compuesto | Dos o más resultados | "Sale par": $\{2, 4, 6\}$ |
+| Seguro | Todo el espacio muestral | "Sale un número del 1 al 6": $S$ |
+| Imposible | Ningún resultado | "Sale un 7": $\emptyset$ (conjunto vacío) |
+
+: Clases de eventos al lanzar un dado.
+
+::: {.idea}
+Si sale un 4, ocurrió "sale par". Si sale un 3, no ocurrió.
+:::
+
+## Ejemplo: inspección de tres cunetas
+
+Una cuadrilla revisa tres tramos de cuneta y anota si cada uno está limpio ($L$) u obstruido ($O$). Escriba el espacio muestral y el evento $A$ = "al menos dos tramos están obstruidos".
+
+:::: {.columns}
+::: {.column width="55%"}
+| Paso | Qué se hace |
+|:--:|:--|
+| 1 | Cada tramo tiene 2 resultados: $L$ u $O$ |
+| 2 | Un resultado es una lista de 3 letras en orden (tramo 1, 2 y 3) |
+| 3 | Total: $2 \times 2 \times 2 = 8$ resultados |
+| 4 | $A$: listas con dos o tres letras $O$ |
+
+: Pasos para armar el espacio muestral.
+:::
+::: {.column width="45%"}
+::: {.fragment}
+$S = \{LLL, LLO, LOL, LOO,$ $OLL, OLO, OOL, OOO\}$
+
+$A = \{LOO, OLO, OOL, OOO\}$
+
+$A$ tiene 4 de los 8 resultados.
+:::
+:::
+::::
+
+[Que $A$ tenga la mitad de los resultados no quiere decir que su probabilidad sea 0.5: eso solo vale si los 8 resultados son igual de probables (clase 1.6).]{.nota}
+
+## El espacio muestral en R
+
+```{r}
+#| echo: true
+tramo <- c("L", "O")
+S <- expand.grid(t1 = tramo, t2 = tramo, t3 = tramo)   # las 8 combinaciones
+obstruidos <- rowSums(S == "O")                         # cuántas O tiene cada fila
+A <- S[obstruidos >= 2, ]                                # al menos dos obstruidos
+nrow(S); nrow(A)
+```
+
+[`expand.grid()` forma todas las combinaciones. `S == "O"` da `TRUE` o `FALSE` en cada celda y `rowSums()` cuenta los `TRUE` de cada fila.]{.nota}
+
+## Cuidado al armar el espacio muestral
+
+Un espacio muestral debe cumplir dos condiciones:
+
+1. Sus resultados no se traslapan: nunca ocurren dos a la vez.
+2. No falta ninguno: siempre ocurre alguno.
+
+::: {.idea}
+En una inspección de pavimentos con las categorías "sin daño", "fisuras" y "baches", un tramo con fisuras y baches no cabe en una sola categoría. Hay que agregar "fisuras y baches" o definir de otra manera cada categoría.
+:::
+
+Un resultado que falta o que se cuenta dos veces arrastra el error a todos los cálculos siguientes.
+
+## Diagrama de Venn
+
+Un diagrama de Venn dibuja el espacio muestral como un rectángulo y los eventos como regiones dentro de él. Ejemplo: tipo de precipitación de un día en una estación.
+
+```{r}
+#| out-width: "88%"
+s1_venn_precipitacion()
+```
+
+[Las dos formas dicen lo mismo: "no hay precipitación" no se traslapa con nada, y "líquida" y "congelada" pueden ocurrir el mismo día (zona sombreada). Fuente: con base en @wilks2011statistical.]{.nota}
+
+# 1.4 Operaciones con eventos {#clase4 .separador background-color="#0f5560"}
+
+Capítulo 10 del libro
+
+## Para qué sirven las operaciones
+
+Los eventos son conjuntos, así que se combinan con las operaciones de la teoría de conjuntos. Con ellas se traducen frases del problema a símbolos:
+
+- "Ocurre esto o aquello" se traduce como una unión.
+- "Ocurren las dos cosas" se traduce como una intersección.
+- "No ocurre" se traduce como un complemento.
+
+::: {.idea}
+Traducir el enunciado a operaciones con eventos es la mitad del trabajo de un problema de probabilidad. La otra mitad es calcular la probabilidad del evento que resulta.
+:::
+
+## Unión, intersección y complemento
+
+```{r}
+#| out-width: "100%"
+dg_venn(list(
+  list(titulo = "A ∩ B  (intersección)", region = "AnB"),
+  list(titulo = "A ∪ B  (unión)", region = "AuB"),
+  list(titulo = "Aᶜ  (complemento de A)", region = "Ac")),
+  ncol = 3, titulo = "Intersección, unión y complemento", tam = 20)
+```
+
+- **Unión** $A \cup B$ ("$A$ o $B$"): resultados que están en $A$, en $B$ o en ambos.
+- **Intersección** $A \cap B$ ("$A$ y $B$"): resultados que están a la vez en $A$ y en $B$.
+- **Complemento** $A^c$ ("no $A$"; también $A'$ o $\overline{A}$): resultados de $S$ que no están en $A$.
+
+[Fuente: con base en @bertsekas2008introduction.]{.nota}
+
+## Diferencia y eventos excluyentes
+
+:::: {.columns}
+::: {.column width="50%"}
+```{r}
+#| out-width: "100%"
+dg_venn(list(list(titulo = "A − B  (diferencia)", region = "A-B")), titulo = "Diferencia de eventos", tam = 18)
+```
+
+**Diferencia** $A - B$ ("$A$ pero no $B$"): resultados de $A$ que no están en $B$. Es lo mismo que $A \cap B^c$.
+:::
+::: {.column width="50%"}
+```{r}
+#| out-width: "100%"
+s1_excluyentes()
+```
+
+**Mutuamente excluyentes** (disjuntos): no tienen resultados en común, $A \cap B = \emptyset$. No pueden ocurrir a la vez.
+:::
+::::
+
+## Ejemplo: operaciones al lanzar un dado
+
+Se lanza un dado. Sean $A$ = "sale par" y $B$ = "sale un número mayor que 3".
+
+| Paso | Operación | Se buscan los resultados que... | Resultado |
+|:--:|:--|:--|:--|
+| 1 | $S$, $A$ y $B$ | se listan | $S = \{1,\dots,6\}$, $A = \{2, 4, 6\}$, $B = \{4, 5, 6\}$ |
+| 2 | $A \cup B$ | están en $A$ o en $B$ | $\{2, 4, 5, 6\}$ |
+| 3 | $A \cap B$ | están en $A$ y en $B$ | $\{4, 6\}$ |
+| 4 | $A^c$ | no están en $A$ | $\{1, 3, 5\}$ |
+| 5 | $A - B$ | están en $A$ y no en $B$ | $\{2\}$ |
+| 6 | $(A \cup B)^c$ | no están en ninguno | $\{1, 3\}$ |
+
+: Operaciones con eventos al lanzar un dado.
+
+[$A$ y $A^c$ son mutuamente excluyentes: ningún número es par e impar a la vez. Un evento y su complemento siempre lo son.]{.nota}
+
+## Operaciones en el diagrama de Venn
+
+```{=html}
+<div class="explorador" id="s1-venn">
+  <div class="explorador-controles s1-botones" role="group" aria-label="Operación con eventos">
+    <button type="button" data-op="union">A ∪ B</button>
+    <button type="button" data-op="inter">A ∩ B</button>
+    <button type="button" data-op="compA">Aᶜ</button>
+    <button type="button" data-op="AmB">A − B</button>
+    <button type="button" data-op="BmA">B − A</button>
+    <button type="button" data-op="ninguno">(A ∪ B)ᶜ</button>
+  </div>
+  <svg viewBox="0 0 640 300" role="img" aria-label="Diagrama de Venn con la región de la operación elegida coloreada" style="max-height:400px;"></svg>
+  <p class="resultado" aria-live="polite" style="margin:0.1em 0 0; font-size:1.2em;"></p>
+</div>
+<style>
+#s1-venn .s1-botones button { opacity: 0.6; }
+#s1-venn .s1-botones button[aria-pressed="true"] { opacity: 1; outline: 3px solid #a26800; }
+#s1-venn .numero { font-size: 26px; font-family: Roboto, system-ui, sans-serif; fill: #212529; }
+#s1-venn .rotulo { font-size: 26px; font-style: italic; font-family: Georgia, serif; fill: #212529; }
+#s1-venn .borde { fill: none; stroke: #343a40; stroke-width: 2; }
+</style>
+<script>
+(function () {
+  var raiz = document.getElementById("s1-venn");
+  var svg = raiz.querySelector("svg"), texto = raiz.querySelector(".resultado");
+  var botones = raiz.querySelectorAll("button");
+  var ax = 255, bx = 385, cy = 150, r = 105, sx0 = 30, sy0 = 15, sw = 580, sh = 270;
+  var numeros = [{ n: 1, x: 80, y: 60 }, { n: 3, x: 560, y: 250 }, { n: 2, x: 200, y: 160 },
+                 { n: 4, x: 320, y: 125 }, { n: 6, x: 320, y: 190 }, { n: 5, x: 445, y: 160 }];
+  var A = [2, 4, 6], B = [4, 5, 6];
+  function en(c, k) { return c.indexOf(k) >= 0; }
+  var reglas = {
+    union:   { nombre: "A ∪ B",  f: function (k) { return en(A, k) || en(B, k); } },
+    inter:   { nombre: "A ∩ B",  f: function (k) { return en(A, k) && en(B, k); } },
+    compA:   { nombre: "Aᶜ",     f: function (k) { return !en(A, k); } },
+    AmB:     { nombre: "A − B",  f: function (k) { return en(A, k) && !en(B, k); } },
+    BmA:     { nombre: "B − A",  f: function (k) { return en(B, k) && !en(A, k); } },
+    ninguno: { nombre: "(A ∪ B)ᶜ", f: function (k) { return !en(A, k) && !en(B, k); } }
+  };
+  function circulo(x, color) { return '<circle cx="' + x + '" cy="' + cy + '" r="' + r + '" fill="' + color + '"/>'; }
+  function rect(color) { return '<rect x="' + sx0 + '" y="' + sy0 + '" width="' + sw + '" height="' + sh + '" fill="' + color + '"/>'; }
+  function region(op) {
+    var c = "#1b7f8c", defs = "", capa = "";
+    if (op === "union") capa = circulo(ax, c) + circulo(bx, c);
+    else if (op === "inter") {
+      defs = '<clipPath id="s1-venn-clip"><circle cx="' + ax + '" cy="' + cy + '" r="' + r + '"/></clipPath>';
+      capa = '<g clip-path="url(#s1-venn-clip)">' + circulo(bx, c) + '</g>';
+    } else {
+      var blanco, negro;
+      if (op === "compA")   { blanco = rect("#fff"); negro = circulo(ax, "#000"); }
+      if (op === "AmB")     { blanco = circulo(ax, "#fff"); negro = circulo(bx, "#000"); }
+      if (op === "BmA")     { blanco = circulo(bx, "#fff"); negro = circulo(ax, "#000"); }
+      if (op === "ninguno") { blanco = rect("#fff"); negro = circulo(ax, "#000") + circulo(bx, "#000"); }
+      defs = '<mask id="s1-venn-mascara">' + blanco + negro + '</mask>';
+      capa = '<g mask="url(#s1-venn-mascara)">' + rect(c) + '</g>';
+    }
+    return '<defs>' + defs + '</defs><g opacity="0.5">' + capa + '</g>';
+  }
+  function dibujar(op) {
+    var s = region(op);
+    s += '<rect class="borde" x="' + sx0 + '" y="' + sy0 + '" width="' + sw + '" height="' + sh + '"/>' +
+         '<circle class="borde" cx="' + ax + '" cy="' + cy + '" r="' + r + '"/>' +
+         '<circle class="borde" cx="' + bx + '" cy="' + cy + '" r="' + r + '"/>' +
+         '<text class="rotulo" x="' + (ax - 100) + '" y="' + (cy - 80) + '">A</text>' +
+         '<text class="rotulo" x="' + (bx + 84) + '" y="' + (cy - 80) + '">B</text>' +
+         '<text class="rotulo" x="' + (sx0 + sw - 30) + '" y="' + (sy0 + 32) + '">S</text>';
+    var dentro = [];
+    numeros.forEach(function (p) {
+      var esta = reglas[op].f(p.n); if (esta) dentro.push(p.n);
+      s += '<text class="numero" x="' + p.x + '" y="' + (p.y + 9) + '" text-anchor="middle" font-weight="' + (esta ? "700" : "400") + '">' + p.n + '</text>';
+    });
+    svg.innerHTML = s;
+    dentro.sort();
+    texto.textContent = reglas[op].nombre + " = {" + dentro.join(", ") + "}   ·   P = " + dentro.length + "/6 = " + (dentro.length / 6).toFixed(3);
+    botones.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-op") === op ? "true" : "false"); });
+  }
+  botones.forEach(function (b) { b.addEventListener("click", function () { dibujar(b.getAttribute("data-op")); }); });
+  dibujar("union");
+})();
+</script>
+```
+
+[$A$ = par, $B$ = mayor que 3. Cada número está en la región que le corresponde; $P$ es la probabilidad con un dado justo (clase 1.6).]{.nota}
+
+## Leyes de las operaciones con eventos
+
+Valen para cualquier par de eventos, se traslapen o no.
+
+- **Conmutativa.** $A \cup B = B \cup A$ y $A \cap B = B \cap A$.
+- **Asociativa.** $(A \cup B) \cup C = A \cup (B \cup C)$ y $(A \cap B) \cap C = A \cap (B \cap C)$.
+- **Distributiva.** $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ y $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$.
+- **Doble complemento.** $(A^c)^c = A$.
+
+[La presentación anterior las titulaba "leyes de eventos mutuamente excluyentes"; no dependen de eso. Fuente: @bertsekas2008introduction.]{.nota}
+
+## Leyes de De Morgan
+
+El complemento de una unión es la intersección de los complementos, y el complemento de una intersección es la unión de los complementos:
+
+::: {.formula}
+$$
+(A \cup B)^c = A^c \cap B^c \qquad\qquad (A \cap B)^c = A^c \cup B^c
+$$
+:::
+
+::: {.idea}
+Una viga falla si falla por flexión ($A$) o por cortante ($B$). "La viga no falla" es $(A \cup B)^c$, que por De Morgan es $A^c \cap B^c$: no falla por flexión y no falla por cortante.
+:::
+
+Comprobación con el dado: $(A \cup B)^c = \{1, 3\}$ y $A^c \cap B^c = \{1, 3, 5\} \cap \{1, 2, 3\} = \{1, 3\}$.
+
+## Resumen de las operaciones
+
+| Operación | En palabras | Con el dado ($A$ par, $B$ mayor que 3) | En R |
+|:--|:--|:--|:--|
+| $A \cup B$ | Ocurre $A$, $B$ o ambos | $\{2, 4, 5, 6\}$ | `union(A, B)` |
+| $A \cap B$ | Ocurren $A$ y $B$ | $\{4, 6\}$ | `intersect(A, B)` |
+| $A^c$ | No ocurre $A$ | $\{1, 3, 5\}$ | `setdiff(S, A)` |
+| $A - B$ | Ocurre $A$ pero no $B$ | $\{2\}$ | `setdiff(A, B)` |
+| $\emptyset$ | Evento imposible | sale un 7: $\{\ \}$ | `integer(0)` |
+| $S$ | Evento seguro | $\{1, 2, 3, 4, 5, 6\}$ | `S` |
+
+: Operaciones con eventos al lanzar un dado.
+
+[El cuadro de la presentación anterior usaba "$B \geq 4$" y "imposible: $A \geq 6$"; con un dado, "mayor o igual que 6" sí puede ocurrir (sale el 6). El imposible es "mayor que 6".]{.nota}
+
+## Las operaciones en R
+
+```{r}
+#| echo: true
+#| results: hold
+S <- 1:6
+A <- S[S %% 2 == 0]        # pares: el resto de dividir entre 2 es 0
+B <- S[S > 3]
+union(A, B)                # A ∪ B
+intersect(A, B)            # A ∩ B
+setdiff(S, A)              # complemento de A
+setdiff(A, B)              # A − B
+setequal(setdiff(S, union(A, B)), intersect(setdiff(S, A), setdiff(S, B)))  # De Morgan
+```
+
+# 1.5 Axiomas y reglas de la probabilidad {#clase5 .separador background-color="#0f5560"}
+
+Capítulo 10 del libro
+
+## Los tres axiomas
+
+A cada evento $A$ se le asigna un número $P(A)$, su probabilidad. Esa asignación debe cumplir tres axiomas (reglas que se aceptan sin demostración) propuestos por @kolmogorov1933grundbegriffe:
+
+1. **No negatividad.** $P(A) \geq 0$ para cualquier evento.
+2. **Normalización.** $P(S) = 1$: siempre ocurre algún resultado.
+3. **Aditividad.** Si $A \cap B = \emptyset$, entonces $P(A \cup B) = P(A) + P(B)$.
+
+::: {.idea}
+Piense en la probabilidad como 1 kg de arena repartido sobre el diagrama de Venn. Ninguna región tiene masa negativa (1), toda la arena está dentro de $S$ (2) y la masa de dos regiones separadas es la suma de sus masas (3).
+:::
+
+[Toda probabilidad queda entre 0 y 1. Si un cálculo da 1.2 o −0.05, hay un error.]{.nota}
+
+## Regla del complemento
+
+$A$ y $A^c$ no se traslapan y juntos forman $S$. Por los axiomas 2 y 3:
+
+$$
+1 = P(S) = P(A \cup A^c) = P(A) + P(A^c)
+$$
+
+::: {.formula}
+$$
+P(A^c) = 1 - P(A)
+$$
+:::
+
+- **Evento imposible.** Como $\emptyset = S^c$, $P(\emptyset) = 1 - 1 = 0$.
+- **Uso típico.** Cuando es más fácil calcular lo contrario de lo que se pide, como en "al menos uno".
+
+## Si A está contenido en B
+
+:::: {.columns}
+::: {.column width="45%"}
+```{r}
+#| out-width: "100%"
+s1_inclusion()
+```
+:::
+::: {.column width="55%"}
+Si $A \subset B$ (todo resultado de $A$ está en $B$), $B$ se parte en dos piezas que no se traslapan: $A$ y $A^c \cap B$. Por el axioma 3:
+
+$$
+P(B) = P(A) + P(A^c \cap B)
+$$
+
+Como $P(A^c \cap B) \geq 0$ (axioma 1):
+
+::: {.formula}
+$$
+P(A) \leq P(B)
+$$
+:::
+:::
+::::
+
+## Regla de la suma para dos eventos
+
+:::: {.columns}
+::: {.column width="42%"}
+```{r}
+#| out-width: "100%"
+dg_venn(list(list(titulo = "A ∪ B = A  y  (Aᶜ ∩ B)", region = "A", secundaria = "B-A")), titulo = "Unión partida en dos piezas", tam = 16)
+```
+:::
+::: {.column width="58%"}
+Se parten $A \cup B$ y $B$ en piezas disjuntas y se aplica el axioma 3:
+
+$P(A \cup B) = P(A) + P(A^c \cap B)$
+
+$P(B) = P(A \cap B) + P(A^c \cap B)$
+
+Se despeja $P(A^c \cap B)$ de la segunda y se sustituye en la primera:
+:::
+::::
+
+::: {.formula}
+$$
+P(A \cup B) = P(A) + P(B) - P(A \cap B)
+$$
+:::
+
+[Al sumar $P(A) + P(B)$ la intersección se cuenta dos veces; por eso se resta una vez. Si $A$ y $B$ son excluyentes, $P(A \cap B) = 0$ y se recupera el axioma 3.]{.nota}
+
+## La regla de la suma como longitudes
+
+```{=html}
+<div class="explorador" id="s1-suma">
+  <div class="explorador-controles">
+    <label><i>P</i>(<i>A</i>): <output class="s-a">0.45</output>
+      <input class="c-a" type="range" min="0" max="1" step="0.01" value="0.45" style="width:11em;"></label>
+    <label><i>P</i>(<i>B</i>): <output class="s-b">0.30</output>
+      <input class="c-b" type="range" min="0" max="1" step="0.01" value="0.30" style="width:11em;"></label>
+    <label><i>P</i>(<i>A</i> ∩ <i>B</i>): <output class="s-ab">0.12</output>
+      <input class="c-ab" type="range" min="0" max="1" step="0.01" value="0.12" style="width:11em;"></label>
+  </div>
+  <svg viewBox="0 0 900 200" role="img" aria-label="Barra de longitud 1 partida en las regiones solo A, A y B, solo B y ninguno"></svg>
+  <p class="resultado" aria-live="polite" style="margin:0.1em 0 0; font-size:1.15em;"></p>
+</div>
+<script>
+(function () {
+  var raiz = document.getElementById("s1-suma");
+  var ca = raiz.querySelector(".c-a"), cb = raiz.querySelector(".c-b"), cab = raiz.querySelector(".c-ab");
+  var sa = raiz.querySelector(".s-a"), sb = raiz.querySelector(".s-b"), sab = raiz.querySelector(".s-ab");
+  var svg = raiz.querySelector("svg"), texto = raiz.querySelector(".resultado");
+  var x0 = 20, ancho = 860, yb = 78, alto = 50;
+  function tramo(desde, largo, color, op, rotulo) {
+    var x = x0 + desde * ancho, w = largo * ancho, s = "";
+    s += '<rect x="' + x.toFixed(1) + '" y="' + yb + '" width="' + Math.max(w, 0).toFixed(1) + '" height="' + alto + '" fill="' + color + '" fill-opacity="' + op + '"/>';
+    if (w > rotulo.length * 10 + 10) s += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (yb + alto / 2 + 7) + '" text-anchor="middle" font-size="19" fill="#212529">' + rotulo + '</text>';
+    return s;
+  }
+  function llave(desde, hasta, y, rotulo, arriba) {
+    var xa = x0 + desde * ancho, xb = x0 + hasta * ancho, d = arriba ? 10 : -10;
+    return '<path d="M' + xa + ',' + (y + d) + ' L' + xa + ',' + y + ' L' + xb + ',' + y + ' L' + xb + ',' + (y + d) + '" fill="none" stroke="#333" stroke-width="1.8"/>' +
+      '<text x="' + ((xa + xb) / 2) + '" y="' + (arriba ? y - 8 : y + 24) + '" text-anchor="middle" font-size="20" fill="#212529">' + rotulo + '</text>';
+  }
+  function dibujar() {
+    var a = parseFloat(ca.value), b = parseFloat(cb.value), ab = parseFloat(cab.value);
+    sa.textContent = a.toFixed(2); sb.textContent = b.toFixed(2); sab.textContent = ab.toFixed(2);
+    var union = a + b - ab;
+    if (ab > Math.min(a, b) + 1e-9) {
+      svg.innerHTML = '<text x="450" y="110" text-anchor="middle" font-size="24" fill="#a26800">Valores imposibles</text>';
+      texto.textContent = "P(A ∩ B) no puede ser mayor que P(A) ni que P(B): la intersección está dentro de cada evento.";
+      return;
+    }
+    if (union > 1 + 1e-9) {
+      svg.innerHTML = '<text x="450" y="110" text-anchor="middle" font-size="24" fill="#a26800">Valores imposibles</text>';
+      texto.textContent = "P(A ∪ B) = " + union.toFixed(2) + " > 1: se viola el axioma 2. Suba P(A ∩ B) o baje P(A) o P(B).";
+      return;
+    }
+    var soloA = a - ab, soloB = b - ab, ninguno = 1 - union, s = "";
+    s += tramo(0, soloA, "#1b7f8c", 0.5, "solo A: " + soloA.toFixed(2));
+    s += tramo(soloA, ab, "#1b7f8c", 0.95, "A y B: " + ab.toFixed(2));
+    s += tramo(a, soloB, "#E69F00", 0.7, "solo B: " + soloB.toFixed(2));
+    s += tramo(union, ninguno, "#adb5bd", 0.45, "ninguno: " + ninguno.toFixed(2));
+    s += '<rect x="' + x0 + '" y="' + yb + '" width="' + ancho + '" height="' + alto + '" fill="none" stroke="#333"/>';
+    if (a > 0) s += llave(0, a, yb - 16, "A: " + a.toFixed(2), true);
+    if (b > 0) s += llave(soloA, a + soloB, yb + alto + 16, "B: " + b.toFixed(2), false);
+    s += '<text x="' + x0 + '" y="194" font-size="18" fill="#444">0</text><text x="' + (x0 + ancho) + '" y="194" text-anchor="end" font-size="18" fill="#444">1 (todo S)</text>';
+    svg.innerHTML = s;
+    texto.textContent = "P(A ∪ B) = " + a.toFixed(2) + " + " + b.toFixed(2) + " − " + ab.toFixed(2) + " = " + union.toFixed(2) +
+      "   ·   ninguno = 1 − " + union.toFixed(2) + " = " + ninguno.toFixed(2) +
+      (ab === 0 ? "   ·   A y B son mutuamente excluyentes" : "   ·   sumar sin restar daría " + (a + b).toFixed(2));
+  }
+  [ca, cb, cab].forEach(function (c) { c.addEventListener("input", dibujar); });
+  dibujar();
+})();
+</script>
+```
+
+[La barra mide 1 (todo $S$). Si se sumaran sin más las llaves de $A$ y de $B$, el tramo del centro se contaría dos veces.]{.nota}
+
+## Ejemplo: mantenimiento vial
+
+En una red vial, $A$ = "el tramo necesita bacheo" y $B$ = "el tramo necesita limpieza de cunetas", con $P(A) = 0.45$, $P(B) = 0.30$ y $P(A \cap B) = 0.12$ (datos hipotéticos).
+
+| Paso | Se pide | Regla | Cálculo | Resultado |
+|:--:|:--|:--|:--|:--:|
+| 1 | Algún trabajo | Suma | $0.45 + 0.30 - 0.12$ | 0.63 |
+| 2 | Ningún trabajo | Complemento | $1 - 0.63$ | 0.37 |
+| 3 | Solo bacheo | $A$ menos $A \cap B$ | $0.45 - 0.12$ | 0.33 |
+| 4 | Solo cunetas | $B$ menos $A \cap B$ | $0.30 - 0.12$ | 0.18 |
+| 5 | Revisión | Todo suma 1 | $0.33 + 0.12 + 0.18 + 0.37$ | 1.00 |
+
+: Probabilidades del mantenimiento de un tramo.
+
+[Es la barra de la diapositiva anterior con sus valores iniciales.]{.nota}
+
+## Regla de la suma para tres eventos
+
+Al sumar $P(A) + P(B) + P(C)$, las zonas donde se traslapan dos eventos se cuentan dos veces y la zona de los tres, tres veces. Se restan las intersecciones de dos en dos y se vuelve a sumar la de los tres (principio de inclusión y exclusión):
+
+::: {.formula}
+$$
+\begin{aligned}
+P(A \cup B \cup C) = {} & P(A) + P(B) + P(C) \\
+& - P(A \cap B) - P(A \cap C) - P(B \cap C) \\
+& + P(A \cap B \cap C)
+\end{aligned}
+$$
+:::
+
+[Fuente: @bertsekas2008introduction.]{.nota}
+
+## Tres eventos en piezas sin traslape
+
+:::: {.columns}
+::: {.column width="46%"}
+```{r}
+#| out-width: "100%"
+s1_tres_piezas()
+```
+:::
+::: {.column width="54%"}
+La misma unión se puede partir en tres piezas disjuntas:
+
+- todo $A$;
+- lo de $B$ que no está en $A$;
+- lo de $C$ que no está ni en $A$ ni en $B$.
+
+[Es la misma probabilidad de la diapositiva anterior escrita de otra forma, no una fórmula distinta. Se usa la que tenga los datos disponibles.]{.nota}
+:::
+::::
+
+Por el axioma 3: $\;P(A \cup B \cup C) = P(A) + P(A^c \cap B) + P(A^c \cap B^c \cap C)$
+
+## Ejemplo: agua de pozo fuera de norma
+
+Una muestra de agua de pozo puede incumplir la norma por coliformes $A$, nitratos $B$ o turbiedad $C$ (datos hipotéticos):
+
+- $P(A) = 0.12$, $\;P(B) = 0.08$, $\;P(C) = 0.10$
+- $P(A \cap B) = 0.04$, $\;P(A \cap C) = 0.05$, $\;P(B \cap C) = 0.02$, $\;P(A \cap B \cap C) = 0.01$
+
+| Paso | Se pide | Cálculo | Resultado |
+|:--:|:--|:--|:--:|
+| 1 | Suma de las tres | $0.12 + 0.08 + 0.10$ | 0.30 |
+| 2 | Menos las de dos | $0.30 - 0.04 - 0.05 - 0.02$ | 0.19 |
+| 3 | Más la de los tres | $0.19 + 0.01$ | 0.20 |
+| 4 | Ninguno (complemento) | $1 - 0.20$ | 0.80 |
+| 5 | Solo coliformes | $0.12 - 0.04 - 0.05 + 0.01$ | 0.04 |
+
+: Probabilidad de incumplir la norma.
+
+## Agua de pozo: diagrama de Venn
+
+:::: {.columns}
+::: {.column width="48%"}
+```{r}
+#| out-width: "100%"
+dg_venn3(nombres = c("A: coliformes", "B: nitratos", "C: turbiedad"),
+         valores = c("0.04", "0.03", "0.04", "0.03", "0.04", "0.01", "0.01", "0.80"), tam = 18)
+```
+:::
+::: {.column width="52%"}
+Las siete regiones de adentro suman 0.20, igual que el paso 3 (al menos un problema), y con la de afuera (0.80) suman 1.
+
+::: {.idea}
+Si se sumaran sin más las tres probabilidades se obtendría 0.30, un 50 % más que el valor real.
+:::
+
+Los coliformes aparecen en 12 % de las muestras, pero sin otro problema solo en 4 %: casi siempre llegan con otro problema, lo que sugiere revisar la protección sanitaria de los pozos.
+:::
+::::
+
+## Para profundizar: sigma-álgebra
+
+En un tratamiento formal, la probabilidad se define sobre una sigma-álgebra $\mathcal{F}$: una familia de eventos que cumple tres condiciones [@wasserman2004all]:
+
+1. Contiene a $S$.
+2. Si contiene a $A$, contiene a $A^c$.
+3. Si contiene a $A_1, A_2, A_3, \dots$, contiene a su unión.
+
+::: {.idea}
+Moneda, con $S = \{E, C\}$ (escudo y corona): la familia $\{\emptyset, \{E\}, \{C\}, \{E, C\}\}$ es una sigma-álgebra. Tiene a $S$, el complemento de $\{E\}$ es $\{C\}$, y cualquier unión de sus conjuntos vuelve a estar en la familia.
+:::
+
+[Con espacios finitos se toman todos los subconjuntos y el tema no da problemas. Con espacios continuos es necesaria para que la teoría sea consistente. En un primer curso basta con saber que existe.]{.nota}
+
+# 1.6 Cómo se asigna una probabilidad {#clase6 .separador background-color="#0f5560"}
+
+Capítulos 10 y 12 del libro
+
+## Tres formas de asignar una probabilidad
+
+Los axiomas dicen qué reglas cumple una probabilidad, pero no de dónde sale el número.
+
+| Forma | De dónde sale el número | Ejemplo en ingeniería civil | Limitación |
+|:--|:--|:--|:--|
+| Clásica | Contar casos igual de probables | Escoger al azar 3 de 15 pernos para inspección | Solo si los casos son igual de probables |
+| Frecuentista | Proporción en muchas repeticiones o en un registro largo | Probabilidad anual de una crecida | Necesita muchos datos parecidos al futuro |
+| Subjetiva | Juicio experto con la información disponible | Encontrar roca a poca profundidad antes de perforar | Depende de quien la asigna |
+
+: Las tres formas de asignar una probabilidad.
+
+[Las tres cumplen los mismos axiomas, así que las reglas de cálculo valen para todas; cambia la interpretación [@illowsky2018introductory; @blitzstein2019introduction].]{.nota}
+
+## Probabilidad clásica
+
+Si el espacio muestral es finito y todos sus resultados son igual de probables [@laplace1814essai]:
+
+::: {.formula}
+$$
+P(A) = \frac{n(A)}{n(S)} = \frac{\text{casos favorables}}{\text{casos posibles}}
+$$
+:::
+
+donde $n(A)$ es el número de resultados del evento $A$ y $n(S)$ el número de resultados del espacio muestral.
+
+::: {.idea}
+La condición "igual de probables" es indispensable. El estado de un puente después de un sismo (sin daño, leve, severo, colapso) tiene cuatro resultados, pero nadie diría que cada uno tiene probabilidad 1/4.
+:::
+
+## Ejemplo: escudos al lanzar dos monedas
+
+Alguien razona: "hay tres resultados, 0, 1 o 2 escudos, así que cada uno tiene probabilidad 1/3". ¿Es correcto?
+
+| Paso | Qué se hace | Resultado |
+|:--:|:--|:--|
+| 1 | Se anota qué sale en cada moneda (E escudo, N número) | $S = \{EE, EN, NE, NN\}$ |
+| 2 | Los 4 resultados son igual de probables | 1/4 cada uno |
+| 3 | 0 escudos: $\{NN\}$ | $1/4 = 0.25$ |
+| 4 | 1 escudo: $\{EN, NE\}$ | $2/4 = 0.50$ |
+| 5 | 2 escudos: $\{EE\}$ | $1/4 = 0.25$ |
+| 6 | Revisión | $0.25 + 0.50 + 0.25 = 1$ |
+
+: Número de escudos con dos monedas.
+
+[El razonamiento de 1/3 falla porque "1 escudo" se obtiene de dos maneras. Imagine una moneda roja y otra azul: EN y NE son resultados distintos aunque las monedas sean idénticas.]{.nota}
+
+## Probabilidad frecuentista
+
+Cuando los resultados no son igual de probables, se repite el experimento muchas veces (o se usa un registro largo) y se cuenta:
+
+::: {.formula}
+$$
+f_n(A) = \frac{n_A}{n}
+$$
+:::
+
+donde $n_A$ es el número de veces que ocurrió $A$, $n$ el número de repeticiones y $f_n(A)$ la frecuencia relativa de $A$.
+
+La interpretación frecuentista dice que $P(A)$ es el valor al que se acerca $f_n(A)$ cuando $n$ crece mucho. Así se estima la probabilidad de que un día llueva más de 50 mm o de que un prefabricado salga defectuoso.
+
+## Ejemplo: atrasos de una obra
+
+En un registro de 100 días de trabajo (datos hipotéticos) se anotó si hubo atraso por lluvia ($L$) y por falla del equipo ($F$).
+
+:::: {.columns}
+::: {.column width="42%"}
+| | $F$ sí | $F$ no | Total |
+|:--|:--:|:--:|:--:|
+| $L$ sí | 7 | 25 | 32 |
+| $L$ no | 11 | 57 | 68 |
+| Total | 18 | 82 | 100 |
+
+: Días según el tipo de atraso.
+
+[Descargar los datos (CSV)](datos/atrasos_obra_hipoteticos.csv){.boton-datos download="atrasos_obra_hipoteticos.csv"}
+:::
+::: {.column width="58%"}
+| Se pide | Cálculo | Resultado |
+|:--|:--|:--:|
+| $P(L)$ | $32/100$ | 0.32 |
+| $P(F)$ | $18/100$ | 0.18 |
+| $P(L \cap F)$ | $7/100$ | 0.07 |
+| Al menos un atraso | $0.32 + 0.18 - 0.07$ | 0.43 |
+| Ningún atraso | $1 - 0.43$ | 0.57 |
+
+: Probabilidades estimadas.
+:::
+::::
+
+[Sumar 0.32 + 0.18 = 0.50 contaría dos veces los 7 días con lluvia y falla a la vez.]{.nota}
+
+## Atrasos de una obra en R
+
+```{r}
+#| echo: true
+#| results: hold
+atrasos <- read.csv("datos/atrasos_obra_hipoteticos.csv")
+p_l  <- mean(atrasos$lluvia == "si")                                # proporción de días con lluvia
+p_f  <- mean(atrasos$falla_equipo == "si")
+p_lf <- mean(atrasos$lluvia == "si" & atrasos$falla_equipo == "si")  # & es "y"
+c(P_L = p_l, P_F = p_f, P_LyF = p_lf, al_menos_uno = p_l + p_f - p_lf)
+mean(atrasos$lluvia == "si" | atrasos$falla_equipo == "si")          # | es "o": comprobación
+```
+
+[`mean()` de una condición lógica da la proporción de `TRUE`, que es la frecuencia relativa.]{.nota}
+
+## El periodo de retorno
+
+Si un caudal se supera en promedio una vez cada $T$ años, la probabilidad de superarlo en un año cualquiera es [@chow1988applied]:
+
+::: {.formula}
+$$
+p = \frac{1}{T}
+$$
+:::
+
+donde $T$ es el periodo de retorno (años) y $p$ la probabilidad anual de excedencia (adimensional).
+
+| $T$ (años) | 2 | 5 | 10 | 25 | 50 | 100 | 500 |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| $p$ | 0.500 | 0.200 | 0.100 | 0.040 | 0.020 | 0.010 | 0.002 |
+| $1 - p$ | 0.500 | 0.800 | 0.900 | 0.960 | 0.980 | 0.990 | 0.998 |
+
+: Probabilidad anual según el periodo de retorno.
+
+[La crecida de 100 años no sigue un calendario: puede ocurrir dos años seguidos. Cada año su probabilidad es 0.01.]{.nota}
+
+## Probabilidad subjetiva
+
+Cuando no hay casos igual de probables ni registros para contar, la probabilidad expresa el grado de confianza de una persona experta según su experiencia y la información disponible. También se llama bayesiana.
+
+::: {.idea}
+Antes de perforar, quien diseña ya tiene una idea, por la geología de la zona y por obras vecinas, de qué tan probable es encontrar roca a menos de 10 m. Esa idea inicial es una probabilidad subjetiva, y cada sondeo la corrige.
+:::
+
+- Debe cumplir los mismos axiomas: si se asigna 0.7 a "el proyecto termina a tiempo", se asigna 0.3 a "no termina a tiempo".
+- Cómo se actualiza con datos nuevos se ve con el teorema de Bayes, en el Tema 2.
+
+[Fuente: @ang2007probability; @benjamin1970probability.]{.nota}
+
+## La ley de los grandes números
+
+Si un experimento se repite muchas veces en las mismas condiciones y sin que una repetición influya en otra, la frecuencia relativa de un evento se acerca cada vez más a su probabilidad.
+
+::: {.formula}
+$$
+P\left( \left| f_n(A) - P(A) \right| \geq \varepsilon \right) \to 0 \quad \text{cuando } n \to \infty
+$$
+:::
+
+donde $f_n(A)$ es la frecuencia relativa de $A$ en $n$ repeticiones, $P(A)$ su probabilidad y $\varepsilon$ (épsilon) cualquier margen positivo, tan pequeño como se quiera.
+
+[Se lee: la probabilidad de que la frecuencia se aleje de $P(A)$ más que $\varepsilon$ tiende a cero al aumentar $n$. Es la ley débil de los grandes números [@bertsekas2008introduction].]{.nota}
+
+## La frecuencia relativa paso a paso
+
+Diez lanzamientos de un dado: 3, 6, 1, 6, 4, 2, 5, 1, 3, 2. Evento $A$ = "sale un 6", con $P(A) = 1/6 = 0.167$.
+
+| $n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Resultado | 3 | 6 | 1 | 6 | 4 | 2 | 5 | 1 | 3 | 2 |
+| Seises acumulados $n_A$ | 0 | 1 | 1 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+| $f_n(A) = n_A/n$ | 0.000 | 0.500 | 0.333 | 0.500 | 0.400 | 0.333 | 0.286 | 0.250 | 0.222 | 0.200 |
+
+: Frecuencia relativa de un 6 en diez lanzamientos.
+
+::: {.idea}
+Con diez lanzamientos la frecuencia salta entre 0 y 0.5. Con pocos datos no se acerca todavía a 0.167; la siguiente diapositiva muestra qué pasa con miles.
+:::
+
+## La frecuencia relativa se estabiliza
+
+```{=html}
+<div class="explorador" id="s1-lgn">
+  <div class="explorador-controles">
+    <label>Experimento:
+      <select>
+        <option value="moneda">Moneda: sale escudo (P = 0.5)</option>
+        <option value="dado" selected>Dado: sale un 6 (P = 1/6)</option>
+        <option value="suma">Dos dados: la suma es 7 (P = 1/6)</option>
+        <option value="lluvia">Día con más de 50 mm de lluvia (P = 0.1)</option>
+      </select></label>
+    <label>Repeticiones: <output>1000</output>
+      <input type="range" min="1" max="3.7" step="0.05" value="3" style="width:12em;"></label>
+    <button type="button">Simular de nuevo</button>
+  </div>
+  <svg viewBox="0 0 900 330" style="max-height:360px;" role="img" aria-label="Frecuencia relativa acumulada contra número de repeticiones, con la probabilidad como línea punteada"></svg>
+  <p class="resultado" aria-live="polite" style="margin:0.1em 0 0; font-size:1.1em;"></p>
+</div>
+<script>
+(function () {
+  var raiz = document.getElementById("s1-lgn");
+  var control = raiz.querySelector("input"), salida = raiz.querySelector("output");
+  var menu = raiz.querySelector("select"), boton = raiz.querySelector("button");
+  var texto = raiz.querySelector(".resultado"), svg = raiz.querySelector("svg");
+  var w = 900, h = 330, ml = 70, mr = 20, mt = 14, mb = 56;
+  var experimentos = {
+    moneda: { p: 0.5, ensayo: function () { return Math.random() < 0.5; } },
+    dado:   { p: 1 / 6, ensayo: function () { return Math.floor(Math.random() * 6) === 5; } },
+    suma:   { p: 1 / 6, ensayo: function () { return 2 + Math.floor(Math.random() * 6) + Math.floor(Math.random() * 6) === 7; } },
+    lluvia: { p: 0.1, ensayo: function () { return Math.random() < 0.1; } }
+  };
+  function nrep() { return Math.round(Math.pow(10, parseFloat(control.value))); }
+  function fmt(x) { return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function dibujar() {
+    var n = nrep(), ex = experimentos[menu.value], aciertos = 0, d = "", s = "";
+    salida.textContent = fmt(n);
+    var lx = function (k) { return ml + Math.log10(k) / Math.log10(n > 1 ? n : 10) * (w - ml - mr); };
+    var sy = function (y) { return h - mb - y * (h - mt - mb); };
+    for (var k = 1; k <= n; k++) {
+      if (ex.ensayo()) aciertos++;
+      d += (k === 1 ? "M" : "L") + lx(k).toFixed(1) + "," + sy(aciertos / k).toFixed(1);
+    }
+    for (var y = 0; y <= 1.0001; y += 0.25) {
+      s += '<line x1="' + ml + '" x2="' + (w - mr) + '" y1="' + sy(y) + '" y2="' + sy(y) + '" stroke="#999" stroke-opacity="0.3"/>' +
+           '<text x="' + (ml - 8) + '" y="' + (sy(y) + 6) + '" text-anchor="end" font-size="18" fill="#444">' + y.toFixed(2) + '</text>';
+    }
+    [1, 10, 100, 1000, 5000].forEach(function (m) {
+      if (m <= n) s += '<text x="' + lx(m) + '" y="' + (h - mb + 24) + '" text-anchor="middle" font-size="18" fill="#444">' + fmt(m) + '</text>';
+    });
+    s += '<line x1="' + ml + '" x2="' + (w - mr) + '" y1="' + sy(ex.p) + '" y2="' + sy(ex.p) + '" stroke="#a26800" stroke-width="2.5" stroke-dasharray="8 5"/>' +
+         '<path d="' + d + '" fill="none" stroke="#1b7f8c" stroke-width="2.5"/>' +
+         '<text x="' + ((ml + w - mr) / 2) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="18" fill="#444">Número de repeticiones (escala logarítmica)</text>' +
+         '<text x="18" y="' + ((mt + h - mb) / 2) + '" text-anchor="middle" font-size="18" fill="#444" transform="rotate(-90 18 ' + ((mt + h - mb) / 2) + ')">Frecuencia relativa</text>';
+    svg.innerHTML = s;
+    texto.textContent = "Ocurrió en " + fmt(aciertos) + " de " + fmt(n) + " repeticiones: f = " + (aciertos / n).toFixed(4) + "   (P = " + ex.p.toFixed(4) + ")";
+  }
+  control.addEventListener("input", dibujar);
+  menu.addEventListener("change", dibujar);
+  boton.addEventListener("click", dibujar);
+  dibujar();
+})();
+</script>
+```
+
+[Repita con 20 repeticiones y luego con 5000: con pocas, cada curva termina en otro lugar; con muchas, todas terminan cerca de la línea punteada.]{.nota}
+
+## Por qué un registro corto engaña
+
+```{r}
+#| fig-width: 12
+#| fig-height: 4.4
+#| out-width: "100%"
+#| cache: true
+set.seed(77)
+n_rep <- 200
+historias <- do.call(rbind, lapply(1:25, function(hh) {
+  x <- runif(n_rep) < 0.1
+  data.frame(historia = hh, n = 1:n_rep, f = cumsum(x) / (1:n_rep))
+}))
+banda <- data.frame(n = 1:n_rep)
+banda$inf <- pmax(0, 0.1 - 2 * sqrt(0.1 * 0.9 / banda$n))
+banda$sup <- pmin(1, 0.1 + 2 * sqrt(0.1 * 0.9 / banda$n))
+ggplot(historias, aes(n, f, group = historia)) +
+  geom_line(color = "grey50", alpha = 0.6, linewidth = 0.5) +
+  geom_line(data = banda, aes(n, inf), inherit.aes = FALSE, linetype = "dashed", color = ambar, linewidth = 1.1) +
+  geom_line(data = banda, aes(n, sup), inherit.aes = FALSE, linetype = "dashed", color = ambar, linewidth = 1.1) +
+  geom_hline(yintercept = 0.1, color = serie, linewidth = 1.2) +
+  scale_x_log10(breaks = c(1, 5, 10, 20, 50, 100, 200)) +
+  coord_cartesian(ylim = c(0, 0.5)) +
+  labs(x = "Número de años de registro (escala logarítmica)", y = "Frecuencia relativa") + tema_s1
+```
+
+[25 registros simulados de un evento con probabilidad anual 0.1. Con 20 años, la frecuencia puede salir entre 0 y 0.23 sin que haya nada raro en la estación.]{.nota}
+
+## El azar no se compensa
+
+::: {.pregunta}
+Una moneda justa cayó escudo cinco veces seguidas. ¿Es más probable que la sexta caiga corona?
+:::
+
+::: {.fragment}
+No. La probabilidad de escudo en el sexto lanzamiento sigue siendo 0.5. La moneda no recuerda los lanzamientos anteriores.
+
+La ley de los grandes números no dice que los resultados se "compensen". Las primeras cinco caras pesan cada vez menos en la proporción a medida que se acumulan más lanzamientos.
+
+::: {.idea}
+Después de un año muy lluvioso, la crecida de 100 años sigue teniendo probabilidad 0.01 al año siguiente.
+:::
+:::
+
+## Eventos independientes
+
+Dos eventos son independientes si la ocurrencia de uno no cambia la probabilidad del otro. Se reconocen con la regla del producto:
+
+::: {.formula}
+$$
+P(A \cap B) = P(A)\,P(B)
+$$
+:::
+
+::: {.idea}
+Con dos monedas, lo que sale en una no afecta a la otra. Por eso $P(EE) = 0.5 \times 0.5 = 0.25$, el mismo valor que da contar $\{EE\}$ entre los cuatro resultados de $S$.
+:::
+
+[La regla se usa en los dos sentidos: si se sabe que son independientes, se multiplica; si se conocen las tres probabilidades, se comprueba si el producto coincide. La definición con probabilidad condicional se ve en el Tema 2 [@bertsekas2008introduction].]{.nota}
+
+## Excluyentes no son independientes
+
+:::: {.columns}
+::: {.column width="44%"}
+```{r}
+#| out-width: "100%"
+s1_excluyentes()
+```
+:::
+::: {.column width="56%"}
+Con un dado, $A$ = "sale 1" y $B$ = "sale 2" son excluyentes: $P(A \cap B) = 0$.
+
+Pero $P(A)\,P(B) = \frac{1}{6} \times \frac{1}{6} = \frac{1}{36} \neq 0$, así que no son independientes.
+
+Si sale el 1, ya se sabe que no salió el 2: la ocurrencia de uno cambia por completo la del otro.
+:::
+::::
+
+::: {.idea}
+Dos eventos excluyentes con probabilidad mayor que cero nunca son independientes. La presentación anterior ilustraba la independencia con dos círculos separados; ese dibujo corresponde a eventos excluyentes.
+:::
+
+# 1.7 Repaso: ejercicios resueltos {#clase7 .separador background-color="#0f5560"}
+
+Capítulo 10 del libro
+
+## Ejercicio 1: tarjetas numeradas
+
+Una bolsa opaca tiene 20 tarjetas numeradas del 1 al 20. Se extrae una al azar.
+
+1. ¿Cuál es el espacio muestral?
+2. ¿Cuáles de estos conjuntos son eventos de este experimento: $\{1\}$, $\{5, 10, 15\}$, $\{0, 1, 2, 3, 4, 5\}$, $\emptyset$?
+3. ¿Cuál es la probabilidad de extraer un número par?
+4. ¿Cuál es la probabilidad de extraer un múltiplo de 3?
+5. ¿Cuál es la probabilidad de no extraer un número mayor que 15?
+
+::: {.pregunta}
+Intente resolverlo antes de ver la respuesta. ¿Qué forma de asignar la probabilidad corresponde aquí?
+:::
+
+## Ejercicio 1: incisos 1 y 2
+
+**1. Espacio muestral.** Cada tarjeta es un resultado y todas son igual de probables:
+
+$$
+S = \{1, 2, 3, \dots, 20\}, \qquad n(S) = 20
+$$
+
+**2. ¿Cuáles son eventos?** Un evento es un subconjunto de $S$.
+
+| Conjunto | ¿Es subconjunto de $S$? | ¿Es evento? |
+|:--|:--|:--:|
+| $\{1\}$ | Sí | Sí (simple) |
+| $\{5, 10, 15\}$ | Sí | Sí (compuesto) |
+| $\{0, 1, 2, 3, 4, 5\}$ | No: no hay tarjeta 0 | No |
+| $\emptyset$ | Sí: el vacío está en todo conjunto | Sí (imposible) |
+
+: Conjuntos y eventos del ejercicio de las tarjetas.
+
+[La versión anterior preguntaba qué conjuntos "pertenecen a la sigma-álgebra $\{\{1\}, \{5, 10, 15\}, \{0, \dots, 5\}, \emptyset\}$", pero esa familia no es una sigma-álgebra: no contiene a $S$ ni a los complementos.]{.nota}
+
+## Ejercicio 1: incisos 3 a 5
+
+Con la probabilidad clásica, $P(A) = n(A)/n(S)$:
+
+| Inciso | Evento | Casos favorables | $n(A)$ | Probabilidad |
+|:--:|:--|:--|:--:|:--:|
+| 3 | Par | 2, 4, 6, ..., 20 | 10 | $10/20 = 0.50$ |
+| 4 | Múltiplo de 3 | 3, 6, 9, 12, 15, 18 | 6 | $6/20 = 0.30$ |
+| 5 | No mayor que 15 | 1, 2, ..., 15 | 15 | $15/20 = 0.75$ |
+
+: Probabilidades del ejercicio de las tarjetas.
+
+El inciso 5 también sale por el complemento: "mayor que 15" es $\{16, 17, 18, 19, 20\}$, con probabilidad $5/20 = 0.25$, y $1 - 0.25 = 0.75$.
+
+[Si además se pidiera "par o múltiplo de 3": $0.50 + 0.30 - 3/20 = 0.65$, porque 6, 12 y 18 son las dos cosas.]{.nota}
+
+## Ejercicio 2: enunciado
+
+1. Se lanzan dos monedas. ¿Cuál es la probabilidad de que ambas salgan escudo?
+2. Sean $A$ y $B$ eventos con $P(A) = 0.4$, $P(A^c \cap B) = 0.4$ y $P(A \cap B) = 0.1$. Calcule $P(B)$ y $P(A \cup B)$. ¿Son independientes?
+3. Se sabe que $P(A \cap B) = 0.2$, $P(B^c) = 0.7$ y $P(A \cap B^c) = 0.5$. Calcule $P(A)$, $P(B)$ y $P(A \cup B)$.
+
+::: {.pregunta}
+Para cada inciso, dibuje primero el diagrama de Venn y escriba en cada región la probabilidad que conozca.
+:::
+
+## Ejercicio 2: incisos 1 y 2
+
+**1.** Resuelto en la clase 1.6: $P(EE) = 0.5 \times 0.5 = 0.25$.
+
+**2.**
+
+| Paso | Se pide | Regla | Cálculo | Resultado |
+|:--:|:--|:--|:--|:--:|
+| 1 | $P(B)$ | $B$ = parte dentro de $A$ + parte fuera | $0.1 + 0.4$ | 0.5 |
+| 2 | $P(A \cup B)$ | Regla de la suma | $0.4 + 0.5 - 0.1$ | 0.8 |
+| 3 | $P(A)\,P(B)$ | Producto para comprobar | $0.4 \times 0.5$ | 0.2 |
+| 4 | ¿Independientes? | ¿$P(A \cap B) = P(A)\,P(B)$? | $0.1 \neq 0.2$ | No |
+
+: Solución del inciso 2.
+
+[La versión anterior concluía que no son independientes "porque $P(A \cap B) \neq 0$". El criterio correcto es comparar $P(A \cap B)$ con $P(A)\,P(B)$; que la intersección no sea cero solo dice que no son excluyentes.]{.nota}
+
+## Ejercicio 2: inciso 3
+
+| Paso | Se pide | Regla | Cálculo | Resultado |
+|:--:|:--|:--|:--|:--:|
+| 1 | $P(A)$ | $A$ = parte dentro de $B$ + parte fuera de $B$ | $0.2 + 0.5$ | 0.7 |
+| 2 | $P(B)$ | Complemento | $1 - 0.7$ | 0.3 |
+| 3 | $P(A \cup B)$ | Regla de la suma | $0.7 + 0.3 - 0.2$ | 0.8 |
+| 4 | Revisión | Regiones: solo $A$, ambos, solo $B$, ninguno | $0.5 + 0.2 + 0.1 + 0.2$ | 1.0 |
+
+: Solución del inciso 3.
+
+::: {.idea}
+¿Son independientes? $P(A)\,P(B) = 0.7 \times 0.3 = 0.21$ y $P(A \cap B) = 0.20$. Están cerca, pero no son iguales: no son independientes.
+:::
+
+## Errores frecuentes
+
+1. **Sumar eventos que se traslapan.** La suma simple solo vale si son excluyentes.
+2. **Suponer resultados igual de probables.** "0, 1 o 2 escudos" no pesan lo mismo.
+3. **Confundir excluyentes con complementarios.** "Sale 1" y "sale 2" son excluyentes, pero juntos no forman $S$.
+4. **Confundir excluyentes con independientes.** Excluyentes con probabilidad positiva nunca son independientes.
+5. **Leer mal la "o".** $A \cup B$ incluye el caso en que ocurren los dos.
+6. **Creer que el azar se compensa.** Cada lanzamiento o cada año empieza de nuevo.
+7. **No revisar que todo sume 1.** Las regiones del diagrama de Venn deben sumar 1.
+
+[Fuente: con base en @blitzstein2019introduction e @illowsky2018introductory.]{.nota}
+
+## Resumen de fórmulas
+
+| Regla | Fórmula | Cuándo se usa |
+|:--|:--|:--|
+| Axiomas | $P(A) \geq 0$, $\; P(S) = 1$, $\; P(A \cup B) = P(A) + P(B)$ | La aditividad, si $A \cap B = \emptyset$ |
+| Complemento | $P(A^c) = 1 - P(A)$ | Siempre |
+| Regla de la suma | $P(A \cup B) = P(A) + P(B) - P(A \cap B)$ | Dos eventos cualesquiera |
+| Tres eventos | $\sum P(\cdot) - \sum P(\cdot \cap \cdot) + P(A \cap B \cap C)$ | Tres eventos cualesquiera |
+| Clásica | $P(A) = n(A)/n(S)$ | Resultados igual de probables |
+| Frecuencia relativa | $f_n(A) = n_A/n$ | Repeticiones o registros |
+| Periodo de retorno | $p = 1/T$ | Excedencia anual en hidrología |
+| Independencia | $P(A \cap B) = P(A)\,P(B)$ | Definición y comprobación |
+
+: Reglas básicas de la probabilidad.
+
+## Referencias {#referencias .smaller .scrollable}
+
+::: {#refs}
+:::
