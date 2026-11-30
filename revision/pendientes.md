@@ -106,7 +106,8 @@
 ## Ampliación de la Parte V con la presentación de la semana 6 (2026-11-30)
 
 - Capítulo 21: revisar las secciones nuevas de zonas de rechazo y hoja de solución, el interactivo de zonas y los cuatro ejemplos nuevos (todos con datos hipotéticos; el límite de SST del efluente es hipotético, no de un reglamento).
-- `R/zonas_rechazo.R` (`graf_zona()`, `graf_zona_binom()`) queda disponible para los capítulos 20, 22 y 23 y para las presentaciones de `clases/`.
+- `R/zonas_rechazo.R` (`graf_zona()`, `graf_zona_binom()`) se usa en los capítulos 20 a 23 y queda disponible para las presentaciones de `clases/`.
+- Capítulos 18, 19, 20, 22 y 23: revisar las secciones y ejemplos agregados el 2026-11-30 (estimación a mano, error de estimación, procedimiento del intervalo y lectura de tablas, ancho del intervalo, vocabulario de una prueba, báscula de camiones, Welch de las rutas, zona de rechazo de la chi-cuadrado). Todos los datos nuevos son hipotéticos.
 
 ## Ampliación de la Parte V (2026-11-25)
 

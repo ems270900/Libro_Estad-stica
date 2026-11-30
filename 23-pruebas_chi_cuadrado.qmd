@@ -108,6 +108,12 @@ Valores de $\chi^2$ simulados bajo $H_0$ y la densidad $\chi^2$ con 5 grados de 
 
 Después de unos mil años simulados, la fracción de valores iguales o mayores que el observado ronda 0.012, que es el valor $p$ de la prueba. La simulación también muestra por qué la prueba se hace por la cola derecha: los valores pequeños de $\chi^2$ indican que lo observado se parece mucho a lo esperado, que es justo lo que dice $H_0$. Y muestra el papel de los grados de libertad: con seis días, una vez conocidos cinco conteos el sexto queda fijado por el total, así que solo cinco diferencias varían libremente.
 
+### La zona de rechazo de las pruebas chi-cuadrado {#sec-chi-zona}
+
+En las pruebas de este capítulo, la zona de rechazo está siempre en la cola derecha, aunque la hipótesis alternativa diga solo "los conteos no siguen el modelo" o "las variables no son independientes", sin una dirección. La razón está en el estadístico: cada diferencia entre lo observado y lo esperado se eleva al cuadrado, así que las diferencias hacia arriba y hacia abajo suman igual. Un $\chi^2$ grande indica que los conteos se alejan del modelo, sea cual sea el sentido; un $\chi^2$ cercano a cero indica que se parecen mucho, y eso no es evidencia contra $H_0$.
+
+Por eso, a diferencia de la prueba para una varianza de la @sec-una-zonas, aquí no hay pruebas de cola izquierda ni bilaterales. La regla es una sola: se rechaza $H_0$ si $\chi^2 \ge \chi^2_{\alpha,\,\nu}$, y el valor $p$ es el área a la derecha del estadístico, $P(\chi^2_\nu \ge \chi^2_{\text{obs}})$. Lo que cambia de un problema a otro son los grados de libertad $\nu$, que se explican en cada sección. Cada ejemplo del capítulo termina con la gráfica de su zona de rechazo.
+
 ## Bondad de ajuste {#sec-chi-bondad}
 
 Una prueba de bondad de ajuste contrasta si los datos de una variable vienen de una distribución dada:
@@ -133,7 +139,7 @@ donde $k$ es el número de categorías (después de agrupar las que tengan esper
 2. Esperados: $E_i = 140 \times 1/6 = 23.33$ para cada día. Todos son mayores que 5.
 3. Estadístico, término por término con la @eq-chi-pearson: lunes $(38 - 23.33)^2/23.33 = 9.219$; martes 0.805; miércoles 2.305; jueves 1.219; viernes 0.233; sábado 0.933. La suma es $\chi^2 = 14.71$.
 4. Grados de libertad: $\nu = 6 - 1 - 0 = 5$, porque no se estimó ningún parámetro.
-5. Decisión: $\chi^2_{0.05,\,5} = 11.07$. Como $14.71 > 11.07$, se rechaza $H_0$. El valor $p$ es 0.012.
+5. Decisión: $\chi^2_{0.05,\,5} = 11.07$. Como $14.71 > 11.07$, el estadístico cae en la zona de rechazo (@fig-chi-dias-zona) y se rechaza $H_0$. El valor $p$ es 0.012.
 6. Conclusión: con 5 % de significancia, los accidentes no se reparten por igual entre los días de la semana.
 
 **Pseudocódigo**
@@ -180,6 +186,16 @@ tibble(dia = dias, o = observados, e = esperados, t = terminos) %>%
   row_spec(7, bold = TRUE)
 ```
 
+```{r}
+#| label: fig-chi-dias-zona
+#| fig-cap: "Prueba de bondad de ajuste de los accidentes por día."
+#| fig-alt: "Curva chi-cuadrado con 5 grados de libertad y la cola derecha sobre 11.07 sombreada. El estadístico chi-cuadrado igual a 14.71 cae en la zona de rechazo, con valor p de 0.012."
+#| echo: false
+
+source("R/zonas_rechazo.R")
+graf_zona("chi2", "derecha", alfa = 0.05, gl = 5, obs = 14.71)
+```
+
 **Interpretación.** El @tbl-chi-dias muestra de dónde viene el rechazo: el lunes aporta 9.2 de los 14.7 del estadístico, con 38 accidentes contra 23 esperados. El sábado también está por encima. Para la gestión de la seguridad, el resultado sugiere revisar qué pasa al inicio de la semana: la charla de seguridad, la planificación de las tareas o el estado de los equipos después del fin de semana.
 
 :::
@@ -206,7 +222,7 @@ ver_datos("datos/llegada_camiones_hipotetica.csv",
 4. Probabilidades y esperados con $P(X = x) = e^{-\hat{\lambda}}\hat{\lambda}^x/x!$. Por ejemplo, $P(X = 0) = e^{-2.0625} = 0.1271$ y $E_0 = 80 \times 0.1271 = 10.17$. El @tbl-chi-poisson tiene el resto; la última categoría se obtiene como $1 - P(X \le 3) = 0.1543$.
 5. Estadístico: $\chi^2 = 0.135 + 0.000 + 0.019 + 3.416 + 2.315 = 5.884$.
 6. Grados de libertad: $\nu = 5 - 1 - 1 = 3$, porque se estimó $\lambda$.
-7. Decisión: $\chi^2_{0.05,\,3} = 7.815$. Como $5.884 < 7.815$, no se rechaza $H_0$. El valor $p$ es 0.117.
+7. Decisión: $\chi^2_{0.05,\,3} = 7.815$. Como $5.884 < 7.815$, el estadístico cae en la zona de no rechazo (@fig-chi-camiones-zona) y no se rechaza $H_0$. El valor $p$ es 0.117.
 8. Conclusión: con 5 % de significancia, los datos no contradicen el modelo de Poisson.
 
 **Pseudocódigo**
@@ -271,6 +287,15 @@ tibble(cat = factor(c("0", "1", "2", "3", "4 o más"), levels = c("0", "1", "2",
   theme_minimal(base_size = 13)
 ```
 
+```{r}
+#| label: fig-chi-camiones-zona
+#| fig-cap: "Prueba de ajuste a la Poisson, 3 grados de libertad."
+#| fig-alt: "Curva chi-cuadrado con 3 grados de libertad y la cola derecha sobre 7.815 sombreada. El estadístico chi-cuadrado igual a 5.884 queda en la zona de no rechazo, con valor p de 0.117."
+#| echo: false
+
+graf_zona("chi2", "derecha", alfa = 0.05, gl = 3, obs = 5.884)
+```
+
 **Interpretación.** La @fig-chi-poisson muestra que hubo más intervalos con 3 camiones y menos con 4 o más que los que predice la Poisson, pero esas diferencias caben dentro de lo esperable por azar con 80 intervalos. Se puede usar el modelo de Poisson con $\lambda \approx 2.06$ camiones cada 15 minutos para dimensionar, por ejemplo, la zona de espera junto a la báscula de entrada del relleno. Si se usara el valor $p$ de `chisq.test()` sin corregir (0.208), la conclusión sería la misma en este caso, pero en otros el error en los grados de libertad cambia la decisión.
 
 :::
@@ -301,7 +326,7 @@ ver_datos("datos/velocidades_ruta_rural_hipoteticas.csv",
 4. Esperados: $E_i = 100/8 = 12.5$ en cada clase.
 5. Observados: 10, 12, 12, 17, 12, 14, 12 y 11. El estadístico es $\chi^2 = [(10 - 12.5)^2 + (12 - 12.5)^2 + \dots + (11 - 12.5)^2]/12.5 = 32/12.5 = 2.56$.
 6. Grados de libertad: $\nu = 8 - 1 - 2 = 5$.
-7. Decisión: $\chi^2_{0.05,\,5} = 11.07$. Como $2.56 < 11.07$, no se rechaza $H_0$. El valor $p$ es 0.77.
+7. Decisión: $\chi^2_{0.05,\,5} = 11.07$. Como $2.56 < 11.07$, el estadístico cae en la zona de no rechazo (@fig-chi-velocidades-zona) y no se rechaza $H_0$. El valor $p$ es 0.77.
 
 **Pseudocódigo**
 
@@ -362,6 +387,15 @@ p_qq <- ggplot(tibble(v = v), aes(sample = v)) +
 p_hist + p_qq
 ```
 
+```{r}
+#| label: fig-chi-velocidades-zona
+#| fig-cap: "Prueba de ajuste a la normal de las velocidades."
+#| fig-alt: "Curva chi-cuadrado con 5 grados de libertad y la cola derecha sobre 11.07 sombreada. El estadístico chi-cuadrado igual a 2.56 queda cerca del centro, en la zona de no rechazo, con valor p de 0.77."
+#| echo: false
+
+graf_zona("chi2", "derecha", alfa = 0.05, gl = 5, obs = 2.56)
+```
+
 **Interpretación.** Con 5 % de significancia, no hay evidencia de que las velocidades se aparten de la normal ($\chi^2 = 2.56$ con 5 grados de libertad, $p = 0.77$). La @fig-chi-velocidades lo confirma: el histograma sigue la curva ajustada (las líneas punteadas son los límites de las clases) y los puntos del gráfico Q-Q quedan sobre la recta. Con esa base, el percentil 85 se puede estimar como $77.57 + 1.036 \times 9.06 = 87.0$ km/h. No rechazar $H_0$ no prueba que la distribución sea normal, pero sí que con 100 datos la normal es un modelo razonable para este fin.
 
 :::
@@ -412,7 +446,7 @@ ver_datos("datos/deslizamientos_material_hipotetico.csv",
 3. Esperados con la @eq-chi-esperado: para el suelo residual y la falla traslacional, $E = 70 \times 88/180 = 34.22$. Las demás celdas se calculan igual y aparecen entre paréntesis en el cuadro. Todos los esperados son mayores que 5.
 4. Estadístico: el término del suelo residual con falla traslacional es $(43 - 34.22)^2/34.22 = 2.251$. Al sumar los nueve términos, $\chi^2 = 2.251 + 0.655 + 1.786 + 0.379 + 0.095 + 0.333 + 1.213 + 0.384 + 0.900 = 7.997$.
 5. Grados de libertad: $\nu = (3 - 1)(3 - 1) = 4$.
-6. Decisión: $\chi^2_{0.05,\,4} = 9.488$. Como $7.997 < 9.488$, no se rechaza $H_0$. El valor $p$ es 0.092.
+6. Decisión: $\chi^2_{0.05,\,4} = 9.488$. Como $7.997 < 9.488$, el estadístico cae en la zona de no rechazo (@fig-chi-fallas-zona) y no se rechaza $H_0$. El valor $p$ es 0.092.
 7. Conclusión: con 5 % de significancia, no hay evidencia suficiente de que el mecanismo de falla dependa del material.
 
 **Pseudocódigo**
@@ -480,6 +514,15 @@ as_tibble(cuadro, .name_repair = ~ c("material", "tipo", "n")) %>%
   scale_y_continuous(labels = function(v) paste0(v * 100, " %")) +
   labs(x = NULL, y = "Proporción de deslizamientos", fill = "Mecanismo") +
   theme_minimal(base_size = 13)
+```
+
+```{r}
+#| label: fig-chi-fallas-zona
+#| fig-cap: "Prueba de independencia entre material y mecanismo de falla."
+#| fig-alt: "Curva chi-cuadrado con 4 grados de libertad y la cola derecha sobre 9.488 sombreada. El estadístico chi-cuadrado igual a 7.997 queda justo antes del valor crítico, en la zona de no rechazo, con valor p de 0.092."
+#| echo: false
+
+graf_zona("chi2", "derecha", alfa = 0.05, gl = 4, obs = 7.997)
 ```
 
 **Interpretación.** La @fig-chi-fallas sugiere que en el suelo residual hay más fallas traslacionales (61 %) que en el coluvio (43 %) y en la roca meteorizada (38 %), y el residuo estandarizado de esa celda es 2.7. Sin embargo, al considerar el cuadro completo, el valor $p$ de 0.092 no alcanza el 5 %. Con estos datos no se puede afirmar que el mecanismo de falla dependa del material; si la diferencia del suelo residual es real, un inventario más grande lo mostraría.
@@ -643,6 +686,7 @@ Las pruebas chi-cuadrado se aplican a conteos de elementos independientes, nunca
 8. Repita el ejemplo de las velocidades con cinco clases equiprobables y con diez. ¿Cambia la conclusión? ¿Cuántos grados de libertad tiene cada versión?
 9. En una encuesta de movilidad a 400 hogares se cruzó la zona (urbana, periurbana, rural) con el modo principal de viaje al trabajo (automóvil, bus, a pie o bicicleta). Los conteos fueron: urbana 60, 70, 40; periurbana 50, 60, 15; rural 45, 35, 25. Pruebe la independencia, calcule la $V$ de Cramér y dibuje el mapa de residuos estandarizados.
 10. Multiplique por 10 todos los conteos del cuadro de los deslizamientos. Calcule $\chi^2$, el valor $p$ y la $V$ de Cramér. ¿Qué cambió y qué no? Explíquelo con la @eq-chi-cramer.
+11. Explique con sus palabras por qué una prueba de bondad de ajuste con $\chi^2 = 0.4$ y 5 grados de libertad no se rechaza aunque el valor esté en la cola izquierda de la distribución. ¿Qué podría indicar un $\chi^2$ tan pequeño sobre la forma en que se tomaron los datos?
 
 ## Lecturas recomendadas
 

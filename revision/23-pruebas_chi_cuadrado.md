@@ -20,3 +20,8 @@ Fecha: 2026-11-25. Estado: borrador.
 ## Menos ejemplos de concreto (2026-11-30)
 
 - Bondad de ajuste a Poisson: la planta de concreto pasa a camiones recolectores en un relleno sanitario (ambiental); mismo archivo de datos. Cambio solo de contexto: los números y el código dan los mismos resultados.
+
+## Zonas de rechazo (2026-11-30)
+
+- Sección nueva: por qué la zona de rechazo de las pruebas chi-cuadrado está siempre en la cola derecha.
+- Gráfica de la zona de rechazo en los cuatro ejemplos (accidentes por día, camiones, velocidades y taludes). Ejercicio 11.
