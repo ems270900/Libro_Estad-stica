@@ -13,7 +13,7 @@ Presentaciones del curso, una por tema, hechas con Quarto (formato `revealjs`) y
 | Tema | Carpeta | Contenido (carpeta del curso) |
 |:--:|:--|:--|
 | 1 | `semana-01/` | Introducción y conceptos básicos |
-| 2 | `semana-02/` | Probabilidad condicional y medidas descriptivas |
+| 2 | `semana-02/` | Probabilidad condicional y técnicas de conteo |
 | 3 | `semana-03/` | Estadística descriptiva |
 | 4 | `semana-04/` | Distribuciones de probabilidad |
 | 5 | `semana-05/` | Distribuciones paramétricas |

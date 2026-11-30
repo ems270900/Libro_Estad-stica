@@ -18,7 +18,7 @@ format:
 | Tema | Contenido | Semana |
 |:--:|:--|:--:|
 | 1 | [Introducción y conceptos básicos](semana-01/) | 1 |
-| 2 | [Probabilidad condicional y medidas descriptivas](semana-02/) | 2 |
+| 2 | [Probabilidad condicional y técnicas de conteo](semana-02/) | 2 |
 | 3 | [Estadística descriptiva](semana-03/) | 3 |
 | 4 | [Distribuciones de probabilidad](semana-04/) | 4 |
 | 5 | [Distribuciones paramétricas](semana-05/) | 5 |
