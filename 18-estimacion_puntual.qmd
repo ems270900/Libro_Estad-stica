@@ -239,7 +239,7 @@ Al subir el sesgo con poca dispersión, los disparos quedan agrupados pero lejos
 
 ### Varianza y error estándar {#sec-est-error-estandar}
 
-Un estimador insesgado puede ser poco útil si sus valores cambian mucho de una muestra a otra. La dispersión del estimador alrededor de su promedio se mide con su varianza, y su raíz cuadrada recibe un nombre propio: el error estándar. Para la media muestral, con datos independientes,
+Un estimador insesgado puede ser poco útil si sus valores cambian mucho de una muestra a otra. La dispersión del estimador alrededor de su promedio se mide con su varianza, y su raíz cuadrada recibe un nombre propio: el error estándar. Para la media muestral, con datos independientes, es la misma fórmula que se dedujo en la @sec-muestreo-media del capítulo 17:
 
 $$
 \operatorname{EE}(\bar{X}) = \frac{\sigma}{\sqrt{n}}
@@ -247,7 +247,7 @@ $$ {#eq-est-ee-media}
 
 donde $\sigma$ es la desviación estándar de la población y $n$ es el tamaño de la muestra. Como $\sigma$ casi nunca se conoce, se reemplaza por $s$ y se obtiene el error estándar estimado $s/\sqrt{n}$ [@illowsky2018introductory].
 
-La @eq-est-ee-media dice algo muy práctico: para reducir el error estándar a la mitad hay que cuadruplicar el tamaño de la muestra. Pasar de 25 a 100 cilindros reduce el error estándar de la media de $\sigma/5$ a $\sigma/10$.
+Como ya se vio en el capítulo 17, para reducir el error estándar a la mitad hay que cuadruplicar el tamaño de la muestra: pasar de 25 a 100 cilindros lo lleva de $\sigma/5$ a $\sigma/10$.
 
 Para una proporción, el error estándar es
 
@@ -255,13 +255,13 @@ $$
 \operatorname{EE}(\hat{p}) = \sqrt{\frac{p\,(1-p)}{n}}
 $$ {#eq-est-ee-proporcion}
 
-donde $p$ es la proporción de la población. Se estima con $\sqrt{\hat{p}(1-\hat{p})/n}$.
+donde $p$ es la proporción de la población (@sec-muestreo-proporcion). Se estima con $\sqrt{\hat{p}(1-\hat{p})/n}$.
 
 ::: {.callout-warning title="Cuidado"}
 La desviación estándar $s$ y el error estándar $s/\sqrt{n}$ son cosas distintas. La primera mide cuánto varían los cilindros entre sí y no baja al ensayar más cilindros. El segundo mide cuánto variaría la media de una muestra a otra y sí baja con $n$. Confundirlos es uno de los errores más comunes en los informes de laboratorio.
 :::
 
-La @fig-est-int-ee pone las dos cantidades lado a lado. La población es la de los tiempos de viaje al trabajo en una ciudad hipotética, una variable asimétrica con media de 17 min y desviación estándar de 9 min. Arriba están 2000 viajes individuales; abajo, las medias de 500 muestras de tamaño $n$.
+La @fig-muestreo-interactivo del capítulo 17 se fija en la forma de las medias; la @fig-est-int-ee se fija en su dispersión y pone las dos cantidades lado a lado. La población es la de los tiempos de viaje al trabajo en una ciudad hipotética, una variable asimétrica con media de 17 min y desviación estándar de 9 min. Arriba están 2000 viajes individuales; abajo, las medias de 500 muestras de tamaño $n$.
 
 ::: {#fig-est-int-ee}
 
@@ -321,7 +321,7 @@ Datos individuales y medias muestrales.
 
 :::
 
-Con $n = 1$ los dos histogramas son iguales, porque la media de un solo dato es el dato. Con $n = 4$ la desviación de las medias ya es la mitad de la de los datos, y con $n = 100$ es la décima parte. Además, el histograma de las medias se vuelve simétrico aunque los datos sean asimétricos: es el teorema del límite central del capítulo anterior en acción.
+Con $n = 1$ los dos histogramas son iguales, porque la media de un solo dato es el dato. Con $n = 4$ la desviación de las medias ya es la mitad de la de los datos, y con $n = 100$ es la décima parte. Además, el histograma de las medias se vuelve simétrico aunque los datos sean asimétricos: es el teorema del límite central (@sec-muestreo-tlc).
 
 ### Error cuadrático medio y consistencia {#sec-est-ecm}
 

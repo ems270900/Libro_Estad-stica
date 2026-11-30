@@ -111,3 +111,7 @@
 ## Todo el libro
 
 - Las figuras interactivas ya no se anuncian como interactivas (2026-11-25): se quitaron los títulos "Interactivo: …" y el texto las llama figuras. Revisar que ningún título nuevo vuelva a anunciarlas (regla agregada en `GUIA_ESTILO.md`, sección 9).
+
+## Teorema del límite central (2026-11-30)
+
+- Se unificó la explicación en el capítulo 17 (`@sec-muestreo-tlc`). Falta compilar los capítulos 16 a 19 en la nube para refrescar `_freeze/` (el cambio es solo de texto y de orden; no cambió el código de R).

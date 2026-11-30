@@ -167,7 +167,7 @@ Las funciones de cuantiles de R (`qnorm()`, `qt()`, `qchisq()`) reciben el área
 
 ### Con desviación estándar conocida
 
-Si la población es normal, o si la muestra es grande para que aplique el teorema del límite central, y además se conoce $\sigma$, el intervalo de confianza para $\mu$ es
+Si la población es normal, o si la muestra es grande para que aplique el teorema del límite central (@sec-muestreo-tlc), y además se conoce $\sigma$, el intervalo de confianza para $\mu$ es
 
 $$
 \bar{x} - z_{\alpha/2}\,\frac{\sigma}{\sqrt{n}} \;\le\; \mu \;\le\; \bar{x} + z_{\alpha/2}\,\frac{\sigma}{\sqrt{n}}
