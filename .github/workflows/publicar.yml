@@ -1,0 +1,79 @@
+# Compila el libro y las presentaciones de clase y los publica en GitHub Pages
+# (rama gh-pages): el libro en la raíz y las presentaciones en /clases/.
+# https://ems270900.github.io/Libro_Estad-stica/
+# https://ems270900.github.io/Libro_Estad-stica/clases/
+name: Publicar libro y clases
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.6.42
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      # Paquetes que usan el libro y las presentaciones (binarios de Posit).
+      # Con freeze: auto solo se ejecuta el código de los .qmd que cambiaron.
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::knitr
+            any::rmarkdown
+            any::tidyverse
+            any::kableExtra
+            any::DT
+            any::patchwork
+            any::scales
+            any::htmltools
+            any::xfun
+            any::jsonlite
+            any::yaml
+            any::MASS
+            any::lmtest
+            any::car
+            any::e1071
+            any::readxl
+            any::tolerance
+
+      - name: Compilar el libro
+        run: quarto render
+
+      - name: Compilar las presentaciones
+        working-directory: clases
+        run: quarto render
+
+      - name: Unir libro y presentaciones
+        run: |
+          rm -rf _book/clases
+          cp -r clases/_site _book/clases
+          touch _book/.nojekyll
+
+      - name: Publicar en gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./_book
+          force_orphan: true
+          commit_message: "Publicación automática del libro y las clases"

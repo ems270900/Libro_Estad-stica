@@ -1,0 +1,12 @@
+body { font-family: "Roboto", "Segoe UI", system-ui, sans-serif; font-size: 1.08rem; }
+h1.title { color: #0f5560; font-weight: 700; }
+.subtitle { color: #555; }
+table th { color: #0f5560; border-bottom: 2px solid #0f5560 !important; }
+table td a { color: #0f5560; font-weight: 600; }
+a.boton-libro {
+  display: inline-block; margin: 0.4rem 0 1.4rem; padding: 0.5rem 1.2rem;
+  background: #0f5560; color: #fff; border-radius: 0.45rem;
+  font-weight: 600; text-decoration: none;
+}
+a.boton-libro:hover { background: #1d8a99; color: #fff; }
+.pie { font-size: 0.85rem; color: #6c757d; margin-top: 2rem; }

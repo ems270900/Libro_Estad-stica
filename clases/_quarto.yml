@@ -1,0 +1,58 @@
+# Proyecto de las presentaciones de clase (aparte del libro).
+# Se publica en https://ems270900.github.io/Libro_Estad-stica/clases/
+# Convención de carpetas y formato: clases/README.md.
+project:
+  type: default
+  output-dir: _site
+  render:
+    - index.qmd
+    - "semana-*/index.qmd"
+
+lang: es
+
+crossref:
+  fig-title: "Figura"
+  tbl-title: "Cuadro"
+  eq-title: "Ecuación"
+  fig-prefix: "Figura"
+  tbl-prefix: "Cuadro"
+  eq-prefix: "Ecuación"
+
+format:
+  revealjs:
+    theme: [default, assets/clases.scss]
+    width: 1280
+    height: 720
+    margin: 0.06
+    slide-number: c/t
+    show-slide-number: all
+    transition: fade
+    transition-speed: fast
+    controls: true
+    controls-layout: edges
+    progress: true
+    hash: true
+    history: true
+    menu:
+      side: left
+      numbers: true
+    preview-links: false
+    link-external-newwindow: true
+    footer: "Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil"
+    include-after-body: assets/barra-clase.html
+    favicon: assets/img/favicon.png
+    code-copy: true
+    fig-align: center
+    fig-cap-location: bottom
+    tbl-cap-location: top
+
+knitr:
+  opts_chunk:
+    echo: false
+    warning: false
+    message: false
+    fig.align: "center"
+    dev: "svg"
+
+execute:
+  freeze: auto

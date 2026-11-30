@@ -1,0 +1,28 @@
+---
+title: "Presentaciones de clase"
+subtitle: "Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil"
+lang: es
+format:
+  html:
+    theme: cosmo
+    css: assets/indice.css
+    toc: false
+    page-layout: article
+    favicon: assets/img/favicon.png
+    include-after-body: []
+---
+
+[Ir al libro](https://ems270900.github.io/Libro_Estad-stica/){.boton-libro}
+
+| Tema | Contenido | Semana |
+|:--:|:--|:--:|
+| 1 | [Introducción y conceptos básicos](semana-01/) | 1 |
+| 2 | [Probabilidad condicional y medidas descriptivas](semana-02/) | 2 |
+| 3 | [Estadística descriptiva](semana-03/) | 3 |
+| 4 | [Distribuciones de probabilidad](semana-04/) | 4 |
+| 5 | [Distribuciones paramétricas](semana-05/) | 5 |
+| 6 | [Prueba de hipótesis](semana-06/) | 6 |
+
+::: {.pie}
+Ing. Edwin Matarrita Segura. Escuela de Ingeniería Civil, Universidad de Costa Rica. Texto bajo licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es).
+:::
