@@ -98,7 +98,7 @@ donde $\bar{x}_1$ y $\bar{x}_2$ son las medias muestrales, $\sigma_1^2$ y $\sigm
 1. Hipótesis: $H_0: \mu_1 - \mu_2 \le 0$ y $H_1: \mu_1 - \mu_2 > 0$. Unilateral derecha.
 2. Error estándar: $\sqrt{4^2/30 + 5^2/35} = \sqrt{0.5333 + 0.7143} = \sqrt{1.2476} = 1.117$ mg/L.
 3. Estadístico: $z = (28.0 - 25.8)/1.117 = 2.2/1.117 = 1.970$.
-4. Decisión: $z_{0.05} = 1.645$. Como $1.970 > 1.645$, se rechaza $H_0$. El valor $p$ es $P(Z \ge 1.970) = 0.024$.
+4. Decisión: $z_{0.05} = 1.645$. Como $1.970 > 1.645$, el estadístico cae en la zona de rechazo (@fig-dos-dbo-zona) y se rechaza $H_0$. El valor $p$ es $P(Z \ge 1.970) = 0.024$.
 5. Conclusión: con 5 % de significancia, hay evidencia de que el efluente de la planta A tiene una DBO₅ media mayor.
 
 **Pseudocódigo**
@@ -119,6 +119,16 @@ z <- (media1 - media2 - 0) / ee
 # 3) Valor p, cola derecha
 p_valor <- 1 - pnorm(z)
 c(ee = ee, z = z, p = p_valor)
+```
+
+```{r}
+#| label: fig-dos-dbo-zona
+#| fig-cap: "Prueba z de la diferencia de DBO₅."
+#| fig-alt: "Curva normal estándar con la cola derecha sobre 1.645 sombreada. El estadístico z igual a 1.970 cae en la zona de rechazo, con valor p de 0.024."
+#| echo: false
+
+source("R/zonas_rechazo.R")
+graf_zona("z", "derecha", alfa = 0.05, obs = z)
 ```
 
 **Interpretación.** El efluente de la planta A tiene en promedio 2.2 mg/L más de DBO₅ y la diferencia es significativa al 5 %, aunque no al 1 %. Para decidir en cuál planta invertir primero habría que mirar también la variabilidad: la planta B, aunque tiene una media menor, es más dispersa, y eso aumenta la probabilidad de que una muestra individual pase el límite del permiso.
@@ -184,7 +194,7 @@ Se llama grupo 1 a la mezcla con aditivo y grupo 2 a la mezcla sin aditivo.
 3. Welch: $s_1^2/n_1 = 0.3726$ y $s_2^2/n_2 = 0.2167$. El error estándar es $\sqrt{0.3726 + 0.2167} = 0.7677$ MPa y
    $t = (33.22 - 30.46)/0.7677 = 3.597$.
 4. Grados de libertad con la @eq-dos-nu: $\nu = 0.5893^2/(0.3726^2/9 + 0.2167^2/11) = 0.3473/(0.01543 + 0.00427) = 17.63$. Con tablas se usa $\nu = 17$, y $t_{0.05,\,17} = 1.740$.
-5. Decisión: como $3.597 > 1.740$, se rechaza $H_0$. El valor $p$ es 0.0011.
+5. Decisión: como $3.597 > 1.740$, el estadístico cae en la zona de rechazo (@fig-dos-aditivo-zona) y se rechaza $H_0$. El valor $p$ es 0.0011.
 6. Con varianzas iguales: $s_p^2 = (9 \times 3.726 + 11 \times 2.601)/20 = 3.107$ MPa², $s_p = 1.763$ MPa, y
    $t = 2.762/(1.763\sqrt{1/10 + 1/12}) = 2.762/0.7548 = 3.659$, con 20 grados de libertad y $p = 0.0008$. La conclusión es la misma.
 
@@ -243,8 +253,85 @@ ggplot(concreto, aes(mezcla, resistencia_mpa)) +
   theme_minimal(base_size = 13)
 ```
 
+```{r}
+#| label: fig-dos-aditivo-zona
+#| fig-cap: "Prueba de Welch de cola derecha para el aditivo."
+#| fig-alt: "Curva t con 17.6 grados de libertad y la cola derecha sobre 1.74 sombreada. El estadístico t igual a 3.597 cae muy adentro de la zona de rechazo."
+#| echo: false
+
+graf_zona("t", "derecha", alfa = 0.05, gl = nu, obs = t_w)
+```
+
 **Interpretación.** El aditivo aumentó la resistencia media en 2.8 MPa, y la diferencia es significativa aun con $\alpha = 0.01$. La @fig-dos-aditivo muestra que los dos grupos se traslapan poco. El intervalo bilateral del 95 % de Welch para la diferencia va de 1.1 a 4.4 MPa: para decidir si vale la pena pagar el aditivo, ese es el rango de ganancia que se puede esperar.
 
+:::
+
+### Una prueba de Welch bilateral, paso a paso
+
+El ejemplo del aditivo tenía los datos completos y una alternativa unilateral. Muchas veces solo se tiene el resumen de cada grupo, como en un informe, y la pregunta es si hay diferencia en cualquier dirección. El ejemplo siguiente hace el cálculo de Welch completo a mano, incluidos los grados de libertad, que es el paso que más cuesta la primera vez.
+
+::: {.callout-note title="Ejemplo: tiempo de viaje por dos rutas alternas"}
+
+**Planteamiento.** Un estudio de movilidad compara el tiempo de viaje en hora pico entre un centro de población y una zona industrial por dos rutas. Por la ruta A se registraron 15 viajes, con $\bar{x}_1 = 31.0$ min y $s_1 = 4.2$ min. Por la ruta B, 12 viajes, con $\bar{x}_2 = 27.6$ min y $s_2 = 6.3$ min. Los datos son hipotéticos. Con $\alpha = 0.05$, ¿hay evidencia de que el tiempo medio de viaje difiere entre las dos rutas?
+
+**Solución:**
+
+0. Datos conocidos: ruta A, $n_1 = 15$, $\bar{x}_1 = 31.0$ min, $s_1 = 4.2$ min; ruta B, $n_2 = 12$, $\bar{x}_2 = 27.6$ min, $s_2 = 6.3$ min; $\alpha = 0.05$. Las varianzas de las poblaciones no se conocen, y las de las muestras son bastante distintas ($s_2$ es 1.5 veces $s_1$).
+1. Hipótesis: $H_0: \mu_1 - \mu_2 = 0$ y $H_1: \mu_1 - \mu_2 \neq 0$. Bilateral, porque interesa cualquier diferencia.
+2. Estadístico: muestras independientes con varianzas desconocidas y posiblemente distintas: $t$ de Welch (@eq-dos-welch).
+3. Error estándar: $s_1^2/n_1 = 4.2^2/15 = 1.176$ y $s_2^2/n_2 = 6.3^2/12 = 3.308$. Su suma es 4.484 y su raíz, $2.117$ min.
+4. Estadístico: $t = (31.0 - 27.6)/2.117 = 3.4/2.117 = 1.606$.
+5. Grados de libertad con la @eq-dos-nu, por partes: numerador $4.484^2 = 20.10$; denominador $1.176^2/14 + 3.308^2/11 = 0.0988 + 0.9945 = 1.0933$; $\nu = 20.10/1.0933 = 18.4$. Con tablas se redondea hacia abajo, $\nu = 18$, que da un valor crítico un poco mayor y deja la prueba del lado seguro.
+6. Zona de rechazo: bilateral, con $t_{0.025,\,18} = 2.101$. Se rechaza $H_0$ si $|t| \ge 2.101$. R usa $\nu = 18.4$ sin redondear y da 2.098, que lleva a la misma decisión.
+7. Decisión: $1.606 < 2.101$, así que el estadístico cae en la zona de no rechazo (@fig-dos-rutas-zona) y no se rechaza $H_0$. El valor $p$ es 0.125.
+8. Conclusión: con 5 % de significancia, no hay evidencia suficiente para afirmar que el tiempo medio de viaje difiere entre las dos rutas.
+
+**Pseudocódigo**
+
+1. Guardar el resumen de cada grupo.
+2. Calcular $s_1^2/n_1$ y $s_2^2/n_2$, el error estándar y el estadístico $t$.
+3. Calcular los grados de libertad de Welch.
+4. Calcular el valor crítico bilateral, el valor $p$ y el intervalo de la diferencia.
+
+```{r}
+# 1) Resumen de cada ruta (min)
+n1 <- 15; media1 <- 31.0; s1 <- 4.2   # ruta A
+n2 <- 12; media2 <- 27.6; s2 <- 6.3   # ruta B
+alfa <- 0.05
+
+# 2) Error estándar y estadístico de Welch
+a <- s1^2 / n1
+b <- s2^2 / n2
+ee <- sqrt(a + b)
+t_obs <- (media1 - media2) / ee
+
+# 3) Grados de libertad de Welch
+nu <- (a + b)^2 / (a^2 / (n1 - 1) + b^2 / (n2 - 1))
+
+# 4) Valor crítico, valor p bilateral e intervalo del 95 % para la diferencia
+t_crit <- qt(1 - alfa / 2, df = nu)
+p_valor <- 2 * (1 - pt(abs(t_obs), df = nu))
+ic <- (media1 - media2) + c(-1, 1) * t_crit * ee
+c(ee = ee, t = t_obs, gl = nu, critico = t_crit, p = p_valor, inferior = ic[1], superior = ic[2])
+```
+
+Como solo se tiene el resumen, `t.test()` no se puede usar directamente: necesita los datos de cada viaje. Con los datos completos, `t.test(ruta_a, ruta_b)` hace la prueba de Welch por omisión y da el mismo resultado.
+
+```{r}
+#| label: fig-dos-rutas-zona
+#| fig-cap: "Prueba de Welch bilateral de los tiempos de viaje."
+#| fig-alt: "Curva t con 18.4 grados de libertad y las dos colas sombreadas más allá de menos 2.10 y 2.10. El estadístico t igual a 1.606 queda en la zona de no rechazo, con valor p de 0.125."
+#| echo: false
+
+graf_zona("t", "bilateral", alfa = 0.05, gl = nu, obs = t_obs)
+```
+
+**Interpretación.** En la muestra, la ruta B fue 3.4 min más rápida, pero con estos tamaños de muestra y la variabilidad de la ruta B la diferencia no se distingue del azar. El intervalo del 95 % para $\mu_1 - \mu_2$ va de −1.0 a 7.8 min: incluye el cero, y también diferencias de varios minutos a favor de la ruta B. Para recomendar una ruta haría falta registrar más viajes, sobre todo por la ruta B, que es la más variable.
+
+:::
+
+::: {.callout-warning title="Cuidado"}
+Los grados de libertad de Welch casi nunca son enteros. R los usa con decimales; con tablas se redondean hacia abajo. Redondear hacia arriba da un valor crítico un poco menor y una prueba que rechaza de más. Con la prueba de varianzas iguales los grados serían $n_1 + n_2 - 2 = 25$; con varianzas tan distintas como estas, esa prueba no corresponde (@sec-dos-t).
 :::
 
 ### Señal y ruido {#sec-dos-senal-ruido}
@@ -353,7 +440,7 @@ que, si $H_0: \sigma_1^2 = \sigma_2^2$ es cierta, sigue una distribución $F$ co
 1. Hipótesis: $H_0: \sigma_1^2 = \sigma_2^2$ y $H_1: \sigma_1^2 \neq \sigma_2^2$.
 2. Estadístico: $F = 3.726/2.601 = 1.433$, con 9 y 11 grados de libertad.
 3. Valores críticos: $F_{0.025,\,9,\,11} = 3.588$ y $F_{0.975,\,9,\,11} = 1/F_{0.025,\,11,\,9} = 0.256$.
-4. Decisión: como $0.256 < 1.433 < 3.588$, no se rechaza $H_0$. El valor $p$ es 0.565.
+4. Decisión: como $0.256 < 1.433 < 3.588$, el estadístico cae en la zona de no rechazo (@fig-dos-f-zona) y no se rechaza $H_0$. El valor $p$ es 0.565.
 5. Conclusión: no hay evidencia de que el aditivo cambie la variabilidad de la resistencia.
 
 **Pseudocódigo**
@@ -374,6 +461,15 @@ c(F = F_obs, inferior = criticos[1], superior = criticos[2], p = p_valor)
 
 # 3) Con la función de R
 var.test(con, sin)
+```
+
+```{r}
+#| label: fig-dos-f-zona
+#| fig-cap: "Prueba F bilateral del cociente de varianzas."
+#| fig-alt: "Curva F asimétrica con 9 y 11 grados de libertad. Las zonas de rechazo son la cola cercana a cero, bajo 0.256, y la cola derecha, sobre 3.588. El estadístico F igual a 1.433 queda entre las dos, con valor p de 0.565."
+#| echo: false
+
+graf_zona("f", "bilateral", alfa = 0.05, gl = gl1, gl2 = gl2, obs = F_obs, rango = c(0, 6))
 ```
 
 **Interpretación.** La desviación estándar es de 1.9 MPa con aditivo y de 1.6 MPa sin él. La diferencia cabe dentro de lo esperable por azar con muestras de este tamaño: el intervalo del 95 % para el cociente de varianzas va de 0.40 a 5.6, muy ancho. Para detectar cambios moderados en la variabilidad harían falta muestras mucho más grandes.
@@ -410,7 +506,7 @@ ver_datos("datos/iri_mantenimiento_hipotetico.csv",
 2. Hipótesis: $H_0: \mu_D \le 0$ y $H_1: \mu_D > 0$.
 3. Estadísticos: $\sum d_i = 4.34$, así que $\bar{d} = 0.434$ m/km. La suma de cuadrados de las diferencias respecto de su media es 0.8206, de modo que $s_d = \sqrt{0.8206/9} = 0.3020$ m/km.
 4. Estadístico: $t = 0.434/(0.3020/\sqrt{10}) = 0.434/0.0955 = 4.545$, con 9 grados de libertad.
-5. Decisión: $t_{0.05,\,9} = 1.833$. Como $4.545 > 1.833$, se rechaza $H_0$. El valor $p$ es 0.0007.
+5. Decisión: $t_{0.05,\,9} = 1.833$. Como $4.545 > 1.833$, el estadístico cae en la zona de rechazo (@fig-dos-iri-zona) y se rechaza $H_0$. El valor $p$ es 0.0007.
 6. Conclusión: con 5 % de significancia, hay evidencia de que el mantenimiento redujo el IRI medio.
 
 **Pseudocódigo**
@@ -457,6 +553,15 @@ iri %>%
   theme_minimal(base_size = 13)
 ```
 
+```{r}
+#| label: fig-dos-iri-zona
+#| fig-cap: "Prueba t pareada de cola derecha para el IRI."
+#| fig-alt: "Curva t con 9 grados de libertad y la cola derecha sobre 1.833 sombreada. El estadístico t igual a 4.545 queda muy adentro de la zona de rechazo."
+#| echo: false
+
+graf_zona("t", "derecha", alfa = 0.05, gl = 9, obs = t_obs, rango = c(-4, 5.5))
+```
+
 **Interpretación.** El mantenimiento redujo el IRI en 0.43 m/km en promedio, y la @fig-dos-iri muestra que la mejora aparece en ocho de los diez tramos. El paso 5 del código ilustra por qué importa el diseño: si los mismos datos se analizan como muestras independientes, el valor $p$ sube a 0.063 y no se rechazaría $H_0$. La razón es que los tramos difieren mucho entre sí (de 2.6 a 4.1 m/km antes del mantenimiento), y esa variación entre tramos tapa el efecto cuando no se trabaja con las diferencias.
 
 :::
@@ -480,7 +585,7 @@ Con $\alpha = 0.05$, ¿hay evidencia de que los dos métodos dan caudales medios
 2. Hipótesis: $H_0: \mu_D = 0$ y $H_1: \mu_D \neq 0$. Bilateral, porque un sesgo en cualquier dirección afectaría los registros.
 3. Estadísticos: $\sum d_i = 3.6$, así que $\bar{d} = 0.45$ m³/s. La suma de cuadrados de las diferencias es 0.56, de modo que $s_d = \sqrt{0.56/7} = 0.283$ m³/s y el error estándar es $0.283/\sqrt{8} = 0.100$ m³/s.
 4. Estadístico: $t = 0.45/0.100 = 4.50$, con 7 grados de libertad.
-5. Decisión: $t_{0.025,\,7} = 2.365$. Como $4.50 > 2.365$, se rechaza $H_0$. El valor $p$ es 0.0028.
+5. Decisión: $t_{0.025,\,7} = 2.365$. Como $4.50 > 2.365$, el estadístico cae en la zona de rechazo (@fig-dos-aforos-zona) y se rechaza $H_0$. El valor $p$ es 0.0028.
 6. Intervalo del 95 % para $\mu_D$: $0.45 \pm 2.365 \times 0.100 = [0.21,\ 0.69]$ m³/s.
 
 **Pseudocódigo**
@@ -510,6 +615,15 @@ t.test(adcp, molinete, paired = TRUE)
 t.test(adcp, molinete)$p.value      # como si fueran independientes: no detecta nada
 ```
 
+```{r}
+#| label: fig-dos-aforos-zona
+#| fig-cap: "Prueba t pareada bilateral de los dos métodos de aforo."
+#| fig-alt: "Curva t con 7 grados de libertad y las dos colas sombreadas más allá de menos 2.365 y 2.365. El estadístico t cae en la cola derecha, dentro de la zona de rechazo."
+#| echo: false
+
+graf_zona("t", "bilateral", alfa = 0.05, gl = n - 1, obs = t_obs, rango = c(-5.5, 5.5))
+```
+
 **Interpretación.** El ADCP da en promedio 0.45 m³/s más que el molinete, entre 0.21 y 0.69 m³/s con 95 % de confianza, lo que equivale a un 3 % de los caudales aforados. Si los datos se hubieran analizado como muestras independientes, el valor $p$ sería 0.87 y no se habría detectado nada, porque la diferencia entre secciones (de 6 a 22 m³/s) tapa por completo la diferencia entre métodos. Antes de unir registros de los dos métodos en una misma serie conviene investigar el origen de ese 3 %.
 
 :::
@@ -534,7 +648,7 @@ donde $\hat{p}_1 = x_1/n_1$ y $\hat{p}_2 = x_2/n_2$ son las proporciones de cada
 2. Proporciones: $\hat{p}_1 = 21/150 = 0.1400$, $\hat{p}_2 = 9/160 = 0.0563$ y la combinada $\hat{p} = 30/310 = 0.0968$.
 3. Error estándar: $\sqrt{0.0968 \times 0.9032 \times (1/150 + 1/160)} = 0.0336$.
 4. Estadístico: $z = (0.1400 - 0.0563)/0.0336 = 2.492$.
-5. Decisión: $z_{0.025} = 1.960$. Como $2.492 > 1.960$, se rechaza $H_0$. El valor $p$ es $2\,P(Z \ge 2.492) = 0.013$.
+5. Decisión: $z_{0.025} = 1.960$. Como $2.492 > 1.960$, el estadístico cae en la zona de rechazo de la derecha (@fig-dos-epp-zona) y se rechaza $H_0$. El valor $p$ es $2\,P(Z \ge 2.492) = 0.013$.
 6. Conclusión: con 5 % de significancia, las proporciones de trabajadores sin el equipo completo de las dos obras son distintas.
 
 **Pseudocódigo**
@@ -559,6 +673,15 @@ c(p1 = p_i[1], p2 = p_i[2], z = z, p = 2 * (1 - pnorm(abs(z))))
 
 # 4) Con la función de R
 prop.test(x, n, correct = FALSE)
+```
+
+```{r}
+#| label: fig-dos-epp-zona
+#| fig-cap: "Prueba z bilateral de la diferencia de proporciones."
+#| fig-alt: "Curva normal estándar con las dos colas sombreadas más allá de menos 1.96 y 1.96. El estadístico z igual a 2.492 cae en la cola derecha, con valor p de 0.013."
+#| echo: false
+
+graf_zona("z", "bilateral", alfa = 0.05, obs = z)
 ```
 
 **Interpretación.** En la obra 1 el 14 % de los trabajadores observados no usaba el equipo completo y en la obra 2, el 5.6 %. La diferencia es significativa, y el intervalo del 95 % que da `prop.test()` indica que la obra 1 tiene entre 1.8 y 15.0 puntos porcentuales más de incumplimiento. La constructora tiene un argumento para revisar la supervisión y la capacitación en la obra 1, aunque la prueba no dice por qué difieren las obras.

@@ -15,3 +15,8 @@ Fecha: 2026-11-25. Estado: borrador.
 - Secciones nuevas: por qué parear (varianza de la diferencia), señal contra ruido, ejemplo pareado de aforos ADCP contra molinete (con la comparación errónea como independientes), tamaño de efecto para dos grupos (d, d_z y h), errores comunes.
 - Interactivo nuevo: señal y ruido entre dos grupos. Ejercicios 7 a 9.
 - Leyendas cortas, títulos sin la forma "De X a Y", ejemplos nuevos fuera del concreto.
+
+## Zonas de rechazo y Welch paso a paso (2026-11-30)
+
+- Cada ejemplo termina con la gráfica de su zona de rechazo (`R/zonas_rechazo.R`): DBO (z), aditivo (Welch), cociente de varianzas (F bilateral), IRI y aforos (t pareada) y equipo de protección (z de proporciones).
+- Ejemplo nuevo: tiempo de viaje por dos rutas alternas (Welch bilateral con solo el resumen de cada grupo, grados de libertad calculados por partes; no rechaza). Recuadro sobre el redondeo de los grados de libertad de Welch.
