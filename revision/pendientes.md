@@ -115,3 +115,7 @@
 ## Teorema del límite central (2026-11-30)
 
 - Se unificó la explicación en el capítulo 17 (`@sec-muestreo-tlc`). Falta compilar los capítulos 16 a 19 en la nube para refrescar `_freeze/` (el cambio es solo de texto y de orden; no cambió el código de R).
+
+## Observaciones de la revisión del autor (2026-11-30)
+
+- Palabras finales: la frase "un concreto que a ratos falla" se reemplazó por dos lotes con la misma media de 30 MPa y distinta dispersión, donde el de mayor dispersión deja más cilindros bajo la resistencia especificada (@aci2011guide). Se corrigió el mismo error en el capítulo 12 (errores frecuentes, punto 3). Cambio solo de texto; se compila con el libro completo.
