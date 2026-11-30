@@ -1,0 +1,1688 @@
+---
+pagetitle: "Tema 3. Estadística descriptiva"
+# El formato (revealjs, tema de colores, barra de botones) viene de clases/_quarto.yml.
+bibliography: ../../references.bib
+csl: ../../assets/csl/apa.csl
+resources:
+  - datos/*.csv
+---
+
+```{r}
+#| label: preparacion
+library(ggplot2)
+source("../../R/diagramas.R")
+
+petroleo <- "#0f5560"; serie <- "#1b7f8c"; ambar <- "#a26800"; naranja <- "#E69F00"
+tema_s3 <- theme_minimal(base_size = 17) +
+  theme(panel.grid.minor = element_blank(), plot.margin = margin(4, 10, 4, 4))
+
+caudal <- read.csv("datos/caudal_maximo_anual.csv")
+lluvia <- read.csv("datos/precipitacion_maxima_diaria.csv")
+vel <- read.csv("datos/velocidades_punto_hipoteticas.csv")
+```
+
+## {.portada-clase background-gradient="linear-gradient(120deg, #062a30 0%, #0f5560 60%, #2b8a96 100%)" data-capitulo="https://ems270900.github.io/Libro_Estad-stica/09-medidas_descriptivas.html"}
+
+[Tema 3]{.tema}
+
+[Estadística descriptiva]{.titulo-portada}
+
+Presentación de clase basada en el libro *Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil*
+
+[Ing. Edwin Matarrita Segura]{.autor}<br>
+[Escuela de Ingeniería Civil, Universidad de Costa Rica]{.afiliacion}
+
+::: {.logos}
+![](../assets/img/logoeic.png){height=80} ![](../assets/img/logoucr.png){height=80}
+:::
+
+## Clases del tema {#indice}
+
+| Clase | Contenido | Capítulos del libro |
+|:--:|:--|:--:|
+| 3.1 | [Datos, cuadros y gráficos](#/clase1) | [7](https://ems270900.github.io/Libro_Estad-stica/07-estadistica_ingenieria.html), [8](https://ems270900.github.io/Libro_Estad-stica/08-presentacion_datos.html) |
+| 3.2 | [Medidas de tendencia central](#/clase2) | [9](https://ems270900.github.io/Libro_Estad-stica/09-medidas_descriptivas.html#sec-med-centro) |
+| 3.3 | [Medidas de posición y de variabilidad](#/clase3) | [9](https://ems270900.github.io/Libro_Estad-stica/09-medidas_descriptivas.html#sec-med-posicion) |
+| 3.4 | [Diagrama de caja, resistencia y repaso](#/clase4) | [9](https://ems270900.github.io/Libro_Estad-stica/09-medidas_descriptivas.html#sec-med-atipicos) |
+
+Datos de los ejemplos (CSV): [Caudal máximo anual](datos/caudal_maximo_anual.csv){.boton-datos download="caudal_maximo_anual.csv"} [Lluvia máxima diaria](datos/precipitacion_maxima_diaria.csv){.boton-datos download="precipitacion_maxima_diaria.csv"} [Velocidades (hipotéticas)](datos/velocidades_punto_hipoteticas.csv){.boton-datos download="velocidades_punto_hipoteticas.csv"}
+
+<!-- ===================================================================== -->
+
+# 3.1 Datos, cuadros y gráficos {#clase1 .separador background-color="#0f5560"}
+
+Capítulos 7 y 8 del libro
+
+## Qué es la estadística descriptiva
+
+::: {.pregunta}
+El registro de caudales máximos de un río tiene 53 años: 53 números que llenan una hoja. ¿Cómo se explica en un minuto lo que dicen?
+:::
+
+- La estadística descriptiva ordena y resume los datos que se tienen, con cuadros, gráficos y unos pocos números.
+- Responde cuatro preguntas: dónde está el centro de los datos (un valor típico), cuánto varían, qué forma tiene su distribución y si hay datos raros.
+- Es el primer paso de cualquier estudio: primero se miran los datos.
+
+::: {.idea}
+La descriptiva habla solo de los datos medidos. Concluir sobre lo que no se midió es trabajo de la inferencia.
+:::
+
+## Descriptiva e inferencial
+
+:::: {.columns}
+::: {.column width="47%"}
+Descriptiva: "En los 53 años de registro, el caudal máximo anual promedio fue 637 m³/s."
+
+Inferencial: "El caudal máximo medio del río, contando los años no medidos, está con alta confianza entre unos 540 y 735 m³/s."
+
+La segunda frase habla de algo que no se midió completo y necesita probabilidad para dar su margen de error (tema 6).
+:::
+
+::: {.column width="53%"}
+```{=html}
+<svg viewBox="0 0 600 360" width="100%" role="img" aria-label="Población grande a la izquierda y muestra pequeña a la derecha; una flecha de muestreo va de la población a la muestra y otra de inferencia regresa">
+  <defs><marker id="s3-fl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1L9.5,5L0,9Z" fill="#7d8a94"/></marker>
+  <marker id="s3-fla" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1L9.5,5L0,9Z" fill="#a26800"/></marker></defs>
+  <ellipse cx="160" cy="185" rx="145" ry="105" fill="#ffffff" stroke="#a9cdd1" stroke-width="2"/>
+  <ellipse cx="480" cy="185" rx="85" ry="62" fill="#e4f0f1" stroke="#0f5560" stroke-width="2"/>
+  <g fill="#9aa5ad"><circle cx="90" cy="150" r="5"/><circle cx="120" cy="210" r="5"/><circle cx="150" cy="130" r="5"/><circle cx="185" cy="240" r="5"/><circle cx="210" cy="170" r="5"/><circle cx="240" cy="215" r="5"/><circle cx="70" cy="200" r="5"/><circle cx="130" cy="260" r="5"/><circle cx="230" cy="125" r="5"/><circle cx="165" cy="185" r="5"/><circle cx="105" cy="115" r="5"/><circle cx="260" cy="170" r="5"/></g>
+  <g fill="#1b7f8c"><circle cx="440" cy="170" r="6"/><circle cx="470" cy="205" r="6"/><circle cx="500" cy="160" r="6"/><circle cx="520" cy="200" r="6"/><circle cx="455" cy="190" r="6"/></g>
+  <text x="160" y="62" text-anchor="middle" font-size="22" font-weight="600" fill="#1d2327">Población (N)</text>
+  <text x="160" y="318" text-anchor="middle" font-size="19" fill="#58626c">parámetros: μ, σ</text>
+  <text x="480" y="105" text-anchor="middle" font-size="22" font-weight="600" fill="#1d2327">Muestra (n)</text>
+  <text x="480" y="275" text-anchor="middle" font-size="19" fill="#8a5a00" font-weight="600">estadísticos: x̄, s</text>
+  <text x="480" y="300" text-anchor="middle" font-size="19" fill="#8a5a00" font-style="italic">estadística descriptiva</text>
+  <path d="M250,100 C330,30 380,40 430,128" fill="none" stroke="#7d8a94" stroke-width="2.5" marker-end="url(#s3-fl)"/>
+  <text x="340" y="38" text-anchor="middle" font-size="19" fill="#58626c">muestreo</text>
+  <path d="M410,225 C380,330 320,345 262,262" fill="none" stroke="#a26800" stroke-width="2.5" marker-end="url(#s3-fla)"/>
+  <text x="330" y="352" text-anchor="middle" font-size="19" fill="#8a5a00">inferencia (con probabilidad)</text>
+</svg>
+```
+:::
+::::
+
+[m³/s: metros cúbicos por segundo, unidad de caudal (volumen de agua que pasa por una sección en un segundo).]{.nota}
+
+## Unidad, característica y observación
+
+- **Unidad estadística.** Cada elemento que se estudia y del que se obtienen datos: un puente, un año de registro, una muestra de agua.
+- **Característica (variable).** Lo que interesa de cada unidad. Se llama variable porque cambia de una unidad a otra.
+- **Observación (dato).** El valor que toma la variable en una unidad concreta.
+
+::: {.tabla-compacta}
+
+| Estudio | Unidad estadística | Características | Observaciones de una unidad |
+|:--|:--|:--|:--|
+| Estado de los puentes de una región | Cada puente inspeccionado | Material, estado, longitud (m), carriles | Concreto, regular, 48.3 m, 2 carriles |
+| Crecidas de un río | Cada año de registro | Caudal máximo (m³/s), época del año, nivel del río (m) | 1020 m³/s, lluviosa, 5.3 m |
+| Calidad del agua potable | Cada muestra de agua | Turbiedad (UNT), cloro residual (mg/L) | 0.8 UNT, 0.6 mg/L |
+
+:::
+
+[UNT: unidades nefelométricas de turbiedad (qué tan turbia está el agua). mg/L: miligramos por litro.]{.nota}
+
+## Cómo se ordenan los datos
+
+:::: {.columns}
+::: {.column width="55%"}
+```{=html}
+<table style="font-size:0.8em;margin-top:0.6em">
+  <thead><tr><th>Puente</th><th>Material</th><th>Estado</th><th>Carriles</th><th style="background:rgba(162,104,0,0.15)">Longitud (m)</th></tr></thead>
+  <tbody>
+    <tr><td>P01</td><td>Concreto</td><td>Regular</td><td>2</td><td style="background:rgba(162,104,0,0.15)">48.3</td></tr>
+    <tr style="background:rgba(29,138,153,0.16)"><td>P02</td><td>Acero</td><td>Bueno</td><td>2</td><td style="background:#a26800;color:#fff;font-weight:700">61.0</td></tr>
+    <tr><td>P03</td><td>Madera</td><td>Malo</td><td>1</td><td style="background:rgba(162,104,0,0.15)">22.5</td></tr>
+    <tr><td>P04</td><td>Mixto</td><td>Regular</td><td>4</td><td style="background:rgba(162,104,0,0.15)">35.8</td></tr>
+  </tbody>
+</table>
+```
+:::
+
+::: {.column width="45%"}
+- **Fila:** una unidad estadística (fila celeste: el puente P02).
+- **Columna:** una característica (columna ámbar: la longitud).
+- **Celda:** una observación (61.0 m).
+
+Así se arma una hoja de cálculo y un *data frame* de R. Los datos con esta forma se llaman ordenados [@wickham2014tidy].
+:::
+::::
+
+## Tipos de variables (repaso del tema 1)
+
+Los tipos de variables se explicaron en el tema 1 ([libro, sección 7.5](https://ems270900.github.io/Libro_Estad-stica/07-estadistica_ingenieria.html#sec-est-variables)). El tipo decide qué resumen y qué gráfico se pueden usar:
+
+::: {.tabla-compacta}
+
+| Tipo | Ejemplo | Centro | Variabilidad | Gráfico |
+|:--|:--|:--|:--|:--|
+| Cualitativa nominal | Material del puente | Moda | Proporciones | Barras ordenadas por frecuencia |
+| Cualitativa ordinal | Estado del puente | Moda y mediana | Cuartiles | Barras en el orden natural |
+| Cuantitativa discreta | Número de carriles | Media, mediana y moda | Desviación estándar, RIC | Barras (pocos valores) o histograma |
+| Cuantitativa continua | Caudal máximo (m³/s) | Media y mediana | Desviación estándar, RIC | Histograma, diagrama de caja |
+
+:::
+
+[Las medidas de este cuadro se explican en las clases 3.2 a 3.4. RIC: rango intercuartílico (clase 3.3).]{.nota}
+
+## Formas de presentar los datos
+
+Los datos se presentan de tres formas, según cuántos sean y qué se quiera mostrar:
+
+1. **Textual.** Los números van dentro de la redacción.
+2. **Semitextual (cuadro).** El texto se acompaña de un cuadro que separa las características de las observaciones, en filas y columnas.
+3. **Gráfica.** Un dibujo muestra la forma de los datos, las tendencias y los valores raros.
+
+::: {.idea}
+Un informe técnico suele combinar las tres: el cuadro da las cifras exactas, el gráfico la forma, y una o dos oraciones dicen qué debe mirar quien lee [@wilke2019fundamentals].
+:::
+
+## Presentación textual
+
+Se usa cuando hay pocas cifras y se quiere destacar alguna. Ejemplo (datos hipotéticos):
+
+> "De los 40 puentes inspeccionados en el cantón, 16 son de concreto, 13 de acero, 7 mixtos y 4 de madera. El de madera más antiguo tiene 52 años."
+
+:::: {.columns}
+::: {.column width="50%"}
+**Ventaja**
+
+- La comparación se puede escribir explícita: "el concreto es el material más común".
+:::
+
+::: {.column width="50%"}
+**Desventajas**
+
+- Hay que leer todo el párrafo para entender las cifras.
+- Con más de cuatro o cinco números el texto se vuelve difícil de seguir.
+:::
+::::
+
+## Presentación semitextual: el cuadro
+
+"La red vial del cantón mide 410.0 km. El 51.6 % está en lastre y solo el 39.2 % está asfaltada:"
+
+::: {.tabla-compacta}
+
+| Superficie | Rutas nacionales (km) | Rutas cantonales (km) | Total (km) |
+|:--|--:|--:|--:|
+| Asfalto | 42.5 | 118.3 | 160.8 |
+| Lastre | 6.0 | 205.7 | 211.7 |
+| Tierra | 0.0 | 37.5 | 37.5 |
+| **Total** | **48.5** | **361.5** | **410.0** |
+
+: Longitud de la red vial según superficie (datos hipotéticos). {.striped}
+
+:::
+
+- El título va arriba y dice qué hay en el cuadro; la fuente va abajo.
+- Las unidades van en el encabezado de la columna, no en cada celda.
+- Los totales permiten comprobar las cifras: 160.8 / 410.0 = 39.2 %.
+
+## Presentación gráfica: qué es y para qué sirve
+
+Un gráfico muestra de un vistazo lo que en un cuadro pasaría inadvertido: dónde se concentran los datos, si cambian con el tiempo o si hay valores muy alejados. Se pierde la cifra exacta y se gana la vista del conjunto.
+
+::: {.tabla-compacta}
+
+| Gráfico | Para qué datos | Pregunta que responde |
+|:--|:--|:--|
+| Barras | Cualitativos, series cronológicas, datos por región | ¿Cuántos hay en cada categoría? |
+| Histograma | Cuantitativos continuos | ¿Cómo se reparten los valores? |
+| Circular | Partes de un todo que suma 100 % | ¿Qué parte del total es cada categoría? |
+| Diagrama lineal | Series de tiempo | ¿Cómo cambia la variable con el tiempo? |
+| Semilogarítmico | Series con valores pequeños y grandes | ¿Cuánto cambia en términos relativos? |
+| Pictograma | Conteos para público general | Igual que las barras, con dibujos |
+
+:::
+
+[El pictograma reemplaza las barras por figuras repetidas; llama la atención, pero se lee con menos precisión y casi no se usa en informes técnicos.]{.nota}
+
+## Gráfico de barras
+
+Cada categoría tiene una barra, y su altura o largo es la frecuencia: el número de datos de esa categoría.
+
+```{r}
+#| label: s3-barras
+#| fig-width: 11
+#| fig-height: 3.7
+library(patchwork)
+acero <- data.frame(anio = 2015:2024,
+                    precio = c(600, 610, 640, 700, 690, 720, 845, 800, 760, 740))
+p1 <- ggplot(acero, aes(factor(anio), precio)) +
+  geom_col(fill = serie, width = 0.7) +
+  labs(x = NULL, y = "USD por tonelada", subtitle = "Verticales: serie cronológica") +
+  tema_s3 + theme(axis.text.x = element_text(angle = 45, hjust = 1))
+obras <- data.frame(tipo = c("Edificios", "Carreteras", "Puentes", "Aeropuertos", "Presas", "Túneles"),
+                    n = c(65, 50, 35, 25, 20, 15))
+p2 <- ggplot(obras, aes(n, reorder(tipo, n))) +
+  geom_col(fill = petroleo, width = 0.7) +
+  labs(x = "Número de proyectos", y = NULL, subtitle = "Horizontales: categorías con nombre") +
+  tema_s3
+p1 + p2
+```
+
+[Izquierda: precio del acero de refuerzo, 2015–2024. Derecha: proyectos de una empresa por tipo de obra. Datos hipotéticos.]{.nota}
+
+## Barras verticales u horizontales
+
+:::: {.columns}
+::: {.column width="50%"}
+**Verticales**
+
+- Series cronológicas: un año o un mes por barra, en orden de izquierda a derecha.
+- Pocas categorías con nombres cortos.
+:::
+
+::: {.column width="50%"}
+**Horizontales**
+
+- Variables cualitativas con nombres largos o muchas categorías.
+- Datos por subdivisiones geográficas (provincias, cantones, cuencas).
+:::
+::::
+
+- Se ordenan de mayor a menor, salvo que tengan un orden natural (bueno, regular, malo).
+- El eje empieza siempre en cero: el largo de la barra es la cantidad.
+
+::: {.idea}
+El histograma no es un gráfico de barras: sus barras se tocan porque el eje es continuo. Las barras son para categorías.
+:::
+
+## Dónde empieza el eje de las barras
+
+```{=html}
+<div class="explorador" id="s3-eje">
+  <div class="explorador-controles">
+    <label>El eje vertical empieza en (min): <output id="s3-eje-val">0</output>
+      <input type="range" id="s3-eje-rango" min="0" max="27" step="0.5" value="0"></label>
+  </div>
+  <svg id="s3-eje-svg" viewBox="0 0 900 290" role="img" aria-label="Tres barras de tiempo medio de viaje con el eje vertical que empieza en el valor elegido"></svg>
+  <p id="s3-eje-texto" style="font-size:1.15em;margin:0.3em 0 0"></p>
+</div>
+<script>
+(function () {
+  var rutas = ["Ruta A", "Ruta B", "Ruta C"], val = [27.5, 28.4, 30.0];
+  var rango = document.getElementById("s3-eje-rango"), salida = document.getElementById("s3-eje-val");
+  var svg = document.getElementById("s3-eje-svg"), texto = document.getElementById("s3-eje-texto");
+  var w = 900, h = 290, ml = 80, mb = 44, mt = 26, ymax = 31;
+  function dibujar() {
+    var y0 = parseFloat(rango.value); salida.textContent = y0.toFixed(1);
+    var sy = function (y) { return h - mb - (y - y0) / (ymax - y0) * (h - mt - mb); };
+    var s = "", paso = (ymax - y0) > 10 ? 5 : 1;
+    for (var t = Math.ceil(y0 / paso) * paso; t <= ymax; t += paso) {
+      s += '<line x1="' + ml + '" x2="' + (w - 30) + '" y1="' + sy(t) + '" y2="' + sy(t) + '" stroke="#999" stroke-opacity="0.35"/>' +
+        '<text x="' + (ml - 8) + '" y="' + (sy(t) + 6) + '" text-anchor="end" font-size="18" fill="#333">' + t + '</text>';
+    }
+    val.forEach(function (v, i) {
+      var x = 190 + i * 230;
+      s += '<rect x="' + x + '" y="' + sy(v).toFixed(1) + '" width="130" height="' + (sy(y0) - sy(v)).toFixed(1) + '" fill="#1b7f8c"/>' +
+        '<text x="' + (x + 65) + '" y="' + (sy(v) - 8) + '" text-anchor="middle" font-size="19" fill="#333">' + v.toFixed(1) + '</text>' +
+        '<text x="' + (x + 65) + '" y="' + (h - mb + 26) + '" text-anchor="middle" font-size="19" fill="#333">' + rutas[i] + '</text>';
+    });
+    s += '<line x1="' + ml + '" x2="' + (w - 30) + '" y1="' + sy(y0) + '" y2="' + sy(y0) + '" stroke="#333"/>' +
+      '<text x="22" y="' + ((mt + h - mb) / 2) + '" text-anchor="middle" font-size="18" fill="#333" transform="rotate(-90 22 ' + ((mt + h - mb) / 2) + ')">Tiempo medio de viaje (min)</text>';
+    svg.innerHTML = s;
+    var real = val[2] / val[0], visto = (val[2] - y0) / (val[0] - y0);
+    texto.textContent = "La ruta C tarda " + (100 * (real - 1)).toFixed(0) + " % más que la A, pero su barra se ve " +
+      (100 * (visto - 1)).toFixed(0) + " % más alta. Factor de mentira: " + ((visto - 1) / (real - 1)).toFixed(1) + ".";
+  }
+  rango.addEventListener("input", dibujar);
+  dibujar();
+})();
+</script>
+```
+
+[Factor de mentira: efecto que se ve entre efecto real; cerca de 1 si el gráfico es honesto [@tufte2001visual].]{.nota}
+
+## Histograma
+
+:::: {.columns}
+::: {.column width="46%"}
+En una variable continua, como la lluvia, cada valor es distinto. Los datos se agrupan en clases de igual ancho y se cuenta cuántos caen en cada una (la frecuencia).
+
+- Las barras se tocan: el eje es continuo.
+- Muestra la forma: muchos años entre 60 y 76 mm y pocos años muy lluviosos a la derecha.
+:::
+
+::: {.column width="54%"}
+```{r}
+#| label: s3-histograma
+#| fig-width: 7
+#| fig-height: 4.4
+ggplot(lluvia, aes(precipitacion_mm)) +
+  geom_histogram(breaks = seq(44, 156, by = 16), closed = "left",
+                 fill = serie, color = "white") +
+  stat_bin(breaks = seq(44, 156, by = 16), closed = "left", geom = "text",
+           aes(label = after_stat(count)), vjust = -0.4, size = 5.5) +
+  scale_x_continuous(breaks = seq(44, 156, by = 16)) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
+  labs(x = "Lluvia máxima diaria del año (mm)", y = "Número de años") +
+  tema_s3
+```
+:::
+::::
+
+[65 lluvias máximas diarias anuales, 1956–2020 (datos reales anonimizados). Cómo escoger las clases: [libro, sección 8.3](https://ems270900.github.io/Libro_Estad-stica/08-presentacion_datos.html#sec-pres-cuantitativa).]{.nota}
+
+## Gráfico circular
+
+:::: {.columns}
+::: {.column width="44%"}
+- Divide un círculo en sectores proporcionales a cada parte de un todo. Los porcentajes deben sumar 100 %.
+- El ojo compara mal ángulos y áreas, y bien longitudes alineadas [@cleveland1984graphical]: en el círculo cuesta ver si hay más acero o concreto.
+- Conviene con dos o tres categorías, con el porcentaje en cada sector y sin 3D.
+:::
+
+::: {.column width="56%"}
+```{r}
+#| label: s3-circular
+#| fig-width: 7.5
+#| fig-height: 4.2
+mat <- c(Concreto = 16, Acero = 13, Mixto = 7, Madera = 4)
+layout(matrix(1:2, nrow = 1), widths = c(1.15, 1))
+op <- par(mar = c(1, 2.5, 1, 2.5), cex = 1.2)
+pie(mat, radius = 0.72, col = c(petroleo, serie, "#7fc4cc", naranja), border = "white",
+    labels = paste0(names(mat), " ", round(100 * mat / sum(mat)), " %"))
+par(mar = c(4.5, 6.5, 1, 1))
+barplot(rev(mat), horiz = TRUE, las = 1, col = serie, border = NA, xlab = "Puentes")
+par(op)
+```
+:::
+::::
+
+[Material de 40 puentes (datos hipotéticos).]{.nota}
+
+## Diagrama lineal
+
+```{r}
+#| label: s3-serie
+#| fig-width: 11
+#| fig-height: 3.6
+ggplot(caudal, aes(anio, caudal_m3s)) +
+  geom_line(color = "grey45", linewidth = 0.6) +
+  geom_point(color = serie, size = 2.3) +
+  scale_x_continuous(breaks = seq(1966, 2018, by = 4)) +
+  scale_y_continuous(limits = c(0, 1600), breaks = seq(0, 1600, by = 400)) +
+  labs(x = "Año", y = "Caudal máximo (m³/s)") +
+  tema_s3
+```
+
+Une los valores de una serie de tiempo, en orden. Se ve que los caudales más altos se concentran después de 2005, algo que en un cuadro de 53 filas no se nota.
+
+[Estación fluviométrica: sitio donde se mide el caudal de un río. Datos reales anonimizados.]{.nota}
+
+## Diagrama lineal: recomendaciones
+
+No hay un procedimiento único, pero estas reglas facilitan la lectura:
+
+1. **Escala fácil de leer.** Marcas en valores redondos (cada 400 m³/s, cada 4 años).
+2. **Inicio del eje.** A diferencia de las barras, en las líneas el eje no tiene que empezar en cero: si los valores están lejos de cero, puede empezar en otro valor para que se vea la variación.
+3. **Curvas que resaltan.** Cada curva con su color y su trazo; nunca solo rojo contra verde, que muchas personas no distinguen.
+4. **Puntos en series cortas.** Muestran cuántos datos hay y dónde falta alguno.
+5. **Ejes con nombre y unidad.** "Caudal máximo (m³/s)", no solo "Caudal".
+
+[Fuente: con base en @wilke2019fundamentals.]{.nota}
+
+## Diagrama semilogarítmico
+
+:::: {.columns}
+::: {.column width="55%"}
+- El eje vertical es logarítmico: cada marca vale 10 veces la anterior (100, 1000, 10 000). Distancias iguales significan multiplicar por el mismo factor.
+- Una tasa de crecimiento constante se ve como una recta.
+- Sirve para ver variaciones relativas, comparar magnitudes muy distintas o series de distinta unidad, y series con valores pequeños y grandes.
+:::
+
+::: {.column width="45%"}
+```{r}
+#| label: s3-escala-log
+#| fig-width: 5.5
+#| fig-height: 4.1
+d_log <- data.frame(t = 0:20, v = 100 * 1.25^(0:20))
+ggplot(d_log, aes(t, v)) +
+  geom_line(color = serie, linewidth = 1.1) + geom_point(color = serie, size = 1.8) +
+  scale_y_log10(breaks = c(100, 1000, 10000), labels = c("100", "1000", "10 000")) +
+  labs(x = "Año", y = "Valor (escala log)", subtitle = "Crece 25 % por año: una recta") +
+  tema_s3
+```
+:::
+::::
+
+[Fuente: @wilke2019fundamentals, capítulo 3. Datos hipotéticos.]{.nota}
+
+## Ejemplo: tránsito de dos rutas
+
+```{=html}
+<div class="explorador" id="s3-semilog">
+  <div class="explorador-controles">
+    <span>Eje vertical:</span>
+    <label><input type="radio" name="s3-semilog-esc" value="lin" checked> lineal</label>
+    <label><input type="radio" name="s3-semilog-esc" value="log"> logarítmico</label>
+  </div>
+  <svg id="s3-semilog-svg" viewBox="0 0 900 290" role="img" aria-label="Tránsito promedio diario de dos rutas de 2010 a 2025 en escala lineal o logarítmica"></svg>
+  <p id="s3-semilog-texto" style="font-size:1.1em;margin:0.3em 0 0"></p>
+</div>
+<script>
+(function () {
+  var anios = [], nac = [], can = [];
+  for (var a = 2010; a <= 2025; a++) { anios.push(a); nac.push(18000 * Math.pow(1.03, a - 2010)); can.push(900 * Math.pow(1.06, a - 2010)); }
+  var svg = document.getElementById("s3-semilog-svg"), texto = document.getElementById("s3-semilog-texto");
+  var w = 900, h = 290, ml = 100, mr = 190, mt = 18, mb = 44;
+  function sx(a) { return ml + (a - 2010) / 15 * (w - ml - mr); }
+  function dibujar() {
+    var log = document.querySelector('input[name="s3-semilog-esc"]:checked').value === "log";
+    var sy, marcas;
+    if (log) {
+      var l0 = Math.log10(500), l1 = Math.log10(50000);
+      sy = function (v) { return h - mb - (Math.log10(v) - l0) / (l1 - l0) * (h - mt - mb); };
+      marcas = [500, 1000, 2000, 5000, 10000, 20000, 50000];
+    } else {
+      sy = function (v) { return h - mb - v / 30000 * (h - mt - mb); };
+      marcas = [0, 5000, 10000, 15000, 20000, 25000, 30000];
+    }
+    var s = "";
+    marcas.forEach(function (m) {
+      s += '<line x1="' + ml + '" x2="' + (w - mr) + '" y1="' + sy(m) + '" y2="' + sy(m) + '" stroke="#999" stroke-opacity="0.35"/>' +
+        '<text x="' + (ml - 8) + '" y="' + (sy(m) + 6) + '" text-anchor="end" font-size="17" fill="#333">' + m.toLocaleString("es-CR").replace(/ |\./g, " ") + '</text>';
+    });
+    for (var a = 2010; a <= 2025; a += 5) s += '<text x="' + sx(a) + '" y="' + (h - mb + 24) + '" text-anchor="middle" font-size="17" fill="#333">' + a + '</text>';
+    function linea(v, color, rot) {
+      var d = v.map(function (y, i) { return (i ? "L" : "M") + sx(anios[i]).toFixed(1) + "," + sy(y).toFixed(1); }).join("");
+      var u = v.length - 1;
+      return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="3"/>' +
+        '<text x="' + (sx(2025) + 10) + '" y="' + (sy(v[u]) + 6) + '" font-size="17" fill="' + color + '">' + rot + '</text>';
+    }
+    s += linea(nac, "#0f5560", "Nacional (+3 %/año)") + linea(can, "#a26800", "Cantonal (+6 %/año)");
+    s += '<text x="24" y="' + ((mt + h - mb) / 2) + '" text-anchor="middle" font-size="17" fill="#333" transform="rotate(-90 24 ' + ((mt + h - mb) / 2) + ')">TPD (vehículos/día)</text>';
+    svg.innerHTML = s;
+    texto.textContent = log
+      ? "Escala logarítmica: la pendiente es la tasa de crecimiento. La ruta cantonal sube más rápido (×2.40 en 15 años) que la nacional (×1.56)."
+      : "Escala lineal: la ruta nacional parece crecer mucho (+10 000 veh/d) y la cantonal casi nada (+1 260 veh/d).";
+  }
+  document.querySelectorAll('input[name="s3-semilog-esc"]').forEach(function (r) { r.addEventListener("change", dibujar); });
+  dibujar();
+})();
+</script>
+```
+
+[TPD: tránsito promedio diario, vehículos que pasan por un punto en un día. Datos hipotéticos.]{.nota}
+
+## En R: los gráficos de esta clase
+
+```{r}
+#| echo: true
+#| collapse: true
+#| eval: false
+caudal <- read.csv("caudal_maximo_anual.csv")      # columnas anio y caudal_m3s
+lluvia <- read.csv("precipitacion_maxima_diaria.csv")
+
+# Barras: frecuencias de una variable cualitativa
+material <- c(Concreto = 16, Acero = 13, Mixto = 7, Madera = 4)
+barplot(sort(material), horiz = TRUE, las = 1, xlab = "Puentes")
+
+# Histograma con clases de 16 mm desde 44 mm
+hist(lluvia$precipitacion_mm, breaks = seq(44, 156, by = 16), right = FALSE,
+     xlab = "Lluvia máxima diaria (mm)", ylab = "Número de años", main = "")
+
+# Diagrama lineal y semilogarítmico
+plot(caudal$anio, caudal$caudal_m3s, type = "o", xlab = "Año", ylab = "Caudal (m³/s)")
+plot(caudal$anio, caudal$caudal_m3s, type = "o", log = "y")   # eje y logarítmico
+
+# Lo mismo con ggplot2
+library(ggplot2)
+ggplot(caudal, aes(anio, caudal_m3s)) + geom_line() + geom_point() + scale_y_log10()
+```
+
+[El código de cada tipo de gráfico, con R base y con ggplot2, está en el [capítulo 4 del libro](https://ems270900.github.io/Libro_Estad-stica/04-graficos.html).]{.nota}
+
+<!-- ===================================================================== -->
+
+# 3.2 Medidas de tendencia central {#clase2 .separador background-color="#0f5560"}
+
+Capítulo 9 del libro
+
+## Medidas descriptivas
+
+Un informe necesita, además de gráficos, unos pocos números que resuman los datos: las medidas descriptivas. Ejemplo con datos hipotéticos:
+
+```{r}
+#| label: s3-centro-dispersion
+#| fig-width: 11
+#| fig-height: 2.7
+xs <- seq(10, 80, by = 0.2)
+d1 <- rbind(data.frame(x = xs, y = dnorm(xs, 35, 5), ruta = "Ruta 1"),
+            data.frame(x = xs, y = dnorm(xs, 55, 5), ruta = "Ruta 2"))
+d2 <- rbind(data.frame(x = xs, y = dnorm(xs, 45, 3), ruta = "Ruta 1"),
+            data.frame(x = xs, y = dnorm(xs, 45, 9), ruta = "Ruta 2"))
+g1 <- ggplot(d1, aes(x, y, color = ruta)) + geom_line(linewidth = 1.3) +
+  labs(x = "Tiempo de viaje (min)", y = NULL, color = NULL, subtitle = "Distinto centro, igual variabilidad")
+g2 <- ggplot(d2, aes(x, y, color = ruta)) + geom_line(linewidth = 1.3) +
+  labs(x = "Tiempo de viaje (min)", y = NULL, color = NULL, subtitle = "Igual centro, distinta variabilidad")
+(g1 + g2) & scale_color_manual(values = c(serie, naranja)) & tema_s3 &
+  theme(axis.text.y = element_blank(), legend.position = "top")
+```
+
+- **Tendencia central:** dónde está el centro (clase 3.2).
+- **Posición y variabilidad:** qué valor deja por debajo una fracción de los datos y cuánto se alejan del centro (clase 3.3).
+
+## Parámetros y estadísticos
+
+- **Población:** todas las unidades de interés ($N$ unidades). Sus medidas se llaman parámetros y se escriben con letras griegas.
+- **Muestra:** las unidades que se midieron ($n$ unidades). Sus medidas se llaman estadísticos y se escriben con letras latinas.
+
+| Medida | Parámetro (población) | Estadístico (muestra) |
+|:--|:--:|:--:|
+| Media | $\mu$ (mu) | $\bar{x}$ (equis barra) |
+| Varianza | $\sigma^2$ (sigma cuadrado) | $s^2$ |
+| Desviación estándar | $\sigma$ | $s$ |
+| Número de datos | $N$ | $n$ |
+
+::: {.idea}
+En ingeniería casi siempre se tiene una muestra: 53 años de caudales, no todos los años del río. Por eso las fórmulas de este tema usan $\bar{x}$, $s$ y $n$.
+:::
+
+## La notación de sumatoria
+
+Casi todas las fórmulas del tema usan el símbolo $\sum$ (sigma mayúscula), que significa "sumar":
+
+::: {.formula}
+$$
+\sum_{i=1}^{n} x_i = x_1 + x_2 + \cdots + x_n
+$$
+:::
+
+donde $x_i$ es el dato número $i$ (en las unidades de la variable), $i$ es un contador que va de 1 a $n$ y $n$ es el número de datos.
+
+Ejemplo: Asentamientos de tres zapatas: $x_1 = 12$ mm, $x_2 = 15$ mm y $x_3 = 16$ mm, así que $\sum_{i=1}^{3} x_i = 12 + 15 + 16 = 43$ mm. En R, esa suma es `sum(x)`.
+
+[Zapata: cimiento que reparte sobre el suelo la carga de una columna. Asentamiento: cuánto baja la zapata cuando se carga (mm).]{.nota}
+
+## Media aritmética
+
+Es la suma de los datos dividida entre el número de datos [@illowsky2013introductory]:
+
+::: {.formula}
+$$
+\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+$$
+:::
+
+donde $\bar{x}$ es la media muestral (en las unidades de los datos), $x_i$ es cada dato y $n$ es el número de datos. Si los datos son toda la población, la misma cuenta da $\mu$ y se divide entre $N$.
+
+::: {.idea}
+La media es el punto de equilibrio. Si cada dato fuera una pesa sobre una regla, la regla se equilibraría en $\bar{x}$. Por eso las desviaciones $x_i - \bar{x}$ (distancia de cada dato a la media) siempre suman cero.
+:::
+
+## Ejemplo: asentamiento medio de siete zapatas
+
+:::: {.columns}
+::: {.column width="38%"}
+::: {.cuadro-centro}
+
+| $i$ | $x_i$ (mm) | $x_i - \bar{x}$ (mm) |
+|:--:|--:|--:|
+| 1 | 12 | −8 |
+| 2 | 15 | −5 |
+| 3 | 16 | −4 |
+| 4 | 18 | −2 |
+| 5 | 21 | +1 |
+| 6 | 25 | +5 |
+| 7 | 33 | +13 |
+| **Suma** | **140** | **0** |
+
+:::
+
+Solución: $\bar{x} = 140 / 7 = 20$ mm.
+:::
+
+::: {.column width="62%"}
+```{r}
+#| label: s3-balanza
+#| fig-width: 7.6
+#| fig-height: 4.0
+asent <- c(12, 15, 16, 18, 21, 25, 33)
+media_a <- mean(asent)
+ggplot() +
+  annotate("segment", x = 9, xend = 35, y = 0, yend = 0, linewidth = 2.2, color = "grey40") +
+  annotate("polygon", x = c(media_a - 0.8, media_a + 0.8, media_a), y = c(-0.55, -0.55, -0.08), fill = naranja) +
+  geom_point(aes(x = asent, y = 0.5), shape = 22, size = 8, fill = serie, color = "white") +
+  geom_text(aes(x = c(12, 14.4, 16.6, 18, 21, 25, 33), y = 1.25, label = asent), size = 5.5) +
+  geom_segment(aes(x = asent, xend = media_a, y = -0.75 - 0.2 * seq_along(asent),
+                   yend = -0.75 - 0.2 * seq_along(asent)),
+               arrow = arrow(length = unit(0.14, "cm"), ends = "first"), color = "grey50") +
+  annotate("text", x = media_a, y = -2.6, label = "x̄ = 20 mm", size = 6, color = ambar) +
+  annotate("text", x = 12, y = -2.6, label = "suman −19", size = 5.2) +
+  annotate("text", x = 30, y = -2.6, label = "suman +19", size = 5.2) +
+  scale_x_continuous(breaks = seq(10, 35, by = 5)) +
+  coord_cartesian(ylim = c(-2.85, 1.55)) +
+  labs(x = "Asentamiento (mm)", y = NULL) +
+  tema_s3 + theme(axis.text.y = element_blank(), panel.grid = element_blank())
+```
+:::
+::::
+
+[Datos hipotéticos. La zapata de 33 mm equilibra sola a las tres más bajas: cuenta la distancia al apoyo, como el momento de una fuerza en estática.]{.nota}
+
+## Mediana
+
+Es el valor del centro de los datos ordenados: la mitad queda por debajo y la mitad por encima [@illowsky2013introductory]. Se ordenan los datos; si $n$ es impar, la mediana es el dato de la posición $(n + 1)/2$; si $n$ es par, el promedio de los de las posiciones $n/2$ y $n/2 + 1$.
+
+::: {.cuadro-centro}
+
+| Posición | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 7 viajes (min) | 39 | 40 | 41 | **43** | 44 | 52 | 61 | |
+| 8 viajes (min) | 39 | 40 | 41 | **43** | **44** | 47 | 52 | 61 |
+
+:::
+
+- Con 7 datos: posición $(7 + 1)/2 = 4$, mediana = 43 min.
+- Con 8 datos: posiciones 4 y 5, mediana = $(43 + 44)/2 = 43.5$ min.
+
+[Tiempo de viaje en bus (datos hipotéticos). La media de los 7 viajes es 45.7 min: el viaje de 61 min la jala hacia arriba.]{.nota}
+
+## Moda
+
+Es el valor que más se repite.
+
+:::: {.columns}
+::: {.column width="50%"}
+- Es la única medida de centro para variables cualitativas: en 40 puentes, la moda del material es el concreto (16 puentes).
+- Puede haber una moda (unimodal), dos (bimodal) o ninguna, si ningún valor se repite.
+- En variables continuas medidas con decimales casi nada se repite. Se habla entonces de la clase modal: la clase del histograma con más datos (para la lluvia, 60 a 76 mm).
+:::
+
+::: {.column width="50%"}
+Ejemplo: Días por semana en que la lluvia detuvo una obra, durante 9 semanas (datos hipotéticos):
+
+0, 1, 1, 2, 1, 3, 0, 1, 2
+
+| Días | 0 | 1 | 2 | 3 |
+|:--|:--:|:--:|:--:|:--:|
+| Semanas | 2 | **4** | 2 | 1 |
+
+Solución: la moda es 1 día por semana, que aparece 4 veces.
+:::
+::::
+
+## Media ponderada
+
+Cuando no todos los datos pesan lo mismo, cada dato $x_i$ se multiplica por su peso $w_i$:
+
+::: {.formula}
+$$
+\bar{x}_w = \frac{\sum w_i \, x_i}{\sum w_i}
+$$
+:::
+
+donde $\bar{x}_w$ es la media ponderada (en las unidades de $x$), $x_i$ es cada dato y $w_i$ su peso (por ejemplo, una longitud, un área o un número de ensayos).
+
+- Se usa cuando cada dato representa una cantidad distinta: tramos de distinta longitud, zonas de distinta área.
+- La media de un cuadro de frecuencias es una media ponderada, con las frecuencias como pesos.
+
+## Ejemplo: compactación de una base por tramos
+
+Compactación de una base granular medida en cuatro tramos de distinta longitud (datos hipotéticos). ¿Cuál es la compactación media de los 800 m?
+
+:::: {.columns}
+::: {.column width="56%"}
+
+| Tramo | $w_i$ (m) | $x_i$ (%) | $w_i \, x_i$ |
+|:--:|--:|--:|--:|
+| 1 | 120 | 94.5 | 11 340 |
+| 2 | 350 | 97.0 | 33 950 |
+| 3 | 80 | 91.0 | 7 280 |
+| 4 | 250 | 96.0 | 24 000 |
+| **Suma** | **800** | | **76 570** |
+
+:::
+
+::: {.column width="44%"}
+Solución:
+
+1. $\bar{x}_w = 76\,570 / 800 = 95.71$ %.
+2. Promedio simple: $378.5/4 = 94.63$ %.
+:::
+::::
+
+[Compactación: densidad lograda en el campo como porcentaje de la densidad máxima del ensayo de laboratorio. Base granular: capa de material pétreo bajo el pavimento.]{.nota}
+
+## Ejemplo: qué dice el resultado
+
+::: {.idea}
+El promedio simple (94.63 %) le da al tramo de 80 m el mismo peso que al de 350 m. La media ponderada (95.71 %) hace que cada metro cuente igual y representa mejor los 800 m de base.
+:::
+
+- El tramo 3, el de menor compactación, es también el más corto; por eso el promedio simple sale más bajo que la media ponderada.
+- Un promedio bueno no corrige un tramo malo: el tramo 3 (91.0 %) puede incumplir la especificación por sí solo. El control de calidad se hace tramo por tramo.
+
+## Media geométrica: qué es y cuándo se usa
+
+Cuando los datos son factores de crecimiento que se multiplican entre sí (la variación anual del tránsito o de un precio), se usa la media geométrica:
+
+::: {.formula}
+$$
+\bar{x}_g = \sqrt[n]{x_1 \, x_2 \cdots x_n} = \left( \prod_{i=1}^{n} x_i \right)^{1/n}
+$$
+:::
+
+donde $\prod$ (pi mayúscula) significa "multiplicar todos los datos" y cada $x_i$ es un factor de crecimiento, sin unidades: 1.05 para un aumento del 5 %, 0.85 para una baja del 15 %.
+
+- Solo se aplica a datos positivos.
+- Siempre es menor o igual que la media aritmética, y se separa más de ella cuanto más varían los factores.
+
+## Ejemplo: crecimiento del tránsito
+
+Factores de crecimiento anual del TPD de una ruta en cinco años (datos hipotéticos): 1.05, 1.08, 1.02, 1.07, 1.03.
+
+Solución:
+
+1. Producto: $1.05 \times 1.08 \times 1.02 \times 1.07 \times 1.03 = 1.2748$.
+2. Media geométrica: $\bar{x}_g = 1.2748^{1/5} = 1.0498$, un crecimiento de 4.98 % anual.
+3. Media aritmética (es la suma entre 5, no el producto):
+
+$$
+\bar{x} = \frac{1.05 + 1.08 + 1.02 + 1.07 + 1.03}{5} = \frac{5.25}{5} = 1.0500
+$$
+
+[Con factores tan parecidos las dos medias casi coinciden (1.0498 y 1.0500). Se separan cuando los factores varían mucho, como en el ejemplo siguiente.]{.nota}
+
+## Ejemplo: precio del acero de refuerzo
+
+Precio de la tonelada en cinco años consecutivos (datos hipotéticos): 600, 780, 650, 845 y 720 dólares.
+
+:::: {.columns}
+::: {.column width="45%"}
+
+| Año | Precio (USD) | Factor |
+|:--:|--:|--:|
+| 1 | 600 | |
+| 2 | 780 | 1.300 |
+| 3 | 650 | 0.833 |
+| 4 | 845 | 1.300 |
+| 5 | 720 | 0.852 |
+
+[Factor = precio del año entre el del anterior (780/600 = 1.300). Subir 30 % y bajar 15 % no deja el precio igual: 1.30 × 0.85 = 1.105.]{.nota}
+:::
+
+::: {.column width="55%"}
+Solución:
+
+| Paso | Cálculo | Resultado |
+|:--|:--|--:|
+| Media aritmética | 4.285 / 4 | 1.071 (+7.1 %) |
+| Producto de factores | 720 / 600 | 1.200 |
+| Media geométrica | $1.200^{1/4}$ | 1.047 (+4.7 %) |
+| Comprobación con $\bar{x}_g$ | 600 × 1.047⁴ | 720 USD |
+| Comprobación con $\bar{x}$ | 600 × 1.071⁴ | 790 USD |
+
+[Solo la media geométrica reproduce el precio real del año 5; la aritmética sobrestima el crecimiento.]{.nota}
+:::
+::::
+
+## Cuál medida de centro usar
+
+::: {.cuadro-centro}
+
+| Caso | Medida recomendada | Ejemplo |
+|:--|:--|:--|
+| Datos simétricos, sin valores raros | Media (y mediana para comprobar) | Espesor de una carpeta asfáltica |
+| Datos asimétricos o con valores raros | Mediana | Tiempo de viaje, caudales, concentraciones |
+| Interesa un total (volumen, costo, carga) | Media | Caudal medio para calcular un volumen anual |
+| Variable ordinal | Mediana o moda | Estado de mantenimiento de puentes |
+| Variable nominal | Moda | Material más común en un inventario |
+| Factores de crecimiento | Media geométrica | Crecimiento anual del tránsito |
+| Datos con distinto peso | Media ponderada | Compactación de tramos de distinta longitud |
+
+:::
+
+[Fuente: con base en @helsel2020statistical y el capítulo 9 del libro.]{.nota}
+
+## En R: medidas de tendencia central
+
+```{r}
+#| echo: true
+#| collapse: true
+asent <- c(12, 15, 16, 18, 21, 25, 33)
+mean(asent)                       # media aritmética
+median(asent)                     # mediana
+
+dias <- c(0, 1, 1, 2, 1, 3, 0, 1, 2)
+frec <- table(dias)               # cuadro de frecuencias
+names(frec)[frec == max(frec)]    # moda: R no tiene una función propia
+
+longitud <- c(120, 350, 80, 250); comp <- c(94.5, 97.0, 91.0, 96.0)
+weighted.mean(comp, w = longitud) # media ponderada
+
+f <- c(1.300, 0.833, 1.300, 0.852)
+exp(mean(log(f)))                 # media geométrica (igual a prod(f)^(1/4))
+```
+
+<!-- ===================================================================== -->
+
+# 3.3 Medidas de posición y de variabilidad {#clase3 .separador background-color="#0f5560"}
+
+Capítulo 9 del libro
+
+## Medidas de posición
+
+Dicen qué valor deja por debajo una fracción dada de los datos ordenados. La mediana deja por debajo la mitad.
+
+:::: {.columns}
+::: {.column width="48%"}
+- **Cuartiles.** Dividen los datos en 4 partes con igual número de datos: $Q_1$ (25 %), $Q_2$ = mediana (50 %), $Q_3$ (75 %).
+- **Deciles.** 10 partes: de $D_1$ a $D_9$.
+- **Percentiles.** 100 partes: $P_{85}$ deja por debajo el 85 %; $Q_1 = P_{25}$, $Q_3 = P_{75}$.
+- **Uso.** El $P_{85}$ de la velocidad sirve para fijar límites de velocidad.
+:::
+
+::: {.column width="52%"}
+```{r}
+#| label: s3-cuartiles
+#| fig-width: 6.6
+#| fig-height: 4.1
+set.seed(7)
+xq <- sort(round(rgamma(23, shape = 6, rate = 0.2)))
+d_q <- data.frame(pos = seq_along(xq), x = xq)
+qq <- quantile(xq, c(0.25, 0.5, 0.75), type = 6)
+ggplot(d_q, aes(pos, x)) +
+  geom_col(fill = serie, alpha = 0.55, width = 0.75) +
+  geom_vline(xintercept = c(6, 12, 18), color = ambar, linewidth = 1.1, linetype = "dashed") +
+  annotate("text", x = c(6, 12, 18), y = max(xq) * 1.12, label = c("Q1", "Q2", "Q3"),
+           color = ambar, size = 6, fontface = "bold") +
+  annotate("text", x = c(3, 9, 15, 21), y = max(xq) * 1.0, label = "25 %", size = 4.6, color = "grey30") +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
+  labs(x = "Posición en los datos ordenados", y = "Valor del dato") +
+  tema_s3
+```
+:::
+::::
+
+## Cómo se calcula un cuantil
+
+1. Se ordenan los datos de menor a mayor: $x_{(1)} \le x_{(2)} \le \cdots \le x_{(n)}$. El subíndice entre paréntesis es la posición después de ordenar.
+2. Se calcula la posición del cuantil de orden $p$ (0.25 para $Q_1$, 0.50 para la mediana, 0.75 para $Q_3$):
+
+::: {.formula}
+$$
+L = p\,(n + 1)
+$$
+:::
+
+donde $L$ es la posición (un número de orden, sin unidades), $p$ el orden del cuantil y $n$ el número de datos. Para los cuartiles, $L = k\,(n+1)/4$ con $k = 1, 2, 3$.
+
+## Cómo se calcula un cuantil: interpolación
+
+3. Si $L$ es entero, el cuantil es el dato $x_{(L)}$. Si no, se separa $L$ en su parte entera $j$ y su parte decimal $d$, y se interpola entre los datos de las posiciones $j$ y $j + 1$:
+
+::: {.formula}
+$$
+Q_p = x_{(j)} + d\,\left[\,x_{(j+1)} - x_{(j)}\,\right]
+$$
+:::
+
+donde $Q_p$ es el cuantil (en las unidades de los datos), $x_{(j)}$ y $x_{(j+1)}$ son los datos de las posiciones vecinas y $d$ es la fracción del camino entre ellos. Si $L < 1$ se toma el menor dato, y si $L > n$, el mayor.
+
+::: {.idea}
+Ejemplo rápido: si $L = 6.15$, entonces $j = 6$ y $d = 0.15$. El cuantil está a 15 % del camino entre el sexto y el séptimo dato.
+:::
+
+## Cuidado: hay varias definiciones de cuantil
+
+@hyndman1996sample describen nueve definiciones de cuantil que usan distintos programas. Con muchos datos dan casi lo mismo; con pocos, no.
+
+- Este curso y el libro usan $L = p\,(n+1)$, el tipo 6 de esa clasificación.
+- La función `quantile()` de R usa por omisión el tipo 7, con $L = 1 + p\,(n-1)$. Para que dé lo mismo que a mano: `quantile(x, type = 6)`.
+- Otra regla común toma la mediana de cada mitad de los datos (bisagras de Tukey).
+
+::: {.idea}
+Los resultados de definiciones distintas no se promedian: cada una es una convención completa y su promedio no corresponde a ninguna regla publicada. Se escoge una, se usa en todo el informe y se dice cuál.
+:::
+
+## Ejemplo: cuartiles de diez datos
+
+Tiempos de espera en un semáforo (s), ya ordenados (datos hipotéticos): 10, 20, 30, 40, 50, 60, 70, 80, 90, 100. Con $n = 10$, $n + 1 = 11$.
+
+::: {.cuadro-centro}
+
+| Cuartil | $p$ | $L = p \times 11$ | $j$ | $d$ | $x_{(j)}$ | $x_{(j+1)}$ | Interpolación | $Q_p$ (s) |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| $Q_1$ | 0.25 | 2.75 | 2 | 0.75 | 20 | 30 | 20 + 0.75 × 10 | **27.5** |
+| $Q_2$ | 0.50 | 5.50 | 5 | 0.50 | 50 | 60 | 50 + 0.50 × 10 | **55.0** |
+| $Q_3$ | 0.75 | 8.25 | 8 | 0.25 | 80 | 90 | 80 + 0.25 × 10 | **82.5** |
+
+:::
+
+::: {.idea}
+Con la mediana de cada mitad (bisagras de Tukey) se obtendría 30 y 80 s. No es un error de cálculo, es otra definición; en este curso se usa la de la posición $L = p\,(n+1)$.
+:::
+
+## Ejemplo: percentil 85 de la velocidad
+
+Velocidad de 40 vehículos en flujo libre medida con radar (km/h), ordenada (datos hipotéticos):
+
+[42, 45, 46, 46, 46, **48**, **51**, 54, 54, 54, 55, 55, 55, 57, 57, 58, 58, 59, 60, **61**, **61**, 61, 61, 62, 62, 62, 62, 64, 64, 64, 65, 67, 69, **69**, **69**, 69, 71, 71, 75, 77]{style="font-size:0.8em"}
+
+Solución, con $n + 1 = 41$:
+
+::: {.tabla-compacta}
+
+| Percentil | $L = p \times 41$ | Datos vecinos | Interpolación | Resultado (km/h) |
+|:--:|:--:|:--:|:--:|--:|
+| $P_{15}$ | 6.15 | $x_{(6)} = 48$, $x_{(7)} = 51$ | 48 + 0.15 × 3 | **48.45** |
+| $P_{50}$ | 20.50 | $x_{(20)} = 61$, $x_{(21)} = 61$ | 61 + 0.50 × 0 | **61** |
+| $P_{85}$ | 34.85 | $x_{(34)} = 69$, $x_{(35)} = 69$ | 69 + 0.85 × 0 | **69** |
+
+:::
+
+[El MUTCD recomienda que el límite de velocidad quede a no más de 5 mph (8 km/h) del $P_{85}$ [@fhwa2009mutcd]: aquí, 60 o 70 km/h.]{.nota}
+
+## Cómo se interpola un percentil
+
+```{=html}
+<div class="explorador" id="s3-percentil">
+  <div class="explorador-controles">
+    <label>Orden del percentil <i>p</i>: <output id="s3-percentil-val">0.85</output>
+      <input type="range" id="s3-percentil-rango" min="0.02" max="0.98" step="0.01" value="0.85"></label>
+  </div>
+  <p id="s3-percentil-texto" style="font-size:1.15em;margin:0.2em 0" aria-live="polite"></p>
+  <svg id="s3-percentil-svg" viewBox="0 0 900 300" role="img" aria-label="Cuarenta barras de velocidades ordenadas con la posición del percentil marcada entre dos datos"></svg>
+</div>
+<script>
+(function () {
+  var v = [42,45,46,46,46,48,51,54,54,54,55,55,55,57,57,58,58,59,60,61,61,61,61,62,62,62,62,64,64,64,65,67,69,69,69,69,71,71,75,77];
+  var n = v.length;
+  var rango = document.getElementById("s3-percentil-rango"), salida = document.getElementById("s3-percentil-val");
+  var texto = document.getElementById("s3-percentil-texto"), svg = document.getElementById("s3-percentil-svg");
+  var w = 900, h = 300, ml = 70, mr = 14, mt = 14, mb = 56, y0 = 35, y1 = 80;
+  function sx(i) { return ml + (i - 0.5) / n * (w - ml - mr); }
+  function sy(y) { return h - mb - (y - y0) / (y1 - y0) * (h - mt - mb); }
+  function dibujar() {
+    var p = parseFloat(rango.value); salida.textContent = p.toFixed(2);
+    var L = p * (n + 1), j = Math.floor(L), d = L - j, q;
+    if (j < 1) { q = v[0]; } else if (j >= n) { q = v[n - 1]; } else { q = v[j - 1] + d * (v[j] - v[j - 1]); }
+    var s = "", bw = (w - ml - mr) / n * 0.7;
+    for (var t = 40; t <= 80; t += 10) s += '<line x1="' + ml + '" x2="' + (w - mr) + '" y1="' + sy(t) + '" y2="' + sy(t) + '" stroke="#999" stroke-opacity="0.3"/>' +
+      '<text x="' + (ml - 8) + '" y="' + (sy(t) + 6) + '" text-anchor="end" font-size="17" fill="#333">' + t + '</text>';
+    for (var i = 1; i <= n; i++) {
+      var vecino = (i === j || i === j + 1);
+      s += '<rect x="' + (sx(i) - bw / 2).toFixed(1) + '" y="' + sy(v[i - 1]).toFixed(1) + '" width="' + bw.toFixed(1) +
+        '" height="' + (sy(y0) - sy(v[i - 1])).toFixed(1) + '" fill="' + (vecino ? '#E69F00' : '#1b7f8c') + '" fill-opacity="' + (vecino ? 1 : 0.45) + '"/>';
+    }
+    for (var k = 5; k <= 40; k += 5) s += '<text x="' + sx(k) + '" y="' + (h - mb + 22) + '" text-anchor="middle" font-size="17" fill="#333">' + k + '</text>';
+    var xL = sx(Math.min(Math.max(L, 1), n));
+    s += '<line x1="' + xL + '" x2="' + xL + '" y1="' + mt + '" y2="' + sy(y0) + '" stroke="#212529" stroke-dasharray="6 5" stroke-width="2"/>' +
+      '<line x1="' + ml + '" x2="' + (w - mr) + '" y1="' + sy(q) + '" y2="' + sy(q) + '" stroke="#212529" stroke-dasharray="2 4"/>' +
+      '<circle cx="' + xL + '" cy="' + sy(q) + '" r="6" fill="#212529"/>' +
+      '<text x="' + ((ml + w - mr) / 2) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="17" fill="#333">Posición en los datos ordenados</text>' +
+      '<text x="20" y="' + ((mt + h - mb) / 2) + '" text-anchor="middle" font-size="17" fill="#333" transform="rotate(-90 20 ' + ((mt + h - mb) / 2) + ')">Velocidad (km/h)</text>';
+    svg.innerHTML = s;
+    var detalle = (j < 1) ? "L < 1: se toma el menor dato." : (j >= n) ? "L ≥ n: se toma el mayor dato." :
+      "Datos " + j + " y " + (j + 1) + ": " + v[j - 1] + " y " + v[j] + " km/h.   P = " + v[j - 1] + " + " + d.toFixed(2) + " × (" + v[j] + " − " + v[j - 1] + ") = " + q.toFixed(2) + " km/h";
+    texto.textContent = "L = " + p.toFixed(2) + " × 41 = " + L.toFixed(2) + ".   " + detalle;
+  }
+  rango.addEventListener("input", dibujar);
+  dibujar();
+})();
+</script>
+```
+
+[Las barras anaranjadas son los dos datos entre los que se interpola. Datos hipotéticos.]{.nota}
+
+## Medidas de variabilidad
+
+::: {.pregunta}
+Dos rutas de bus tardan en promedio 45 min. En una el viaje dura de 41 a 49 min; en la otra, de 30 a 62 min. ¿Cuál conviene para llegar a tiempo a un examen?
+:::
+
+```{r}
+#| label: s3-variabilidad
+#| fig-width: 11
+#| fig-height: 2.5
+r1 <- c(41, 42, 43, 44, 44, 45, 45, 46, 46, 47, 48, 49)
+r2 <- c(30, 33, 36, 39, 42, 44, 46, 48, 51, 55, 54, 62)
+d_v <- data.frame(t = c(r1, r2), ruta = rep(c("Ruta 1", "Ruta 2"), each = 12))
+ggplot(d_v, aes(t, ruta)) +
+  geom_point(color = serie, size = 4, alpha = 0.75, position = position_jitter(height = 0.12, seed = 2)) +
+  geom_vline(xintercept = 45, color = ambar, linewidth = 1, linetype = "dashed") +
+  annotate("text", x = 45.4, y = 2.45, label = "media = 45 min", color = ambar, hjust = 0, size = 5.2) +
+  labs(x = "Tiempo de viaje (min)", y = NULL) + tema_s3
+```
+
+Miden cuánto se alejan los datos de su centro. Con igual media, la ruta 2 es más riesgosa: la variabilidad decide los márgenes de seguridad. [Datos hipotéticos.]{.nota}
+
+## Rango
+
+Es la diferencia entre el mayor y el menor dato:
+
+::: {.formula}
+$$
+R = x_{\max} - x_{\min}
+$$
+:::
+
+donde $x_{\max}$ es el mayor dato y $x_{\min}$ el menor; $R$ queda en las unidades de los datos.
+
+Ejemplo. Espesor de la carpeta asfáltica en nueve núcleos extraídos del pavimento (mm, hipotéticos): 8, 10, 12, 14, 15, 18, 22, 24, 30. Solución: $R = 30 - 8 = 22$ mm.
+
+- Depende solo de los dos extremos: un valor raro lo cambia todo.
+- Crece al aumentar el número de datos y no dice cómo se reparten entre los extremos.
+
+## Rango intercuartílico
+
+Es la distancia entre el tercer y el primer cuartil:
+
+::: {.formula}
+$$
+\text{RIC} = Q_3 - Q_1
+$$
+:::
+
+donde RIC, $Q_1$ y $Q_3$ están en las unidades de los datos.
+
+- Mide el ancho del 50 % central de los datos.
+- No depende de los extremos: si el dato mayor se multiplica por diez, el RIC no cambia. Es resistente a los atípicos [@helsel2020statistical].
+- Es la base del diagrama de caja (clase 3.4).
+
+Ejemplo: Con los tiempos de espera en el semáforo: $\text{RIC} = 82.5 - 27.5 = 55$ s. La mitad central de las esperas dura entre 27.5 y 82.5 s.
+
+## Varianza: la idea
+
+1. Las desviaciones $x_i - \bar{x}$ dicen cuánto se aleja cada dato de la media, pero suman cero: las positivas compensan a las negativas.
+2. Se elevan al cuadrado para que todas sean positivas.
+3. Se promedian. El resultado es la varianza muestral [@montgomery2014applied]:
+
+::: {.formula}
+$$
+s^2 = \frac{1}{n-1}\sum_{i=1}^{n}\left(x_i - \bar{x}\right)^2
+$$
+:::
+
+donde $s^2$ es la varianza muestral, $x_i$ cada dato, $\bar{x}$ la media muestral y $n$ el número de datos. Tiene las unidades de los datos al cuadrado (mm², %²).
+
+## Varianza de la muestra y de la población
+
+Si los datos son toda la población, se usa la media poblacional $\mu$ y se divide entre $N$, el número de unidades:
+
+::: {.formula}
+$$
+\sigma^2 = \frac{1}{N}\sum_{i=1}^{N}\left(x_i - \mu\right)^2
+$$
+:::
+
+::: {.idea}
+¿Por qué la muestral divide entre $n - 1$? Los datos de una muestra están más cerca de su propia media $\bar{x}$ que de la media verdadera $\mu$. Dividir entre $n$ daría una varianza menor que la real; $n - 1$ corrige ese defecto [@wasserman2004all].
+:::
+
+Con $n = 5$, dividir entre $n$ o entre $n - 1$ cambia el resultado en 25 %; con $n = 100$, en 1 %. En R, `var()` y `sd()` dividen entre $n - 1$.
+
+## Ejemplo: varianza paso a paso
+
+Contenido de humedad de cinco muestras de suelo (%, datos hipotéticos): 10, 12, 14, 15, 18. Estime la varianza muestral.
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.cuadro-centro}
+
+| $i$ | $x_i$ (%) | $x_i - \bar{x}$ | $(x_i - \bar{x})^2$ |
+|:--:|--:|--:|--:|
+| 1 | 10 | −3.8 | 14.44 |
+| 2 | 12 | −1.8 | 3.24 |
+| 3 | 14 | 0.2 | 0.04 |
+| 4 | 15 | 1.2 | 1.44 |
+| 5 | 18 | 4.2 | 17.64 |
+| **Suma** | **69** | **0.0** | **36.80** |
+
+:::
+:::
+
+::: {.column width="50%"}
+Solución:
+
+1. Media: $\bar{x} = 69/5 = 13.8$ %.
+2. Suma de cuadrados: 36.80 %².
+3. Varianza: $s^2 = \dfrac{36.80}{5 - 1} = 9.20$ %².
+4. Desviación estándar: $s = \sqrt{9.20} = 3.03$ %.
+:::
+::::
+
+[La columna de desviaciones suma 0.0: sirve para comprobar que la media está bien calculada.]{.nota}
+
+## La varianza como área de cuadrados
+
+:::: {.columns}
+::: {.column width="70%"}
+```{r}
+#| label: s3-cuadrados
+#| fig-width: 8.4
+#| fig-height: 3.8
+dev_a <- asent - media_a
+cuadros <- data.frame(x = asent, d = dev_a,
+                      xmin = pmin(asent, media_a), xmax = pmax(asent, media_a),
+                      ymin = 0, ymax = abs(dev_a))
+ggplot(cuadros) +
+  geom_rect(aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax, fill = d > 0),
+            alpha = 0.25, color = "grey40") +
+  geom_point(aes(x = x, y = 0), size = 3.5, color = serie) +
+  geom_vline(xintercept = media_a, color = naranja, linewidth = 1.2) +
+  geom_text(data = subset(cuadros, abs(d) >= 8), aes(x = (xmin + xmax) / 2, y = ymax + 0.9, label = paste0(d^2, " mm²")), size = 5.5) +
+  scale_fill_manual(values = c(`TRUE` = serie, `FALSE` = "grey60"), guide = "none") +
+  annotate("text", x = media_a - 0.4, y = 14.6, label = "x̄ = 20 mm", hjust = 1, size = 5.5, color = ambar) +
+  coord_equal(xlim = c(8, 36), ylim = c(0, 15.2)) +
+  labs(x = "Asentamiento (mm)", y = "|desviación| (mm)") +
+  tema_s3
+```
+:::
+
+::: {.column width="30%"}
+
+| $x_i$ | $x_i - \bar{x}$ | Área |
+|--:|--:|--:|
+| 12 | −8 | 64 |
+| 15 | −5 | 25 |
+| 16 | −4 | 16 |
+| 18 | −2 | 4 |
+| 21 | 1 | 1 |
+| 25 | 5 | 25 |
+| 33 | 13 | 169 |
+| | Suma | 304 |
+
+:::
+::::
+
+Cada desviación es el lado de un cuadrado: $s^2 = 304/6 = 50.67$ mm² y $s = 7.12$ mm. La zapata de 33 mm aporta 169 de los 304 mm²: una desviación doble pesa cuatro veces más.
+
+## Desviación estándar y coeficiente de variación
+
+:::: {.columns}
+::: {.column width="50%"}
+**Desviación estándar**
+
+::: {.formula}
+$$
+s = \sqrt{s^2}
+$$
+:::
+
+- Vuelve a las unidades de los datos (mm, %, m³/s).
+- Se lee como la distancia típica de un dato a la media. No es el promedio de las distancias: pesa más las desviaciones grandes.
+- Para una población, $\sigma = \sqrt{\sigma^2}$.
+:::
+
+::: {.column width="50%"}
+**Coeficiente de variación**
+
+::: {.formula}
+$$
+CV = \frac{s}{\bar{x}} \times 100\ \%
+$$
+:::
+
+- Expresa $s$ como porcentaje de la media; no tiene unidades.
+- Compara la variabilidad de variables con medias o unidades distintas.
+- Solo para variables con cero absoluto y media positiva (no para °C).
+:::
+::::
+
+## Ejemplo: variabilidad de la lluvia y del caudal
+
+¿Qué serie es más irregular: la lluvia máxima diaria (mm) o el caudal máximo anual (m³/s)? Sus desviaciones estándar no se pueden comparar directamente, porque están en unidades distintas.
+
+| Serie | $n$ | $\bar{x}$ | $s$ | Cálculo | $CV$ |
+|:--|:--:|--:|--:|:--:|--:|
+| Lluvia (mm) | 65 | 75.72 | 21.16 | 21.16 / 75.72 | 27.9 % |
+| Caudal (m³/s) | 53 | 637.0 | 357.9 | 357.9 / 637.0 | 56.2 % |
+
+::: {.idea}
+En proporción a su media, el caudal máximo es el doble de variable que la lluvia máxima: su desviación estándar supera la mitad de la media.
+:::
+
+[Datos reales anonimizados de dos estaciones distintas (descarga en la diapositiva de clases del tema).]{.nota}
+
+## En R: posición y variabilidad
+
+```{r}
+#| echo: true
+#| collapse: true
+espera <- c(10, 20, 30, 40, 50, 60, 70, 80, 90, 100)
+quantile(espera, probs = c(0.25, 0.50, 0.75), type = 6)  # como a mano
+quantile(espera, probs = c(0.25, 0.50, 0.75))            # tipo 7, el de R por omisión
+IQR(espera, type = 6)                                    # rango intercuartílico
+
+humedad <- c(10, 12, 14, 15, 18)
+diff(range(humedad))          # rango
+var(humedad)                  # varianza muestral (divide entre n - 1)
+sd(humedad)                   # desviación estándar
+100 * sd(humedad) / mean(humedad)   # coeficiente de variación (%)
+```
+
+<!-- ===================================================================== -->
+
+# 3.4 Diagrama de caja, resistencia y repaso {#clase4 .separador background-color="#0f5560"}
+
+Capítulo 9 del libro
+
+## Diagrama de caja: qué es y para qué sirve
+
+:::: {.columns}
+::: {.column width="55%"}
+- Lo propuso @tukey1977exploratory. Resume una variable cuantitativa con los cuartiles y marca los posibles valores atípicos.
+- En un vistazo muestra el centro (la mediana), la dispersión (el largo de la caja), la simetría y los datos raros.
+- Ocupa poco espacio: caben muchas cajas una al lado de otra, y por eso es el gráfico preferido para comparar grupos [@wilke2019fundamentals].
+- No conviene con muy pocos datos ni cuando los datos tienen dos grupos (dos picos en el histograma): la caja los esconde.
+:::
+
+::: {.column width="45%"}
+::: {.idea}
+Un valor atípico es un dato que queda muy lejos del resto. Puede ser un error (de medición, de transcripción, de unidades) o un dato real pero poco frecuente, como una crecida extraordinaria. El primero se corrige; el segundo es información valiosa y no se borra.
+:::
+:::
+::::
+
+## Límites inferior y superior
+
+Tukey propuso marcar como posible atípico todo dato a más de 1.5 veces el RIC por debajo de $Q_1$ o por encima de $Q_3$:
+
+::: {.formula}
+$$
+\text{Límite inferior} = Q_1 - 1.5\,\text{RIC} \qquad\qquad \text{Límite superior} = Q_3 + 1.5\,\text{RIC}
+$$
+:::
+
+donde $Q_1$, $Q_3$ y RIC están en las unidades de los datos [@tukey1977exploratory].
+
+- Un dato fuera de los límites es un posible atípico: se revisa antes de decidir si es un error.
+- Los límites son fronteras calculadas y casi nunca coinciden con un dato.
+- ¿Por qué 1.5? Es un compromiso práctico de Tukey: un factor menor marcaría muchos datos normales, y uno mayor dejaría pasar errores evidentes.
+
+## Cómo se dibuja la caja
+
+1. **Caja:** va de $Q_1$ a $Q_3$; contiene el 50 % central de los datos.
+2. **Línea dentro de la caja:** la mediana ($Q_2$).
+3. **Bigotes:** van de la caja hasta el dato más alejado que todavía queda dentro de los límites. Terminan en un dato real, no en el límite.
+4. **Puntos sueltos:** cada dato fuera de los límites, un posible atípico que hay que revisar.
+
+::: {.idea}
+El extremo del bigote siempre es un dato observado; el límite, no. Por eso un bigote casi nunca llega hasta el límite.
+:::
+
+## Partes de un diagrama de caja
+
+```{r}
+#| label: s3-caja-anatomia
+#| fig-width: 11
+#| fig-height: 4.0
+set.seed(3)
+lc <- lluvia$precipitacion_mm
+q1c <- 60.65; q2c <- 69.1; q3c <- 86.95; vsc <- 126.4
+ggplot() +
+  annotate("rect", xmin = q1c, xmax = q3c, ymin = -0.35, ymax = 0.35, fill = "#cfe6e9", color = petroleo, linewidth = 0.9) +
+  annotate("segment", x = q2c, xend = q2c, y = -0.35, yend = 0.35, color = petroleo, linewidth = 1.8) +
+  annotate("segment", x = 44.8, xend = q1c, y = 0, yend = 0, color = "grey30") +
+  annotate("segment", x = q3c, xend = 119, y = 0, yend = 0, color = "grey30") +
+  annotate("segment", x = c(44.8, 119), xend = c(44.8, 119), y = -0.15, yend = 0.15, color = "grey30") +
+  annotate("point", x = 151, y = 0, size = 3.5, color = "#D55E00") +
+  annotate("segment", x = vsc, xend = vsc, y = -0.7, yend = 0.62, linetype = "dotted", color = "#D55E00", linewidth = 0.9) +
+  geom_point(aes(x = lc, y = -1.0 + runif(length(lc), -0.12, 0.12)), color = "grey55", size = 1.6) +
+  annotate("segment", x = q1c, xend = q3c, y = 0.55, yend = 0.55, arrow = arrow(ends = "both", length = unit(0.14, "cm"))) +
+  annotate("text", x = (q1c + q3c) / 2, y = 0.78, label = "RIC = 26.3 mm (50 % central)", size = 5) +
+  annotate("text", x = c(44.8, q1c - 1, q2c + 1, q3c, 119), y = c(-0.38, -0.45, -0.45, -0.45, -0.38),
+           label = c("bigote\n44.8", "Q1\n60.65", "mediana\n69.1", "Q3\n86.95", "bigote\n119.0"),
+           size = 4.6, lineheight = 0.85, vjust = 1, hjust = c(0.5, 1, 0, 0.5, 0.5)) +
+  annotate("text", x = vsc, y = 0.95, label = "límite superior = 126.4", size = 4.6, color = "#D55E00") +
+  annotate("text", x = 151, y = 0.35, label = "atípico\n151.0", size = 4.6, lineheight = 0.85, color = "#D55E00") +
+  annotate("text", x = 166, y = -1.0, label = "datos", size = 4.6, color = "grey40", hjust = 1) +
+  scale_x_continuous(breaks = seq(40, 160, by = 20), limits = c(38, 167)) +
+  scale_y_continuous(NULL, breaks = NULL, limits = c(-1.2, 1.1)) +
+  labs(x = "Lluvia máxima diaria del año (mm)") +
+  tema_s3
+```
+
+[Lluvia máxima diaria, 1956–2020 (65 datos reales anonimizados). El límite inferior (21.2 mm) queda fuera del dibujo; el superior se traza solo para explicar.]{.nota}
+
+## Ejemplo: diagrama de caja de diez datos
+
+Caudal de una quebrada en diez aforos (L/s), ordenado (datos hipotéticos): 10, 12, 14, 15, 18, 22, 24, 28, 30, 35.
+
+::: {.cuadro-centro}
+
+| Paso | Cálculo | Resultado |
+|:--:|:--|--:|
+| 1 | $Q_1$: $L = 0.25 \times 11 = 2.75$; entre $x_{(2)} = 12$ y $x_{(3)} = 14$: $12 + 0.75 \times 2$ | 13.5 L/s |
+| 2 | $Q_2$: $L = 0.50 \times 11 = 5.5$; entre $x_{(5)} = 18$ y $x_{(6)} = 22$: $18 + 0.5 \times 4$ | 20.0 L/s |
+| 3 | $Q_3$: $L = 0.75 \times 11 = 8.25$; entre $x_{(8)} = 28$ y $x_{(9)} = 30$: $28 + 0.25 \times 2$ | 28.5 L/s |
+| 4 | $\text{RIC} = 28.5 - 13.5$ | 15.0 L/s |
+
+:::
+
+[Aforo: medición del caudal en un cauce. L/s: litros por segundo.]{.nota}
+
+## Ejemplo: límites y diagrama
+
+::: {.tabla-compacta}
+
+| Paso | Cálculo | Resultado |
+|:--:|:--|--:|
+| 5 | Límite inferior $= 13.5 - 1.5 \times 15$ | −9.0 L/s |
+| 6 | Límite superior $= 28.5 + 1.5 \times 15$ | 51.0 L/s |
+| 7 | Datos fuera de los límites | ninguno |
+| 8 | Bigotes: menor y mayor dato dentro de los límites | 10 y 35 L/s |
+
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+```{r}
+#| label: s3-caja-diez
+#| fig-width: 7
+#| fig-height: 3.2
+q10 <- c(10, 12, 14, 15, 18, 22, 24, 28, 30, 35)
+ggplot() +
+  annotate("rect", xmin = 13.5, xmax = 28.5, ymin = -0.3, ymax = 0.3, fill = "#cfe6e9", color = petroleo, linewidth = 0.9) +
+  annotate("segment", x = 20, xend = 20, y = -0.3, yend = 0.3, color = petroleo, linewidth = 1.8) +
+  annotate("segment", x = c(10, 28.5), xend = c(13.5, 35), y = 0, yend = 0, color = "grey30") +
+  annotate("segment", x = c(10, 35), xend = c(10, 35), y = -0.12, yend = 0.12, color = "grey30") +
+  annotate("point", x = q10, y = -0.62, color = serie, size = 3) +
+  annotate("text", x = c(10, 13.5, 20, 28.5, 35), y = 0.45, label = c("10", "13.5", "20", "28.5", "35"), size = 5) +
+  scale_x_continuous(breaks = seq(5, 40, by = 5), limits = c(5, 40)) +
+  scale_y_continuous(NULL, breaks = NULL, limits = c(-0.8, 0.6)) +
+  labs(x = "Caudal (L/s)") + tema_s3
+```
+:::
+
+::: {.column width="42%"}
+- Mediana a la izquierda del centro de la caja y bigote derecho más largo: algo de cola hacia los valores altos.
+- Sin puntos sueltos. Un límite negativo solo dice que no puede haber atípicos por abajo.
+:::
+::::
+
+## Cómo se lee la forma
+
+```{r}
+#| label: s3-caja-formas
+#| fig-width: 11
+#| fig-height: 2.8
+set.seed(12)
+formas <- rbind(
+  data.frame(forma = "Simétrica", x = rnorm(200, 50, 10)),
+  data.frame(forma = "Cola a la derecha", x = 20 + rgamma(200, shape = 2, rate = 0.08)),
+  data.frame(forma = "Cola a la izquierda", x = 100 - rgamma(200, shape = 2, rate = 0.08)))
+formas$forma <- factor(formas$forma, levels = c("Simétrica", "Cola a la derecha", "Cola a la izquierda"))
+ggplot(formas, aes(x, forma)) +
+  geom_boxplot(fill = "#cfe6e9", color = petroleo, width = 0.5, outlier.color = "#D55E00", outlier.size = 2.2) +
+  scale_y_discrete(limits = rev) +
+  labs(x = "Valor de la variable", y = NULL) + tema_s3
+```
+
+- **Simétrica:** mediana en el centro de la caja y bigotes de largo parecido.
+- **Cola a la derecha:** mediana cerca de $Q_1$, bigote derecho largo y atípicos por arriba.
+- **Cola a la izquierda:** lo contrario; mediana cerca de $Q_3$ y bigote izquierdo largo. [Datos simulados.]{.nota}
+
+## Cajas lado a lado
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r}
+#| label: s3-cajas-periodos
+#| fig-width: 6.6
+#| fig-height: 4.8
+caudal$periodo <- ifelse(caudal$anio <= 1991, "1966–1991", "1992–2018")
+ggplot(caudal, aes(periodo, caudal_m3s)) +
+  geom_boxplot(fill = "#cfe6e9", color = petroleo, width = 0.5, outlier.color = "#D55E00") +
+  geom_point(color = serie, alpha = 0.6, size = 2.2, position = position_jitter(width = 0.08, seed = 1)) +
+  labs(x = NULL, y = "Caudal máximo anual (m³/s)") + tema_s3
+```
+:::
+
+::: {.column width="45%"}
+Caudal máximo anual en dos periodos de la misma estación:
+
+| Periodo | $n$ | $Q_1$ | Mediana | $Q_3$ |
+|:--|:--:|--:|--:|--:|
+| 1966–1991 | 26 | 299 | 557.5 | 704 |
+| 1992–2018 | 27 | 512 | 700 | 950 |
+
+[Cuartiles en m³/s, con $L = p\,(n+1)$.]{.nota}
+
+Los máximos del segundo periodo son mayores. Si esa diferencia es real o pudo darse por azar se decide con las pruebas de hipótesis del tema 6.
+:::
+::::
+
+## Robustez y resistencia
+
+Dos propiedades que dicen qué tan confiable es un método cuando los datos no son ideales [@helsel2020statistical, pp. 1, 6]:
+
+- **Resistente.** Una medida es resistente si cambia poco cuando se altera una parte pequeña de los datos, aunque el cambio sea enorme. La mediana y el RIC son resistentes; la media y la desviación estándar no.
+- **Robusto.** Un método es robusto si funciona razonablemente bien en muchas situaciones, aunque no sea el mejor en ninguna. La media es la mejor medida del centro con datos simétricos en forma de campana, pero falla con datos asimétricos o con atípicos.
+
+::: {.idea}
+Si la media y la mediana, o la desviación estándar y el RIC, difieren mucho, hay que buscar datos raros o mal digitados.
+:::
+
+## Ejemplo: un dato mal digitado
+
+Nueve mediciones (datos hipotéticos): 11, 12, 13, 14, 15, 16, 17, 18, 19. Al pasarlas a la computadora, el 19 se escribe 91.
+
+::: {.cuadro-centro}
+
+| Datos | Media | Mediana | Desviación estándar | RIC |
+|:--|--:|--:|--:|--:|
+| 11, 12, …, 18, 19 | 15.0 | 15.0 | 2.74 | 5.0 |
+| 11, 12, …, 18, **91** | **23.0** | 15.0 | **25.60** | 5.0 |
+
+:::
+
+- La media pasa de 15 a 23: queda por encima de ocho de los nueve datos.
+- La desviación estándar se multiplica por más de nueve.
+- La mediana y el RIC no cambian, porque solo dependen del orden de los datos.
+
+## Un dato que se aleja
+
+```{=html}
+<div class="explorador" id="s3-resistente">
+  <div class="explorador-controles">
+    <label>Valor del noveno dato: <output id="s3-resistente-val">19</output>
+      <input type="range" id="s3-resistente-rango" min="19" max="200" step="1" value="19"></label>
+  </div>
+  <svg id="s3-resistente-svg" viewBox="0 0 900 230" role="img" aria-label="Nueve datos sobre un eje con la media y la mediana marcadas; el último dato se mueve con el control"></svg>
+  <div id="s3-resistente-tabla" style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.2em 1em;max-width:780px;margin:0.2em auto 0;font-size:1.25em;text-align:center"></div>
+</div>
+<script>
+(function () {
+  var base = [11, 12, 13, 14, 15, 16, 17, 18];
+  var rango = document.getElementById("s3-resistente-rango"), salida = document.getElementById("s3-resistente-val");
+  var svg = document.getElementById("s3-resistente-svg"), tabla = document.getElementById("s3-resistente-tabla");
+  var w = 900, h = 230, ml = 30, mr = 30, x0 = 0, x1 = 205;
+  function sx(x) { return ml + (x - x0) / (x1 - x0) * (w - ml - mr); }
+  function cuantil(o, p) { var n = o.length, L = p * (n + 1), j = Math.floor(L), d = L - j;
+    if (j < 1) return o[0]; if (j >= n) return o[n - 1]; return o[j - 1] + d * (o[j] - o[j - 1]); }
+  function dibujar() {
+    var u = parseFloat(rango.value); salida.textContent = u;
+    var x = base.concat([u]), o = x.slice().sort(function (a, b) { return a - b; }), n = x.length;
+    var m = x.reduce(function (a, b) { return a + b; }, 0) / n;
+    var s2 = x.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / (n - 1);
+    var med = cuantil(o, 0.5), ric = cuantil(o, 0.75) - cuantil(o, 0.25);
+    var s = '<line x1="' + ml + '" x2="' + (w - mr) + '" y1="150" y2="150" stroke="#333"/>';
+    for (var t = 0; t <= 200; t += 20) s += '<line x1="' + sx(t) + '" x2="' + sx(t) + '" y1="150" y2="157" stroke="#333"/>' +
+      '<text x="' + sx(t) + '" y="182" text-anchor="middle" font-size="18" fill="#333">' + t + '</text>';
+    x.forEach(function (v, i) { s += '<circle cx="' + sx(v) + '" cy="' + (128 - (i % 3) * 14) + '" r="8" fill="' + (i === 8 ? '#D55E00' : '#1b7f8c') + '" fill-opacity="0.85"/>'; });
+    s += '<line x1="' + sx(med) + '" x2="' + sx(med) + '" y1="40" y2="150" stroke="#0f5560" stroke-width="3"/>' +
+      '<text x="' + (sx(med) - 6) + '" y="32" text-anchor="end" font-size="18" fill="#0f5560">mediana</text>' +
+      '<line x1="' + sx(m) + '" x2="' + sx(m) + '" y1="40" y2="150" stroke="#a26800" stroke-width="3" stroke-dasharray="7 4"/>' +
+      '<text x="' + (sx(m) + 6) + '" y="' + (m - med < 6 ? 60 : 32) + '" text-anchor="start" font-size="18" fill="#a26800">media</text>' +
+      '<text x="' + ((ml + w - mr) / 2) + '" y="218" text-anchor="middle" font-size="17" fill="#333">Valor del dato</text>';
+    svg.innerHTML = s;
+    var et = ["Media", "Mediana", "Desv. estándar", "RIC"], va = [m, med, Math.sqrt(s2), ric], col = ["#a26800", "#0f5560", "#a26800", "#0f5560"];
+    tabla.innerHTML = et.map(function (e, i) { return '<b style="color:' + col[i] + '">' + e + '</b>'; }).join("") +
+      va.map(function (x) { return '<span>' + x.toFixed(2) + '</span>'; }).join("");
+  }
+  rango.addEventListener("input", dibujar);
+  dibujar();
+})();
+</script>
+```
+
+[Mueva el control para alejar el noveno dato. La media y la desviación estándar lo siguen; la mediana y el RIC se quedan quietos.]{.nota}
+
+## Repaso general: enunciado
+
+Vehículos pesados contados en 30 intervalos de 5 minutos en una carretera (datos hipotéticos):
+
+::: {.formula}
+5, 2, 9, 8, 1, 7, 9, 9, 8, 9, 7, 6, 4, 5, 9, 4, 1, 3, 3, 3, 5, 6, 2, 1, 4, 6, 6, 8, 3, 6
+:::
+
+Estime:
+
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Promedio | Varianza | Desviación estándar | Moda | Rango | Mediana | Diagrama de caja |
+
+En el diagrama de caja: $Q_1$, $Q_2$ y $Q_3$, el RIC, los límites inferior y superior y los valores atípicos, si los hay.
+
+## Repaso: media y varianza
+
+Con muchos datos repetidos conviene un cuadro de frecuencias: cada valor $x$ con el número de veces $f$ que aparece.
+
+:::: {.columns}
+::: {.column width="56%"}
+::: {.tabla-compacta}
+
+| $x$ | $f$ | $f\,x$ | $(x - \bar{x})^2$ | $f\,(x - \bar{x})^2$ |
+|:--:|:--:|--:|--:|--:|
+| 1 | 3 | 3 | 18.49 | 55.47 |
+| 2 | 2 | 4 | 10.89 | 21.78 |
+| 3 | 4 | 12 | 5.29 | 21.16 |
+| 4 | 3 | 12 | 1.69 | 5.07 |
+| 5 | 3 | 15 | 0.09 | 0.27 |
+| 6 | 5 | 30 | 0.49 | 2.45 |
+| 7 | 2 | 14 | 2.89 | 5.78 |
+| 8 | 3 | 24 | 7.29 | 21.87 |
+| 9 | 5 | 45 | 13.69 | 68.45 |
+| **Suma** | **30** | **159** | | **202.30** |
+
+:::
+:::
+
+::: {.column width="44%"}
+Solución:
+
+1. $\bar{x} = \dfrac{\sum f\,x}{n} = \dfrac{159}{30} = 5.3$ vehículos.
+2. $s^2 = \dfrac{202.30}{30 - 1} = 6.9759$ vehículos².
+3. $s = \sqrt{6.9759} = 2.6412$ vehículos.
+
+[$\sum f\,(x - \bar{x})^2$ es la misma suma de cuadrados de las 30 desviaciones, agrupada por valor.]{.nota}
+:::
+::::
+
+## Repaso: moda, rango y mediana
+
+:::: {.columns}
+::: {.column width="44%"}
+::: {.tabla-compacta}
+
+| $x$ | $f$ | Acumulada | Posiciones |
+|:--:|:--:|:--:|:--:|
+| 1 | 3 | 3 | 1–3 |
+| 2 | 2 | 5 | 4–5 |
+| 3 | 4 | 9 | 6–9 |
+| 4 | 3 | 12 | 10–12 |
+| 5 | 3 | 15 | 13–**15** |
+| 6 | **5** | 20 | **16**–20 |
+| 7 | 2 | 22 | 21–22 |
+| 8 | 3 | 25 | 23–25 |
+| 9 | **5** | 30 | 26–30 |
+
+:::
+:::
+
+::: {.column width="56%"}
+Solución:
+
+4. **Moda.** El 6 y el 9 aparecen 5 veces cada uno: la distribución es bimodal, con modas 6 y 9 vehículos.
+5. **Rango.** $R = 9 - 1 = 8$ vehículos.
+6. **Mediana.** $n = 30$ es par: se promedian las posiciones 15 y 16. La columna de posiciones dice que $x_{(15)} = 5$ y $x_{(16)} = 6$, así que la mediana es $(5 + 6)/2 = 5.5$ vehículos.
+
+[La frecuencia acumulada suma las frecuencias hasta cada valor y dice qué posiciones ocupa ese valor en los datos ordenados.]{.nota}
+:::
+::::
+
+## Repaso: cuartiles
+
+Con $n + 1 = 31$ y las posiciones del cuadro anterior:
+
+::: {.cuadro-centro}
+
+| Cuartil | $L = p \times 31$ | $j$ | $d$ | $x_{(j)}$ | $x_{(j+1)}$ | Interpolación | Resultado |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| $Q_1$ | 7.75 | 7 | 0.75 | 3 | 3 | 3 + 0.75 × 0 | **3** |
+| $Q_2$ | 15.50 | 15 | 0.50 | 5 | 6 | 5 + 0.50 × 1 | **5.5** |
+| $Q_3$ | 23.25 | 23 | 0.25 | 8 | 8 | 8 + 0.25 × 0 | **8** |
+
+:::
+
+- Las posiciones 6 a 9 son treses, así que $x_{(7)} = x_{(8)} = 3$.
+- Las posiciones 23 a 25 son ochos, así que $x_{(23)} = x_{(24)} = 8$.
+- $Q_2$ coincide con la mediana calculada antes, como debe ser.
+
+## Repaso: límites y diagrama de caja
+
+:::: {.columns}
+::: {.column width="48%"}
+Solución:
+
+7. $\text{RIC} = 8 - 3 = 5$ vehículos.
+8. Límite inferior $= 3 - 1.5 \times 5 = -4.5$.
+9. Límite superior $= 8 + 1.5 \times 5 = 15.5$.
+10. Ningún dato está fuera de $[-4.5,\ 15.5]$: no hay atípicos. Los bigotes llegan a 1 y 9.
+
+::: {.tabla-compacta}
+
+| $Q_1$ | $Q_2$ | $Q_3$ | RIC | Lím. inf. | Lím. sup. | Atípicos |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 3 | 5.5 | 8 | 5 | −4.5 | 15.5 | ninguno |
+
+:::
+:::
+
+::: {.column width="52%"}
+```{r}
+#| label: s3-caja-repaso
+#| fig-width: 6.4
+#| fig-height: 4.8
+xr <- c(5, 2, 9, 8, 1, 7, 9, 9, 8, 9, 7, 6, 4, 5, 9, 4, 1, 3, 3, 3, 5, 6, 2, 1, 4, 6, 6, 8, 3, 6)
+ggplot() +
+  annotate("rect", xmin = -0.3, xmax = 0.3, ymin = 3, ymax = 8, fill = "#cfe6e9", color = petroleo, linewidth = 0.9) +
+  annotate("segment", x = -0.3, xend = 0.3, y = 5.5, yend = 5.5, color = petroleo, linewidth = 1.8) +
+  annotate("segment", x = 0, xend = 0, y = c(1, 8), yend = c(3, 9), color = "grey30") +
+  annotate("segment", x = -0.12, xend = 0.12, y = c(1, 9), yend = c(1, 9), color = "grey30") +
+  geom_point(aes(x = 0.62 + (ave(xr, xr, FUN = seq_along) - 1) * 0.11, y = xr), color = serie, size = 2.6) +
+  annotate("text", x = -0.42, y = c(1, 3, 5.5, 8, 9), label = c("bigote 1", "Q1 = 3", "Q2 = 5.5", "Q3 = 8", "bigote 9"),
+           hjust = 1, size = 4.8) +
+  scale_y_continuous(breaks = 0:10, limits = c(0, 10)) +
+  scale_x_continuous(NULL, breaks = NULL, limits = c(-1.3, 1.3)) +
+  labs(y = "Vehículos pesados por intervalo") + tema_s3
+```
+:::
+::::
+
+## En R: diagrama de caja y repaso
+
+```{r}
+#| echo: true
+#| collapse: true
+x <- c(5, 2, 9, 8, 1, 7, 9, 9, 8, 9, 7, 6, 4, 5, 9, 4, 1, 3, 3, 3,
+       5, 6, 2, 1, 4, 6, 6, 8, 3, 6)
+c(media = mean(x), varianza = var(x), desv = sd(x), mediana = median(x))
+table(x)                                   # moda: los valores con mayor frecuencia
+q <- quantile(x, c(0.25, 0.50, 0.75), type = 6); q
+ric <- unname(q[3] - q[1])
+c(lim_inf = unname(q[1]) - 1.5 * ric, lim_sup = unname(q[3]) + 1.5 * ric)
+fivenum(x)          # mínimo, bisagras de Tukey, mediana y máximo (lo que usa boxplot())
+```
+
+[Para dibujar: `boxplot(x)` en R base o `ggplot(data.frame(x), aes(x)) + geom_boxplot()`. Ambas calculan la caja con sus propias reglas (bisagras de Tukey y tipo 7); con pocos datos puede diferir un poco de los cuartiles hechos a mano con el tipo 6.]{.nota}
+
+## Referencias {#referencias .smaller .scrollable}
+
+::: {#refs}
+:::
