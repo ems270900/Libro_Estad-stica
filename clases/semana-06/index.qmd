@@ -1,0 +1,1664 @@
+---
+pagetitle: "Tema 6. Estimación, intervalos de confianza y pruebas de hipótesis"
+bibliography: ../../references.bib
+csl: ../../assets/csl/apa.csl
+---
+
+## {.portada-clase background-gradient="linear-gradient(120deg, #062a30 0%, #0f5560 60%, #2b8a96 100%)" data-capitulo="https://ems270900.github.io/Libro_Estad-stica/20-pruebas_fundamentos.html"}
+
+```{r}
+#| include: false
+library(ggplot2)
+petroleo <- "#0f5560"
+serie <- "#1b7f8c"
+ambar <- "#a26800"
+naranja <- "#E69F00"
+tema_s6 <- theme_minimal(base_size = 15) +
+  theme(panel.grid.minor = element_blank(), plot.margin = margin(4, 8, 4, 4))
+
+# Gráfico de una prueba con la función común del libro (R/zonas_rechazo.R):
+# zona de rechazo, valores críticos y estadístico observado con su valor p.
+source("../../R/zonas_rechazo.R")
+grafico_prueba <- function(dist = c("z", "t", "chi"), cola = c("dos", "izq", "der"),
+                           alfa = 0.05, gl = NULL, obs = NULL, xlim = NULL,
+                           etiqueta_x = NULL, tam = 5.2, rotulos = TRUE) {
+  dist <- match.arg(dist); cola <- match.arg(cola)
+  graf_zona(dist = if (dist == "chi") "chi2" else dist,
+            alternativa = c(dos = "bilateral", izq = "izquierda", der = "derecha")[[cola]],
+            alfa = alfa, gl = gl, obs = obs, rango = xlim, eje_x = etiqueta_x,
+            rotulos = rotulos, tam = tam * 0.8, base = 15)
+}
+```
+
+```{=html}
+<style>
+/* Estilos propios de los interactivos del tema 6 */
+.reveal .explorador svg .curva { fill: none; stroke: #1b7f8c; stroke-width: 2.5; }
+.reveal .explorador svg .area { fill: #E69F00; opacity: 0.75; }
+.reveal .explorador svg .eje { stroke: #555; stroke-width: 1; }
+.reveal .explorador svg .guia { stroke: #a26800; stroke-width: 2; stroke-dasharray: 6 4; }
+.reveal .explorador svg .texto { font-size: 15px; fill: #333; }
+.reveal .explorador svg .cubre { stroke: #1b7f8c; fill: #1b7f8c; stroke-width: 2.5; }
+.reveal .explorador svg .falla { stroke: #c0392b; fill: #c0392b; stroke-width: 3; }
+.reveal .explorador .resultado { margin: 0.2em 0; font-size: 1.15em; }
+.reveal .explorador button { font-size: 1em; font-family: inherit; padding: 0.15em 0.7em; border: 1px solid #0f5560; border-radius: 6px; background: #fff; color: #0f5560; cursor: pointer; }
+.reveal .explorador button:hover { background: #0f5560; color: #fff; }
+.reveal .paso { color: #0f5560; font-weight: 700; }
+/* Diapositivas con mucho contenido: letra un poco menor que en el tema común */
+.reveal .slides section:not(.portada-clase):not(.separador) > *:not(h2) { font-size: 0.86em; }
+.reveal .slides section.s6-denso:not(.portada-clase):not(.separador) > *:not(h2) { font-size: 0.76em; }
+.reveal .slides section .columns > .column > * { font-size: 1em; }
+.reveal code { hyphens: none; -webkit-hyphens: none; }
+</style>
+```
+
+
+[Tema 6]{.tema}
+
+[Estimación, intervalos de confianza y pruebas de hipótesis]{.titulo-portada}
+
+Presentación de clase basada en el libro *Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil*
+
+[Ing. Edwin Matarrita Segura]{.autor}<br>
+[Escuela de Ingeniería Civil, Universidad de Costa Rica]{.afiliacion}
+
+::: {.logos}
+![](../assets/img/logoeic.png){height=80} ![](../assets/img/logoucr.png){height=80}
+:::
+
+## Clases del tema {#indice}
+
+| Clase | Contenido | Capítulos del libro |
+|:--:|:--|:--:|
+| 6.1 | [Estimación puntual](#/clase1) | [18](https://ems270900.github.io/Libro_Estad-stica/18-estimacion_puntual.html) |
+| 6.2 | [Intervalos de confianza](#/clase2) | [19](https://ems270900.github.io/Libro_Estad-stica/19-intervalos.html) |
+| 6.3 | [La lógica de una prueba de hipótesis](#/clase3) | [20](https://ems270900.github.io/Libro_Estad-stica/20-pruebas_fundamentos.html) |
+| 6.4 | [Pruebas para una población](#/clase4) | [21](https://ems270900.github.io/Libro_Estad-stica/21-pruebas_una_poblacion.html) |
+| 6.5 | [Pruebas para dos poblaciones](#/clase5) | [22](https://ems270900.github.io/Libro_Estad-stica/22-pruebas_dos_poblaciones.html) |
+
+[Las distribuciones $t$ y $\chi^2$ y el teorema del límite central, en los que se apoya este tema, están en el [capítulo 17](https://ems270900.github.io/Libro_Estad-stica/17-distribuciones_muestrales.html).]{.nota}
+
+# 6.1 Estimación puntual {#clase1 .separador background-color="#0f5560"}
+
+Capítulo 18 del libro
+
+## Por qué se estima
+
+::: {.pregunta}
+Una fábrica produce miles de varillas de acero por semana. ¿Cómo se conoce el esfuerzo de fluencia medio de toda la producción si solo se ensayan diez?
+:::
+
+- Ensayar todo es imposible, caro o destructivo: un ensayo de tracción rompe la varilla.
+- Se toma una muestra aleatoria y con ella se calcula un número que aproxima al valor de la población.
+- Ese número cambia de una muestra a otra. La pregunta de este tema es cuánto puede cambiar y qué se puede concluir a pesar de eso.
+
+::: {.idea}
+Un parámetro ($\mu$, $\sigma$, $p$) describe a la población: es fijo y desconocido. Un estimador ($\bar{x}$, $s$, $\hat{p}$) se calcula con la muestra: se conoce, pero varía de muestra en muestra.
+:::
+
+## Parámetros y estimadores
+
+| Parámetro | Qué mide | Estimador puntual |
+|:--:|:--|:--:|
+| $\mu$ | Media de una población | $\bar{x}$ |
+| $\sigma^2$ | Varianza de una población | $s^2$ |
+| $\sigma$ | Desviación estándar de una población | $s$ |
+| $p$ | Proporción de una población | $\hat{p} = x/n$ |
+| $\mu_1 - \mu_2$ | Diferencia de medias de dos poblaciones | $\bar{x}_1 - \bar{x}_2$ |
+| $p_1 - p_2$ | Diferencia de proporciones de dos poblaciones | $\hat{p}_1 - \hat{p}_2$ |
+
+- La estimación puntual es un solo número. Casi nunca coincide exactamente con el parámetro: la diferencia es el error de estimación.
+- Un buen estimador no tiene sesgo (en promedio acierta) y tiene poca varianza (las estimaciones se agrupan cerca del parámetro). Por eso $s^2$ divide entre $n - 1$ y no entre $n$.
+
+[Detalle en la [sección 18.2](https://ems270900.github.io/Libro_Estad-stica/18-estimacion_puntual.html#sec-est-conceptos) y en la [sección 18.3](https://ems270900.github.io/Libro_Estad-stica/18-estimacion_puntual.html#sec-est-propiedades).]{.nota}
+
+## Error estándar: cuánto varía la estimación
+
+:::: {.columns}
+::: {.column width="52%"}
+```{r}
+#| fig-width: 6.2
+#| fig-height: 4.6
+#| out-width: "100%"
+#| fig-alt: "Tres histogramas de medias muestrales centrados en 300 MPa; el de n igual a 5 es ancho y el de n igual a 80 es muy angosto."
+set.seed(6)
+medias <- do.call(rbind, lapply(c(5, 20, 80), function(n) {
+  data.frame(n = paste("n =", n), m = replicate(4000, mean(rnorm(n, 300, 3.3))))
+}))
+medias$n <- factor(medias$n, levels = c("n = 5", "n = 20", "n = 80"))
+ggplot(medias, aes(m)) +
+  geom_histogram(binwidth = 0.25, fill = serie, colour = "white") +
+  geom_vline(xintercept = 300, linetype = "dashed", colour = ambar, linewidth = 0.9) +
+  facet_wrap(~n, ncol = 1) +
+  labs(x = "Media de la muestra (MPa)", y = "Muestras") +
+  tema_s6
+```
+:::
+::: {.column width="48%"}
+El error estándar es la desviación estándar del estimador, no de los datos:
+
+$$
+\mathrm{EE}(\bar{x}) = \frac{\sigma}{\sqrt{n}} \approx \frac{s}{\sqrt{n}}
+$$
+
+- Para cuadruplicar la precisión hay que multiplicar $n$ por 16.
+- Varillas: $n = 10$, $\bar{x} = 296.35$ MPa y $s = 3.344$ MPa, así que $\mathrm{EE} = 3.344/\sqrt{10} = 1.057$ MPa.
+
+[Simulación con $\mu = 300$ MPa y $\sigma = 3.3$ MPa; 4000 muestras por panel.]{.nota}
+:::
+::::
+
+# 6.2 Intervalos de confianza {#clase2 .separador background-color="#0f5560"}
+
+Capítulo 19 del libro
+
+## La forma de un intervalo
+
+::: {.pregunta}
+Si la muestra de varillas dio 296.35 MPa, ¿entre qué valores puede estar la media de toda la producción?
+:::
+
+$$
+\text{estimación puntual} \;\pm\; \underbrace{(\text{valor crítico}) \times (\text{error estándar})}_{\text{margen de error } E}
+$$
+
+```{r}
+#| fig-width: 10
+#| fig-height: 2.3
+#| out-width: "88%"
+#| fig-alt: "Barra horizontal de 293.96 a 298.74 MPa con un punto en 296.35 y una línea discontinua en 300 MPa, fuera de la barra."
+li <- 293.96; ls <- 298.74; xc <- 296.35
+ggplot() +
+  geom_segment(aes(x = li, xend = ls, y = 0, yend = 0), linewidth = 2.4, colour = serie) +
+  geom_segment(aes(x = c(li, ls), xend = c(li, ls), y = -0.15, yend = 0.15), linewidth = 1.3, colour = serie) +
+  geom_point(aes(x = xc, y = 0), size = 5, colour = naranja) +
+  geom_vline(xintercept = 300, linetype = "dashed", colour = ambar) +
+  annotate("text", x = c(li, xc, ls), y = -0.45, size = 4.8,
+           label = c("límite inferior\n293.96", "x̄ = 296.35", "límite superior\n298.74")) +
+  annotate("text", x = (xc + li) / 2, y = 0.35, label = "E = 2.39", size = 4.8) +
+  annotate("text", x = (xc + ls) / 2, y = 0.35, label = "E = 2.39", size = 4.8) +
+  annotate("text", x = 300, y = 0.45, label = "objetivo\n300 MPa", size = 4.4, colour = ambar, hjust = -0.1) +
+  scale_y_continuous(limits = c(-0.75, 0.65)) +
+  scale_x_continuous(limits = c(293, 301.5)) +
+  labs(x = "Esfuerzo de fluencia medio (MPa)", y = NULL) +
+  tema_s6 + theme(axis.text.y = element_blank(), panel.grid.major.y = element_blank())
+```
+
+El nivel de confianza se escribe $100(1-\alpha)$ %. Para 95 %, $\alpha = 0.05$ y cada cola recibe $\alpha/2 = 0.025$.
+
+## Qué significa el 95 %
+
+::: {.explorador}
+::: {.explorador-controles}
+<label>Nivel de confianza (%): <output id="s6-ic-conf-v">95</output> <input type="range" id="s6-ic-conf" min="50" max="99" step="1" value="95"></label>
+<label>Tamaño de cada muestra *n*: <output id="s6-ic-n-v">10</output> <input type="range" id="s6-ic-n" min="2" max="100" step="1" value="10"></label>
+<button type="button" id="s6-ic-boton">Otras 50 muestras</button>
+:::
+<p class="resultado" id="s6-ic-texto"></p>
+<svg id="s6-ic-svg" style="max-height:330px" viewBox="0 0 900 360" role="img" aria-label="Cincuenta intervalos de confianza alrededor de la media verdadera"></svg>
+:::
+
+[Cada línea es un intervalo hecho con otra muestra de una población con $\mu = 300$ MPa y $\sigma = 3.3$ MPa. En rojo, los que no contienen a $\mu$.]{.nota}
+
+```{=html}
+<script>
+(function () {
+  var conf = document.getElementById("s6-ic-conf"), nn = document.getElementById("s6-ic-n");
+  var svg = document.getElementById("s6-ic-svg"), texto = document.getElementById("s6-ic-texto");
+  var W = 900, H = 360, m = 40, mu = 300, sigma = 3.3, B = 50, z = [];
+  function qnorm(p) {
+    var a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.3577518672690, -30.66479806614716, 2.506628277459239],
+        b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572],
+        c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783],
+        d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416], q, r;
+    if (p < 0.02425) { q = Math.sqrt(-2 * Math.log(p));
+      return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+    if (p > 1 - 0.02425) return -qnorm(1 - p);
+    q = p - 0.5; r = q * q;
+    return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+  }
+  function rnorm() { var u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  function muestrear() { z = []; for (var i = 0; i < B; i++) { var f = []; for (var j = 0; j < 100; j++) f.push(rnorm()); z.push(f); } }
+  var sx = function (x) { return m + (x - 293) / 14 * (W - 2 * m); };
+  var sy = function (i) { return 10 + i * (H - m - 16) / B; };
+  function dibujar() {
+    var cf = parseInt(conf.value, 10) / 100, n = parseInt(nn.value, 10);
+    document.getElementById("s6-ic-conf-v").textContent = Math.round(cf * 100);
+    document.getElementById("s6-ic-n-v").textContent = n;
+    var zc = qnorm(1 - (1 - cf) / 2), E = zc * sigma / Math.sqrt(n), fallas = 0, g = "";
+    for (var i = 0; i < B; i++) {
+      var s = 0; for (var j = 0; j < n; j++) s += mu + sigma * z[i][j];
+      var xb = s / n, li = xb - E, ls = xb + E, ok = (li <= mu && ls >= mu);
+      if (!ok) fallas++;
+      var cl = ok ? "cubre" : "falla";
+      g += '<line class="' + cl + '" x1="' + sx(Math.max(li, 293)).toFixed(1) + '" x2="' + sx(Math.min(ls, 307)).toFixed(1) +
+           '" y1="' + sy(i).toFixed(1) + '" y2="' + sy(i).toFixed(1) + '"/><circle class="' + cl + '" r="3" cx="' +
+           sx(xb).toFixed(1) + '" cy="' + sy(i).toFixed(1) + '"/>';
+    }
+    var ejes = '<line class="eje" x1="' + m + '" x2="' + (W - m) + '" y1="' + (H - m) + '" y2="' + (H - m) + '"/>';
+    for (var k = 294; k <= 306; k += 2) ejes += '<text class="texto" x="' + sx(k) + '" y="' + (H - m + 20) + '" text-anchor="middle">' + k + '</text>';
+    svg.innerHTML = ejes + '<text class="texto" x="' + (W / 2) + '" y="' + (H - 2) + '" text-anchor="middle">Esfuerzo de fluencia (MPa)</text>' +
+      '<line class="guia" x1="' + sx(mu) + '" x2="' + sx(mu) + '" y1="2" y2="' + (H - m) + '"/>' + g;
+    texto.innerHTML = "Margen de error <i>E</i> = " + zc.toFixed(3) + " × 3.3/√" + n + " = " + E.toFixed(2) +
+      " MPa. Contienen a <i>μ</i> = 300 MPa: <b>" + (B - fallas) + " de " + B + "</b> intervalos.";
+  }
+  conf.addEventListener("input", dibujar); nn.addEventListener("input", dibujar);
+  document.getElementById("s6-ic-boton").addEventListener("click", function () { muestrear(); dibujar(); });
+  muestrear(); dibujar();
+})();
+</script>
+```
+
+## Cómo se interpreta un intervalo
+
+::: {.pregunta}
+Si el intervalo del 95 % va de 293.96 a 298.74 MPa, ¿hay 95 % de probabilidad de que $\mu$ esté ahí?
+:::
+
+- En sentido estricto, no. $\mu$ es un número fijo: está dentro o no. Lo aleatorio es el intervalo.
+- El 95 % describe el método: de muchos intervalos hechos igual, cerca del 95 % contendría a $\mu$ [@neyman1937outline].
+- Al subir la confianza el intervalo se alarga; al subir $n$ se acorta sin perder confianza.
+
+::: {.idea}
+Redacción recomendada: "Con 95 % de confianza, el esfuerzo de fluencia medio está entre 293.96 y 298.74 MPa". Siempre con el parámetro, las unidades y el nivel de confianza.
+:::
+
+## Valores críticos
+
+En el libro, $z_a$ es el valor de la normal estándar que deja un área $a$ a su derecha: $z_{0.025} = 1.960$ porque $P(Z > 1.960) = 0.025$. Lo mismo vale para $t_{a,\,\nu}$ y $\chi^2_{a,\,\nu}$, con $\nu$ grados de libertad.
+
+| Nivel de confianza | $\alpha$ | $\alpha/2$ | $z_{\alpha/2}$ | En R |
+|:-:|:-:|:-:|:-:|:--|
+| 90 % | 0.10 | 0.050 | 1.645 | `qnorm(0.950)` |
+| 95 % | 0.05 | 0.025 | 1.960 | `qnorm(0.975)` |
+| 99 % | 0.01 | 0.005 | 2.576 | `qnorm(0.995)` |
+
+::: {.callout-warning title="Cuidado"}
+`qnorm()`, `qt()` y `qchisq()` reciben el área a la izquierda. Por eso $t_{0.025,\,9}$ se calcula con `qt(1 - 0.025, df = 9)`. Algunas tablas usan la convención contraria y escriben $z_{0.975}$ para el mismo 1.960: antes de usar una tabla se revisa qué área indica su encabezado.
+:::
+
+## Media con $\sigma$ conocida
+
+Si la población es normal o $n$ es grande, y $\sigma$ se conoce por un historial largo:
+
+$$
+\bar{x} - z_{\alpha/2}\,\frac{\sigma}{\sqrt{n}} \;\le\; \mu \;\le\; \bar{x} + z_{\alpha/2}\,\frac{\sigma}{\sqrt{n}}
+$$
+
+**Ejemplo: DBO media del efluente de una planta de tratamiento.** Por su historial, la DBO₅ del efluente tiene $\sigma = 3.0$ mg/L. En un trimestre, 36 muestras hipotéticas dieron $\bar{x} = 32.4$ mg/L. Intervalo del 95 % para la DBO₅ media.
+
+| Paso | Cálculo | Resultado |
+|:--:|:--|--:|
+| 1 | Valor crítico $z_{0.025}$ | 1.960 |
+| 2 | Error estándar $3.0/\sqrt{36}$ | 0.500 mg/L |
+| 3 | Margen de error $1.960 \times 0.500$ | 0.980 mg/L |
+| 4 | Límites $32.4 \pm 0.98$ | 31.42 a 33.38 mg/L |
+
+Con 95 % de confianza, la DBO₅ media del efluente en el trimestre está entre 31.42 y 33.38 mg/L.
+
+## Media con $\sigma$ desconocida
+
+:::: {.columns}
+::: {.column width="55%"}
+Lo usual es no conocer $\sigma$. Se reemplaza por $s$ y el valor crítico sale de la $t$ de Student con $n - 1$ grados de libertad [@student1908probable]:
+
+$$
+\bar{x} \pm t_{\alpha/2,\,n-1}\,\frac{s}{\sqrt{n}}
+$$
+
+- La $t$ tiene colas más pesadas: con 9 grados de libertad, $t_{0.025,\,9} = 2.262$ contra 1.960 de la normal.
+- Con 30 grados de libertad la diferencia ya es pequeña (2.042).
+- Supone población aproximadamente normal, sin atípicos fuertes. Con más de 30 o 40 datos ese supuesto pierde peso.
+:::
+::: {.column width="45%"}
+```{r}
+#| fig-width: 5.4
+#| fig-height: 4.4
+#| out-width: "100%"
+#| fig-alt: "Tres curvas en forma de campana; las t con 3 y 9 grados de libertad son más bajas en el centro y más altas en las colas que la normal."
+x <- seq(-4.5, 4.5, length.out = 400)
+curvas <- rbind(
+  data.frame(x = x, d = dnorm(x), dist = "Normal estándar"),
+  data.frame(x = x, d = dt(x, 9), dist = "t con 9 g. l."),
+  data.frame(x = x, d = dt(x, 3), dist = "t con 3 g. l.")
+)
+curvas$dist <- factor(curvas$dist, levels = c("Normal estándar", "t con 9 g. l.", "t con 3 g. l."))
+ggplot(curvas, aes(x, d, colour = dist, linetype = dist)) +
+  geom_line(linewidth = 1.1) +
+  scale_colour_manual(values = c(petroleo, naranja, serie)) +
+  labs(x = "Valor de la variable", y = "Densidad", colour = NULL, linetype = NULL) +
+  tema_s6 + theme(legend.position = "top")
+```
+:::
+::::
+
+## Ejemplo: esfuerzo de fluencia de varillas
+
+Diez varillas hipotéticas: 291.4, 296.8, 296.7, 294.3, 291.1, 301.2, 298.5, 299.9, 298.0 y 295.6 MPa. Intervalo del 95 % para el esfuerzo de fluencia medio.
+
+:::: {.columns}
+::: {.column width="50%"}
+**Solución:**
+
+1. $n = 10$, $\bar{x} = 2963.5/10 = 296.35$ MPa, $s = 3.344$ MPa.
+2. $t_{0.025,\,9} = 2.262$.
+3. $\mathrm{EE} = 3.344/\sqrt{10} = 1.057$ MPa.
+4. $E = 2.262 \times 1.057 = 2.392$ MPa.
+5. Límites: 293.96 y 298.74 MPa.
+
+El objetivo de 300 MPa queda fuera del intervalo, por encima.
+:::
+::: {.column width="50%"}
+```{r}
+#| echo: true
+x <- c(291.4, 296.8, 296.7, 294.3, 291.1,
+       301.2, 298.5, 299.9, 298.0, 295.6)
+n <- length(x)
+t_crit <- qt(1 - 0.05 / 2, df = n - 1)
+E <- t_crit * sd(x) / sqrt(n)
+c(inferior = mean(x) - E,
+  superior = mean(x) + E)
+
+# Con la función de R
+round(t.test(x, conf.level = 0.95)$conf.int[1:2], 2)
+```
+:::
+::::
+
+## Intervalo para una proporción
+
+$$
+\hat{p} \pm z_{\alpha/2}\sqrt{\frac{\hat{p}\,(1-\hat{p})}{n}} \qquad \text{si } n\hat{p} \ge 5 \text{ y } n(1-\hat{p}) \ge 5
+$$
+
+**Ejemplo: vehículos que exceden el límite de velocidad.** En una zona escolar con límite de 25 km/h se midió con radar la velocidad de 85 vehículos escogidos al azar; 10 iban por encima del límite. Datos hipotéticos. Intervalo del 95 % para la proporción que excede el límite.
+
+| Paso | Cálculo | Resultado |
+|:--:|:--|--:|
+| 1 | $\hat{p} = 10/85$; condiciones: 10 y 75 son al menos 5 | 0.1176 |
+| 2 | Error estándar $\sqrt{0.1176 \times 0.8824/85}$ | 0.0349 |
+| 3 | Margen $1.960 \times 0.0349$ | 0.0685 |
+| 4 | Límites $0.1176 \pm 0.0685$ | 0.049 a 0.186 |
+
+Con 95 % de confianza, entre 4.9 % y 18.6 % de los vehículos excede el límite. Con pocos datos o $\hat{p}$ cerca de 0 o 1 conviene el intervalo de Wilson de `prop.test()` [@agresti1998approximate].
+
+[Por qué falla el intervalo de Wald con muestras pequeñas: [sección 19.3](https://ems270900.github.io/Libro_Estad-stica/19-intervalos.html#sec-ic-proporcion).]{.nota}
+
+## Intervalo para la varianza
+
+Para una población normal, con la distribución $\chi^2$ y $n - 1$ grados de libertad:
+
+$$
+\frac{(n-1)\,s^2}{\chi^2_{\alpha/2,\,n-1}} \;\le\; \sigma^2 \;\le\; \frac{(n-1)\,s^2}{\chi^2_{1-\alpha/2,\,n-1}}
+$$
+
+**Ejemplo: uniformidad del grado de compactación de una base.** En la base granular de una carretera se hicieron 25 ensayos de densidad de campo, expresados como porcentaje del Proctor modificado; $s^2 = 1.457$ %². Datos hipotéticos. Intervalos del 95 % para $\sigma^2$ y $\sigma$.
+
+| Paso | Cálculo | Resultado |
+|:--:|:--|--:|
+| 1 | $\nu = 24$; $(n-1)s^2 = 24 \times 1.457$ | 34.96 %² |
+| 2 | Valores críticos $\chi^2_{0.025,\,24}$ y $\chi^2_{0.975,\,24}$ | 39.364 y 12.401 |
+| 3 | Límites para $\sigma^2$: $34.96/39.364$ y $34.96/12.401$ | 0.888 a 2.819 %² |
+| 4 | Límites para $\sigma$: raíz de cada límite | 0.942 a 1.679 % |
+
+[El intervalo no es simétrico alrededor de $s^2$, porque la $\chi^2$ es asimétrica. Es muy sensible a la falta de normalidad.]{.nota}
+
+## Cuántos datos hacen falta
+
+Se fija el margen de error $E$ que se acepta y se despeja $n$. El resultado se redondea siempre hacia arriba.
+
+$$
+n = \left(\frac{z_{\alpha/2}\,\sigma}{E}\right)^2 \qquad\qquad n = \frac{z_{\alpha/2}^2\;p^*\,(1-p^*)}{E^2}
+$$
+
+**Ejemplo: cuántos medidores de agua leer.** Un acueducto quiere actualizar su dotación de diseño con 95 % de confianza.
+
+| Qué se estima | Datos | Cálculo | $n$ |
+|:--|:--|:--|--:|
+| Consumo medio mensual por vivienda | $\sigma \approx 2.4$ m³, $E = 1$ m³ | $(1.960 \times 2.4/1)^2 = 22.13$ | 23 |
+| Proporción de viviendas con fugas, sin información previa | $p^* = 0.5$, $E = 0.05$ | $1.960^2 \times 0.25/0.05^2 = 384.2$ | 385 |
+| La misma, si se sabe que ronda 8 % | $p^* = 0.08$, $E = 0.05$ | $1.960^2 \times 0.0736/0.05^2 = 113.1$ | 114 |
+
+[Sin información previa se usa $p^* = 0.5$, que da el $n$ más grande posible. Detalle en la [sección 19.9](https://ems270900.github.io/Libro_Estad-stica/19-intervalos.html#sec-ic-tamano).]{.nota}
+
+## Qué cambia el ancho y errores frecuentes
+
+:::: {.columns}
+::: {.column width="45%"}
+Un intervalo es más ancho cuando:
+
+- se pide más confianza;
+- los datos varían más;
+- la muestra es más pequeña.
+
+De los tres, solo $n$ se controla al diseñar el muestreo. Un intervalo angosto indica precisión, pero no corrige sesgos: una muestra mal escogida da un intervalo angosto y lejos del valor verdadero.
+:::
+::: {.column width="55%"}
+Errores frecuentes:
+
+1. Usar $z$ cuando $\sigma$ es desconocida y la muestra es pequeña.
+2. Confundir la desviación estándar con el error estándar.
+3. Usar $\alpha$ en vez de $\alpha/2$ en un intervalo bilateral.
+4. Redondear el tamaño de muestra hacia abajo.
+5. Omitir las unidades o el parámetro que se estima.
+6. Creer que el 95 % de los datos cae dentro del intervalo de la media.
+:::
+::::
+
+## Qué fórmula usar
+
+| Parámetro | Información | Distribución | Valor crítico | Función de R |
+|:--|:--|:--|:--|:--|
+| Media $\mu$ | $\sigma$ conocida | Normal | $z_{\alpha/2}$ | fórmula con `qnorm()` |
+| Media $\mu$ | $\sigma$ desconocida | $t$ con $n-1$ g. l. | $t_{\alpha/2,\,n-1}$ | `t.test()` |
+| Proporción $p$ | $n\hat{p} \ge 5$ y $n(1-\hat{p}) \ge 5$ | Normal | $z_{\alpha/2}$ | `prop.test()` |
+| Varianza $\sigma^2$ | Población normal | $\chi^2$ con $n-1$ g. l. | $\chi^2_{\alpha/2,\,n-1}$ y $\chi^2_{1-\alpha/2,\,n-1}$ | fórmula con `qchisq()` |
+
+::: {.idea}
+Antes de escoger la fórmula se responden dos preguntas: qué parámetro se estima (media, proporción o varianza) y qué se sabe de la población ($\sigma$, normalidad, tamaño de la muestra).
+:::
+
+[Intervalos unilaterales, de predicción y de tolerancia: [secciones 19.6 y 19.7](https://ems270900.github.io/Libro_Estad-stica/19-intervalos.html#sec-ic-unilaterales).]{.nota}
+
+# 6.3 La lógica de una prueba de hipótesis {#clase3 .separador background-color="#0f5560"}
+
+Capítulo 20 del libro
+
+## Un control de calidad
+
+::: {.pregunta}
+El objetivo de la fábrica es un esfuerzo de fluencia medio de 300 MPa. El último control dio 296.35 MPa. ¿Bajó la calidad, o la diferencia es la variación normal entre muestras?
+:::
+
+:::: {.columns}
+::: {.column width="56%"}
+```{r}
+#| cache: true
+#| fig-width: 6.6
+#| fig-height: 4.2
+#| out-width: "100%"
+#| fig-alt: "Histograma en forma de campana centrado en 300 MPa; la línea de 296.35 MPa queda en el extremo izquierdo, donde casi no hay barras."
+set.seed(20)
+medias_h0 <- replicate(10000, mean(rnorm(10, mean = 300, sd = 3.3)))
+ggplot(data.frame(m = medias_h0), aes(m, fill = m <= 296.35 | m >= 303.65)) +
+  geom_histogram(binwidth = 0.25, boundary = 300, colour = "white") +
+  geom_vline(xintercept = 296.35, linetype = "dashed", linewidth = 0.8) +
+  annotate("text", x = 296.5, y = 690, label = "Control real:\n296.35 MPa", hjust = 0, size = 4.6) +
+  scale_fill_manual(values = c("grey75", naranja), guide = "none") +
+  labs(x = "Media de diez varillas (MPa)", y = "Controles simulados") +
+  tema_s6
+```
+:::
+::: {.column width="44%"}
+- Se supone que el proveedor tiene razón: $\mu = 300$ MPa.
+- Se simulan 10 000 controles de diez varillas con esa media.
+- Solo `r sum(medias_h0 <= 296.35 | medias_h0 >= 303.65)` quedaron a 3.65 MPa o más de 300 (barras naranjas, casi invisibles).
+
+O se tuvo muchísima mala suerte, o la media ya no es 300 MPa. La prueba escoge lo segundo cuando lo primero es suficientemente improbable.
+:::
+::::
+
+## Hipótesis nula y alternativa
+
+- La hipótesis nula, $H_0$, es la afirmación de partida: no hay cambio, el producto cumple. Se mantiene salvo evidencia fuerte en contra y siempre lleva la igualdad.
+- La hipótesis alternativa, $H_1$, es lo que se quiere demostrar. Solo se acepta si los datos llevan a rechazar $H_0$.
+
+| Se quiere demostrar que el parámetro… | $H_0$ | $H_1$ | Tipo de prueba |
+|:--|:-:|:-:|:--|
+| es distinto del valor de referencia | $\mu = \mu_0$ | $\mu \neq \mu_0$ | Bilateral (dos colas) |
+| es mayor que el valor de referencia | $\mu \le \mu_0$ | $\mu > \mu_0$ | Unilateral derecha |
+| es menor que el valor de referencia | $\mu \ge \mu_0$ | $\mu < \mu_0$ | Unilateral izquierda |
+
+Varillas: $H_0: \mu = 300$ MPa y $H_1: \mu \neq 300$ MPa, porque importa un desvío hacia cualquier lado.
+
+::: {.idea}
+La forma de $H_1$ se decide con la pregunta de ingeniería, antes de ver los datos. Escogerla después, para que el resultado salga significativo, invalida la prueba.
+:::
+
+## Cinco preguntas para plantear las hipótesis {.s6-denso}
+
+:::: {.columns}
+::: {.column width="46%"}
+1. ¿De qué parámetro se habla? $\mu$, $p$, $\sigma^2$ o una diferencia.
+2. ¿Cuál es el valor de referencia? La norma, la especificación, el valor nominal.
+3. ¿Qué se quiere demostrar? Eso va en $H_1$.
+4. ¿En qué dirección? Un lado: $>$ o $<$. Los dos: $\neq$.
+5. ¿Qué queda para $H_0$? El complemento, con $=$, $\le$ o $\ge$.
+:::
+::: {.column width="54%" .tabla-compacta}
+| Frase del enunciado | Símbolo | Dónde va |
+|:--|:-:|:--|
+| "difiere de", "cambió", "se apartó de" | $\neq$ | $H_1$ |
+| "supera", "aumentó", "más de" | $>$ | $H_1$ |
+| "no alcanza", "disminuyó", "menos de" | $<$ | $H_1$ |
+| "al menos", "como mínimo" | $\ge$ | $H_0$ ($H_1$ lleva $<$) |
+| "como máximo", "no supera", "a lo sumo" | $\le$ | $H_0$ ($H_1$ lleva $>$) |
+| "es igual a", "valor nominal de" | $=$ | $H_0$ ($H_1$ lleva $\neq$) |
+:::
+::::
+
+::: {.callout-warning title="Cuidado"}
+Las hipótesis hablan de parámetros, nunca de estadísticos: $H_0: \bar{x} = 50$ no tiene sentido, porque $\bar{x}$ ya se conoce. Y lo que se quiere demostrar nunca va en $H_0$, porque solo $H_0$ se puede rechazar.
+:::
+
+## Planteamientos en distintas ramas
+
+::: {.tabla-compacta}
+| Enunciado | $H_0$ | $H_1$ | Colas |
+|:--|:-:|:-:|:-:|
+| La norma exige que la DBO media del efluente no supere 50 mg/L; se sospecha que la planta incumple. | $\mu \le 50$ | $\mu > 50$ | Derecha |
+| El diseño supone una densidad seca media de 1.85 g/cm³ en el relleno; ¿el relleno colocado se aparta de ese valor? | $\mu = 1.85$ | $\mu \neq 1.85$ | Dos |
+| Se quiere demostrar que menos del 5 % de los pilotes tiene defectos, para aceptar el lote. | $p \ge 0.05$ | $p < 0.05$ | Izquierda |
+| El diseño del pavimento supuso 12 % de vehículos pesados; ¿el porcentaje real es mayor? | $p \le 0.12$ | $p > 0.12$ | Derecha |
+| ¿Cambió el tiempo medio de ciclo de las vagonetas al reorganizar el frente de trabajo? | $\mu_1 - \mu_2 = 0$ | $\mu_1 - \mu_2 \neq 0$ | Dos |
+| La desviación estándar del espesor de la carpeta no debe pasar de 2 mm; ¿la supera? | $\sigma^2 \le 4$ | $\sigma^2 > 4$ | Derecha |
+:::
+
+::: {.pregunta}
+Un contratista asegura que el grado de compactación medio del relleno es al menos 95 % del Proctor y la inspección sospecha que es menor. ¿Cómo quedan $H_0$ y $H_1$?
+:::
+
+[Respuesta: $H_0: \mu \ge 95$ % y $H_1: \mu < 95$ %. Más práctica en la [sección 20.3](https://ems270900.github.io/Libro_Estad-stica/20-pruebas_fundamentos.html#sec-ph-plantear).]{.nota}
+
+## El estadístico de prueba
+
+::: {.pregunta}
+¿Cómo se mide si 296.35 MPa está "lejos" o "cerca" de 300 MPa?
+:::
+
+No basta con la diferencia de 3.65 MPa: en un proceso muy variable sería poco, y en uno muy preciso, muchísimo. Se mide en errores estándar:
+
+$$
+\text{estadístico} = \frac{\text{estimación} - \text{valor de } H_0}{\text{error estándar de la estimación}}
+\qquad\qquad
+t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}}
+$$
+
+- Si $H_0$ es cierta, el estadístico tiene una distribución conocida: $N(0, 1)$, $t$ con $n - 1$ grados de libertad o $\chi^2$. Eso es lo que lo hace útil: se sabe qué valores son comunes y cuáles son raros.
+- Un estadístico cerca de 0 dice que los datos concuerdan con $H_0$; uno lejos de 0, que no concuerdan.
+- Varillas: $t = -3.65/1.057 = -3.452$. La media quedó a casi tres errores estándar y medio por debajo de 300 MPa.
+
+## Zona de rechazo y zona de no rechazo {.s6-denso}
+
+:::: {.columns}
+::: {.column width="58%"}
+```{r}
+#| fig-width: 6.8
+#| fig-height: 4.4
+#| out-width: "100%"
+#| fig-alt: "Curva normal estándar con las dos colas sombreadas en naranja más allá de menos 1.96 y 1.96, rotuladas como rechazo, y el centro sombreado claro rotulado como no se rechaza H0."
+grafico_prueba("z", "dos", alfa = 0.05, etiqueta_x = "Estadístico z si H₀ es cierta")
+```
+:::
+::: {.column width="42%"}
+- La curva es la distribución del estadístico si $H_0$ fuera cierta.
+- La zona de rechazo (ámbar), también llamada región crítica, reúne los valores tan raros bajo $H_0$ que llevan a rechazarla. Su área es $\alpha$.
+- La zona de no rechazo (centro) reúne los valores esperables si $H_0$ es cierta. Su área es $1 - \alpha$.
+- Los valores críticos son la frontera: aquí $\pm z_{0.025} = \pm 1.960$.
+:::
+::::
+
+::: {.idea}
+Si el estadístico observado cae dentro de la zona de rechazo, se rechaza $H_0$. Si cae en la zona de no rechazo, no se rechaza. No hay término medio.
+:::
+
+## Los tres tipos de prueba
+
+```{r}
+#| fig-width: 12
+#| fig-height: 3.2
+#| out-width: "100%"
+#| fig-alt: "Tres curvas normales con alfa igual a 0.05: cola izquierda sombreada bajo menos 1.645, dos colas sombreadas más allá de más y menos 1.96, y cola derecha sombreada sobre 1.645."
+library(patchwork)
+(grafico_prueba("z", "izq", etiqueta_x = "Izquierda: H₁: μ < μ₀", tam = 4.2) |
+ grafico_prueba("z", "dos", etiqueta_x = "Bilateral: H₁: μ ≠ μ₀", tam = 4.2) |
+ grafico_prueba("z", "der", etiqueta_x = "Derecha: H₁: μ > μ₀", tam = 4.2))
+```
+
+::: {.tabla-compacta}
+| Tipo | $H_0$ y $H_1$ | Dónde está $\alpha$ | Valor crítico ($z$, $\alpha = 0.05$) | Se rechaza $H_0$ si | Valor $p$ |
+|:--|:-:|:--|:-:|:-:|:-:|
+| Unilateral izquierda | $\mu \ge \mu_0$ frente a $\mu < \mu_0$ | Toda en la cola izquierda | $-z_{0.05} = -1.645$ | $z < -1.645$ | $P(Z \le z)$ |
+| Bilateral | $\mu = \mu_0$ frente a $\mu \neq \mu_0$ | Mitad en cada cola | $\pm z_{0.025} = \pm 1.960$ | $\lvert z \rvert > 1.960$ | $2\,P(Z \ge \lvert z \rvert)$ |
+| Unilateral derecha | $\mu \le \mu_0$ frente a $\mu > \mu_0$ | Toda en la cola derecha | $z_{0.05} = 1.645$ | $z > 1.645$ | $P(Z \ge z)$ |
+:::
+
+[La zona de rechazo siempre está del lado al que apunta $H_1$: el signo $<$ apunta a la izquierda, el $>$ a la derecha y el $\neq$ a los dos lados.]{.nota}
+
+## El nivel de significancia mueve la frontera
+
+```{r}
+#| fig-width: 12
+#| fig-height: 3.3
+#| out-width: "100%"
+#| fig-alt: "Tres curvas normales bilaterales: con alfa 0.10 las colas empiezan en más y menos 1.645, con 0.05 en 1.96 y con 0.01 en 2.576; las colas se hacen más pequeñas."
+(grafico_prueba("z", "dos", alfa = 0.10, etiqueta_x = "α = 0.10", tam = 4.2) |
+ grafico_prueba("z", "dos", alfa = 0.05, etiqueta_x = "α = 0.05", tam = 4.2) |
+ grafico_prueba("z", "dos", alfa = 0.01, etiqueta_x = "α = 0.01", tam = 4.2))
+```
+
+- Un $\alpha$ más pequeño aleja los valores críticos y achica la zona de rechazo: cuesta más rechazar $H_0$.
+- Se reducen las falsas alarmas (error tipo I), pero aumenta el riesgo de no detectar un cambio real (error tipo II).
+- Un mismo estadístico puede rechazar con $\alpha = 0.10$ y no con $\alpha = 0.01$. Por eso $\alpha$ se fija antes de ver los datos, nunca después.
+
+## La frontera depende de la distribución del estadístico
+
+```{r}
+#| fig-width: 12
+#| fig-height: 3.3
+#| out-width: "100%"
+#| fig-alt: "Tres curvas: normal bilateral con valores críticos más y menos 1.96, t con 9 grados de libertad con más y menos 2.262, y chi-cuadrado con 11 grados de libertad, asimétrica, con la cola derecha sombreada desde 19.675."
+(grafico_prueba("z", "dos", etiqueta_x = "Normal estándar (σ conocida)", tam = 4.2) |
+ grafico_prueba("t", "dos", gl = 9, etiqueta_x = "t con 9 g. l. (σ estimada con s)", tam = 4.2) |
+ grafico_prueba("chi", "der", gl = 11, etiqueta_x = "χ² con 11 g. l. (una varianza)", tam = 4.2))
+```
+
+- Con el mismo $\alpha = 0.05$ bilateral, la frontera es 1.960 con la normal y 2.262 con la $t$ de 9 g. l.: la $t$ pide más evidencia porque $s$ también varía.
+- La $\chi^2$ no es simétrica ni toma valores negativos. Sus dos valores críticos no son uno el negativo del otro y se buscan por separado.
+- Por eso el paso 3 del procedimiento (escoger el estadístico) va antes de buscar el valor crítico.
+
+## Los dos errores posibles
+
+| Decisión | $H_0$ es cierta | $H_0$ es falsa |
+|:--|:-:|:-:|
+| No rechazar $H_0$ | Decisión correcta | Error tipo II (probabilidad $\beta$) |
+| Rechazar $H_0$ | Error tipo I (probabilidad $\alpha$) | Decisión correcta (potencia $1 - \beta$) |
+
+$$
+\alpha = P(\text{rechazar } H_0 \mid H_0 \text{ es cierta}) \qquad\quad 1 - \beta = P(\text{rechazar } H_0 \mid H_0 \text{ es falsa})
+$$
+
+- $\alpha$ se fija de antemano (0.05, a veces 0.01 o 0.10). $\beta$ no se fija: depende del efecto real, de la variabilidad y de $n$.
+- Como en un juicio: condenar a un inocente es el error tipo I; absolver a un culpable, el tipo II.
+
+::: {.callout-warning title="Cuidado"}
+"No se rechaza $H_0$" no es lo mismo que "$H_0$ es cierta". La muestra pudo ser muy pequeña para detectar el cambio. Por eso se escribe "no se rechaza $H_0$" y nunca "se acepta $H_0$".
+:::
+
+## Cuál error es más grave
+
+| Situación | $H_0$ | Error tipo I | Error tipo II |
+|:--|:--|:--|:--|
+| Control de varillas | La media es 300 MPa | Detener la producción sin necesidad | Entregar varillas débiles |
+| Agua potable | El arsénico cumple la norma | Cerrar un pozo bueno | Servir agua contaminada |
+| Monitoreo de una presa | Las filtraciones no aumentaron | Vaciar el embalse por una falsa alarma | No advertir una filtración creciente |
+| Recepción de una carpeta asfáltica | El espesor medio cumple | Rechazar un trabajo bien hecho | Aceptar una carpeta delgada |
+| Método constructivo nuevo | No es más rápido | Invertir en un método que no ahorra tiempo | Descartar un método que sí lo ahorra |
+
+::: {.idea}
+Si el error tipo II puede costar vidas (agua potable, presa), conviene más potencia: más datos o un $\alpha$ mayor, como 0.10. Si el tipo I es caro (invertir sin beneficio), se prefiere un $\alpha$ pequeño, como 0.01.
+:::
+
+## El valor *p*
+
+Es la probabilidad de obtener, si $H_0$ fuera cierta, un estadístico tan extremo o más que el observado, en la dirección de $H_1$ [@wasserstein2016asa].
+
+:::: {.columns}
+::: {.column width="52%"}
+$$
+p = \begin{cases}
+2\,P(T \ge |t_{\text{obs}}|) & \text{si } H_1: \mu \neq \mu_0 \\
+P(T \ge t_{\text{obs}}) & \text{si } H_1: \mu > \mu_0 \\
+P(T \le t_{\text{obs}}) & \text{si } H_1: \mu < \mu_0
+\end{cases}
+$$
+
+Regla: si $p \le \alpha$, se rechaza $H_0$. Da la misma decisión que el valor crítico, y además dice qué tan lejos se estuvo del límite.
+:::
+::: {.column width="48%"}
+| Valor $p$ | Evidencia contra $H_0$ |
+|:-:|:--|
+| menor que 0.01 | Muy fuerte |
+| entre 0.01 y 0.05 | Fuerte |
+| entre 0.05 y 0.10 | Débil |
+| mayor que 0.10 | Poca o ninguna |
+
+[Escala orientativa de @wasserman2004all.]{.nota}
+:::
+::::
+
+::: {.callout-warning title="Cuidado"}
+El valor $p$ no es la probabilidad de que $H_0$ sea cierta ni la de que el resultado se deba al azar. Tampoco mide el tamaño del efecto. Un valor $p$ grande no es evidencia a favor de $H_0$.
+:::
+
+## Dos caminos para decidir {.s6-denso .nostretch}
+
+```{r}
+#| fig-width: 12
+#| fig-height: 3.2
+#| out-width: "100%"
+#| fig-alt: "Dos curvas t con 9 grados de libertad. A la izquierda, las colas de alfa más allá de más y menos 2.262 y el estadístico menos 3.452 dentro de la cola izquierda. A la derecha, las áreas más allá de más y menos 3.452, muy pequeñas, que suman el valor p de 0.0073."
+tv <- data.frame(x = seq(-4.5, 4.5, length.out = 600))
+tv$y <- dt(tv$x, 9)
+panel_p <- ggplot(tv, aes(x, y)) +
+  geom_area(data = subset(tv, x <= -3.452), fill = petroleo, alpha = 0.8) +
+  geom_area(data = subset(tv, x >= 3.452), fill = petroleo, alpha = 0.8) +
+  geom_line(colour = serie, linewidth = 1.1) +
+  geom_vline(xintercept = c(-3.452, 3.452), linetype = "dashed", colour = ambar, linewidth = 0.9) +
+  annotate("text", x = 0, y = 0.47, label = "valor p = área más allá de ±3.452 = 0.0073", size = 4.4, colour = petroleo) +
+  annotate("text", x = 3.6, y = 0.08, label = "0.00365", size = 4, colour = petroleo, hjust = 0) +
+  annotate("text", x = -3.6, y = 0.08, label = "0.00365", size = 4, colour = petroleo, hjust = 1) +
+  coord_cartesian(xlim = c(-4.5, 4.5), clip = "off") +
+  labs(x = "Camino 2: valor p frente a α", y = NULL) + tema_s6 +
+  theme(axis.text.y = element_blank(), panel.grid = element_blank(), axis.line.x = element_line(colour = "grey40"))
+grafico_prueba("t", "dos", gl = 9, obs = -3.452, xlim = c(-4.5, 4.5),
+               etiqueta_x = "Camino 1: estadístico frente al valor crítico", tam = 4.8,
+               rotulos = FALSE) | panel_p
+```
+
+| Camino | Qué se compara | Varillas | Decisión |
+|:--|:--|:--|:--|
+| 1. Valor crítico | El estadístico con la frontera de la zona de rechazo | $\lvert -3.452 \rvert > 2.262$ | Se rechaza $H_0$ |
+| 2. Valor $p$ | El área más allá del estadístico con el área $\alpha$ | $0.0073 < 0.05$ | Se rechaza $H_0$ |
+
+[Los dos caminos siempre coinciden: si el estadístico está más allá del valor crítico, el área que deja es menor que $\alpha$.]{.nota}
+
+## Explorador: zona de rechazo y valor *p*
+
+::: {.explorador}
+::: {.explorador-controles}
+<label>Estadístico: <select id="s6-x-dist"><option value="z">z (normal)</option><option value="t" selected>t de Student</option></select></label>
+<label>*ν*: <output id="s6-x-v-v">9</output> <input type="range" id="s6-x-v" min="1" max="60" step="1" value="9" style="width:9em"></label>
+<label>*H*<sub>1</sub>: <select id="s6-x-alt"><option value="dos" selected>bilateral (≠)</option><option value="menor">izquierda (&lt;)</option><option value="mayor">derecha (&gt;)</option></select></label>
+<label>*α*: <select id="s6-x-a"><option>0.10</option><option selected>0.05</option><option>0.01</option></select></label>
+<label>Observado: <output id="s6-x-t-v">-1.80</output> <input type="range" id="s6-x-t" min="-4.5" max="4.5" step="0.05" value="-1.8" style="width:13em"></label>
+:::
+<p class="resultado" id="s6-x-texto"></p>
+<svg id="s6-x-svg" style="max-height:300px" viewBox="0 0 900 300" role="img" aria-label="Distribución del estadístico con la zona de rechazo en ámbar y el área del valor p en petróleo"></svg>
+:::
+
+[Ámbar: zona de rechazo, de área $\alpha$. Petróleo: área del valor $p$. Mueva el estadístico observado hasta que cruce el valor crítico y vea qué pasa con el valor $p$.]{.nota}
+
+```{=html}
+<script>
+(function () {
+  var el = function (id) { return document.getElementById(id); };
+  var cd = el("s6-x-dist"), cv = el("s6-x-v"), ca = el("s6-x-alt"), cal = el("s6-x-a"), ct = el("s6-x-t");
+  var svg = el("s6-x-svg"), texto = el("s6-x-texto");
+  var W = 900, H = 300, m = 40, xmin = -5, xmax = 5;
+  function lgamma(x) {
+    var g = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+    var y = x, tmp = x + 5.5; tmp -= (x + 0.5) * Math.log(tmp); var ser = 1.000000000190015;
+    for (var j = 0; j < 6; j++) ser += g[j] / ++y;
+    return -tmp + Math.log(2.5066282746310005 * ser / x);
+  }
+  function betacf(a, b, x) {
+    var qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap;
+    if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d; var h = d;
+    for (var k = 1; k <= 200; k++) {
+      var k2 = 2 * k, aa = k * (b - k) * x / ((qam + k2) * (a + k2));
+      d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; h *= d * c;
+      aa = -(a + k) * (qab + k) * x / ((a + k2) * (qap + k2));
+      d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d;
+      var del = d * c; h *= del; if (Math.abs(del - 1) < 3e-14) break;
+    }
+    return h;
+  }
+  function ibeta(a, b, x) {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    var bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b;
+  }
+  function pnorm(x) {
+    var t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989422804014327 * Math.exp(-x * x / 2);
+    var p = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    return x > 0 ? 1 - p : p;
+  }
+  function cdf(x, dist, v) {
+    if (dist === "z") return pnorm(x);
+    var cola = 0.5 * ibeta(v / 2, 0.5, v / (v + x * x)); return x >= 0 ? 1 - cola : cola;
+  }
+  function pdf(x, dist, v) {
+    if (dist === "z") return 0.3989422804014327 * Math.exp(-x * x / 2);
+    return Math.exp(lgamma((v + 1) / 2) - lgamma(v / 2) - 0.5 * Math.log(v * Math.PI) - (v + 1) / 2 * Math.log(1 + x * x / v));
+  }
+  function cuantil(p, dist, v) { // bisección sobre la FDA
+    var a = -60, b = 60;
+    for (var i = 0; i < 100; i++) { var c = (a + b) / 2; if (cdf(c, dist, v) < p) a = c; else b = c; }
+    return (a + b) / 2;
+  }
+  var sx = function (x) { return m + (x - xmin) / (xmax - xmin) * (W - 2 * m); };
+  var sy = function (y) { return H - m - y / 0.42 * (H - 2 * m - 10); };
+  function area(a, b, dist, v, clase) {
+    a = Math.max(a, xmin); b = Math.min(b, xmax); if (b <= a) return "";
+    var d = "M" + sx(a).toFixed(1) + "," + sy(0).toFixed(1);
+    for (var x = a; x <= b + 1e-9; x += 0.02) d += "L" + sx(x).toFixed(1) + "," + sy(pdf(x, dist, v)).toFixed(1);
+    return '<path style="' + clase + '" d="' + d + "L" + sx(b).toFixed(1) + "," + sy(0).toFixed(1) + 'Z"/>';
+  }
+  function dibujar() {
+    var dist = cd.value, v = parseInt(cv.value, 10), alt = ca.value, a = parseFloat(cal.value), t = parseFloat(ct.value);
+    el("s6-x-v-v").textContent = dist === "z" ? "—" : v; cv.disabled = (dist === "z");
+    el("s6-x-t-v").textContent = t.toFixed(2);
+    var naranja = "fill:#E69F00;opacity:0.55", petro = "fill:#0f5560;opacity:0.75", rech, p, sp, crit, lineas = "", rechaza;
+    if (alt === "dos") {
+      var c = cuantil(1 - a / 2, dist, v); crit = [-c, c];
+      rech = area(xmin, -c, dist, v, naranja) + area(c, xmax, dist, v, naranja);
+      p = 2 * (1 - cdf(Math.abs(t), dist, v)); sp = area(xmin, -Math.abs(t), dist, v, petro) + area(Math.abs(t), xmax, dist, v, petro);
+      rechaza = Math.abs(t) > c;
+    } else if (alt === "menor") {
+      var c1 = cuantil(a, dist, v); crit = [c1];
+      rech = area(xmin, c1, dist, v, naranja); p = cdf(t, dist, v); sp = area(xmin, t, dist, v, petro); rechaza = t < c1;
+    } else {
+      var c2 = cuantil(1 - a, dist, v); crit = [c2];
+      rech = area(c2, xmax, dist, v, naranja); p = 1 - cdf(t, dist, v); sp = area(t, xmax, dist, v, petro); rechaza = t > c2;
+    }
+    var dc = ""; for (var x = xmin; x <= xmax + 1e-9; x += 0.02) dc += (dc ? "L" : "M") + sx(x).toFixed(1) + "," + sy(pdf(x, dist, v)).toFixed(1);
+    var ejes = '<line class="eje" x1="' + m + '" x2="' + (W - m) + '" y1="' + (H - m) + '" y2="' + (H - m) + '"/>';
+    for (var k = -4; k <= 4; k += 2) ejes += '<text class="texto" x="' + sx(k) + '" y="' + (H - m + 22) + '" text-anchor="middle">' + k + '</text>';
+    crit.forEach(function (c) {
+      lineas += '<line style="stroke:#0f5560;stroke-width:1.5" x1="' + sx(c) + '" x2="' + sx(c) + '" y1="' + sy(0.40) + '" y2="' + (H - m) + '"/>' +
+        '<text class="texto" style="fill:#0f5560;font-weight:700" x="' + sx(c) + '" y="' + (sy(0.40) - 6) + '" text-anchor="middle">' + c.toFixed(3) + '</text>';
+    });
+    svg.innerHTML = rech + sp + ejes + '<path class="curva" d="' + dc + '"/>' + lineas +
+      '<line class="guia" x1="' + sx(t) + '" x2="' + sx(t) + '" y1="34" y2="' + (H - m) + '"/>' +
+      '<text class="texto" style="fill:#a26800;font-weight:700" x="' + sx(t) + '" y="26" text-anchor="middle">observado ' + t.toFixed(2) + '</text>';
+    var ptxt = p < 0.0001 ? "< 0.0001" : p.toFixed(4);
+    texto.innerHTML = (rechaza ? "El estadístico cae <b>dentro</b> de la zona de rechazo y <i>p</i> = " + ptxt + " ≤ " + a.toFixed(2) + ": <b>se rechaza <i>H</i><sub>0</sub></b>."
+      : "El estadístico cae <b>fuera</b> de la zona de rechazo y <i>p</i> = " + ptxt + " > " + a.toFixed(2) + ": <b>no se rechaza <i>H</i><sub>0</sub></b>.");
+  }
+  [cd, ca, cal].forEach(function (e) { e.addEventListener("change", dibujar); });
+  [cv, ct].forEach(function (e) { e.addEventListener("input", dibujar); });
+  dibujar();
+})();
+</script>
+```
+
+## Qué dice y qué no dice un valor *p*
+
+Con el control de las varillas se obtiene $p = 0.0073$. ¿Cuáles lecturas son correctas?
+
+| Lectura | ¿Correcta? |
+|:--|:-:|
+| Si la media fuera 300 MPa, un control tan alejado como este o más saldría en menos del 1 % de los controles. | Sí |
+| Los datos son poco compatibles con una media de 300 MPa y con los supuestos de la prueba. | Sí |
+| Hay 0.73 % de probabilidad de que la media sea 300 MPa. | No |
+| Hay 99.27 % de probabilidad de que la producción haya cambiado. | No |
+| La caída de la media es grande. | No: eso lo dice la estimación |
+| Si se repitiera el control, se rechazaría $H_0$ con 99.27 % de probabilidad. | No: eso depende de la potencia |
+
+::: {.idea}
+El valor $p$ es $P(\text{datos tan extremos} \mid H_0)$, no $P(H_0 \mid \text{datos})$. Las lecturas incorrectas dan vuelta a la probabilidad condicional.
+:::
+
+## Procedimiento en seis pasos
+
+```{r}
+#| fig-alt: "Seis cajas numeradas unidas por flechas en dos filas: plantear H0 y H1, fijar alfa, escoger el estadístico y revisar supuestos, calcular, decidir con el valor crítico o con el valor p, y concluir en el lenguaje del problema."
+source("../../R/diagramas.R")
+dg_flujo(
+  list(list(c("Plantear", "t1"), c("H₀ y H₁", "t1"), c("con la pregunta", "t2")),
+       list(c("Fijar α", "t1"), c("antes de", "t2"), c("ver los datos", "t2")),
+       list(c("Escoger el", "t1"), c("estadístico", "t1"), c("y revisar supuestos", "t2")),
+       list(c("Calcular", "t1"), c("el estadístico", "t1"), c("con los datos", "t2")),
+       list(c("Decidir", "t1"), c("valor crítico o", "t2"), c("valor p frente a α", "t2")),
+       list(c("Concluir", "t1"), c("en el lenguaje", "t2"), c("del problema", "t2"))),
+  notas = c("", "", "", "", "rechazar o no", "con unidades e IC"),
+  por_fila = 3, titulo = "Pasos de una prueba de hipótesis")
+```
+
+::: {.callout-tip title="Dentro o fuera de la zona de rechazo"}
+Si el estadístico cae dentro de la zona de rechazo, se rechaza $H_0$. Si cae fuera, en la zona de no rechazo, no se rechaza. En una prueba de cola izquierda con valor crítico $-1.645$, un $z = -2.67$ cae dentro y un $z = -1.07$ cae fuera.
+:::
+
+## Qué se escribe en cada paso
+
+::: {.tabla-compacta}
+| Paso | Qué se escribe | Errores que se evitan |
+|:--:|:--|:--|
+| 1. Hipótesis | $H_0$ y $H_1$ con el parámetro ($\mu$, $p$, $\sigma^2$), el valor de referencia y el tipo de prueba | Hipótesis con $\bar{x}$; lo que se quiere demostrar en $H_0$ |
+| 2. Nivel $\alpha$ | El valor y por qué (cuál error es más grave) | Escoger $\alpha$ después de ver el resultado |
+| 3. Estadístico | La fórmula, su distribución bajo $H_0$ y los supuestos revisados | Usar $z$ con $s$ en muestras pequeñas; olvidar la normalidad |
+| 4. Cálculo | Los estadísticos de la muestra, el error estándar y el estadístico, con unidades | Dividir entre $s$ en vez de $s/\sqrt{n}$ |
+| 5. Decisión | Valor crítico (con su notación, como $t_{0.025,\,9}$), si el estadístico cae dentro o fuera de la zona de rechazo, y el valor $p$ | Confundir $\alpha$ con $\alpha/2$; decir "dentro" cuando cae fuera |
+| 6. Conclusión | "Se rechaza" o "no se rechaza $H_0$", traducido al problema, con la estimación del efecto | "Se acepta $H_0$"; "se comprobó que cumple" |
+:::
+
+::: {.idea}
+Un buen dibujo evita la mayoría de los errores del paso 5: se traza la curva, se sombrea la zona de rechazo del lado al que apunta $H_1$ y se marca el estadístico observado.
+:::
+
+## Ejemplo: control de las varillas
+
+Diez varillas, $\bar{x} = 296.35$ MPa y $s = 3.344$ MPa. Con $\alpha = 0.05$, ¿se apartó el esfuerzo de fluencia medio del objetivo de 300 MPa?
+
+:::: {.columns}
+::: {.column width="52%"}
+**Solución:**
+
+1. $H_0: \mu = 300$ MPa y $H_1: \mu \neq 300$ MPa. Bilateral.
+2. $\alpha = 0.05$.
+3. $\sigma$ desconocida y $n = 10$: prueba $t$ con $\nu = 9$.
+4. $s/\sqrt{n} = 1.057$ MPa y $t = (296.35 - 300)/1.057 = -3.452$.
+5. $t_{0.025,\,9} = 2.262$. Como $|t| = 3.452 > 2.262$, el estadístico cae dentro de la zona de rechazo. $p = 0.0073$.
+6. Se rechaza $H_0$.
+:::
+::: {.column width="48%"}
+```{r}
+#| fig-width: 5.6
+#| fig-height: 3.6
+#| out-width: "100%"
+#| fig-alt: "Curva t con las dos colas sombreadas más allá de más y menos 2.262 y una línea discontinua en menos 3.45, dentro de la cola izquierda."
+grafico_prueba("t", "dos", gl = 9, obs = -3.452, xlim = c(-4.5, 4.5), etiqueta_x = "Estadístico t con 9 g. l.", tam = 4.8)
+```
+:::
+::::
+
+::: {.idea}
+Con 5 % de significancia, hay evidencia de que el esfuerzo de fluencia medio es distinto de 300 MPa ($t = -3.45$, $p = 0.007$); está entre 1.3 y 6.0 MPa por debajo del objetivo.
+:::
+
+## La misma prueba en R
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r}
+#| echo: true
+x <- c(291.4, 296.8, 296.7, 294.3, 291.1,
+       301.2, 298.5, 299.9, 298.0, 295.6)
+mu0 <- 300; alfa <- 0.05; n <- length(x)
+
+t_obs <- (mean(x) - mu0) / (sd(x) / sqrt(n))
+t_crit <- qt(1 - alfa / 2, df = n - 1)
+p_valor <- 2 * pt(-abs(t_obs), df = n - 1)
+round(c(t = t_obs, critico = t_crit,
+        p = p_valor), 4)
+```
+:::
+::: {.column width="45%"}
+```{r}
+#| echo: true
+t.test(x, mu = 300,
+       alternative = "two.sided")
+```
+:::
+::::
+
+[`alternative` puede ser `"two.sided"`, `"less"` o `"greater"`, según $H_1$.]{.nota}
+
+## Cómo redactar la conclusión
+
+Tres partes: la decisión, lo que significa en el problema y el tamaño del efecto.
+
+| Mal escrita | Bien escrita |
+|:--|:--|
+| "Se acepta $H_0$." | "Con 5 % de significancia, no hay evidencia suficiente para afirmar que [$H_1$ en palabras del problema] ($p$ = …)." |
+| "Se rechaza $H_0$." | "Con 5 % de significancia, hay evidencia de que el esfuerzo medio es distinto de 300 MPa ($t = -3.45$, $p = 0.007$); está entre 1.3 y 6.0 MPa por debajo del objetivo." |
+| "El efluente cumple." | "Con 10 muestras no hay evidencia de que más del 20 % supere el límite ($p = 0.12$), pero tampoco se demuestra que cumpla." |
+| "$p = 0.000$." | "$p < 0.001$." Un valor $p$ nunca es exactamente cero. |
+
+::: {.callout-warning title="Cuidado"}
+"No se rechaza $H_0$" no autoriza a escribir "se comprobó que cumple". La ausencia de evidencia no es evidencia de ausencia. Si se necesita demostrar el cumplimiento, esa afirmación va en $H_1$.
+:::
+
+## Relación con los intervalos de confianza
+
+Una prueba bilateral con nivel $\alpha$ y un intervalo del $100(1-\alpha)$ % usan el mismo estadístico y los mismos valores críticos, así que siempre llegan a la misma conclusión [@montgomery2014applied]:
+
+- si $\mu_0$ queda fuera del intervalo, se rechaza $H_0: \mu = \mu_0$;
+- si $\mu_0$ queda dentro, no se rechaza.
+
+Varillas: el intervalo del 95 % es $[293.96,\ 298.74]$ MPa y no contiene a 300. Se rechaza $H_0$ con $\alpha = 0.05$, igual que con la prueba.
+
+::: {.idea}
+El intervalo da más información que el "sí o no" de la prueba: dice qué valores de $\mu$ son compatibles con los datos. Por eso un informe completo reporta los dos.
+:::
+
+[Para una prueba unilateral, la equivalencia es con un intervalo unilateral (`alternative = "less"` o `"greater"` en `t.test()`).]{.nota}
+
+## Significancia estadística no es importancia práctica
+
+:::: {.columns}
+::: {.column width="55%"}
+- "Estadísticamente significativo" solo quiere decir poco compatible con $H_0$.
+- Con miles de datos, una diferencia sin importancia práctica sale significativa; con cinco datos, una diferencia que importa puede no salir.
+- El estadístico mezcla el efecto y el tamaño de muestra: $t = d\sqrt{n}$, con $d = (\bar{x} - \mu_0)/s$.
+:::
+::: {.column width="45%"}
+Un informe completo incluye:
+
+1. La decisión con su valor $p$.
+2. La estimación del efecto en unidades del problema, con su intervalo.
+3. Una opinión de ingeniería sobre si ese efecto importa.
+
+Varillas: 3.65 MPa por debajo del objetivo; $d = -1.09$, un efecto grande.
+:::
+::::
+
+[Tamaño del efecto y potencia: [secciones 20.11 a 20.13](https://ems270900.github.io/Libro_Estad-stica/20-pruebas_fundamentos.html#sec-ph-potencia) del libro, con @cohen1988statistical.]{.nota}
+
+# 6.4 Pruebas para una población {#clase4 .separador background-color="#0f5560"}
+
+Capítulo 21 del libro
+
+## Qué prueba usar
+
+::: {.tabla-compacta}
+| Parámetro | Palabras del enunciado | Condición | Prueba y función de R | Ejemplo de esta clase |
+|:--|:--|:--|:--|:--|
+| Media $\mu$ | "en promedio", "valor medio" | $\sigma$ conocida por un historial largo | $z$; fórmula con `pnorm()` | Peso de sacos de cemento |
+| Media $\mu$ | Las mismas, con $s$ de la muestra | $\sigma$ desconocida; normal o $n$ grande | $t$ con $n-1$ g. l.; `t.test()` | Espesor de carpeta; vertedero; ruido |
+| Proporción $p$ | "porcentaje", "cuántos de", "defectuosos" | $np_0 \ge 5$ y $n(1-p_0) \ge 5$ | $z$ para la proporción; `prop.test()` | Ensayos de compactación |
+| Proporción $p$ | Las mismas, con pocos datos | Alguna cuenta menor que 5 | Binomial exacta; `binom.test()` | Coliformes en un efluente |
+| Varianza $\sigma^2$ | "variabilidad", "uniformidad" | Población normal | $\chi^2$ con $n-1$ g. l.; `pchisq()` | Uniformidad del espesor |
+:::
+
+::: {.callout-warning title="Cuidado"}
+La prueba $z$ es solo para cuando $\sigma$ se conoce de verdad. Usarla con $s$ en una muestra de 10 cambia el valor crítico de 2.262 a 1.960 y produce cerca de 8 % de falsas alarmas en lugar de 5 %.
+:::
+
+## Estadístico, distribución y zona de rechazo de cada prueba
+
+::: {.tabla-compacta}
+| Prueba | Estadístico | Distribución si $H_0$ es cierta | Rechazo con $H_1: \theta < \theta_0$ | Rechazo con $H_1: \theta \neq \theta_0$ | Rechazo con $H_1: \theta > \theta_0$ |
+|:--|:-:|:-:|:-:|:-:|:-:|
+| Media, $\sigma$ conocida | $z = \dfrac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}$ | $N(0, 1)$ | $z < -z_{\alpha}$ | $\lvert z \rvert > z_{\alpha/2}$ | $z > z_{\alpha}$ |
+| Media, $\sigma$ desconocida | $t = \dfrac{\bar{x} - \mu_0}{s/\sqrt{n}}$ | $t$ con $n - 1$ g. l. | $t < -t_{\alpha,\,n-1}$ | $\lvert t \rvert > t_{\alpha/2,\,n-1}$ | $t > t_{\alpha,\,n-1}$ |
+| Proporción, $n$ grande | $z = \dfrac{\hat{p} - p_0}{\sqrt{p_0(1-p_0)/n}}$ | $N(0, 1)$ aprox. | $z < -z_{\alpha}$ | $\lvert z \rvert > z_{\alpha/2}$ | $z > z_{\alpha}$ |
+| Proporción, $n$ pequeño | $X$, número de éxitos | Binomial$(n,\ p_0)$ | $P(X \le x) \le \alpha$ | doble de la cola menor $\le \alpha$ | $P(X \ge x) \le \alpha$ |
+| Varianza | $\chi^2 = \dfrac{(n-1)s^2}{\sigma_0^2}$ | $\chi^2$ con $n - 1$ g. l. | $\chi^2 < \chi^2_{1-\alpha,\,n-1}$ | fuera de $[\chi^2_{1-\alpha/2},\ \chi^2_{\alpha/2}]$ | $\chi^2 > \chi^2_{\alpha,\,n-1}$ |
+:::
+
+[$\theta$ representa al parámetro de cada fila ($\mu$, $p$ o $\sigma^2$). Todos los valores críticos usan la convención del libro: el subíndice es el área a la derecha.]{.nota}
+
+## Prueba $z$ para una media {.s6-denso}
+
+$$
+z = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}} \sim N(0, 1) \text{ si } H_0 \text{ es cierta}
+$$
+
+**Ejemplo: peso de los sacos de cemento.** Un proveedor declara sacos de 50 kg; por los registros de la empacadora, $\sigma = 0.8$ kg. Una inspección pesó 40 sacos y obtuvo $\bar{x} = 49.75$ kg. Con $\alpha = 0.05$, ¿pesan en promedio menos de 50 kg?
+
+:::: {.columns}
+::: {.column width="50%"}
+1. Hipótesis: $H_0: \mu \ge 50$ kg y $H_1: \mu < 50$ kg. Cola izquierda: se quiere demostrar que el proveedor entrega menos.
+2. Nivel: $\alpha = 0.05$.
+3. Estadístico: $\sigma$ conocida, prueba $z$.
+4. Cálculo: el error estándar es $0.8/\sqrt{40} = 0.1265$ kg, así que $z = (49.75 - 50)/0.1265 = -1.976$.
+5. Decisión: $-z_{0.05} = -1.645$. Como $-1.976 < -1.645$, cae dentro de la zona de rechazo. $p = P(Z \le -1.976) = 0.024$.
+:::
+::: {.column width="50%"}
+```{r}
+#| fig-width: 5.6
+#| fig-height: 2.9
+#| out-width: "100%"
+#| fig-alt: "Curva normal estándar con la cola izquierda sombreada bajo menos 1.645 y el estadístico observado menos 1.976 dentro de la cola."
+grafico_prueba("z", "izq", obs = -1.976, etiqueta_x = "Estadístico z", tam = 4.8)
+```
+:::
+::::
+
+::: {.idea}
+6\. Conclusión: con 5 % de significancia, hay evidencia de que el peso medio de los sacos es menor que 50 kg. La diferencia es de 0.25 kg por saco, un tercio de desviación estándar.
+:::
+
+## El $z$ de un dato y el $z$ de una prueba
+
+::: {.pregunta}
+Si $z = -1.98$, ¿los sacos pesan casi dos desviaciones estándar menos de lo debido?
+:::
+
+| | Puntaje $z$ de un dato | Estadístico $z$ de la prueba |
+|:--|:-:|:-:|
+| Fórmula | $(x - \mu)/\sigma$ | $(\bar{x} - \mu_0)/(\sigma/\sqrt{n})$ |
+| Mide | A cuántas desviaciones estándar está un saco | A cuántos errores estándar está la media de 40 sacos |
+| Saco o media de 49.75 kg | $-0.25/0.8 = -0.31$: un saco normal | $-0.25/0.1265 = -1.98$: una media rara |
+
+- No: la media está a 1.98 errores estándar de 50 kg, que son solo 0.25 kg.
+- El estadístico mide qué tan clara es la evidencia de una diferencia, no qué tan grande es la diferencia.
+
+[Detalle en la [sección 21.4.1](https://ems270900.github.io/Libro_Estad-stica/21-pruebas_una_poblacion.html#sec-una-z-dato-prueba).]{.nota}
+
+## Prueba $t$ para una media
+
+:::: {.columns}
+::: {.column width="55%"}
+Es el caso más común:
+
+$$
+t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}} \quad \text{con } n - 1 \text{ g. l.}
+$$
+
+**Ejemplo: espesor de la carpeta asfáltica.** El espesor de diseño es de 50 mm. Doce núcleos hipotéticos dieron 48.9, 47.9, 44.9, 50.5, 47.4, 50.7, 50.5, 47.9, 53.9, 47.8, 46.4 y 43.9 mm. Con $\alpha = 0.05$, ¿el espesor medio colocado es menor que el de diseño?
+
+Antes de la prueba se revisa la normalidad con un gráfico cuantil-cuantil (Q-Q): los puntos siguen la recta, sin atípicos.
+:::
+::: {.column width="45%"}
+```{r}
+#| fig-width: 4.8
+#| fig-height: 4.4
+#| out-width: "100%"
+#| fig-alt: "Doce puntos alineados cerca de una recta diagonal, sin valores alejados."
+esp <- c(48.9, 47.9, 44.9, 50.5, 47.4, 50.7, 50.5, 47.9, 53.9, 47.8, 46.4, 43.9)
+ggplot(data.frame(esp = esp), aes(sample = esp)) +
+  stat_qq_line(colour = ambar, linewidth = 1) +
+  stat_qq(colour = serie, size = 3) +
+  labs(x = "Cuantiles de la normal estándar", y = "Espesor (mm)") + tema_s6
+```
+:::
+::::
+
+## Ejemplo: espesor de la carpeta asfáltica {.s6-denso}
+
+:::: {.columns}
+::: {.column width="52%"}
+**Solución:**
+
+1. $H_0: \mu \ge 50$ mm y $H_1: \mu < 50$ mm. Se quiere demostrar que el contratista colocó menos espesor.
+2. $\alpha = 0.05$; $t$ con $\nu = 11$.
+3. $\bar{x} = 580.7/12 = 48.39$ mm, $s = 2.746$ mm, $\mathrm{EE} = 0.793$ mm.
+4. $t = (48.39 - 50)/0.793 = -2.029$.
+5. $-t_{0.05,\,11} = -1.796$. Como $-2.029 < -1.796$, cae dentro de la zona de rechazo. $p = 0.034$.
+6. Se rechaza $H_0$.
+:::
+::: {.column width="48%"}
+```{r}
+#| echo: true
+esp <- c(48.9, 47.9, 44.9, 50.5, 47.4, 50.7,
+         50.5, 47.9, 53.9, 47.8, 46.4, 43.9)
+qqnorm(esp); qqline(esp)   # revisar normalidad
+prueba <- t.test(esp, mu = 50,
+                 alternative = "less")
+round(c(t = unname(prueba$statistic),
+        p = prueba$p.value), 4)
+```
+:::
+::::
+
+::: {.idea}
+Con 5 % de significancia, hay evidencia de que el espesor medio de la carpeta es menor que 50 mm ($t = -2.03$, $p = 0.034$).
+:::
+
+## Carpeta asfáltica: la decisión en la gráfica
+
+:::: {.columns}
+::: {.column width="58%"}
+```{r}
+#| fig-width: 6.6
+#| fig-height: 4.4
+#| out-width: "100%"
+#| fig-alt: "Curva t con 11 grados de libertad, cola izquierda sombreada bajo menos 1.796 y el estadístico menos 2.029 dentro de la cola."
+grafico_prueba("t", "izq", gl = 11, obs = -2.029, etiqueta_x = "Estadístico t con 11 g. l.")
+```
+:::
+::: {.column width="42%"}
+- $H_1: \mu < 50$ apunta a la izquierda: toda el área $\alpha = 0.05$ va en la cola izquierda.
+- Frontera: $-t_{0.05,\,11} = -1.796$.
+- El estadístico, $-2.029$, está a la izquierda de la frontera: dentro de la zona de rechazo.
+- El área a la izquierda de $-2.029$ es el valor $p = 0.034$, menor que 0.05.
+
+Si el estadístico hubiera sido $-1.5$, habría caído en la zona de no rechazo y la conclusión sería "no hay evidencia suficiente de que el espesor medio sea menor que 50 mm".
+:::
+::::
+
+## Una prueba bilateral: coeficiente de un vertedero {.s6-denso}
+
+**Ejemplo.** La hoja técnica hipotética de un vertedero rectangular de pared delgada indica $C_d = 0.62$. En diez corridas de laboratorio, con el caudal medido en un tanque volumétrico, se obtuvo: 0.608, 0.631, 0.615, 0.598, 0.624, 0.611, 0.603, 0.619, 0.596 y 0.612. Con $\alpha = 0.05$, ¿difiere el coeficiente medio de 0.62?
+
+:::: {.columns}
+::: {.column width="52%"}
+1. $H_0: \mu = 0.62$ y $H_1: \mu \neq 0.62$. Bilateral: un error hacia cualquier lado sesga los caudales.
+2. $\alpha = 0.05$, dividido en dos colas de 0.025.
+3. $\sigma$ desconocida: $t$ con 9 g. l.
+4. Con $\bar{x} = 0.6117$ y $s = 0.01112$, el error estándar es 0.003515, así que $t = (0.6117 - 0.62)/0.003515 = -2.361$.
+5. $\lvert t \rvert = 2.361 > t_{0.025,\,9} = 2.262$: dentro de la zona de rechazo (cola izquierda). $p = 2 \times 0.0213 = 0.043$.
+:::
+::: {.column width="48%"}
+```{r}
+#| fig-width: 5.6
+#| fig-height: 3.1
+#| out-width: "100%"
+#| fig-alt: "Curva t con 9 grados de libertad, ambas colas sombreadas más allá de más y menos 2.262 y el estadístico menos 2.361 justo dentro de la cola izquierda."
+grafico_prueba("t", "dos", gl = 9, obs = -2.361, etiqueta_x = "Estadístico t con 9 g. l.", tam = 4.8)
+```
+:::
+::::
+
+::: {.idea}
+6\. Con 5 % de significancia, el coeficiente medio de la instalación difiere de 0.62. El intervalo del 95 %, $[0.6037,\ 0.6197]$, no contiene a 0.62: conviene calibrar el vertedero con el coeficiente medido.
+:::
+
+## Una cola o dos: ruido de una obra
+
+**Ejemplo.** El permiso de una obra urbana fija un ruido medio máximo hipotético de 65 dB(A). Doce mediciones al azar dieron 65.7, 64.3, 67.0, 65.4, 67.6, 63.2, 66.3, 66.7, 64.9, 66.4, 64.0 y 67.3 dB(A). Con $\alpha = 0.05$, ¿supera el ruido medio el límite?
+
+:::: {.columns}
+::: {.column width="55%"}
+1. A la autoridad solo le interesa si se supera: $H_0: \mu \le 65$ y $H_1: \mu > 65$ dB(A).
+2. $\bar{x} = 65.73$ dB(A), $s = 1.399$ dB(A), $\mathrm{EE} = 0.404$ dB(A).
+3. $t = (65.73 - 65)/0.404 = 1.816$, con 11 g. l.
+4. $t_{0.05,\,11} = 1.796$. Como $1.816 > 1.796$, se rechaza $H_0$. $p = 0.048$.
+:::
+::: {.column width="45%"}
+Si la prueba hubiera sido bilateral:
+
+- $t_{0.025,\,11} = 2.201$ y $1.816 < 2.201$: no se rechazaría.
+- El valor $p$ sería el doble, 0.097.
+
+La forma se escoge por la pregunta, antes de medir. Nunca se cambia de bilateral a unilateral después de ver que el resultado no alcanzó.
+:::
+::::
+
+::: {.idea}
+Hay evidencia, justa, de que el ruido medio supera 65 dB(A) ($p = 0.048$). Lo razonable es exigir mitigación y repetir las mediciones, no multar con una sola campaña de 12 datos.
+:::
+
+## Ruido de una obra: una cola o dos en la gráfica
+
+```{r}
+#| fig-width: 12
+#| fig-height: 4
+#| out-width: "100%"
+#| fig-alt: "Dos curvas t con 11 grados de libertad. A la izquierda, cola derecha sombreada desde 1.796 y el estadístico 1.816 justo dentro. A la derecha, dos colas desde más y menos 2.201 y el mismo estadístico 1.816 fuera de ellas."
+grafico_prueba("t", "der", gl = 11, obs = 1.816, etiqueta_x = "Unilateral derecha (la que corresponde): se rechaza H₀", tam = 4.8) |
+  grafico_prueba("t", "dos", gl = 11, obs = 1.816, etiqueta_x = "Bilateral (no corresponde a la pregunta): no se rechazaría", tam = 4.8)
+```
+
+- El mismo $t = 1.816$ cae dentro de la zona de rechazo de la prueba unilateral y fuera de la bilateral, porque en la bilateral el $\alpha$ se reparte y la frontera se aleja de 1.796 a 2.201.
+- La unilateral rechaza con más facilidad solo si el efecto va en la dirección prevista. Se justifica cuando un resultado en la dirección contraria no cambiaría ninguna decisión: un ruido de 60 dB(A) no tiene consecuencia para el permiso.
+
+## Proporción con muestra grande {.s6-denso}
+
+$$
+z = \frac{\hat{p} - p_0}{\sqrt{p_0\,(1-p_0)/n}} \qquad \text{si } np_0 \ge 5 \text{ y } n(1-p_0) \ge 5
+$$
+
+El error estándar se calcula con $p_0$, porque se supone que $H_0$ es cierta; en el intervalo de confianza se usa $\hat{p}$.
+
+**Ejemplo: ensayos de compactación bajo la especificación.** En un relleno se acepta que hasta el 10 % de los ensayos de densidad de campo quede bajo el 95 % del Proctor modificado. En el último mes, 30 de 200 ensayos hipotéticos quedaron bajo ese límite. Con $\alpha = 0.05$, ¿supera el 10 % la proporción de ensayos bajos?
+
+| Paso | Cálculo | Resultado |
+|:--:|:--|--:|
+| 1 | $H_0: p \le 0.10$ y $H_1: p > 0.10$; condiciones: $20 \ge 5$ y $180 \ge 5$ | Cola derecha |
+| 2 | $\hat{p} = 30/200$; error estándar $\sqrt{0.10 \times 0.90/200}$ | 0.15; 0.02121 |
+| 3 | $z = (0.15 - 0.10)/0.02121$ | 2.357 |
+| 4 | $2.357 > z_{0.05} = 1.645$: dentro de la zona de rechazo | $p = 0.009$ |
+
+Con 5 % de significancia, hay evidencia de que más del 10 % de los ensayos queda bajo la especificación. En R: `prop.test(30, 200, p = 0.10, alternative = "greater", correct = FALSE)`.
+
+## Compactación: la decisión en la gráfica
+
+:::: {.columns}
+::: {.column width="58%"}
+```{r}
+#| fig-width: 6.6
+#| fig-height: 4.4
+#| out-width: "100%"
+#| fig-alt: "Curva normal estándar con la cola derecha sombreada desde 1.645 y el estadístico 2.357 bien dentro de la cola."
+grafico_prueba("z", "der", obs = 2.357, etiqueta_x = "Estadístico z de la proporción")
+```
+:::
+::: {.column width="42%"}
+- $H_1: p > 0.10$ apunta a la derecha.
+- Frontera: $z_{0.05} = 1.645$.
+- El estadístico, 2.357, cae dentro de la zona de rechazo; el área a su derecha es $p = 0.009$.
+- La proporción observada, 15 %, está a 2.36 errores estándar del 10 % aceptado.
+
+En R:
+
+```{r}
+#| echo: true
+prop.test(30, 200, p = 0.10,
+          alternative = "greater",
+          correct = FALSE)$p.value
+```
+:::
+::::
+
+## Proporción con muestra pequeña: binomial exacta
+
+**Ejemplo: muestras de un efluente sobre el límite de coliformes.** El operador de una planta de tratamiento afirma que no más del 20 % de las muestras de su efluente supera el límite de coliformes fecales. La entidad fiscalizadora tomó 10 muestras al azar y 4 lo superaron. Datos hipotéticos. Con $\alpha = 0.05$, ¿supera el 20 % la proporción?
+
+:::: {.columns}
+::: {.column width="55%"}
+1. $H_0: p \le 0.20$ y $H_1: p > 0.20$.
+2. $np_0 = 2 < 5$: la aproximación normal no sirve. Si $H_0$ es cierta, $X \sim \text{Bin}(10,\ 0.20)$.
+3. $p = P(X \ge 4) = 1 - P(X \le 3) = 1 - 0.8791 = 0.121$.
+4. Como $0.121 > 0.05$, no se rechaza $H_0$.
+
+```{r}
+#| echo: true
+binom.test(4, 10, p = 0.20,
+           alternative = "greater")$p.value
+```
+:::
+::: {.column width="45%" .tabla-compacta}
+| $k$ | $P(X = k)$ |
+|:-:|:-:|
+| 0 | 0.1074 |
+| 1 | 0.2684 |
+| 2 | 0.3020 |
+| 3 | 0.2013 |
+| 4 | 0.0881 |
+| 5 | 0.0264 |
+| 6 a 10 | 0.0064 |
+:::
+::::
+
+::: {.idea}
+Con 10 muestras no hay evidencia suficiente de que más del 20 % supere el límite. Eso no demuestra que el operador tenga razón: con tan pocas muestras la prueba tiene poca potencia.
+:::
+
+## Coliformes: la decisión con la binomial
+
+:::: {.columns}
+::: {.column width="58%"}
+```{r}
+#| fig-width: 6.6
+#| fig-height: 4.4
+#| out-width: "100%"
+#| fig-alt: "Diagrama de barras de la binomial con n igual a 10 y p igual a 0.20; las barras de 4 a 10 están en petróleo y suman 0.121; la barra de 5 en adelante sería la zona de rechazo."
+k <- 0:10
+pb <- dbinom(k, 10, 0.2)
+grupo <- ifelse(k >= 4, "P(X ≥ 4) = 0.121 (valor p)", "P(X ≤ 3) = 0.879")
+ggplot(data.frame(k, pb, grupo), aes(factor(k), pb, fill = grupo)) +
+  geom_col(width = 0.75) +
+  geom_text(aes(label = sprintf("%.3f", pb)), vjust = -0.4, size = 3.8) +
+  scale_fill_manual(values = c(serie, petroleo), name = NULL) +
+  annotate("segment", x = 5.5, xend = 5.5, y = 0, yend = 0.25, linetype = "dashed", colour = naranja, linewidth = 1) +
+  annotate("text", x = 5.6, y = 0.24, label = "zona de rechazo\nexacta: X ≥ 5", hjust = 0, size = 4, colour = "#8a5a00") +
+  labs(x = "Muestras sobre el límite, k", y = "P(X = k) si p = 0.20") +
+  tema_s6 + theme(legend.position = "top")
+```
+:::
+::: {.column width="42%"}
+- Con datos de conteo no hay curva: el valor $p$ es la suma de las barras desde lo observado hacia donde apunta $H_1$.
+- $P(X \ge 4) = 0.121 > 0.05$: no se rechaza $H_0$.
+- $P(X \ge 5) = 0.033$: con 5 o más muestras sobre el límite sí se rechazaría. Esa es la zona de rechazo, y 4 queda fuera de ella.
+- Con datos discretos el $\alpha$ real (0.033) no coincide con el nominal (0.05).
+:::
+::::
+
+## Prueba para una varianza
+
+$$
+\chi^2 = \frac{(n-1)\,s^2}{\sigma_0^2} \quad \text{con } n - 1 \text{ g. l., población normal}
+$$
+
+Si la varianza real es mayor que $\sigma_0^2$, el estadístico tiende a salir grande; si es menor, pequeño. Con $\chi^2_{a,\,\nu}$ el valor que deja un área $a$ a la derecha:
+
+| $H_1$ | Se rechaza $H_0$ si | Ejemplo con 9 g. l. y $\alpha = 0.05$ |
+|:-:|:-:|:-:|
+| $\sigma^2 > \sigma_0^2$ | $\chi^2 > \chi^2_{\alpha,\,n-1}$ | $\chi^2 > \chi^2_{0.05,\,9} = 16.919$ |
+| $\sigma^2 < \sigma_0^2$ | $\chi^2 < \chi^2_{1-\alpha,\,n-1}$ | $\chi^2 < \chi^2_{0.95,\,9} = 3.325$ |
+| $\sigma^2 \neq \sigma_0^2$ | $\chi^2 > \chi^2_{\alpha/2,\,n-1}$ o $\chi^2 < \chi^2_{1-\alpha/2,\,n-1}$ | $\chi^2 > 19.023$ o $\chi^2 < 2.700$ |
+
+::: {.callout-warning title="Cuidado"}
+Algunas tablas y presentaciones escriben $\chi^2_{0.05;\,9} = 3.325$ con la convención de área a la izquierda. Con la convención del libro, ese valor es $\chi^2_{0.95,\,9}$. Lo seguro es dibujar la curva y ver de qué lado queda el área $\alpha$.
+:::
+
+## Varianza: dos ejemplos en la gráfica {.s6-denso}
+
+:::: {.columns}
+::: {.column width="50%"}
+**Uniformidad del espesor de la carpeta.** La desviación estándar no debe pasar de 2 mm. Con los 12 núcleos, $s = 2.746$ mm.
+
+- $H_0: \sigma^2 \le 4$ mm², $H_1: \sigma^2 > 4$ mm².
+- $\chi^2 = 11 \times 7.543/4 = 20.74 > \chi^2_{0.05,\,11} = 19.675$.
+- Dentro de la zona de rechazo; $p = 0.036$. Se rechaza $H_0$.
+
+```{r}
+#| fig-width: 5.6
+#| fig-height: 3.1
+#| out-width: "100%"
+#| fig-alt: "Curva chi-cuadrado con 11 grados de libertad, cola derecha sombreada desde 19.675 y el estadístico 20.74 dentro de la cola."
+grafico_prueba("chi", "der", gl = 11, obs = 20.74, xlim = c(0, 32), etiqueta_x = "χ² con 11 g. l.", tam = 4.4)
+```
+:::
+::: {.column width="50%"}
+**Variabilidad del peso de sacos de cemento.** ¿Disminuyó la varianza por debajo de 2.25 kg²? Diez sacos hipotéticos dieron $s = 1.7$ kg.
+
+- $H_0: \sigma^2 \ge 2.25$ kg², $H_1: \sigma^2 < 2.25$ kg².
+- $\chi^2 = 9 \times 2.89/2.25 = 11.56$, y $\chi^2_{0.95,\,9} = 3.325$.
+- $11.56 > 3.325$: fuera de la zona de rechazo; $p = 0.76$. No se rechaza $H_0$.
+
+```{r}
+#| fig-width: 5.6
+#| fig-height: 3.1
+#| out-width: "100%"
+#| fig-alt: "Curva chi-cuadrado con 9 grados de libertad, cola izquierda sombreada bajo 3.325 y el estadístico 11.56 lejos, en la zona de no rechazo."
+grafico_prueba("chi", "izq", gl = 9, obs = 11.56, xlim = c(0, 28), etiqueta_x = "χ² con 9 g. l.", tam = 4.4)
+```
+:::
+::::
+
+## Errores comunes en estas pruebas
+
+1. Calcular el error estándar de la proporción con $\hat{p}$ en la prueba. En la prueba va $p_0$; $\hat{p}$ va en el intervalo.
+2. Usar la aproximación normal con $np_0 < 5$. Se usa `binom.test()`.
+3. Escribir las hipótesis con estadísticos ($H_0: \bar{x} = 50$). Van con parámetros ($H_0: \mu = 50$).
+4. Olvidar que `prop.test()` aplica corrección por continuidad. Para reproducir la fórmula a mano, `correct = FALSE`.
+5. Hacer la prueba de la varianza sin revisar la normalidad.
+6. Concluir sobre elementos individuales a partir de la media. Que el espesor medio cumpla no dice que cada punto del tramo cumpla.
+
+[Si los datos no son normales: transformación logarítmica o prueba de Wilcoxon, [sección 21.10](https://ems270900.github.io/Libro_Estad-stica/21-pruebas_una_poblacion.html#sec-una-no-normal).]{.nota}
+
+# 6.5 Pruebas para dos poblaciones {#clase5 .separador background-color="#0f5560"}
+
+Capítulo 22 del libro
+
+## Muestras independientes o pareadas
+
+::: {.pregunta}
+Para comparar dos métodos de aforo, ¿es lo mismo aforar diez secciones con un método y otras diez con el otro, que aforar las mismas diez con los dos?
+:::
+
+- Muestras independientes: los elementos de un grupo no tienen nada que ver con los del otro (dos plantas, dos laboratorios, dos lotes).
+- Muestras pareadas: cada dato de un grupo tiene su pareja en el otro (el mismo tramo antes y después, la misma sección con dos métodos). Se analizan las diferencias $d_i$.
+- Parear quita la variación entre elementos y por eso da más precisión con los mismos datos.
+
+::: {.idea}
+El diseño decide la prueba, no los números. Analizar como independientes datos pareados desperdicia información y puede esconder un efecto real.
+:::
+
+## Dos medias con varianzas conocidas
+
+$$
+z = \frac{(\bar{x}_1 - \bar{x}_2) - \Delta_0}{\sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}}
+$$
+
+Las varianzas se suman aunque las medias se resten: las dos medias aportan incertidumbre. $\Delta_0$ es casi siempre 0.
+
+**Ejemplo: DBO del efluente de dos plantas de tratamiento.** Por su historial, la planta A tiene $\sigma_1 = 4$ mg/L y la planta B, $\sigma_2 = 5$ mg/L. Treinta muestras de A dieron $\bar{x}_1 = 28.0$ mg/L y 35 de B, $\bar{x}_2 = 25.8$ mg/L. Datos hipotéticos. Con $\alpha = 0.05$, ¿tiene la planta A una DBO₅ media mayor?
+
+::: {.idea}
+Se llama grupo 1 a la planta A, para que $H_1$ quede con $>$ y la zona de rechazo a la derecha. Si se invierte el orden, todo cambia de signo y la conclusión es la misma.
+:::
+
+## DBO de dos plantas: solución paso a paso
+
+:::: {.columns}
+::: {.column width="52%"}
+1. $H_0: \mu_1 - \mu_2 \le 0$ y $H_1: \mu_1 - \mu_2 > 0$.
+2. $\alpha = 0.05$; prueba $z$ porque $\sigma_1$ y $\sigma_2$ se conocen.
+3. $\sqrt{4^2/30 + 5^2/35} = \sqrt{0.5333 + 0.7143} = 1.117$ mg/L.
+4. $z = (28.0 - 25.8)/1.117 = 1.970$.
+5. $1.970 > z_{0.05} = 1.645$: dentro de la zona de rechazo. $p = 0.024$.
+:::
+::: {.column width="48%"}
+```{r}
+#| fig-width: 5.6
+#| fig-height: 3.2
+#| out-width: "100%"
+#| fig-alt: "Curva normal estándar con la cola derecha sombreada desde 1.645 y el estadístico 1.970 dentro de la cola."
+grafico_prueba("z", "der", obs = 1.970, etiqueta_x = "Estadístico z", tam = 4.8)
+```
+:::
+::::
+
+::: {.idea}
+6\. Con 5 % de significancia, hay evidencia de que la planta A tiene una DBO₅ media mayor, en unos 2.2 mg/L.
+:::
+
+## Ejemplo bilateral: aditivo en mezclas asfálticas {.s6-denso}
+
+**Ejemplo.** Dos laboratorios miden la concentración de un aditivo químico en mezclas asfálticas. Laboratorio 1: $\bar{x}_1 = 7.1$, $\sigma_1 = 0.4$, $n_1 = 25$. Laboratorio 2: $\bar{x}_2 = 6.9$, $\sigma_2 = 0.3$, $n_2 = 20$. Con $\alpha = 0.05$, ¿difieren las concentraciones medias?
+
+:::: {.columns}
+::: {.column width="52%"}
+1. $H_0: \mu_1 = \mu_2$ y $H_1: \mu_1 \neq \mu_2$.
+2. $\alpha = 0.05$, repartido en dos colas.
+3. $\sqrt{0.4^2/25 + 0.3^2/20} = \sqrt{0.0064 + 0.0045} = 0.1044$.
+4. $z = (7.1 - 6.9)/0.1044 = 1.916$.
+5. $\lvert z \rvert = 1.916 < z_{0.025} = 1.960$: el estadístico cae fuera de la zona de rechazo, muy cerca de la frontera. $p = 0.055$.
+:::
+::: {.column width="48%"}
+```{r}
+#| fig-width: 5.6
+#| fig-height: 3.8
+#| out-width: "100%"
+#| fig-alt: "Curva normal estándar con las dos colas sombreadas más allá de más y menos 1.96 y el estadístico 1.916 justo antes de la cola derecha."
+grafico_prueba("z", "dos", obs = 1.916, etiqueta_x = "Estadístico z", tam = 4.8)
+```
+:::
+::::
+
+::: {.idea}
+6\. Con 5 % de significancia, no hay evidencia suficiente para afirmar que las concentraciones medias de los dos laboratorios sean distintas ($p = 0.055$). Con un valor $p$ tan cerca del límite, convendría repetir con más muestras antes de dar el asunto por cerrado.
+:::
+
+## Dos medias con varianzas desconocidas: Welch
+
+:::: {.columns}
+::: {.column width="50%"}
+$$
+t = \frac{(\bar{x}_1 - \bar{x}_2) - \Delta_0}{\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}}
+$$
+
+$$
+\nu = \frac{\left(\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}\right)^2}{\dfrac{(s_1^2/n_1)^2}{n_1 - 1} + \dfrac{(s_2^2/n_2)^2}{n_2 - 1}}
+$$
+:::
+::: {.column width="50%"}
+- No supone varianzas iguales [@welch1947generalization]. Es la que hace `t.test()` por omisión.
+- Los grados de libertad, de Satterthwaite [-@satterthwaite1946approximate], casi nunca son enteros: con tablas se redondean hacia abajo; R usa el valor con decimales.
+- Si las varianzas son iguales, Welch pierde muy poca potencia frente a la prueba con varianza combinada; si no lo son, la combinada puede engañar.
+:::
+::::
+
+[Prueba con varianza combinada $s_p^2$ y prueba $F$ para el cociente de varianzas: [secciones 22.3 y 22.4](https://ems270900.github.io/Libro_Estad-stica/22-pruebas_dos_poblaciones.html#sec-dos-t).]{.nota}
+
+## Ejemplo: dos métodos para medir la resistencia del acero
+
+En un laboratorio se comparan dos métodos para medir la resistencia de probetas de acero. Método A: $n_1 = 15$, $\bar{x}_1 = 510$ MPa, $s_1 = 12$ MPa. Método B: $n_2 = 12$, $\bar{x}_2 = 500$ MPa, $s_2 = 15$ MPa. Con $\alpha = 0.05$, ¿dan los métodos resultados medios distintos?
+
+:::: {.columns}
+::: {.column width="54%"}
+1. $H_0: \mu_1 = \mu_2$ y $H_1: \mu_1 \neq \mu_2$.
+2. $s_1^2/n_1 = 144/15 = 9.6$ y $s_2^2/n_2 = 225/12 = 18.75$.
+3. $t = 10/\sqrt{28.35} = 10/5.324 = 1.878$.
+4. $\nu = 28.35^2/(9.6^2/14 + 18.75^2/11) = 803.7/38.54 = 20.85$. Con tablas, $\nu = 20$.
+5. $|t| = 1.878 < t_{0.025,\,20} = 2.086$: fuera de la zona de rechazo. $p = 0.074$.
+:::
+::: {.column width="46%"}
+```{r}
+#| echo: true
+a <- 12^2 / 15; b <- 15^2 / 12
+t_obs <- (510 - 500) / sqrt(a + b)
+nu <- (a + b)^2 /
+  (a^2 / (15 - 1) + b^2 / (12 - 1))
+p <- 2 * pt(-abs(t_obs), df = nu)
+round(c(t = t_obs, nu = nu,
+        critico = qt(0.975, floor(nu)),
+        p = p), 3)
+```
+:::
+::::
+
+::: {.idea}
+Con 5 % de significancia, no hay evidencia suficiente para afirmar que los dos métodos den resistencias medias distintas.
+:::
+
+## Métodos de ensayo del acero: la decisión en la gráfica
+
+:::: {.columns}
+::: {.column width="58%"}
+```{r}
+#| fig-width: 6.6
+#| fig-height: 4.4
+#| out-width: "100%"
+#| fig-alt: "Curva t con 20 grados de libertad, dos colas sombreadas más allá de más y menos 2.086 y el estadístico 1.878 en la zona de no rechazo."
+grafico_prueba("t", "dos", gl = 20, obs = 1.878, etiqueta_x = "Estadístico t de Welch, 20 g. l.")
+```
+:::
+::: {.column width="42%"}
+- Frontera bilateral con 20 g. l.: $\pm t_{0.025,\,20} = \pm 2.086$.
+- El estadístico, 1.878, queda en la zona de no rechazo.
+- Con $\nu = 20.85$ sin redondear, R da $p = 0.074$; la decisión no cambia.
+- Redondear $\nu$ hacia abajo es la opción conservadora: da un valor crítico un poco mayor.
+:::
+::::
+
+## Otras comparaciones del libro
+
+:::: {.columns}
+::: {.column width="50%"}
+**Muestras pareadas.** IRI de diez tramos hipotéticos antes y después de un mantenimiento, con $d_i = \text{antes} - \text{después}$:
+
+- $\bar{d} = 0.434$ m/km, $s_d = 0.302$ m/km.
+- $t = 0.434/(0.302/\sqrt{10}) = 4.545$, con 9 g. l.; $p = 0.0007$.
+- En R: `t.test(antes, despues, paired = TRUE, alternative = "greater")`.
+
+[Ver la [sección 22.5](https://ems270900.github.io/Libro_Estad-stica/22-pruebas_dos_poblaciones.html#sec-dos-pareadas).]{.nota}
+:::
+::: {.column width="50%"}
+**Dos proporciones.** Trabajadores sin el equipo de protección completo en dos obras hipotéticas: 21 de 150 y 9 de 160.
+
+- $\hat{p}_1 = 0.140$, $\hat{p}_2 = 0.056$, combinada $\hat{p} = 30/310 = 0.097$.
+- $z = 2.492$; $p = 0.013$ (bilateral).
+- En R: `prop.test(c(21, 9), c(150, 160), correct = FALSE)`.
+
+[Ver la [sección 22.6](https://ems270900.github.io/Libro_Estad-stica/22-pruebas_dos_poblaciones.html#sec-dos-proporciones).]{.nota}
+:::
+::::
+
+## Guía para escoger la prueba
+
+::: {.tabla-compacta}
+| Tipo de dato | Pregunta | Prueba | Función de R |
+|:--|:--|:--|:--|
+| Medición continua | Una media frente a un valor ($\sigma$ conocida) | $z$ | fórmula con `pnorm()` |
+| Medición continua | Una media frente a un valor ($\sigma$ desconocida) | $t$ con $n - 1$ g. l. | `t.test(x, mu = )` |
+| Medición continua | Dos medias, muestras independientes | Welch | `t.test(x1, x2)` |
+| Medición continua | Dos medias, muestras pareadas | $t$ de las diferencias | `t.test(x1, x2, paired = TRUE)` |
+| Medición continua | Una varianza / dos varianzas | $\chi^2$ / $F$ | fórmula con `pchisq()` / `var.test()` |
+| Conteo de sí o no | Una proporción | $z$ o binomial exacta | `prop.test()` / `binom.test()` |
+| Conteo de sí o no | Dos proporciones | $z$ (o $\chi^2$ con 1 g. l.) | `prop.test(c(x1, x2), c(n1, n2))` |
+| Conteos en categorías | Bondad de ajuste o independencia | $\chi^2$ | `chisq.test()` |
+:::
+
+[Árbol de decisión completo en la [sección 20.14](https://ems270900.github.io/Libro_Estad-stica/20-pruebas_fundamentos.html#sec-ph-guia); las pruebas $\chi^2$ están en el [capítulo 23](https://ems270900.github.io/Libro_Estad-stica/23-pruebas_chi_cuadrado.html).]{.nota}
+
+## Práctica: intervalos para una media
+
+:::: {.columns}
+::: {.column width="50%"}
+**Ejercicio 1.** La vida útil de las luminarias LED de un sistema de alumbrado público tiene, por el registro del fabricante, $\sigma = 8$ meses. Una muestra hipotética de 64 luminarias dio una vida media de 120 meses. Construya un intervalo del 95 % para la vida media.
+
+**Ejercicio 2.** Dieciséis aforos hipotéticos de un río en época seca dieron $\bar{x} = 24.5$ m³/s y $s = 4.0$ m³/s. Construya un intervalo del 95 % para el caudal medio. Suponga normalidad.
+:::
+::: {.column width="50%"}
+**Solución 1.** $\mathrm{EE} = 8/\sqrt{64} = 1$ mes y $E = 1.960 \times 1 = 1.96$ meses. El intervalo es de 118.04 a 121.96 meses.
+
+**Solución 2.** $t_{0.025,\,15} = 2.131$, $\mathrm{EE} = 4.0/\sqrt{16} = 1.0$ m³/s y $E = 2.131$ m³/s. El intervalo es de 22.37 a 26.63 m³/s.
+
+Con 95 % de confianza, el caudal medio en época seca está entre 22.37 y 26.63 m³/s.
+:::
+::::
+
+## Práctica: plantear y decidir
+
+::: {.pregunta}
+Una norma de agua potable fija un máximo de 0.3 mg/L de hierro. Ocho muestras de un pozo dieron 0.28, 0.33, 0.31, 0.35, 0.29, 0.34, 0.32 y 0.36 mg/L. Con $\alpha = 0.05$, ¿supera la concentración media el máximo?
+:::
+
+1. Escriba $H_0$ y $H_1$ y diga si la prueba es de una o dos colas.
+2. Escoja el estadístico y diga qué supuesto hay que revisar.
+3. Calcule el estadístico y el valor $p$ a mano y compruebe con `t.test()`.
+4. Redacte la conclusión con la plantilla de la clase 6.3.
+
+[Ejercicio 2 de la [sección 21.12](https://ems270900.github.io/Libro_Estad-stica/21-pruebas_una_poblacion.html) del libro. Más ejercicios al final de los capítulos 18 a 22.]{.nota}
+
+## Referencias {#referencias .smaller .scrollable}
+
+::: {#refs}
+:::
