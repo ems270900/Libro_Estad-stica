@@ -784,7 +784,7 @@ Estos son los tropiezos que más se repiten al estimar, en clase y en los inform
 ## Ejercicios propuestos
 
 1. Para los diez esfuerzos de fluencia del archivo `datos/varillas_fluencia_hipoteticas.csv`, calcule a mano y con R la media, la desviación estándar y el error estándar de la media. ¿Cuántas varillas habría que ensayar para que el error estándar fuera la mitad?
-2. En una muestra de 120 tubos de concreto, 9 presentaron fisuras. Estime la proporción de tubos fisurados y su error estándar.
+2. En una muestra de 120 hidrantes de una red de agua potable, 9 presentaron fugas. Estime la proporción de hidrantes con fuga y su error estándar.
 3. Modifique la simulación de la @fig-est-sesgo para muestras de tamaño 20. ¿Cuánto vale ahora el sesgo del estimador que divide entre $n$? Compare con la @eq-est-sesgo-varianza.
 4. Simule 5000 muestras de tamaño 15 de una normal con media 30 y desviación 2.5. En cada una calcule la media y la mediana. ¿Cuál de los dos estimadores tiene menor varianza? Calcule el cociente entre las dos varianzas.
 5. El número de vehículos pesados que cruzan un puente en un minuto sigue una distribución de Poisson con media $\lambda$. Demuestre que el EMV de $\lambda$ es $\bar{x}$. Luego estime $\lambda$ con estos conteos de diez minutos: 3, 5, 2, 4, 6, 3, 1, 4, 5, 2.

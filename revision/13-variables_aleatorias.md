@@ -15,3 +15,7 @@ Fecha: 2026-11-25. Estado: borrador.
 - Figuras nuevas: esquema Ω → X con el estilo común de diagramas (`R/diagramas_red.R`), histograma contra densidad, centro de una distribución asimétrica, balanza, misma media con distinta dispersión, decisión de la ataguía.
 - Interactivo nuevo (`#fig-va-interactivo`): seis pesos que forman una función de probabilidad, con el punto de equilibrio, la banda μ ± σ y la FDA.
 - Ejercicios 9 a 12 y lecturas recomendadas.
+
+## Menos ejemplos de concreto (2026-11-30)
+
+- Introducción: cilindros que fallan y camiones de planta pasan a deslizamientos y a una estación de pesaje. Ejercicio 6: resistencia en kg/cm² pasa a caudal de una naciente en m³/día. Cambio solo de contexto: los números y el código dan los mismos resultados.

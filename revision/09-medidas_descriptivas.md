@@ -26,3 +26,7 @@ Fecha: 2026-11-25. Estado: borrador.
 - Terminología: "vallas de Tukey" pasa a "límite inferior" y "límite superior" en texto, ecuación, figuras, interactivos y calculadora; se menciona una vez que en otros textos se llaman vallas o cercas (fences). La etiqueta `eq-med-vallas` se conserva porque ya está citada. Límites internos (1.5 RIC) y externos (3 RIC).
 - Recibe del capítulo 4 las variantes horizontal y por dos variables y la nota de la muesca que se sale de la caja; remite al código de la sección `sec-graf-caja`.
 - La calculadora (fig. 9.20) y los demás interactivos: los cuadros de texto quedan dentro del panel (CSS común en `assets/css/styles.css`).
+
+## Menos ejemplos de concreto (2026-11-30)
+
+- Ejercicio 4: lotes de cilindros pasan a estaciones de PM10 (ambiental). Ejercicio 6: bloques de concreto pasan a dos estratos de arcilla (geotecnia). Cambio solo de contexto: los números y el código dan los mismos resultados.

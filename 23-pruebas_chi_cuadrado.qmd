@@ -188,9 +188,9 @@ tibble(dia = dias, o = observados, e = esperados, t = terminos) %>%
 
 Con frecuencia la distribución de $H_0$ tiene parámetros que no se conocen y se estiman con los mismos datos, por ejemplo la media $\lambda$ de una Poisson. En ese caso se pierde un grado de libertad por cada parámetro estimado (@eq-chi-gl-bondad).
 
-::: {.callout-note title="Ejemplo: llegada de camiones a una planta de concreto"}
+::: {.callout-note title="Ejemplo: llegada de camiones a un relleno sanitario"}
 
-**Planteamiento.** Se contó el número de camiones que llegan a una planta de concreto en 80 intervalos hipotéticos de 15 minutos. Con $\alpha = 0.05$, ¿es razonable el modelo de Poisson para el número de llegadas por intervalo?
+**Planteamiento.** Se contó el número de camiones recolectores que llegan a descargar a un relleno sanitario en 80 intervalos hipotéticos de 15 minutos. Con $\alpha = 0.05$, ¿es razonable el modelo de Poisson para el número de llegadas por intervalo?
 
 ```{r}
 #| echo: false
@@ -271,7 +271,7 @@ tibble(cat = factor(c("0", "1", "2", "3", "4 o más"), levels = c("0", "1", "2",
   theme_minimal(base_size = 13)
 ```
 
-**Interpretación.** La @fig-chi-poisson muestra que hubo más intervalos con 3 camiones y menos con 4 o más que los que predice la Poisson, pero esas diferencias caben dentro de lo esperable por azar con 80 intervalos. Se puede usar el modelo de Poisson con $\lambda \approx 2.06$ camiones cada 15 minutos para dimensionar, por ejemplo, la zona de espera de la planta. Si se usara el valor $p$ de `chisq.test()` sin corregir (0.208), la conclusión sería la misma en este caso, pero en otros el error en los grados de libertad cambia la decisión.
+**Interpretación.** La @fig-chi-poisson muestra que hubo más intervalos con 3 camiones y menos con 4 o más que los que predice la Poisson, pero esas diferencias caben dentro de lo esperable por azar con 80 intervalos. Se puede usar el modelo de Poisson con $\lambda \approx 2.06$ camiones cada 15 minutos para dimensionar, por ejemplo, la zona de espera junto a la báscula de entrada del relleno. Si se usara el valor $p$ de `chisq.test()` sin corregir (0.208), la conclusión sería la misma en este caso, pero en otros el error en los grados de libertad cambia la decisión.
 
 :::
 

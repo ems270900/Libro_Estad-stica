@@ -20,3 +20,7 @@ A pedido del autor (contenido "muy al punto"), se amplió el capítulo sin cambi
 - Interactivo nuevo: regla de la suma como longitudes sobre una barra, con aviso cuando los valores violan los axiomas (`#fig-eventos-int-suma`).
 - Ecuación nueva: periodo de retorno (`eq-eventos-retorno`). Ejercicios nuevos 13 a 16 (ambiental, transportes, hidrología).
 - Referencias nuevas: @ang2007probability, @benjamin1970probability y @chow1988applied.
+
+## Menos ejemplos de concreto (2026-11-30)
+
+- El ejemplo del espacio muestral pasa de tres cilindros a tres ensayos de compactación en un relleno (geotecnia). En la introducción, el lote de cilindros pasa a una muestra de agua de pozo y la resistencia de un cilindro al caudal de un río. Cambio solo de contexto: los números y el código dan los mismos resultados.
