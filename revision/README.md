@@ -38,6 +38,6 @@ Estados: **Por escribir**, **Borrador**, **Revisado** (revisión completa con `G
 | 18. Estimación puntual | Borrador (ampliado 2026-11-25) | [18-estimacion_puntual.md](18-estimacion_puntual.md) | Parte V |
 | 19. Intervalos de confianza, de predicción y de tolerancia | Borrador (ampliado 2026-11-25) | [19-intervalos.md](19-intervalos.md) | Parte V; diversificación de ramas |
 | 20. Pruebas de hipótesis: fundamentos | Borrador (ampliado 2026-11-25) | [20-pruebas_fundamentos.md](20-pruebas_fundamentos.md) | Parte V |
-| 21. Pruebas para una población | Borrador (ampliado 2026-11-25) | [21-pruebas_una_poblacion.md](21-pruebas_una_poblacion.md) | Parte V; diversificación de ramas |
+| 21. Pruebas para una población | Borrador (ampliado 2026-11-30) | [21-pruebas_una_poblacion.md](21-pruebas_una_poblacion.md) | Parte V; diversificación de ramas |
 | 22. Pruebas para dos poblaciones | Borrador (ampliado 2026-11-25) | [22-pruebas_dos_poblaciones.md](22-pruebas_dos_poblaciones.md) | Parte V; diversificación de ramas |
 | 23. Pruebas chi-cuadrado | Borrador (ampliado 2026-11-25) | [23-pruebas_chi_cuadrado.md](23-pruebas_chi_cuadrado.md) | Parte V; diversificación de ramas |
