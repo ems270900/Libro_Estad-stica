@@ -824,8 +824,9 @@ Lo que interesa a quien recibe un resultado positivo es otra cosa: $P(D \mid +)$
 2. Probabilidad total de un positivo: $P(+) = 0.05 \times 0.90 + 0.95 \times 0.08 = 0.045 + 0.076 = 0.121$.
 3. Teorema de Bayes: $P(D \mid +) = \dfrac{0.045}{0.121} = 0.372$.
 4. Con frecuencias en lugar de probabilidades el resultado se ve más claro. De 1000 pilotes, 50 tienen defecto y el ensayo detecta 45. De los 950 sanos, el ensayo marca por error 76. En total hay $45 + 76 = 121$ positivos, de los cuales solo 45 tienen defecto: $45/121 = 0.372$.
-5. Segundo ensayo: la probabilidad a posteriori del primer ensayo, 0.372, pasa a ser la probabilidad a priori del segundo:
-   $P(D \mid ++) = \dfrac{0.372 \times 0.90}{0.372 \times 0.90 + 0.628 \times 0.08} = \dfrac{0.3347}{0.3347 + 0.0502} = 0.870$.
+5. Segundo ensayo: la probabilidad a posteriori del primer ensayo pasa a ser la probabilidad a priori del segundo. Para no arrastrar error de redondeo se usa el valor exacto, $45/121 = 0.37190$, y su complemento, $76/121 = 0.62810$:
+   $P(D \mid ++) = \dfrac{0.37190 \times 0.90}{0.37190 \times 0.90 + 0.62810 \times 0.08} = \dfrac{0.33471}{0.33471 + 0.05025} = 0.869$.
+   El mismo valor sale en un solo paso con los dos positivos a la vez: $\dfrac{0.05 \times 0.90^2}{0.05 \times 0.90^2 + 0.95 \times 0.08^2} = \dfrac{0.0405}{0.0405 + 0.00608} = 0.869$. Si se redondea antes a 0.372 y a cuatro decimales, sale 0.870, que difiere solo por redondeo.
 
 **Pseudocódigo**
 
