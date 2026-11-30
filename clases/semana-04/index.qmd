@@ -1,0 +1,1564 @@
+---
+pagetitle: "Tema 4. Distribuciones de probabilidad"
+# Se usa pagetitle y no title para que Quarto no agregue una portada automática.
+# El formato (revealjs, tema de colores, barra de botones) viene de clases/_quarto.yml.
+bibliography: ../../references.bib
+csl: ../../assets/csl/apa.csl
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+petroleo <- "#0f5560"; serie <- "#1b7f8c"; ambar <- "#a26800"; naranja <- "#E69F00"
+tema_clase <- theme_minimal(base_size = 15) +
+  theme(panel.grid.minor = element_blank(), plot.background = element_rect(fill = "white", color = NA))
+libro <- "https://ems270900.github.io/Libro_Estad-stica/"
+```
+
+## {.portada-clase background-gradient="linear-gradient(120deg, #062a30 0%, #0f5560 60%, #2b8a96 100%)" data-capitulo="https://ems270900.github.io/Libro_Estad-stica/13-variables_aleatorias.html"}
+
+[Tema 4]{.tema}
+
+[Distribuciones de probabilidad]{.titulo-portada}
+
+Presentación de clase basada en el libro *Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil*
+
+[Ing. Edwin Matarrita Segura]{.autor}<br>
+[Escuela de Ingeniería Civil, Universidad de Costa Rica]{.afiliacion}
+
+::: {.logos}
+![](../assets/img/logoeic.png){height=80} ![](../assets/img/logoucr.png){height=80}
+:::
+
+## Clases del tema {#indice}
+
+| Clase | Contenido | Capítulos del libro |
+|:--:|:--|:--:|
+| 4.1 | [Variables aleatorias](#/clase1) | [13](https://ems270900.github.io/Libro_Estad-stica/13-variables_aleatorias.html), [7](https://ems270900.github.io/Libro_Estad-stica/07-estadistica_ingenieria.html#sec-est-variables) |
+| 4.2 | [Función de probabilidad y FDA de una variable discreta](#/clase2) | [13](https://ems270900.github.io/Libro_Estad-stica/13-variables_aleatorias.html#sec-va-fmp) |
+| 4.3 | [Valor esperado y varianza](#/clase3) | [13](https://ems270900.github.io/Libro_Estad-stica/13-variables_aleatorias.html#sec-va-esperanza), [14](https://ems270900.github.io/Libro_Estad-stica/14-distribuciones_discretas.html#sec-disc-bernoulli) |
+| 4.4 | [Variables continuas y función de densidad](#/clase4) | [13](https://ems270900.github.io/Libro_Estad-stica/13-variables_aleatorias.html#sec-va-fdp) |
+| 4.5 | [Ejercicios de repaso](#/clase5) | [13](https://ems270900.github.io/Libro_Estad-stica/13-variables_aleatorias.html#sec-va-resumen) |
+
+::: {.nota}
+Este tema usa el espacio muestral, los eventos y la probabilidad condicional de los temas 1 y 2. Las distribuciones con nombre propio (binomial, Poisson, normal y otras) se estudian en el tema 5.
+:::
+
+# 4.1 Variables aleatorias {#clase1 .separador background-color="#0f5560"}
+
+Capítulo 13 del libro
+
+## Qué número conviene anotar
+
+::: {.pregunta}
+Si al lanzar tres monedas sale "cara, escudo, escudo", ¿qué número conviene anotar?
+:::
+
+- Depende de lo que interese. Si interesa cuántos escudos salieron, se anota 2.
+- Esa regla, que a cada resultado del experimento le asigna un número, es una variable aleatoria.
+- En ingeniería pasa lo mismo: de una hora de tránsito en un peaje se anota cuántos vehículos pasaron; de un sondeo, a qué profundidad apareció la roca.
+
+::: {.idea}
+Una variable aleatoria convierte el resultado de un experimento en un número, para poder calcular con él.
+:::
+
+## Definición
+
+:::: {.columns}
+::: {.column width="52%"}
+Una variable aleatoria $X$ es una función que va del espacio muestral a los números reales:
+
+::: {.formula}
+$$X:\Omega \to \mathbb{R}$$
+:::
+
+Se define sobre un espacio de probabilidad $(\Omega, \mathcal{F}, P)$:
+
+- $\Omega$: espacio muestral.
+- $\mathcal{F}$: eventos a los que se asigna probabilidad.
+- $P$: probabilidad de cada evento.
+:::
+
+::: {.column width="48%"}
+**Notación**
+
+- Mayúscula para la variable: $X$, $Y$, $T$.
+- Minúscula para un valor: $x$, $y$, $t$.
+- $P(X = 2)$: probabilidad de que $X$ valga 2.
+- $R_X$: rango, los valores posibles.
+
+::: {.idea}
+La regla no tiene nada de azar. Lo aleatorio es el resultado del experimento; una vez que se conoce, $X$ queda fijo.
+:::
+:::
+::::
+
+## La variable aleatoria como regla
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r}
+#| label: fig-s4-regla
+#| fig-cap: "Tres monedas: cada resultado apunta a su número de escudos."
+local({
+  dir_actual <- setwd("../..")
+  on.exit(setwd(dir_actual))
+  source("R/diagramas_red.R", local = FALSE)
+})
+local({
+  res <- c("CCC", "CCE", "CEC", "ECC", "CEE", "ECE", "EEC", "EEE"); xv <- c(0, 1, 1, 1, 2, 2, 2, 3)
+  yo <- 64 + 44 * (0:7); yv <- 64 + (0:3) * (44 * 7 / 3)
+  nodos <- list(); aristas <- list()
+  for (i in 1:8) {
+    nodos[[length(nodos) + 1]] <- list(id = paste0("o", i), x = 70, y = yo[i], w = 84, h = 32, clase = "c1", lineas = dg_lineas(res[i], "t1"))
+    aristas[[length(aristas) + 1]] <- list(desde = paste0("o", i), hasta = paste0("v", xv[i]))
+  }
+  for (v in 0:3) {
+    nodos[[length(nodos) + 1]] <- list(id = paste0("v", v), x = 420, y = yv[v + 1], clase = "punto")
+    nodos[[length(nodos) + 1]] <- list(id = paste0("t", v), x = 450, y = yv[v + 1], clase = "texto", tam = 17, lineas = dg_lineas(as.character(v), "t1"))
+  }
+  nodos[[length(nodos) + 1]] <- list(id = "e1", x = 70, y = 20, clase = "texto", lineas = dg_lineas("Espacio muestral Ω", "enc"))
+  nodos[[length(nodos) + 1]] <- list(id = "e2", x = 432, y = 20, clase = "texto", lineas = dg_lineas("Valor de X", "enc"))
+  eje <- '<path class="lnS" d="M420,44V384"/>'
+  dg_red(nodos, aristas, extra = eje, titulo = "La variable aleatoria como regla")
+})
+```
+:::
+
+::: {.column width="45%"}
+- C es cara y E es escudo.
+- Los ocho resultados tienen probabilidad $1/8$.
+- Varios resultados pueden ir al mismo número (tres dan $X = 1$).
+- Ningún resultado va a dos números a la vez: eso es lo que hace de $X$ una función.
+- $R_X = \{0, 1, 2, 3\}$.
+:::
+::::
+
+## Repaso: tipos de variables
+
+:::: {.columns}
+::: {.column width="50%"}
+**Cualitativas** (categóricas): describen una cualidad.
+
+- Nominales: tipo de suelo SUCS, material de una tubería.
+- Ordinales: condición de un pavimento (buena, regular, mala).
+
+**Cuantitativas**: se expresan con números.
+
+- Discretas: se cuentan (0, 1, 2, …).
+- Continuas: se miden en un intervalo.
+:::
+
+::: {.column width="50%"}
+**Escala de las cuantitativas**
+
+- Razón: el cero significa ausencia (caudal, carga, longitud).
+- Intervalo: el cero es arbitrario (temperatura en °C).
+
+::: {.idea}
+Una variable aleatoria es siempre cuantitativa: toma valores reales. Una variable cualitativa se vuelve aleatoria al codificarla con números, como 1 = cumple y 0 = no cumple.
+:::
+
+[Detalle en el [capítulo 7](https://ems270900.github.io/Libro_Estad-stica/07-estadistica_ingenieria.html#sec-est-variables) del libro.]{.nota}
+:::
+::::
+
+## Conjunto numerable
+
+::: {.formula}
+$A$ es numerable si sus elementos se pueden poner en una lista, es decir, si existe una función biyectiva $f:\mathbb{N} \to A$, o de un subconjunto $\{1, \dots, n\}$ de $\mathbb{N}$ en $A$ si $A$ es finito.
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+**Numerables**
+
+- $\{0, 1, 2, 3\}$: finito.
+- $\{0, 1, 2, \dots\}$: infinito, pero se puede listar.
+:::
+
+::: {.column width="50%"}
+**No numerables**
+
+- El intervalo $[0, 2]$: entre dos valores siempre hay infinitos otros.
+:::
+::::
+
+::: {.idea}
+Si el rango $R_X$ es numerable, $X$ es discreta. Si $X$ toma cualquier valor de un intervalo, es continua.
+:::
+
+## Discretas y continuas en cada rama
+
+| Rama | Discreta ("¿cuántos?") | Continua ("¿cuánto?") |
+|:--|:--|:--|
+| Estructuras | Soldaduras defectuosas en una armadura | Deflexión de una viga (mm) |
+| Geotecnia | Sondeos que encuentran roca antes de 10 m | Asentamiento de una zapata (mm) |
+| Hidráulica e hidrología | Años con inundación en 20 años | Caudal máximo anual (m³/s) |
+| Transportes | Vehículos que llegan a un semáforo en un ciclo | Velocidad de un vehículo (km/h) |
+| Construcción y gestión | Días de atraso por lluvia en un mes | Duración de una actividad (días) |
+| Ambiental y sanitaria | Muestras de agua que superan un límite | DBO de un efluente (mg/L) |
+
+: {.tabla-compacta}
+
+::: {.idea}
+La distinción decide si las probabilidades se suman (discretas) o se integran (continuas).
+:::
+
+## Distribuciones paramétricas
+
+:::: {.columns}
+::: {.column width="48%"}
+- Una distribución paramétrica es una familia de formas descrita por una fórmula.
+- Los parámetros escogen una forma concreta de la familia.
+- Decir "la temperatura media de setiembre sigue una normal" dice poco. Decir "normal con $\mu = 25.5$ °C y $\sigma = 1.4$ °C" describe la variable completa.
+- Las familias con nombre (binomial, Poisson, exponencial, normal) se estudian en el tema 5.
+:::
+
+::: {.column width="52%"}
+```{r}
+#| label: fig-s4-parametrica
+#| fig-cap: "Normal con μ = 25.5 °C y σ = 1.4 °C (valores hipotéticos)."
+#| fig-width: 6
+#| fig-height: 4
+tibble(x = seq(20, 31, length.out = 400), f = dnorm(x, 25.5, 1.4)) %>%
+  ggplot(aes(x, f)) +
+  geom_area(fill = serie, alpha = 0.2) +
+  geom_line(color = serie, linewidth = 1.2) +
+  geom_vline(xintercept = 25.5, linetype = "dashed", color = ambar, linewidth = 0.9) +
+  annotate("text", x = 25.7, y = 0.3, label = "μ = 25.5 °C", hjust = 0, color = ambar, size = 5) +
+  labs(x = "Temperatura media de setiembre (°C)", y = "Densidad") +
+  tema_clase
+```
+:::
+::::
+
+# 4.2 Función de probabilidad y FDA de una variable discreta {#clase2 .separador background-color="#0f5560"}
+
+Capítulo 13 del libro
+
+## Función de probabilidad
+
+Para una variable discreta basta con decir qué probabilidad tiene cada valor posible:
+
+::: {.formula}
+$$f_X(x) = P(X = x), \qquad x \in R_X$$
+:::
+
+$f_X$ es una función de probabilidad válida si cumple dos condiciones:
+
+:::: {.columns}
+::: {.column width="50%"}
+**1. Valores no negativos**
+
+$$f_X(x) \ge 0 \quad \text{para todo } x$$
+
+Ninguna probabilidad es negativa.
+:::
+
+::: {.column width="50%"}
+**2. Suma igual a 1**
+
+$$\sum_{x \in R_X} f_X(x) = 1$$
+
+Los valores de $R_X$ cubren todo $\Omega$, y $P(\Omega) = 1$.
+:::
+::::
+
+## Ejemplo: tres monedas
+
+:::: {.columns}
+::: {.column width="52%"}
+$X$: número de escudos al lanzar tres monedas equilibradas.
+
+$\Omega = \{CCC, CCE, CEC, ECC,$ $CEE, ECE, EEC, EEE\}$
+
+**Solución:** se cuentan los resultados que dan cada valor.
+
+| $x$ | Resultados | $f_X(x)$ |
+|:--:|:--|:--:|
+| 0 | CCC | 1/8 |
+| 1 | CCE, CEC, ECC | 3/8 |
+| 2 | CEE, ECE, EEC | 3/8 |
+| 3 | EEE | 1/8 |
+
+: {.tabla-compacta}
+:::
+
+::: {.column width="48%"}
+```{r}
+#| label: fig-s4-monedas-fmp
+#| fig-cap: "Función de probabilidad del número de escudos."
+#| fig-width: 5.5
+#| fig-height: 4
+tibble(x = 0:3, p = c(1, 3, 3, 1) / 8) %>%
+  ggplot(aes(x, p)) +
+  geom_segment(aes(xend = x, yend = 0), linewidth = 3, color = serie) +
+  geom_point(size = 4, color = serie) +
+  geom_text(aes(label = c("1/8", "3/8", "3/8", "1/8")), vjust = -1.1, size = 5) +
+  scale_y_continuous(limits = c(0, 0.47)) +
+  labs(x = "Número de escudos, x", y = "P(X = x)") +
+  tema_clase
+```
+
+Las barras son delgadas: entre un entero y el siguiente no hay probabilidad.
+:::
+::::
+
+## Probabilidad de un evento
+
+Se suman las probabilidades de los valores que forman el evento.
+
+:::: {.columns}
+::: {.column width="50%"}
+**Al menos un escudo**
+
+$$P(X \ge 1) = \tfrac{3}{8} + \tfrac{3}{8} + \tfrac{1}{8} = \tfrac{7}{8}$$
+
+Con el complemento es más corto:
+
+$$P(X \ge 1) = 1 - P(X = 0) = 1 - \tfrac{1}{8} = \tfrac{7}{8}$$
+:::
+
+::: {.column width="50%"}
+**A lo sumo un escudo**
+
+$$P(X \le 1) = \tfrac{1}{8} + \tfrac{3}{8} = \tfrac{1}{2}$$
+
+**Menos de un escudo**
+
+$$P(X < 1) = P(X = 0) = \tfrac{1}{8}$$
+:::
+::::
+
+::: {.idea}
+En una discreta importa si la desigualdad es estricta. Antes de sumar, escriba la lista de valores: "al menos 2" es $\{2, 3\}$, "más de 2" es $\{3\}$, "a lo sumo 2" es $\{0, 1, 2\}$.
+:::
+
+## Función de distribución acumulada
+
+Muchas preguntas de diseño son de umbral: probabilidad de no superar una capacidad. Para eso está la función de distribución acumulada (FDA):
+
+::: {.formula}
+$$F_X(x) = P(X \le x) = \sum_{k \in R_X,\ k \le x} f_X(k)$$
+:::
+
+:::: {.columns}
+::: {.column width="45%"}
+- Está definida para cualquier número real $x$, no solo para los valores de $R_X$.
+- Con valores $x_1 < x_2 < \dots < x_n$, la FDA es una escalera.
+:::
+
+::: {.column width="55%"}
+$$
+F_X(x) =
+\begin{cases}
+0 & \text{si } x < x_1 \\
+f_X(x_1) & \text{si } x_1 \le x < x_2 \\
+f_X(x_1) + f_X(x_2) & \text{si } x_2 \le x < x_3 \\
+\quad\vdots \\
+1 & \text{si } x \ge x_n
+\end{cases}
+$$
+:::
+::::
+
+## FDA de las tres monedas
+
+:::: {.columns}
+::: {.column width="45%"}
+**Solución:** se acumulan las probabilidades de la función de probabilidad.
+
+$$
+F_X(x) =
+\begin{cases}
+0 & \text{si } x < 0 \\
+1/8 & \text{si } 0 \le x < 1 \\
+4/8 & \text{si } 1 \le x < 2 \\
+7/8 & \text{si } 2 \le x < 3 \\
+1 & \text{si } x \ge 3
+\end{cases}
+$$
+
+$F_X(1.7) = P(X \le 1.7) = 4/8$: entre 1 y 2 no se acumula nada.
+:::
+
+::: {.column width="55%"}
+```{r}
+#| label: fig-s4-monedas-fda
+#| fig-cap: "FDA del número de escudos."
+#| fig-width: 6
+#| fig-height: 4.2
+escalones <- tibble(x0 = c(-1, 0, 1, 2, 3), x1 = c(0, 1, 2, 3, 4), Fx = c(0, 1, 4, 7, 8) / 8)
+ggplot(escalones) +
+  geom_segment(aes(x = x0, xend = x1, y = Fx, yend = Fx), linewidth = 1.4, color = serie) +
+  geom_point(data = escalones[-1, ], aes(x0, Fx), size = 3.5, color = serie) +
+  geom_point(data = escalones[-5, ], aes(x1, Fx), size = 3.5, shape = 21, fill = "white", color = serie) +
+  scale_y_continuous(breaks = c(0, 1, 4, 7, 8) / 8, labels = c("0", "1/8", "4/8", "7/8", "1")) +
+  labs(x = "x", y = expression(F[X](x) == P(X <= x))) +
+  tema_clase
+```
+El salto en cada valor es su probabilidad: $f_X(2) = 7/8 - 4/8 = 3/8$.
+:::
+::::
+
+## Propiedades de la FDA
+
+:::: {.columns}
+::: {.column width="52%"}
+1. $0 \le F_X(x) \le 1$ para todo $x$.
+2. Nunca baja: $F_X(a) \le F_X(b)$ si $a < b$.
+3. $\lim\limits_{x \to -\infty} F_X(x) = 0$ y $\lim\limits_{x \to +\infty} F_X(x) = 1$.
+4. $P(X > x) = 1 - F_X(x)$.
+5. $P(a < X \le b) = F_X(b) - F_X(a)$, con $a < b$.
+:::
+
+::: {.column width="48%"}
+::: {.callout-warning title="Cuidado"}
+Con valores enteros, el valor $a$ debe quedar dentro:
+
+$$P(a \le X \le b) = F_X(b) - F_X(a - 1)$$
+
+Monedas:
+
+$$P(1 \le X \le 2) = F_X(2) - F_X(0) = \tfrac{6}{8}$$
+
+Si se resta $F_X(1)$, se pierde $P(X = 1)$.
+:::
+:::
+::::
+
+[En R, las funciones que empiezan con `p` (`pbinom()`, `ppois()`, `pnorm()`) calculan $F_X(x)$. Se usan en el tema 5.]{.nota}
+
+## Ejemplo: hallar la constante $k$
+
+Sea $X$ una variable aleatoria con función de probabilidad
+
+$$
+f_X(x) =
+\begin{cases}
+\dfrac{k}{x!\,(3 - x)!} & \text{si } x \in \{0, 1, 2, 3\} \\[6pt]
+0 & \text{en otro caso}
+\end{cases}
+$$
+
+a) Determine $k$ para que $f_X$ sea una función de probabilidad válida.
+
+b) Determine $F_X(x)$.
+
+c) Determine $E(X)$ y $\operatorname{Var}(X)$ (se resuelve en la clase 4.3).
+
+## Hallar $k$: solución
+
+:::: {.columns}
+::: {.column width="55%"}
+**Solución:** la suma de las probabilidades debe ser 1.
+
+$$\frac{k}{0!\,3!} + \frac{k}{1!\,2!} + \frac{k}{2!\,1!} + \frac{k}{3!\,0!} = 1$$
+
+$$\frac{k}{6} + \frac{k}{2} + \frac{k}{2} + \frac{k}{6} = \frac{4k}{3} = 1 \quad\Rightarrow\quad k = \frac{3}{4}$$
+
+Con $k = 3/4$, la condición $f_X(x) \ge 0$ también se cumple.
+:::
+
+::: {.column width="45%"}
+| $x$ | $f_X(x)$ | $F_X(x)$ |
+|:--:|:--:|:--:|
+| 0 | $\frac{3/4}{6} = \frac{1}{8}$ | 1/8 |
+| 1 | $\frac{3/4}{2} = \frac{3}{8}$ | 4/8 |
+| 2 | $\frac{3/4}{2} = \frac{3}{8}$ | 7/8 |
+| 3 | $\frac{3/4}{6} = \frac{1}{8}$ | 1 |
+
+: {.tabla-compacta}
+:::
+::::
+
+::: {.idea}
+Es la misma distribución de las tres monedas: $\tfrac{3/4}{x!(3-x)!} = \tfrac{1}{8}\binom{3}{x}$. La FDA es, por tanto, la escalera de la diapositiva anterior.
+:::
+
+## Lo mismo en R
+
+```{r}
+#| echo: true
+#| code-line-numbers: false
+x <- 0:3
+# 1) Probabilidades sin la constante y valor de k
+g <- 1 / (factorial(x) * factorial(3 - x))
+k <- 1 / sum(g)
+k
+# 2) Función de probabilidad y FDA
+p <- k * g
+data.frame(x, p, F_x = cumsum(p))
+```
+
+# 4.3 Valor esperado y varianza {#clase3 .separador background-color="#0f5560"}
+
+Capítulos 13 y 14 del libro
+
+## El promedio de muchos lanzamientos
+
+::: {.pregunta}
+Si se lanza un dado muchísimas veces y se promedian los resultados, ¿a qué número se acerca el promedio?
+:::
+
+Se acerca a 3.5, aunque ningún lanzamiento da 3.5. Ese número es el valor esperado (esperanza o media) de $X$:
+
+::: {.formula}
+$$E(X) = \mu = \sum_{x \in R_X} x\, f_X(x)$$
+:::
+
+Dado: $E(X) = 1 \cdot \tfrac{1}{6} + 2 \cdot \tfrac{1}{6} + \dots + 6 \cdot \tfrac{1}{6} = \tfrac{21}{6} = 3.5$.
+
+[Si $R_X$ es infinito, $E(X)$ existe solo si $\sum |x|\, f_X(x)$ converge.]{.nota}
+
+## Dos formas de entender la media
+
+:::: {.columns}
+::: {.column width="48%"}
+**Promedio a largo plazo**
+
+Si el experimento se repite muchas veces, el promedio de los resultados se acerca a $E(X)$ (ley de los grandes números, [capítulo 10](https://ems270900.github.io/Libro_Estad-stica/10-experimentos_eventos.html#sec-eventos-lgn)).
+
+**Centro de gravedad**
+
+Si cada valor $x$ fuera una masa $f_X(x)$ sobre una regla, la regla se equilibraría en $E(X)$. Es la fórmula del centroide de estática, con $\sum m_i = 1$.
+:::
+
+::: {.column width="52%"}
+```{r}
+#| label: fig-s4-balanza
+#| fig-cap: "Tres monedas: la media como punto de equilibrio."
+#| fig-width: 6
+#| fig-height: 4
+ggplot(tibble(x = 0:3, p = c(1, 3, 3, 1) / 8)) +
+  geom_rect(aes(xmin = x - 0.3, xmax = x + 0.3, ymin = 0, ymax = p), fill = serie, alpha = 0.85) +
+  geom_text(aes(x, p + 0.03, label = c("1/8", "3/8", "3/8", "1/8")), size = 5) +
+  annotate("segment", x = -0.6, xend = 3.6, y = 0, yend = 0, linewidth = 1.8, color = "grey25") +
+  annotate("polygon", x = c(1.5, 1.36, 1.64), y = c(0, -0.08, -0.08), fill = ambar) +
+  annotate("text", x = 1.5, y = -0.115, label = "E(X) = 1.5", size = 5) +
+  scale_x_continuous(breaks = 0:3) +
+  coord_cartesian(ylim = c(-0.13, 0.45)) +
+  labs(x = "Número de escudos, x", y = "Probabilidad") +
+  tema_clase
+```
+:::
+::::
+
+## Lo que la media no es
+
+1. **No es el valor más probable.** Ese es la moda. En las monedas hay dos modas, 1 y 2; la media es 1.5.
+2. **No tiene por qué ser un valor posible.** Nadie obtiene 1.5 escudos en tres lanzamientos; 1.5 es el promedio de muchas repeticiones del experimento.
+3. **No dice cuánto se aleja un resultado.** Dos variables con la misma media pueden tener riesgos muy distintos. Para eso está la varianza.
+
+::: {.idea}
+Monedas: $E(X) = 0 \cdot \tfrac{1}{8} + 1 \cdot \tfrac{3}{8} + 2 \cdot \tfrac{3}{8} + 3 \cdot \tfrac{1}{8} = \tfrac{12}{8} = 1.5$ escudos. Es lo que dice la intuición: la mitad de tres lanzamientos.
+:::
+
+## Valor esperado de una función
+
+Para calcular $E\big(g(X)\big)$ no hace falta la distribución de $g(X)$: se pondera $g(x)$ por la probabilidad de cada $x$.
+
+::: {.formula}
+$$E\big(g(X)\big) = \sum_{x \in R_X} g(x)\, f_X(x)$$
+:::
+
+El caso más usado es $g(x) = x^2$. Con las monedas:
+
+$$E(X^2) = 0^2 \cdot \tfrac{1}{8} + 1^2 \cdot \tfrac{3}{8} + 2^2 \cdot \tfrac{3}{8} + 3^2 \cdot \tfrac{1}{8} = \tfrac{24}{8} = 3$$
+
+$E(X^2)$ es el promedio de los cuadrados. No tiene una lectura física directa, pero es el paso previo para la varianza.
+
+## Misma media, distinta dispersión
+
+:::: {.columns}
+::: {.column width="45%"}
+Dos rutas de bus tardan 30 min en promedio.
+
+- Ruta 1: entre 27 y 33 min.
+- Ruta 2: entre 15 y 45 min.
+
+Quien necesita llegar a tiempo elige la ruta 1. La media no distingue entre ellas: hace falta un número que mida la dispersión.
+:::
+
+::: {.column width="55%"}
+```{r}
+#| label: fig-s4-misma-media
+#| fig-cap: "Dos tiempos de viaje con la misma media."
+#| fig-width: 6.2
+#| fig-height: 4.2
+triang <- function(x, a, b) pmax(0, (1 - abs(x - (a + b) / 2) / ((b - a) / 2)) / ((b - a) / 2))
+tibble(x = seq(12, 48, length.out = 600)) %>%
+  mutate(`Ruta 1: σ = 1.2 min` = triang(x, 27, 33), `Ruta 2: σ = 6.1 min` = triang(x, 15, 45)) %>%
+  pivot_longer(-x, names_to = "ruta", values_to = "f") %>%
+  ggplot(aes(x, f, color = ruta, fill = ruta)) +
+  geom_area(alpha = 0.15, position = "identity") +
+  geom_line(linewidth = 1.2) +
+  geom_vline(xintercept = 30, linetype = "dashed") +
+  scale_color_manual(values = c(serie, naranja)) +
+  scale_fill_manual(values = c(serie, naranja)) +
+  labs(x = "Tiempo de viaje (min)", y = "Densidad", color = NULL, fill = NULL) +
+  tema_clase + theme(legend.position = "top")
+```
+:::
+::::
+
+## Varianza y desviación estándar
+
+:::: {.columns}
+::: {.column width="55%"}
+La varianza es el promedio ponderado de las distancias al cuadrado a la media:
+
+::: {.formula}
+$$\operatorname{Var}(X) = \sigma^2 = \sum_{x \in R_X} (x - \mu)^2 f_X(x)$$
+:::
+
+Para calcular a mano es más cómoda esta forma:
+
+::: {.formula}
+$$\operatorname{Var}(X) = E(X^2) - \big[E(X)\big]^2$$
+:::
+
+:::
+
+::: {.column width="45%"}
+La desviación estándar tiene las unidades de $X$:
+
+$$\sigma_X = \sqrt{\operatorname{Var}(X)}$$
+
+**Solución (monedas):**
+
+$$\operatorname{Var}(X) = 3 - 1.5^2 = 0.75$$
+
+$$\sigma_X = \sqrt{0.75} = 0.866 \text{ escudos}$$
+
+[Cuidado: $E(X^2) \ne [E(X)]^2$. Su diferencia es la varianza, que nunca es negativa.]{.nota}
+:::
+::::
+
+## Para qué sirve la desviación estándar
+
+- Mide qué tan lejos de la media caen los valores. $\sigma$ pequeña: valores concentrados cerca de $\mu$. $\sigma$ grande: valores dispersos.
+- Está en las mismas unidades que la variable (personas, mm, min), mientras que la varianza está en unidades al cuadrado.
+- No es un "margen de error". Con la media y $\sigma$ solamente, la desigualdad de Chebyshev garantiza que a lo sumo el 25 % de los valores queda a dos o más desviaciones estándar de la media.
+
+::: {.idea}
+Para comparar la dispersión de variables distintas se usa el coeficiente de variación, $\text{CV} = \sigma / \mu$, que no tiene unidades.
+:::
+
+[Detalle de CV y Chebyshev en el [capítulo 13](https://ems270900.github.io/Libro_Estad-stica/13-variables_aleatorias.html#sec-va-varianza).]{.nota}
+
+## Propiedades del valor esperado
+
+Sean $a$, $b$ y $c$ constantes, y $X$, $Y$ variables aleatorias con valor esperado:
+
+| Propiedad | Expresión |
+|:--|:--|
+| 1. Constante | $E(c) = c$ |
+| 2. Linealidad | $E(aX + b) = a\,E(X) + b$ |
+| 3. Suma (vale siempre) | $E(X + Y) = E(X) + E(Y)$ |
+| 4. No negatividad | $X \ge 0 \;\Rightarrow\; E(X) \ge 0$ |
+| 5. Monotonía | $X \le Y \;\Rightarrow\; E(X) \le E(Y)$ |
+| 6. Acotación | $a \le X \le b \;\Rightarrow\; a \le E(X) \le b$ |
+| 7. Producto, si $X$ y $Y$ son independientes | $E(XY) = E(X)\,E(Y)$ |
+
+: {}
+
+[Cuidado: sin independencia, en general $E(XY) \ne E(X)\,E(Y)$.]{.nota}
+
+## Propiedades de la varianza
+
+:::: {.columns}
+::: {.column width="58%"}
+| | Expresión |
+|:--:|:--|
+| 1 | $\operatorname{Var}(X) \ge 0$ |
+| 2 | $\operatorname{Var}(c) = 0$ |
+| 3 | $\operatorname{Var}(aX + b) = a^2 \operatorname{Var}(X)$ |
+| 4 | $\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X, Y)$ |
+| 5 | Independientes: $\operatorname{Var}(X \pm Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)$ |
+
+: {}
+
+Sumar $b$ no cambia la dispersión; $\sigma$ queda multiplicada por $|a|$. Con independencia, $\operatorname{Cov}(X, Y) = 0$.
+
+[La covarianza se estudia en el [capítulo 24](https://ems270900.github.io/Libro_Estad-stica/24-correlacion.html).]{.nota}
+:::
+
+::: {.column width="42%"}
+::: {.callout-warning title="Cuidado"}
+Se suman las varianzas, no las desviaciones estándar.
+
+Dos cargas independientes, con $\sigma_1 = 3$ kN y $\sigma_2 = 4$ kN:
+
+$$\sigma = \sqrt{3^2 + 4^2} = 5 \text{ kN}$$
+
+y no 7 kN.
+:::
+:::
+::::
+
+## Ensayos de Bernoulli
+
+Un ensayo de Bernoulli tiene solo dos resultados, éxito (1) y fracaso (0). "Éxito" es el resultado que se cuenta, aunque sea algo malo.
+
+:::: {.columns}
+::: {.column width="50%"}
+Un proceso de Bernoulli es una serie de ensayos en la que:
+
+1. Cada ensayo tiene dos resultados mutuamente excluyentes y colectivamente exhaustivos.
+2. La probabilidad de éxito $p$ es la misma en todos.
+3. Los ensayos son independientes.
+:::
+
+::: {.column width="50%"}
+**Ejemplos**
+
+- Una muestra de agua supera o no el límite de coliformes.
+- Un sondeo encuentra o no roca antes de 10 m.
+- Un vehículo que pasa por un radar excede o no el límite de velocidad.
+- Un año tiene o no una creciente mayor que la de diseño.
+:::
+::::
+
+## Bernoulli: media y varianza
+
+:::: {.columns}
+::: {.column width="45%"}
+$X \sim \text{Bernoulli}(p)$:
+
+$$
+f_X(x) =
+\begin{cases}
+p^x (1 - p)^{1 - x} & \text{si } x \in \{0, 1\} \\
+0 & \text{en otro caso}
+\end{cases}
+$$
+
+$$P(X = 1) = p, \quad P(X = 0) = 1 - p$$
+
+[La distribución de Bernoulli y la binomial se estudian en el tema 5 ([capítulo 14](https://ems270900.github.io/Libro_Estad-stica/14-distribuciones_discretas.html#sec-disc-bernoulli)).]{.nota}
+:::
+
+::: {.column width="55%"}
+**Solución:**
+
+$$E(X) = 0 \cdot (1 - p) + 1 \cdot p = p$$
+
+$$E(X^2) = 0^2 \cdot (1 - p) + 1^2 \cdot p = p$$
+
+$$\operatorname{Var}(X) = p - p^2 = p(1 - p)$$
+
+$$\sigma_X = \sqrt{p(1 - p)}$$
+:::
+::::
+
+## Ejemplo: personas por vivienda
+
+Para estimar la demanda de un acueducto se necesita el número de personas por vivienda. Sea $X$ el número de personas en una vivienda elegida al azar en un barrio, con estas probabilidades (datos hipotéticos):
+
+| $x$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| $f_X(x)$ | 0.20 | 0.11 | 0.13 | 0.24 | 0.27 | 0.02 | 0.01 | 0.00 | 0.01 | 0.01 |
+
+: {.tabla-compacta}
+
+Calcule $E(X)$, $\operatorname{Var}(X)$ y $\sigma_X$. ¿Cómo se interpretan? ¿Cuántas personas se esperan en 400 viviendas?
+
+[$x = 0$ corresponde a una vivienda desocupada.]{.nota}
+
+## Personas por vivienda: solución
+
+**Solución:** se agregan al cuadro las filas $x\,f_X(x)$ y $x^2 f_X(x)$, y se suma cada fila.
+
+| $x$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Suma |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| $f_X(x)$ | 0.20 | 0.11 | 0.13 | 0.24 | 0.27 | 0.02 | 0.01 | 0.00 | 0.01 | 0.01 | 1.00 |
+| $x\,f_X(x)$ | 0 | 0.11 | 0.26 | 0.72 | 1.08 | 0.10 | 0.06 | 0 | 0.08 | 0.09 | 2.50 |
+| $x^2 f_X(x)$ | 0 | 0.11 | 0.52 | 2.16 | 4.32 | 0.50 | 0.36 | 0 | 0.64 | 0.81 | 9.42 |
+
+: {.tabla-compacta}
+
+:::: {.columns}
+::: {.column width="45%"}
+$$E(X) = 2.50 \text{ personas}$$
+$$E(X^2) = 9.42$$
+
+$$\operatorname{Var}(X) = 9.42 - 2.50^2 = 3.17$$
+
+$$\sigma_X = \sqrt{3.17} = 1.78 \text{ personas}$$
+:::
+
+::: {.column width="55%"}
+En 400 viviendas, por la propiedad de la suma:
+
+$$E(\text{total}) = 400 \times 2.50 = 1000 \text{ personas}$$
+
+Si las viviendas son independientes:
+
+$$\sigma_{\text{total}} = \sqrt{400} \times 1.78 = 35.6 \text{ personas}$$
+:::
+::::
+
+## Personas por vivienda: interpretación
+
+:::: {.columns}
+::: {.column width="55%"}
+- En promedio hay 2.5 personas por vivienda. Ninguna vivienda tiene 2.5 personas: es el promedio de muchas viviendas.
+- La desviación estándar, 1.78 personas, es la distancia típica entre una vivienda y la media. Es grande frente a 2.5 ($\text{CV} = 71$ %): hay muchas viviendas desocupadas y muchas con 3 o 4 personas.
+- El total de 400 viviendas es mucho más predecible que una sola vivienda: su CV es solo de 3.6 % ($35.6 / 1000$).
+:::
+
+::: {.column width="45%"}
+```{r}
+#| label: fig-s4-personas
+#| fig-cap: "Personas por vivienda (datos hipotéticos)."
+#| fig-width: 5.5
+#| fig-height: 4
+tibble(x = 0:9, p = c(0.20, 0.11, 0.13, 0.24, 0.27, 0.02, 0.01, 0, 0.01, 0.01)) %>%
+  ggplot(aes(x, p)) +
+  geom_segment(aes(xend = x, yend = 0), linewidth = 3, color = serie) +
+  geom_point(size = 3.5, color = serie) +
+  geom_vline(xintercept = 2.5, linetype = "dashed", color = ambar, linewidth = 1) +
+  annotate("text", x = 2.65, y = 0.29, label = "E(X) = 2.5", hjust = 0, color = ambar, size = 5) +
+  scale_x_continuous(breaks = 0:9) +
+  labs(x = "Personas por vivienda, x", y = "P(X = x)") +
+  tema_clase
+```
+:::
+::::
+
+## Personas por vivienda en R
+
+```{r}
+#| echo: true
+x <- 0:9
+p <- c(0.20, 0.11, 0.13, 0.24, 0.27, 0.02, 0.01, 0.00, 0.01, 0.01)
+sum(p)                         # debe dar 1
+media <- sum(x * p)            # E(X)
+varianza <- sum(x^2 * p) - media^2
+c(media = media, varianza = varianza, desv = sqrt(varianza))
+weighted.mean(x, w = p)        # el mismo promedio ponderado
+c(total = 400 * media, desv_total = sqrt(400 * varianza))
+```
+
+## Ejemplo de la constante $k$: inciso c
+
+Con $k = 3/4$, la función de probabilidad es $f_X(0) = 1/8$, $f_X(1) = 3/8$, $f_X(2) = 3/8$, $f_X(3) = 1/8$.
+
+**Solución:**
+
+$$E(X) = 0 \cdot \tfrac{1}{8} + 1 \cdot \tfrac{3}{8} + 2 \cdot \tfrac{3}{8} + 3 \cdot \tfrac{1}{8} = \tfrac{3}{8} + \tfrac{6}{8} + \tfrac{3}{8} = \tfrac{3}{2}$$
+
+$$E(X^2) = 0^2 \cdot \tfrac{1}{8} + 1^2 \cdot \tfrac{3}{8} + 2^2 \cdot \tfrac{3}{8} + 3^2 \cdot \tfrac{1}{8} = \tfrac{3}{8} + \tfrac{12}{8} + \tfrac{9}{8} = 3$$
+
+$$\operatorname{Var}(X) = 3 - \left(\tfrac{3}{2}\right)^2 = \tfrac{3}{4} \qquad \sigma_X = \sqrt{3/4} = 0.866$$
+
+::: {.idea}
+Son los mismos números de las tres monedas, como era de esperar: es la misma distribución.
+:::
+
+## Arme una distribución discreta
+
+::: {.explorador id="s4-discreta"}
+::: {.explorador-controles}
+```{=html}
+<label>x = 0 <input type="range" min="0" max="100" value="20" data-x="0"></label>
+<label>x = 1 <input type="range" min="0" max="100" value="35" data-x="1"></label>
+<label>x = 2 <input type="range" min="0" max="100" value="25" data-x="2"></label>
+<label>x = 3 <input type="range" min="0" max="100" value="12" data-x="3"></label>
+<label>x = 4 <input type="range" min="0" max="100" value="6" data-x="4"></label>
+<label>x = 5 <input type="range" min="0" max="100" value="2" data-x="5"></label>
+```
+:::
+```{=html}
+<svg id="s4-discreta-svg" viewBox="0 0 900 260" role="img" aria-label="Función de probabilidad con la media y la banda de una desviación estándar"></svg>
+<p id="s4-discreta-res" style="text-align:center;margin:0.2em 0 0;"></p>
+<script>
+(function () {
+  var raiz = document.getElementById("s4-discreta");
+  var rs = Array.prototype.slice.call(raiz.querySelectorAll("input[type=range]"));
+  var svg = document.getElementById("s4-discreta-svg"), res = document.getElementById("s4-discreta-res");
+  var W = 900, H = 260, mi = 50, md = 20, ms = 20, mb = 60;
+  function sx(x) { return mi + (x + 0.5) / 6 * (W - mi - md); }
+  function dibujar() {
+    var w = rs.map(function (r) { return +r.value; }), tot = w.reduce(function (a, b) { return a + b; }, 0);
+    if (tot === 0) { w = [1, 1, 1, 1, 1, 1]; tot = 6; }
+    var p = w.map(function (v) { return v / tot; });
+    var mu = 0, m2 = 0, pmax = 0;
+    p.forEach(function (pk, k) { mu += k * pk; m2 += k * k * pk; pmax = Math.max(pmax, pk); });
+    var sd = Math.sqrt(Math.max(0, m2 - mu * mu)), ymax = Math.max(pmax, 0.05) * 1.18;
+    function sy(y) { return H - mb - y / ymax * (H - mb - ms); }
+    var s = "", anc = (W - mi - md) / 6;
+    var b0 = Math.max(-0.5, mu - sd), b1 = Math.min(5.5, mu + sd);
+    s += '<rect x="' + sx(b0) + '" y="' + ms + '" width="' + (sx(b1) - sx(b0)) + '" height="' + (sy(0) - ms) + '" fill="#a26800" fill-opacity="0.10"/>';
+    s += '<text x="' + ((sx(b0) + sx(b1)) / 2) + '" y="' + (ms + 14) + '" text-anchor="middle" font-size="16" fill="#8a5a00">μ ± σ</text>';
+    for (var k = 0; k < 6; k++) {
+      s += '<rect x="' + (sx(k) - anc * 0.28) + '" y="' + sy(p[k]) + '" width="' + (anc * 0.56) + '" height="' + (sy(0) - sy(p[k])) + '" fill="#1b7f8c"/>';
+      s += '<text x="' + sx(k) + '" y="' + (sy(p[k]) - 6) + '" text-anchor="middle" font-size="17" fill="#333">' + p[k].toFixed(2) + '</text>';
+      s += '<text x="' + sx(k) + '" y="' + (sy(0) + 44) + '" text-anchor="middle" font-size="18" fill="#333">' + k + '</text>';
+    }
+    s += '<line x1="' + mi + '" x2="' + (W - md) + '" y1="' + sy(0) + '" y2="' + sy(0) + '" stroke="#444" stroke-width="3"/>';
+    var xm = sx(mu);
+    s += '<polygon points="' + xm + ',' + sy(0) + ' ' + (xm - 12) + ',' + (sy(0) + 20) + ' ' + (xm + 12) + ',' + (sy(0) + 20) + '" fill="#a26800"/>';
+    svg.innerHTML = s;
+    res.innerHTML = "<i>E</i>(<i>X</i>) = " + mu.toFixed(2) + " &nbsp;·&nbsp; Var(<i>X</i>) = " + (sd * sd).toFixed(2) +
+      " &nbsp;·&nbsp; <i>σ<sub>X</sub></i> = " + sd.toFixed(2) + " &nbsp;·&nbsp; <i>P</i>(<i>X</i> ≥ 2) = " + (1 - p[0] - p[1]).toFixed(2);
+  }
+  rs.forEach(function (r) { r.addEventListener("input", dibujar); });
+  dibujar();
+})();
+</script>
+```
+:::
+
+[Probabilidad = peso / suma de pesos. Pruebe subir solo $x = 5$ o dejar peso solo en 0 y 5.]{.nota}
+
+# 4.4 Variables continuas y función de densidad {#clase4 .separador background-color="#0f5560"}
+
+Capítulo 13 del libro
+
+## Variable aleatoria continua
+
+:::: {.columns}
+::: {.column width="50%"}
+Toma cualquier valor de un intervalo, así que sus valores no se pueden listar.
+
+- Un valor exacto tiene probabilidad cero: $P(Y = y) = 0$.
+- Se calcula la probabilidad de un intervalo: el área bajo la función de densidad de probabilidad (FDP) $f_Y$.
+
+::: {.formula}
+$$P(a \le Y \le b) = \int_a^b f_Y(y)\, dy$$
+:::
+:::
+
+::: {.column width="50%"}
+```{r}
+#| label: fig-s4-area
+#| fig-cap: "La probabilidad es el área bajo la densidad."
+#| fig-width: 5.6
+#| fig-height: 4
+curva <- tibble(y = seq(0, 2, length.out = 300), f = 3 / 8 * y^2)
+ggplot(curva, aes(y, f)) +
+  geom_area(data = filter(curva, y >= 0.5, y <= 1.5), fill = serie, alpha = 0.35) +
+  geom_line(color = serie, linewidth = 1.3) +
+  annotate("text", x = 1.05, y = 0.22, label = "P(0.5 ≤ Y ≤ 1.5)\n= 0.406", size = 4.6) +
+  scale_x_continuous(breaks = c(0, 0.5, 1, 1.5, 2)) +
+  labs(x = "y", y = expression(f[Y](y))) +
+  tema_clase
+```
+:::
+::::
+
+## Una analogía de estática: la carga distribuida
+
+:::: {.columns}
+::: {.column width="50%"}
+**Carga distribuida $w(x)$ (kN/m)**
+
+- No es una fuerza: es fuerza por unidad de longitud.
+- La fuerza sobre un tramo es el área bajo $w(x)$.
+- La fuerza sobre un punto aislado es cero.
+- $w(x) = 50$ kN/m no significa 50 kN en ningún lado.
+:::
+
+::: {.column width="50%"}
+**Densidad $f_Y(y)$ (1/unidad de $y$)**
+
+- No es una probabilidad: es probabilidad por unidad de $y$.
+- La probabilidad de un intervalo es el área bajo $f_Y$.
+- La probabilidad de un punto es cero.
+- $f_Y(y)$ puede valer más de 1; el área total vale siempre 1.
+:::
+::::
+
+::: {.idea}
+Donde la densidad es más alta hay más probabilidad por unidad de $y$, igual que donde $w(x)$ es más alta hay más carga por metro.
+:::
+
+## Función de densidad válida
+
+$f_Y$ es una función de densidad si cumple dos condiciones:
+
+:::: {.columns}
+::: {.column width="50%"}
+**1. Valores no negativos**
+
+$$f_Y(y) \ge 0 \quad \text{para todo } y \in \mathbb{R}$$
+
+La curva nunca baja del eje.
+:::
+
+::: {.column width="50%"}
+**2. Área total igual a 1**
+
+$$\int_{-\infty}^{\infty} f_Y(y)\, dy = 1$$
+
+La probabilidad de todo $\Omega$ es 1.
+:::
+::::
+
+::: {.callout-warning title="Cuidado"}
+La condición 1 no exige $f_Y(y) \le 1$. Una densidad puede pasar de 1, como $f_Y(2) = 1.5$ en la densidad $f_Y(y) = \tfrac{3}{8}y^2$ de la figura anterior. Lo que no puede pasar de 1 es un área.
+:::
+
+## FDA de una variable continua
+
+:::: {.columns}
+::: {.column width="48%"}
+La FDA es el área acumulada desde la izquierda:
+
+::: {.formula}
+$$F_Y(y_0) = P(Y \le y_0) = \int_{-\infty}^{y_0} f_Y(t)\, dt$$
+:::
+
+y la densidad es la derivada de la FDA:
+
+::: {.formula}
+$$f_Y(y) = \frac{d}{dy} F_Y(y)$$
+:::
+
+[$t$ es solo la variable de integración.]{.nota}
+:::
+
+::: {.column width="52%"}
+```{r}
+#| label: fig-s4-fdp-fda
+#| fig-cap: "Densidad y FDA: el área hasta y₀ es la altura de F en y₀."
+#| fig-width: 6
+#| fig-height: 4.6
+library(patchwork)
+y0 <- 1.4
+d <- tibble(y = seq(0, 2, length.out = 300), f = 3 / 8 * y^2, Fy = y^3 / 8)
+g1 <- ggplot(d, aes(y, f)) +
+  geom_area(data = filter(d, y <= y0), fill = serie, alpha = 0.35) +
+  geom_line(color = serie, linewidth = 1.2) +
+  annotate("text", x = 0.95, y = 0.35, label = "área = F(1.4)", size = 4.3) +
+  labs(x = NULL, y = expression(f[Y](y))) + tema_clase
+g2 <- ggplot(d, aes(y, Fy)) +
+  geom_line(color = ambar, linewidth = 1.2) +
+  annotate("segment", x = y0, xend = y0, y = 0, yend = y0^3 / 8, linetype = "dashed") +
+  annotate("point", x = y0, y = y0^3 / 8, size = 3, color = ambar) +
+  annotate("text", x = y0 - 0.05, y = 0.55, label = "F(1.4) = 0.343", hjust = 1, size = 4.3) +
+  labs(x = "y", y = expression(F[Y](y))) + tema_clase
+g1 / g2
+```
+:::
+::::
+
+## Propiedades de la FDA continua
+
+Sea $Y$ una variable aleatoria continua con FDA $F_Y$:
+
+1. $\lim\limits_{y \to -\infty} F_Y(y) = 0$ y $\lim\limits_{y \to +\infty} F_Y(y) = 1$.
+2. Nunca baja: si $y_1 < y_2$, entonces $F_Y(y_1) \le F_Y(y_2)$.
+3. Es continua (no tiene saltos), porque ningún valor tiene probabilidad positiva.
+4. $P(a < Y \le b) = F_Y(b) - F_Y(a)$, y lo mismo con $<$ o $\le$ en cualquiera de los extremos.
+5. $f_Y(y) = \dfrac{d}{dy} F_Y(y)$ donde $F_Y$ es derivable, y $F_Y(y) = \displaystyle\int_{-\infty}^{y} f_Y(t)\, dt$.
+
+::: {.idea}
+De la densidad se pasa a la FDA integrando; de la FDA se vuelve a la densidad derivando. En el caso discreto se suma y se resta.
+:::
+
+## Valor esperado y varianza continuos
+
+:::: {.columns}
+::: {.column width="50%"}
+**Valor esperado**
+
+::: {.formula}
+$$E(Y) = \mu = \int_{-\infty}^{\infty} y\, f_Y(y)\, dy$$
+:::
+
+Existe si $\int_{-\infty}^{\infty} |y|\, f_Y(y)\, dy$ es finita. Para una función $g$:
+
+$$E\big(g(Y)\big) = \int_{-\infty}^{\infty} g(y)\, f_Y(y)\, dy$$
+:::
+
+::: {.column width="50%"}
+**Varianza**
+
+::: {.formula}
+$$\operatorname{Var}(Y) = E(Y^2) - \big[E(Y)\big]^2$$
+:::
+
+con
+
+$$E(Y^2) = \int_{-\infty}^{\infty} y^2 f_Y(y)\, dy$$
+
+Las propiedades de la clase 4.3 valen igual para variables continuas.
+:::
+::::
+
+## Ejemplo: tiempo de reparación de una fuga
+
+:::: {.columns}
+::: {.column width="50%"}
+En una red de acueducto, el tiempo $Y$ (h) que tarda una cuadrilla en reparar una fuga pequeña tiene la densidad (modelo hipotético)
+
+$$
+f_Y(y) =
+\begin{cases}
+\dfrac{3}{8}\, y^2 & \text{si } 0 \le y \le 2 \\[6pt]
+0 & \text{en otro caso}
+\end{cases}
+$$
+
+Calcule $E(Y)$, $\operatorname{Var}(Y)$ y $\sigma_Y$.
+:::
+
+::: {.column width="50%"}
+```{r}
+#| label: fig-s4-reparacion
+#| fig-cap: "Densidad del tiempo de reparación."
+#| fig-width: 5.6
+#| fig-height: 4
+ggplot(curva, aes(y, f)) +
+  geom_area(fill = serie, alpha = 0.2) +
+  geom_line(color = serie, linewidth = 1.3) +
+  geom_vline(xintercept = 1.5, linetype = "dashed", color = ambar, linewidth = 0.9) +
+  annotate("text", x = 1.45, y = 1.2, label = "E(Y) = 1.5 h", hjust = 1, color = ambar, size = 5) +
+  labs(x = "Tiempo de reparación, y (h)", y = expression(f[Y](y))) +
+  tema_clase
+```
+:::
+::::
+
+## Tiempo de reparación: solución
+
+**Solución:** fuera de $[0, 2]$ la densidad vale 0, así que se integra solo en ese intervalo.
+
+$$E(Y) = \int_0^2 y \cdot \tfrac{3}{8} y^2\, dy = \tfrac{3}{8} \cdot \tfrac{y^4}{4}\Big|_0^2 = \tfrac{3}{8} \cdot 4 = \tfrac{3}{2} = 1.5 \text{ h}$$
+
+$$E(Y^2) = \int_0^2 y^2 \cdot \tfrac{3}{8} y^2\, dy = \tfrac{3}{8} \cdot \tfrac{y^5}{5}\Big|_0^2 = \tfrac{3}{8} \cdot \tfrac{32}{5} = \tfrac{12}{5} = 2.4 \text{ h}^2$$
+
+$$\operatorname{Var}(Y) = \tfrac{12}{5} - \left(\tfrac{3}{2}\right)^2 = \tfrac{3}{20} = 0.15 \text{ h}^2 \qquad \sigma_Y = \sqrt{0.15} = 0.387 \text{ h} \approx 23 \text{ min}$$
+
+::: {.idea}
+Una reparación tarda en promedio 1.5 h, con una desviación estándar de unos 23 minutos. Como la densidad crece con $y$, las reparaciones largas son más frecuentes que las cortas.
+:::
+
+## Tiempo de reparación en R
+
+```{r}
+#| echo: true
+f_y <- function(y) ifelse(y >= 0 & y <= 2, 3 / 8 * y^2, 0)
+integrate(f_y, 0, 2)$value                                   # área total: 1
+media <- integrate(function(y) y * f_y(y), 0, 2)$value       # E(Y)
+m2 <- integrate(function(y) y^2 * f_y(y), 0, 2)$value        # E(Y^2)
+c(media = media, varianza = m2 - media^2, desv = sqrt(m2 - media^2))
+integrate(f_y, 0.5, 1.5)$value                               # P(0.5 <= Y <= 1.5)
+```
+
+[`integrate()` calcula el área bajo una curva por métodos numéricos.]{.nota}
+
+## Ejemplo: duración de una actividad
+
+La duración $Y$ (días) de una actividad de construcción tiene la FDA (modelo hipotético):
+
+$$
+F_Y(y) =
+\begin{cases}
+0 & \text{si } y < 0 \\
+\dfrac{y^2}{8} & \text{si } 0 \le y < 2 \\[6pt]
+y - \dfrac{y^2}{8} - 1 & \text{si } 2 \le y < 4 \\[6pt]
+1 & \text{si } y \ge 4
+\end{cases}
+$$
+
+a) Determine $f_Y(y)$.
+
+b) Calcule $E(Y)$, $\operatorname{Var}(Y)$ y $\sigma_Y$.
+
+c) Calcule $P\left(\tfrac{1}{2} \le Y \le 2 \mid Y > 1\right)$.
+
+## Duración: densidad
+
+:::: {.columns}
+::: {.column width="50%"}
+**Solución:** se deriva la FDA en cada tramo.
+
+- $0 \le y < 2$: $\dfrac{d}{dy}\left(\dfrac{y^2}{8}\right) = \dfrac{y}{4}$
+- $2 \le y < 4$: $\dfrac{d}{dy}\left(y - \dfrac{y^2}{8} - 1\right) = 1 - \dfrac{y}{4}$
+- $y < 0$ o $y \ge 4$: $F_Y$ es constante, así que $f_Y(y) = 0$.
+
+$$
+f_Y(y) =
+\begin{cases}
+y/4 & \text{si } 0 \le y < 2 \\
+1 - y/4 & \text{si } 2 \le y < 4 \\
+0 & \text{en otro caso}
+\end{cases}
+$$
+:::
+
+::: {.column width="50%"}
+```{r}
+#| label: fig-s4-triangular
+#| fig-cap: "Densidad triangular de la duración."
+#| fig-width: 5.6
+#| fig-height: 4
+tri <- tibble(y = seq(-0.5, 4.5, by = 0.01)) %>%
+  mutate(f = case_when(y >= 0 & y < 2 ~ y / 4, y >= 2 & y < 4 ~ 1 - y / 4, TRUE ~ 0))
+ggplot(tri, aes(y, f)) +
+  geom_area(fill = serie, alpha = 0.2) +
+  geom_line(color = serie, linewidth = 1.3) +
+  annotate("text", x = 2, y = 0.27, label = "área = 1", size = 5) +
+  labs(x = "Duración, y (días)", y = expression(f[Y](y))) +
+  tema_clase
+```
+
+Comprobación: el triángulo tiene base 4 y altura 0.5, así que su área es $4 \times 0.5 / 2 = 1$.
+:::
+::::
+
+## Duración: media y varianza
+
+**Solución:** se integra por tramos.
+
+$$E(Y) = \int_0^2 y \cdot \frac{y}{4}\, dy + \int_2^4 y \left(1 - \frac{y}{4}\right) dy = \frac{y^3}{12}\Big|_0^2 + \left(\frac{y^2}{2} - \frac{y^3}{12}\right)\Big|_2^4 = \frac{2}{3} + \frac{4}{3} = 2 \text{ días}$$
+
+$$E(Y^2) = \int_0^2 \frac{y^3}{4}\, dy + \int_2^4 \left(y^2 - \frac{y^3}{4}\right) dy = \frac{y^4}{16}\Big|_0^2 + \left(\frac{y^3}{3} - \frac{y^4}{16}\right)\Big|_2^4 = 1 + \frac{11}{3} = \frac{14}{3}$$
+
+$$\operatorname{Var}(Y) = \frac{14}{3} - 2^2 = \frac{2}{3} \text{ días}^2 \qquad \sigma_Y = \sqrt{2/3} = 0.816 \text{ días}$$
+
+::: {.idea}
+$E(Y) = 2$ era de esperar: la densidad es simétrica alrededor de 2, que es su centro de gravedad.
+:::
+
+## Duración: probabilidad condicional
+
+:::: {.columns}
+::: {.column width="52%"}
+Se usa la probabilidad condicional del tema 2, con $A = \{\tfrac{1}{2} \le Y \le 2\}$ y $B = \{Y > 1\}$, de modo que $A \cap B = \{1 < Y \le 2\}$.
+
+**Solución:** con la FDA, $F_Y(2) = \tfrac{1}{2}$ y $F_Y(1) = \tfrac{1}{8}$.
+
+$$P(A \mid B) = \frac{F_Y(2) - F_Y(1)}{1 - F_Y(1)} = \frac{3/8}{7/8} = \frac{3}{7}$$
+
+$P(A \mid B) = 0.429$.
+:::
+
+::: {.column width="48%"}
+```{r}
+#| label: fig-s4-condicional
+#| fig-cap: "Área de A ∩ B (oscura) dentro de B (clara)."
+#| fig-width: 5.4
+#| fig-height: 4
+ggplot(tri, aes(y, f)) +
+  geom_area(data = filter(tri, y > 1, y <= 4), fill = serie, alpha = 0.18) +
+  geom_area(data = filter(tri, y > 1, y <= 2), fill = serie, alpha = 0.55) +
+  geom_line(color = serie, linewidth = 1.3) +
+  geom_vline(xintercept = c(0.5, 1, 2), linetype = "dashed", color = "grey40") +
+  annotate("text", x = 1.5, y = 0.06, label = "A ∩ B", size = 4.6, color = "white") +
+  annotate("text", x = 3, y = 0.06, label = "B", size = 4.6) +
+  labs(x = "Duración, y (días)", y = expression(f[Y](y))) +
+  tema_clase
+```
+:::
+::::
+
+## Explore la probabilidad como área
+
+::: {.explorador id="s4-continua"}
+::: {.explorador-controles}
+```{=html}
+<label>a = <output id="s4-continua-oa">1.0</output> <input id="s4-continua-a" type="range" min="0" max="4" step="0.1" value="1"></label>
+<label>b = <output id="s4-continua-ob">2.5</output> <input id="s4-continua-b" type="range" min="0" max="4" step="0.1" value="2.5"></label>
+```
+:::
+```{=html}
+<svg id="s4-continua-svg" viewBox="0 0 900 260" role="img" aria-label="Densidad triangular con el área entre a y b sombreada"></svg>
+<p id="s4-continua-res" style="text-align:center;margin:0.2em 0 0;"></p>
+<script>
+(function () {
+  var ia = document.getElementById("s4-continua-a"), ib = document.getElementById("s4-continua-b");
+  var oa = document.getElementById("s4-continua-oa"), ob = document.getElementById("s4-continua-ob");
+  var svg = document.getElementById("s4-continua-svg"), res = document.getElementById("s4-continua-res");
+  var W = 900, H = 260, mi = 60, md = 30, ms = 20, mb = 50;
+  function f(y) { return y < 0 || y >= 4 ? 0 : (y < 2 ? y / 4 : 1 - y / 4); }
+  function F(y) { return y < 0 ? 0 : (y < 2 ? y * y / 8 : (y < 4 ? y - y * y / 8 - 1 : 1)); }
+  function sx(y) { return mi + (y + 0.5) / 5 * (W - mi - md); }
+  function sy(v) { return H - mb - v / 0.6 * (H - mb - ms); }
+  function dibujar() {
+    var a = +ia.value, b = +ib.value;
+    if (a > b) { var t = a; a = b; b = t; }
+    oa.textContent = (+ia.value).toFixed(1); ob.textContent = (+ib.value).toFixed(1);
+    var s = "", y, d = "M" + sx(a) + "," + sy(0);
+    for (y = a; y <= b + 1e-9; y += 0.02) d += "L" + sx(y).toFixed(1) + "," + sy(f(y)).toFixed(1);
+    d += "L" + sx(b) + "," + sy(f(b)) + "L" + sx(b) + "," + sy(0) + "Z";
+    s += '<path d="' + d + '" fill="#1b7f8c" fill-opacity="0.4"/>';
+    var c = "";
+    for (y = -0.5; y <= 4.5 + 1e-9; y += 0.02) c += (c ? "L" : "M") + sx(y).toFixed(1) + "," + sy(f(y)).toFixed(1);
+    s += '<path d="' + c + '" fill="none" stroke="#1b7f8c" stroke-width="3"/>';
+    s += '<line x1="' + mi + '" x2="' + (W - md) + '" y1="' + sy(0) + '" y2="' + sy(0) + '" stroke="#444" stroke-width="2"/>';
+    for (var k = 0; k <= 4; k++) s += '<text x="' + sx(k) + '" y="' + (sy(0) + 28) + '" text-anchor="middle" font-size="18" fill="#333">' + k + '</text>';
+    [a, b].forEach(function (v) { s += '<line x1="' + sx(v) + '" x2="' + sx(v) + '" y1="' + ms + '" y2="' + sy(0) + '" stroke="#a26800" stroke-width="2" stroke-dasharray="6 5"/>'; });
+    s += '<text x="' + (W - md) + '" y="' + (sy(0) + 28) + '" text-anchor="end" font-size="16" fill="#555">y (días)</text>';
+    svg.innerHTML = s;
+    res.innerHTML = "<i>P</i>(" + a.toFixed(1) + " ≤ <i>Y</i> ≤ " + b.toFixed(1) + ") = <i>F</i>(" + b.toFixed(1) + ") − <i>F</i>(" + a.toFixed(1) + ") = " +
+      F(b).toFixed(3) + " − " + F(a).toFixed(3) + " = <b>" + (F(b) - F(a)).toFixed(3) + "</b>";
+  }
+  ia.addEventListener("input", dibujar); ib.addEventListener("input", dibujar);
+  dibujar();
+})();
+</script>
+```
+:::
+
+[Duración de la actividad. Compruebe que $P(Y \le 2) = 0.5$ y que un intervalo de ancho 1 tiene más probabilidad cerca de 2 que en los extremos.]{.nota}
+
+# 4.5 Ejercicios de repaso {#clase5 .separador background-color="#0f5560"}
+
+Capítulo 13 del libro
+
+## Repaso 1: estratos en un sondeo
+
+Sea $X$ el número de estratos distintos que atraviesa un sondeo de 15 m en un terreno, con estas probabilidades (datos hipotéticos):
+
+| $x$ | 1 | 2 | 3 | 4 | 5 |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| $f_X(x)$ | 1/10 | 2/10 | 4/10 | 2/10 | 1/10 |
+
+: {.tabla-compacta}
+
+Calcule $E(X)$, $\operatorname{Var}(X)$ y $\sigma_X$.
+
+**Solución:**
+
+$$E(X) = 1\left(\tfrac{1}{10}\right) + 2\left(\tfrac{2}{10}\right) + 3\left(\tfrac{4}{10}\right) + 4\left(\tfrac{2}{10}\right) + 5\left(\tfrac{1}{10}\right) = \tfrac{1 + 4 + 12 + 8 + 5}{10} = 3$$
+
+$$E(X^2) = 1^2\left(\tfrac{1}{10}\right) + 2^2\left(\tfrac{2}{10}\right) + 3^2\left(\tfrac{4}{10}\right) + 4^2\left(\tfrac{2}{10}\right) + 5^2\left(\tfrac{1}{10}\right) = \tfrac{1 + 8 + 36 + 32 + 25}{10} = 10.2$$
+
+$$\operatorname{Var}(X) = 10.2 - 3^2 = 1.2 \qquad \sigma_X = \sqrt{1.2} = 1.10 \text{ estratos}$$
+
+## Repaso 2: accidentes en una obra
+
+Como parte de una certificación para la aseguradora, quien dirige una obra debe presentar las probabilidades de accidente. La persona encargada de seguridad ocupacional entrega la distribución del número $X$ de accidentes por periodo (datos hipotéticos):
+
+| $x$ | 0 | 1 | 2 | 3 | 4 |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| $f_X(x)$ | 0.6561 | 0.2916 | 0.0486 | 0.0036 | 0.0001 |
+
+: {.tabla-compacta}
+
+a) Calcule $E(X)$, $\operatorname{Var}(X)$ y $\sigma_X$, e interprételos.
+
+b) Calcule la probabilidad de más de dos accidentes.
+
+c) Escriba $F_X(x)$.
+
+## Accidentes: solución
+
+**Solución:**
+
+a) Valor esperado, segundo momento y varianza:
+
+$$E(X) = 0(0.6561) + 1(0.2916) + 2(0.0486) + 3(0.0036) + 4(0.0001) = 0.40$$
+
+$$E(X^2) = 0(0.6561) + 1(0.2916) + 4(0.0486) + 9(0.0036) + 16(0.0001) = 0.52$$
+
+$$\operatorname{Var}(X) = 0.52 - 0.40^2 = 0.36 \qquad \sigma_X = \sqrt{0.36} = 0.60 \text{ accidentes}$$
+
+b) Con el complemento:
+
+$$P(X > 2) = 1 - P(X \le 2) = 1 - (0.6561 + 0.2916 + 0.0486) = 1 - 0.9963 = 0.0037$$
+
+## Accidentes: FDA
+
+:::: {.columns}
+::: {.column width="45%"}
+c) Se acumulan las probabilidades:
+
+$$
+F_X(x) =
+\begin{cases}
+0 & \text{si } x < 0 \\
+0.6561 & \text{si } 0 \le x < 1 \\
+0.9477 & \text{si } 1 \le x < 2 \\
+0.9963 & \text{si } 2 \le x < 3 \\
+0.9999 & \text{si } 3 \le x < 4 \\
+1 & \text{si } x \ge 4
+\end{cases}
+$$
+:::
+
+::: {.column width="55%"}
+```{r}
+#| label: fig-s4-accidentes-fda
+#| fig-cap: "FDA del número de accidentes."
+#| fig-width: 6
+#| fig-height: 4.2
+Fa <- cumsum(c(0.6561, 0.2916, 0.0486, 0.0036, 0.0001))
+esc_a <- tibble(x0 = c(-1, 0:4), x1 = c(0:4, 5), Fx = c(0, Fa))
+ggplot(esc_a) +
+  geom_segment(aes(x = x0, xend = x1, y = Fx, yend = Fx), linewidth = 1.4, color = serie) +
+  geom_point(data = esc_a[-1, ], aes(x0, Fx), size = 3.5, color = serie) +
+  geom_point(data = esc_a[-6, ], aes(x1, Fx), size = 3.5, shape = 21, fill = "white", color = serie) +
+  scale_x_continuous(breaks = 0:4) +
+  scale_y_continuous(breaks = c(0, 0.25, 0.5, 0.75, 1)) +
+  labs(x = "Número de accidentes, x", y = expression(F[X](x))) +
+  tema_clase
+```
+:::
+::::
+
+## Accidentes: interpretación
+
+- En promedio ocurren 0.4 accidentes por periodo: en 10 periodos se esperan unos 4 accidentes.
+- La desviación estándar, 0.6 accidentes, es la distancia típica entre el número de accidentes de un periodo y la media de 0.4.
+- Más de dos accidentes en un periodo es raro: probabilidad 0.0037, unos 4 de cada 1000 periodos.
+- Lo más probable (moda) es no tener accidentes: 0.6561.
+
+::: {.idea}
+Estas probabilidades no son arbitrarias: son las de una binomial con 4 ensayos y $p = 0.1$. Por ejemplo, $0.9^4 = 0.6561$. Esa distribución se estudia en el tema 5.
+:::
+
+## Repaso 3: hallar $k$ en una densidad
+
+La profundidad $Y$ (m) de socavación local al pie de una pila de puente tiene la densidad (modelo hipotético)
+
+$$
+f_Y(y) =
+\begin{cases}
+k\, y\,(y + 2) & \text{si } 0 \le y \le 2 \\
+0 & \text{en otro caso}
+\end{cases}
+$$
+
+a) Determine $k$ para que $f_Y$ sea una densidad válida.
+
+b) Calcule $P(1 \le Y \le 1.5)$.
+
+c) Calcule $E(Y)$ y $\sigma_Y$.
+
+## Hallar $k$ en una densidad: solución
+
+**Solución:**
+
+a) El área total debe ser 1:
+
+$$\int_0^2 k\,(y^2 + 2y)\, dy = k\left[\frac{y^3}{3} + y^2\right]_0^2 = k \left(\frac{8}{3} + 4\right) = k\,\frac{20}{3} = 1 \quad\Rightarrow\quad k = \frac{3}{20}$$
+
+b) Con $k = 3/20$:
+
+$$P(1 \le Y \le 1.5) = \frac{3}{20}\left[\frac{y^3}{3} + y^2\right]_1^{1.5} = \frac{3}{20}\big[(1.125 + 2.25) - (0.333 + 1)\big] = 0.306$$
+
+## Socavación: media y desviación estándar
+
+**Solución:**
+
+c) Valor esperado y segundo momento:
+
+$$E(Y) = \frac{3}{20}\int_0^2 (y^3 + 2y^2)\, dy = \frac{3}{20}\left[\frac{y^4}{4} + \frac{2y^3}{3}\right]_0^2 = \frac{3}{20} \cdot \frac{28}{3} = 1.4 \text{ m}$$
+
+$$E(Y^2) = \frac{3}{20}\int_0^2 (y^4 + 2y^3)\, dy = \frac{3}{20}\left[\frac{y^5}{5} + \frac{y^4}{2}\right]_0^2 = \frac{3}{20} \cdot \frac{72}{5} = 2.16 \text{ m}^2$$
+
+$$\operatorname{Var}(Y) = 2.16 - 1.4^2 = 0.20 \text{ m}^2 \qquad \sigma_Y = \sqrt{0.20} = 0.447 \text{ m}$$
+
+## Repaso 4: espera en un semáforo
+
+El tiempo $Y$ (min) que espera un vehículo en una intersección tiene la FDA (modelo hipotético)
+
+$$
+F_Y(y) =
+\begin{cases}
+0 & \text{si } y < 0 \\
+\dfrac{y^2}{8} & \text{si } 0 \le y < 2 \\[6pt]
+0.5 + \dfrac{y - 2}{6} & \text{si } 2 \le y < 5 \\[6pt]
+1 & \text{si } y \ge 5
+\end{cases}
+$$
+
+a) Determine $f_Y(y)$.
+
+b) Calcule $E(Y)$, $\operatorname{Var}(Y)$ y $\sigma_Y$.
+
+c) Calcule $P\left(\tfrac{2}{3} \le Y \le 2 \mid Y > 1\right)$.
+
+## Espera en un semáforo: solución
+
+:::: {.columns}
+::: {.column width="45%"}
+**Solución:**
+
+a) Se deriva por tramos:
+
+$$
+f_Y(y) =
+\begin{cases}
+y/4 & \text{si } 0 \le y < 2 \\
+1/6 & \text{si } 2 \le y < 5 \\
+0 & \text{en otro caso}
+\end{cases}
+$$
+
+Comprobación: $\tfrac{2 \times 0.5}{2} + 3 \times \tfrac{1}{6} = 0.5 + 0.5 = 1$.
+:::
+
+::: {.column width="55%"}
+```{r}
+#| label: fig-s4-semaforo
+#| fig-cap: "Densidad del tiempo de espera."
+#| fig-width: 6
+#| fig-height: 4
+sem <- tibble(y = seq(-0.5, 5.5, by = 0.005)) %>%
+  mutate(f = case_when(y >= 0 & y < 2 ~ y / 4, y >= 2 & y < 5 ~ 1 / 6, TRUE ~ 0))
+ggplot(sem, aes(y, f)) +
+  geom_area(fill = serie, alpha = 0.2) +
+  geom_line(color = serie, linewidth = 1.3) +
+  geom_vline(xintercept = 29 / 12, linetype = "dashed", color = ambar, linewidth = 0.9) +
+  annotate("text", x = 2.55, y = 0.45, label = "E(Y) = 2.42 min", hjust = 0, color = ambar, size = 5) +
+  labs(x = "Tiempo de espera, y (min)", y = expression(f[Y](y))) +
+  tema_clase
+```
+:::
+::::
+
+## Espera en un semáforo: media y varianza
+
+**Solución:**
+
+b) $$E(Y) = \int_0^2 \frac{y^2}{4}\, dy + \int_2^5 \frac{y}{6}\, dy = \frac{2}{3} + \frac{21}{12} = \frac{29}{12} = 2.42 \text{ min}$$
+
+$$E(Y^2) = \int_0^2 \frac{y^3}{4}\, dy + \int_2^5 \frac{y^2}{6}\, dy = 1 + 6.5 = 7.5 \text{ min}^2$$
+
+$$\operatorname{Var}(Y) = 7.5 - \left(\frac{29}{12}\right)^2 = \frac{239}{144} = 1.66 \text{ min}^2 \qquad \sigma_Y = 1.29 \text{ min}$$
+
+## Espera en un semáforo: probabilidad condicional
+
+**Solución:**
+
+c) Con $A = \{\tfrac{2}{3} \le Y \le 2\}$ y $B = \{Y > 1\}$, la intersección es $A \cap B = \{1 < Y \le 2\}$. Con la FDA: $F_Y(2) = 0.5 + 0 = 1/2$ (segundo tramo) y $F_Y(1) = 1/8$ (primer tramo).
+
+$$P\left(\tfrac{2}{3} \le Y \le 2 \mid Y > 1\right) = \frac{F_Y(2) - F_Y(1)}{1 - F_Y(1)} = \frac{\tfrac{4}{8} - \tfrac{1}{8}}{1 - \tfrac{1}{8}} = \frac{3}{7} = 0.429$$
+
+## Errores comunes
+
+- **Confundir la densidad con una probabilidad.** $f_Y(y) = 1.5$ es la altura de la curva; la probabilidad es un área.
+- **Preguntar por un valor exacto en una continua.** $P(Y = 2) = 0$; la pregunta útil es por un intervalo.
+- **Olvidar el borde en una discreta.** "Al menos 3" incluye el 3; "más de 3" no.
+- **Escribir $E(X^2) = [E(X)]^2$.** Solo es cierto si la variable no varía.
+- **Sumar desviaciones estándar.** Para variables independientes se suman las varianzas.
+- **Usar $E(XY) = E(X)E(Y)$ o $\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)$ sin independencia.**
+- **Leer $\mu \pm \sigma$ como un intervalo que contiene "todos" o "casi todos" los valores.**
+
+## Resumen de fórmulas
+
+| Concepto | Variable discreta | Variable continua |
+|:--|:--|:--|
+| Probabilidad de un valor | $P(X = x) = f_X(x)$ | $P(Y = y) = 0$ |
+| Probabilidad de un intervalo | Suma de $f_X(x)$ en el intervalo | $\int_a^b f_Y(y)\, dy$ |
+| Condiciones | $f_X \ge 0$, $\sum f_X(x) = 1$ | $f_Y \ge 0$, $\int f_Y(y)\, dy = 1$ |
+| FDA | $F_X(x) = \sum_{k \le x} f_X(k)$ | $F_Y(y) = \int_{-\infty}^{y} f_Y(t)\, dt$ |
+| Valor esperado | $E(X) = \sum x\, f_X(x)$ | $E(Y) = \int y\, f_Y(y)\, dy$ |
+| Varianza | $E(X^2) - [E(X)]^2$ | $E(Y^2) - [E(Y)]^2$ |
+
+: {}
+
+[Todo el tema, con más ejemplos y ejercicios propuestos, en el [capítulo 13](https://ems270900.github.io/Libro_Estad-stica/13-variables_aleatorias.html) del libro [@wasserman2004all; @walpole2012probabilidad; @ang2007probability].]{.nota}
+
+## Referencias {#referencias .smaller .scrollable}
+
+::: {#refs}
+:::

@@ -127,6 +127,7 @@
 - Si la página no aparece después de la primera publicación, en el repositorio: Settings → Pages → Source "Deploy from a branch", rama `gh-pages`, carpeta `/ (root)`.
 - Los capítulos que cambien sin actualizar `_freeze/` se vuelven a ejecutar en GitHub Actions; si un capítulo nuevo usa un paquete que no está en la lista del flujo, hay que agregarlo ahí.
 - Presentaciones de los temas 1 a 6 (Semanas 1 a 6): una por carpeta `clases/semana-0N/`, convención en `clases/README.md`.
+- Tema 4 (`clases/semana-04/`, 2026-11-30): revisión del autor. Todos los datos de ejemplo son hipotéticos (personas por vivienda, tiempos de reparación, accidentes, estratos, socavación, semáforo); no se usaron datos de estudiantes. Los enlaces al libro y a cada diapositiva funcionan cuando se publique `main`.
 
 ## Menos ejemplos de concreto (2026-11-30)
 
