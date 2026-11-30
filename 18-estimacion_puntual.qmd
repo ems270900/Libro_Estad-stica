@@ -94,6 +94,114 @@ Se acostumbra escribir el estimador con letra mayúscula ($\bar{X}$, $S$) y la e
 
 La diferencia entre la estimación y el parámetro, $\hat{\theta} - \theta$, es el error de estimación. Nunca se conoce, porque $\theta$ es desconocido, pero sí se puede saber qué tan grande suele ser. Eso es lo que miden las propiedades de la sección siguiente.
 
+### Estimar a mano, paso a paso {#sec-est-a-mano}
+
+Las fórmulas del @tbl-est-parametros se aplican en R con una sola función, pero conviene hacerlas a mano al menos una vez, con un cuadro que ordene las cuentas. Así se entiende de dónde sale cada número y se aprende a revisar un resultado de la calculadora o de R.
+
+::: {.callout-note title="Ejemplo: estimaciones puntuales del esfuerzo de fluencia de diez varillas"}
+
+**Planteamiento.** Una fábrica de varillas de acero tiene como objetivo un esfuerzo de fluencia medio de 300 MPa. En el último control se tomaron al azar diez varillas hipotéticas y se ensayaron a tensión. Estime la media, la desviación estándar y el error estándar de la media del esfuerzo de fluencia de toda la producción.
+
+```{r}
+#| echo: false
+ver_datos("datos/varillas_fluencia_hipoteticas.csv",
+          nombres = c("Varilla", "Esfuerzo de fluencia (MPa)"))
+```
+
+**Solución:**
+
+1. Media muestral: se suman los diez valores y se divide entre 10. $\sum x_i = 2963.5$ MPa, así que $\bar{x} = 2963.5/10 = 296.35$ MPa. Es la estimación puntual de $\mu$.
+2. Desviaciones respecto de la media: a cada dato se le resta $\bar{x}$. La segunda columna del @tbl-est-varillas-mano las muestra; su suma es cero, lo que sirve de control.
+3. Cuadrados de las desviaciones: tercera columna del cuadro. Su suma es $\sum (x_i - \bar{x})^2 = 100.625$ MPa².
+4. Varianza muestral: se divide entre $n - 1 = 9$, no entre 10: $s^2 = 100.625/9 = 11.181$ MPa². Es la estimación de $\sigma^2$.
+5. Desviación estándar muestral: $s = \sqrt{11.181} = 3.344$ MPa. Es la estimación de $\sigma$.
+6. Error estándar de la media: $s/\sqrt{n} = 3.344/\sqrt{10} = 1.057$ MPa. Dice cuánto variaría $\bar{x}$ si se repitiera el control con otras diez varillas.
+
+```{r}
+#| label: tbl-est-varillas-mano
+#| tbl-cap: "Cálculo de la desviación estándar de las diez varillas."
+#| echo: false
+
+var_mano <- read.csv("datos/varillas_fluencia_hipoteticas.csv")
+media_v <- mean(var_mano$fluencia_mpa)
+var_mano %>%
+  mutate(desv = fluencia_mpa - media_v, desv2 = desv^2) %>%
+  mutate(across(c(fluencia_mpa), ~ sprintf("%.1f", .x)), desv = sprintf("%.2f", desv), desv2 = sprintf("%.4f", desv2)) %>%
+  bind_rows(tibble(varilla = NA, fluencia_mpa = "Σ = 2963.5", desv = "0.00", desv2 = "100.6250")) %>%
+  mutate(desv = sub("^-", "−", desv), varilla = ifelse(is.na(varilla), "Suma", as.character(varilla))) %>%
+  kbl(col.names = c("Varilla", "<i>x<sub>i</sub></i> (MPa)", "<i>x<sub>i</sub></i> − <i>x̄</i> (MPa)",
+                    "(<i>x<sub>i</sub></i> − <i>x̄</i>)<sup>2</sup> (MPa²)"),
+      escape = FALSE, align = "c") %>%
+  kable_styling(full_width = FALSE, bootstrap_options = c("hover", "condensed")) %>%
+  row_spec(11, bold = TRUE)
+```
+
+**Pseudocódigo**
+
+1. Leer los diez valores.
+2. Calcular la media, las desviaciones y sus cuadrados.
+3. Dividir la suma de cuadrados entre $n - 1$ y sacar la raíz.
+4. Dividir $s$ entre $\sqrt{n}$ y comprobar con `mean()` y `sd()`.
+
+```{r}
+# 1) Datos (MPa)
+varillas <- read.csv("datos/varillas_fluencia_hipoteticas.csv")
+x <- varillas$fluencia_mpa
+n <- length(x)
+
+# 2) Media, desviaciones y sus cuadrados
+media <- sum(x) / n
+desv <- x - media
+sum(desv)                       # control: debe dar 0
+
+# 3) Varianza y desviación estándar con n - 1
+s2 <- sum(desv^2) / (n - 1)
+s <- sqrt(s2)
+
+# 4) Error estándar y comprobación con las funciones de R
+ee <- s / sqrt(n)
+c(media = media, s2 = s2, s = s, ee = ee)
+c(mean(x), var(x), sd(x))
+```
+
+**Interpretación.** La mejor estimación de la resistencia media de la producción es 296.35 MPa, 3.65 MPa por debajo del objetivo. Las varillas varían entre sí unos 3.3 MPa, y la media de diez varillas tiene un error estándar de 1.06 MPa. La pregunta que sigue es inevitable: ¿la diferencia de 3.65 MPa con el objetivo es real, o es la variación normal de una muestra a otra? La estimación puntual sola no la responde. Un intervalo de confianza (capítulo 19) y una prueba de hipótesis (@sec-ph-procedimiento) usan este mismo error estándar para contestarla.
+
+:::
+
+### El error de estimación {#sec-est-error-estimacion}
+
+En el ejemplo anterior, la diferencia entre 296.35 MPa y la media verdadera de la producción es el error de estimación. No se conoce, porque la media verdadera no se conoce, pero se puede ver cómo se comporta con una simulación. La @fig-est-error-estimacion supone una producción con $\mu = 300$ MPa y $\sigma = 3.3$ MPa y repite 20 veces el control de diez varillas. Cada punto es la media de un control, y el segmento que lo une con la línea vertical es su error de estimación.
+
+```{r}
+#| label: fig-est-error-estimacion
+#| fig-cap: "Error de estimación en 20 controles simulados de diez varillas."
+#| fig-alt: "Veinte puntos, uno por control, dispersos alrededor de una línea vertical en 300 MPa. Cada punto está unido a la línea por un segmento horizontal que representa su error. Todos los errores miden menos de 2 MPa. Una franja sombreada, limitada por líneas discontinuas, marca más o menos dos errores estándar."
+#| fig-height: 5
+#| echo: false
+
+set.seed(1803)
+controles <- tibble(control = 1:20, media = replicate(20, mean(rnorm(10, 300, 3.3)))) %>%
+  mutate(lado = ifelse(media >= 300, "Por encima", "Por debajo"))
+ee_sim <- 3.3 / sqrt(10)
+ggplot(controles, aes(y = control)) +
+  annotate("rect", xmin = 300 - 2 * ee_sim, xmax = 300 + 2 * ee_sim, ymin = -Inf, ymax = Inf,
+           fill = "#1C6BA0", alpha = 0.10) +
+  geom_vline(xintercept = 300, linewidth = 0.9, colour = "grey30") +
+  geom_segment(aes(x = 300, xend = media, yend = control), colour = "#E69F00", linewidth = 1) +
+  geom_point(aes(x = media), colour = "#1C6BA0", size = 2.6) +
+  annotate("text", x = 300, y = 21.6, label = "μ = 300 MPa", size = 3.8) +
+  geom_vline(xintercept = 300 + c(-2, 2) * ee_sim, linetype = "dashed", colour = "#0f5560") +
+  annotate("text", x = 300 + 2 * ee_sim, y = 21.6, label = "μ + 2 EE", size = 3.4, hjust = -0.1, colour = "#0f5560") +
+  annotate("text", x = 300 - 2 * ee_sim, y = 21.6, label = "μ − 2 EE", size = 3.4, hjust = 1.1, colour = "#0f5560") +
+  scale_y_continuous(breaks = c(1, 5, 10, 15, 20), expand = expansion(add = c(1, 1.5))) +
+  coord_cartesian(xlim = c(296.5, 303.5)) +
+  labs(x = "Media de diez varillas (MPa)", y = "Control simulado") +
+  theme_minimal(base_size = 13) +
+  theme(panel.grid.minor = element_blank())
+```
+
+Tres cosas se ven en la figura. Los errores son a veces positivos y a veces negativos, y a la larga se compensan: la media muestral es insesgada (@sec-est-sesgo). Ningún control acierta exactamente, porque el error casi nunca es cero. Y casi todos los errores caen dentro de la franja de dos errores estándar, $\pm 2 \times 3.3/\sqrt{10} = \pm 2.1$ MPa, porque las medias muestrales siguen aproximadamente una normal con desviación estándar igual al error estándar (@sec-muestreo-media). Esa es la idea que se formaliza en el capítulo 19: si casi todas las medias caen a menos de dos errores estándar de $\mu$, entonces $\mu$ casi siempre está a menos de dos errores estándar de la media que se obtuvo.
+
 ## Propiedades de un buen estimador {#sec-est-propiedades}
 
 Para un mismo parámetro puede haber varios estimadores. La media de la población, por ejemplo, se podría estimar con la media muestral, con la mediana o con el promedio del dato mayor y el menor. Para escoger entre ellos se mira su comportamiento si el muestreo se repitiera muchas veces.
@@ -793,6 +901,8 @@ Estos son los tropiezos que más se repiten al estimar, en clase y en los inform
 8. En la @fig-est-int-ee, anote la desviación de las medias para $n$ = 1, 4, 16 y 64. Compruebe que se divide entre 2 cada vez que $n$ se multiplica por 4. Explique con la @eq-est-ee-media por qué ocurre.
 9. Los días de atraso de 12 actividades de un proyecto de construcción fueron 0, 2, 1, 0, 5, 3, 0, 1, 2, 8, 1 y 0. Si el número de días de atraso por actividad se modela con una distribución de Poisson, estime $\lambda$ por máxima verosimilitud y la probabilidad de que una actividad no tenga atraso. ¿Le parece razonable el modelo de Poisson para estos datos? Compare la media y la varianza.
 10. Con la serie de caudales máximos anuales `datos/caudal_maximo_anual.csv`, estime los parámetros de Gumbel por los dos métodos de la @sec-est-gumbel y calcule el caudal de diseño para un periodo de retorno de 100 años con cada juego de parámetros.
+11. Las presiones (m de columna de agua) medidas en ocho puntos de una red de distribución fueron 28.4, 31.2, 26.9, 30.5, 29.8, 27.3, 32.1 y 29.0. Arme un cuadro como el @tbl-est-varillas-mano y estime a mano la media, la varianza, la desviación estándar y el error estándar de la media. Compruebe con `mean()`, `var()` y `sd()`.
+12. Modifique la simulación de la @fig-est-error-estimacion para controles de 40 varillas. ¿Qué pasa con el largo de los segmentos y con el ancho de la franja? Explique con la @eq-est-ee-media.
 
 ## Lecturas recomendadas
 
