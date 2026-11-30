@@ -19,3 +19,7 @@ Fecha: 2026-11-25. Estado: borrador.
 - Referencias nuevas: @friendly1994mosaic y @gigerenzer1995improve (además de las del capítulo 10).
 - No se tocó el recuadro "cargas de concreto fuera de especificación", que el hilo de diversificación de ramas va a reemplazar.
 - Diversificación de ramas (2026-11-25): el ejemplo de Bayes pasa de cargas de concreto de tres plantas al tipo de tormenta (frente frío, onda tropical, ciclón) que causó un desbordamiento (mismas probabilidades, 0.305, 0.356 y 0.339). Se ajustaron los párrafos de probabilidad total y Bayes, el árbol y el ejercicio 8. Se conserva la etiqueta `fig-condicional-arbol-plantas`.
+
+## Observaciones del autor (2026-11-30)
+
+- Errores frecuentes, punto 3: los cilindros de una misma mezcla ya no "fallan independientemente". Ahora se dice que no son independientes porque comparten materiales, dosificación y curado, de modo que si uno queda por debajo de la resistencia especificada es más probable que el otro también.
