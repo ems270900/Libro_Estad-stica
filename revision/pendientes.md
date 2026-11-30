@@ -106,7 +106,8 @@
 ## Ampliación de la Parte V con la presentación de la semana 6 (2026-11-30)
 
 - Capítulo 21: revisar las secciones nuevas de zonas de rechazo y hoja de solución, el interactivo de zonas y los cuatro ejemplos nuevos (todos con datos hipotéticos; el límite de SST del efluente es hipotético, no de un reglamento).
-- `R/zonas_rechazo.R` (`graf_zona()`, `graf_zona_binom()`) queda disponible para los capítulos 20, 22 y 23 y para las presentaciones de `clases/`.
+- `R/zonas_rechazo.R` (`graf_zona()`, `graf_zona_binom()`) se usa en los capítulos 20 a 23 y queda disponible para las presentaciones de `clases/`.
+- Capítulos 18, 19, 20, 22 y 23: revisar las secciones y ejemplos agregados el 2026-11-30 (estimación a mano, error de estimación, procedimiento del intervalo y lectura de tablas, ancho del intervalo, vocabulario de una prueba, báscula de camiones, Welch de las rutas, zona de rechazo de la chi-cuadrado). Todos los datos nuevos son hipotéticos.
 
 ## Ampliación de la Parte V (2026-11-25)
 
@@ -134,6 +135,7 @@
 - Presentaciones de los temas 1 a 6 (Semanas 1 a 6): una por carpeta `clases/semana-0N/`, convención en `clases/README.md`.
 - Tema 4 (`clases/semana-04/`, 2026-11-30): revisión del autor. Todos los datos de ejemplo son hipotéticos (personas por vivienda, tiempos de reparación, accidentes, estratos, socavación, semáforo); no se usaron datos de estudiantes. Los enlaces al libro y a cada diapositiva funcionan cuando se publique `main`.
 - Tema 1 (`clases/semana-01/`, 2026-11-30): revisión del autor. La serie de lluvia máxima diaria (1956-2020) es la del capítulo 7, anonimizada; los atrasos de obra, el mantenimiento vial, el agua de pozo, las cunetas y los tiempos de viaje en bus son hipotéticos. No se usaron datos de estudiantes. El cuadro de P100, Q100 y coeficiente de escorrentía de la presentación anterior no tenía fuente; se sustituyó por un cálculo propio de la lluvia de 100 años con cuatro modelos ajustados por momentos (Normal 125, Log-normal 134, Gumbel 142 y Exponencial de dos parámetros 152 mm). Si el autor tiene la fuente del cuadro original, se puede citar. Se quitó la cita atribuida a "Morris Wilks" por no poder verificarla. La figura de Venn de la precipitación se redibujó con base en Wilks (2011); se agregó `wilks2011statistical` a `references.bib`; conviene confirmar la figura y la página en el libro.
+- Tema 6 (`clases/semana-06/`, 2026-11-30): revisión del autor. Corrige los errores de la presentación original (estadístico de las varillas, zona de rechazo como unión de colas, "dentro/fuera" al revés, "aceptar H0", convención de χ², grados de libertad de Welch) y amplía la lógica de las pruebas: tipos de prueba, zonas de rechazo con `R/zonas_rechazo.R`, procedimiento en seis pasos y ejemplos resueltos con gráfica. Se quitaron el ejemplo de la nota histórica del curso y los de banco, pH, vigas y latas; todos los datos son hipotéticos o del libro. Los números de sección citados corresponden a los capítulos 18 a 22 de `main` al 2026-11-30; si se renumeran, hay que actualizarlos.
 - Tema 2 (`clases/semana-02/`, 2026-11-30): revisión del autor. Todos los datos de ejemplo son hipotéticos (varillas, vigas, canteras, talud, desbordamiento, pilotes y los de conteo); no se usaron datos de estudiantes. Se agregó `barhillel1980base` a `references.bib`. Observación para el capítulo 12: el segundo ensayo del ejemplo de los pilotes da 0.8695 sin redondeos intermedios, así que el valor redondeado es 0.869 y no 0.870; la presentación usa 0.869.
 
 ## Menos ejemplos de concreto (2026-11-30)

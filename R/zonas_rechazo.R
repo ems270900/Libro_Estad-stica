@@ -99,10 +99,16 @@ graf_zona <- function(dist = "z", alternativa = "bilateral", alfa = 0.05, gl = N
     izq <- angosta & pos_rech < mean(rango); der <- angosta & pos_rech >= mean(rango)
     x_rot[izq] <- rango[1]; hj[izq] <- 0
     x_rot[der] <- rango[2]; hj[der] <- 1
-    y_rech[angosta] <- 0.88 * ymax
+    # Si la curva sube mucho junto a la cola (como la F), el rótulo va por encima de todo
+    alto_esquina <- sapply(x_rot, function(x0) {
+      xx <- if (x0 <= rango[1]) seq(rango[1], rango[1] + 2.4 * ancho_txt, length.out = 60)
+            else seq(rango[2] - 2.4 * ancho_txt, rango[2], length.out = 60)
+      max(fn$d(pmax(xx, rango[1] + 1e-6)), na.rm = TRUE)
+    })
+    y_rech[angosta] <- ifelse(alto_esquina[angosta] > 0.70 * ymax, 1.18 * ymax, 0.88 * ymax)
     if (any(angosta)) {
       g <- g + annotate("segment", x = x_rot[angosta] + ifelse(izq[angosta], 0.6, -0.6) * ancho_txt, xend = pos_rech[angosta],
-                        y = 0.76 * ymax, yend = fn$d(pos_rech[angosta]) + 0.02 * ymax,
+                        y = y_rech[angosta] - 0.12 * ymax, yend = fn$d(pos_rech[angosta]) + 0.02 * ymax,
                         colour = "#7f5200", linewidth = 0.4,
                         arrow = grid::arrow(length = grid::unit(0.15, "cm")))
     }
@@ -129,7 +135,7 @@ graf_zona <- function(dist = "z", alternativa = "bilateral", alfa = 0.05, gl = N
       izquierda = fn$p(obs),
       derecha = 1 - fn$p(obs))
     rot <- paste0(fn$nombre, " = ", .zr_num(obs, 3))
-    if (mostrar_p) rot <- paste0(rot, "\nvalor p = ", if (p < 0.001) "< 0.001" else .zr_num(p, 3))
+    if (mostrar_p) rot <- paste0(rot, "\nvalor p ", if (p < 0.001) "< 0.001" else paste("=", .zr_num(p, 3)))
     lado <- if (obs > mean(rango)) 1.05 else -0.05
     g <- g +
       geom_segment(x = obs, xend = obs, y = 0, yend = 1.02 * ymax, colour = .zr_col$obs, linewidth = 1.1) +
@@ -139,7 +145,7 @@ graf_zona <- function(dist = "z", alternativa = "bilateral", alfa = 0.05, gl = N
   }
 
   g +
-    scale_y_continuous(expand = expansion(mult = c(0.16, 0.20)),
+    scale_y_continuous(expand = expansion(mult = c(0.16, 0.26)),
                        breaks = function(l) { b <- pretty(c(0, l[2])); b[b >= 0 & b <= l[2]] }) +
     coord_cartesian(xlim = rango, clip = "off") +
     labs(x = if (is.null(eje_x)) paste("Estadístico", fn$nombre) else eje_x, y = "Densidad") +

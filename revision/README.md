@@ -38,9 +38,9 @@ Estados: **Por escribir**, **Borrador**, **Revisado** (revisión completa con `G
 | 29. Comparaciones múltiples y diseño en bloques | Borrador | [29-comparaciones_bloques.md](29-comparaciones_bloques.md) | Parte VII; diversificación de ramas; ampliación |
 | 30. Diseños factoriales | Borrador | [30-factoriales.md](30-factoriales.md) | Parte VII; diversificación de ramas; ampliación |
 | Apéndices A, B y C (tablas, funciones de R, glosario) | Borrador | [apendices.md](apendices.md) | Apéndices |
-| 18. Estimación puntual | Borrador (ampliado 2026-11-25) | [18-estimacion_puntual.md](18-estimacion_puntual.md) | Parte V |
-| 19. Intervalos de confianza, de predicción y de tolerancia | Borrador (ampliado 2026-11-25) | [19-intervalos.md](19-intervalos.md) | Parte V; diversificación de ramas |
-| 20. Pruebas de hipótesis: fundamentos | Borrador (ampliado 2026-11-25) | [20-pruebas_fundamentos.md](20-pruebas_fundamentos.md) | Parte V |
+| 18. Estimación puntual | Borrador (ampliado 2026-11-30) | [18-estimacion_puntual.md](18-estimacion_puntual.md) | Parte V |
+| 19. Intervalos de confianza, de predicción y de tolerancia | Borrador (ampliado 2026-11-30) | [19-intervalos.md](19-intervalos.md) | Parte V; diversificación de ramas |
+| 20. Pruebas de hipótesis: fundamentos | Borrador (ampliado 2026-11-30) | [20-pruebas_fundamentos.md](20-pruebas_fundamentos.md) | Parte V |
 | 21. Pruebas para una población | Borrador (ampliado 2026-11-30) | [21-pruebas_una_poblacion.md](21-pruebas_una_poblacion.md) | Parte V; diversificación de ramas |
-| 22. Pruebas para dos poblaciones | Borrador (ampliado 2026-11-25) | [22-pruebas_dos_poblaciones.md](22-pruebas_dos_poblaciones.md) | Parte V; diversificación de ramas |
-| 23. Pruebas chi-cuadrado | Borrador (ampliado 2026-11-25) | [23-pruebas_chi_cuadrado.md](23-pruebas_chi_cuadrado.md) | Parte V; diversificación de ramas |
+| 22. Pruebas para dos poblaciones | Borrador (ampliado 2026-11-30) | [22-pruebas_dos_poblaciones.md](22-pruebas_dos_poblaciones.md) | Parte V; diversificación de ramas |
+| 23. Pruebas chi-cuadrado | Borrador (ampliado 2026-11-30) | [23-pruebas_chi_cuadrado.md](23-pruebas_chi_cuadrado.md) | Parte V; diversificación de ramas |
