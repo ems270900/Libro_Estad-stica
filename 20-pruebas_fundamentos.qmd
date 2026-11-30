@@ -42,6 +42,28 @@ ggplot(tibble(m = medias_h0), aes(m, fill = m <= 296.35 | m >= 303.65)) +
 
 De los 10 000 controles simulados, solo `r sum(medias_h0 <= 296.35)` dieron una media de 296.35 MPa o menos, y `r sum(medias_h0 <= 296.35 | medias_h0 >= 303.65)` quedaron a 3.65 MPa o más de 300 hacia cualquiera de los dos lados (barras naranjas). Si la producción siguiera centrada en 300 MPa, un control como el real sería rarísimo. Hay dos explicaciones posibles: o se tuvo muchísima mala suerte, o la media ya no es 300 MPa. La prueba de hipótesis escoge la segunda cuando la primera es suficientemente improbable. El resto del capítulo formaliza cada pieza de este razonamiento: la suposición de partida ($H_0$), la medida de qué tan raro es el resultado (el estadístico y el valor $p$) y el umbral de "suficientemente improbable" ($\alpha$).
 
+### Las piezas de una prueba
+
+Antes de entrar en cada pieza conviene tener a la vista el vocabulario completo. El @tbl-ph-piezas reúne los términos que aparecen en todas las pruebas de esta parte del libro, con su significado en el control de las varillas. No hace falta memorizarlo ahora: el resto del capítulo explica cada uno, y el cuadro sirve para volver a él cuando un término se olvide.
+
+| Término | Qué es | En el control de las varillas |
+|:--|:--|:--|
+| Parámetro | El valor de la población sobre el que se pregunta. Es desconocido. | La media $\mu$ del esfuerzo de fluencia de toda la producción |
+| Hipótesis nula, $H_0$ | La afirmación de partida, que se mantiene salvo evidencia fuerte en contra. Lleva la igualdad. | $\mu = 300$ MPa: el proceso sigue en su objetivo |
+| Hipótesis alternativa, $H_1$ | Lo que se quiere demostrar. | $\mu \neq 300$ MPa: el proceso se apartó |
+| Estadístico de prueba | Un número calculado con la muestra que mide qué tan lejos están los datos de $H_0$. | $t = (\bar{x} - 300)/(s/\sqrt{n})$ |
+| Distribución bajo $H_0$ | Cómo se comportaría el estadístico si $H_0$ fuera cierta. | $t$ de Student con 9 grados de libertad |
+| Nivel de significancia, $\alpha$ | El riesgo de rechazar $H_0$ siendo cierta que se acepta correr. Se fija antes de ver los datos. | 0.05 |
+| Nivel de confianza, $1 - \alpha$ | El complemento de $\alpha$; enlaza la prueba con el intervalo de confianza. | 0.95, es decir, 95 % |
+| Zona de rechazo | Los valores del estadístico que llevan a rechazar $H_0$. Su área es $\alpha$. | $t \le -2.262$ o $t \ge 2.262$ |
+| Valor crítico | La frontera de la zona de rechazo. | $\pm 2.262$ |
+| Valor $p$ | La probabilidad, si $H_0$ fuera cierta, de un estadístico tan extremo o más que el observado. | 0.0073 |
+| Decisión | Rechazar o no rechazar $H_0$. Nunca "aceptar". | Se rechaza $H_0$ |
+| Conclusión | La decisión dicha en el lenguaje del problema, con unidades. | El esfuerzo medio es distinto de 300 MPa; está entre 1.3 y 6.0 MPa por debajo |
+
+: Vocabulario de una prueba de hipótesis. {#tbl-ph-piezas}
+
+
 ## Hipótesis nula y alternativa {#sec-ph-hipotesis}
 
 Una hipótesis estadística es una afirmación sobre un parámetro de la población, como "la media es 300 MPa" o "la proporción de defectuosos es menor que 5 %". Toda prueba enfrenta dos hipótesis.
@@ -367,6 +389,43 @@ Cien controles simulados de varillas.
 
 Con la media real en 300 MPa, los valores $p$ se reparten de manera pareja entre 0 y 1, y alrededor de $100\alpha$ caen bajo la línea: son las falsas alarmas que se aceptaron al fijar $\alpha$. Al mover la media real a 297 MPa, los puntos se amontonan cerca de 0 y casi todos los controles rechazan. Con una media real de 299 MPa y diez varillas, la mayoría de los controles no detecta el cambio: es el error tipo II.
 
+### Cómo buscar el valor crítico en las tablas
+
+El valor crítico depende de tres cosas: la distribución del estadístico, el nivel $\alpha$ y la forma de $H_1$. La forma decide si toda el área $\alpha$ va en una cola o si se reparte en dos colas de $\alpha/2$. En este libro, $z_a$ es el valor que deja un área $a$ a su derecha (@sec-ic-valores-criticos), y las tablas del apéndice A siguen la misma convención para la $t$ y la $\chi^2$. La tabla de la normal estándar es la excepción: da el área a la izquierda de $z$.
+
+Para la normal estándar, el valor crítico se busca así:
+
+1. Se decide el área que debe quedar a la derecha del valor crítico: $\alpha$ si la prueba es unilateral, $\alpha/2$ si es bilateral.
+2. Como la tabla Z da el área a la izquierda, se busca por dentro de la tabla el área complementaria: $1 - \alpha$ o $1 - \alpha/2$.
+3. Se lee el valor de $z$ en la fila y la columna de esa área. Si el área cae entre dos valores de la tabla, se toma el más cercano o se interpola.
+4. Se pone el signo según la cola: positivo en la cola derecha, negativo en la izquierda y $\pm$ en la bilateral.
+
+Por ejemplo, con $\alpha = 0.05$ unilateral derecha, se busca 0.9500 dentro del @tbl-apa-z-pos. Queda entre 0.9495 ($z = 1.64$) y 0.9505 ($z = 1.65$), así que $z_{0.05} = 1.645$. Con $\alpha = 0.05$ bilateral, se busca 0.9750, que corresponde a $z = 1.96$, y el valor crítico es $\pm 1.960$. El @tbl-ph-z-criticos reúne los valores más usados.
+
+| $\alpha$ | Una cola, $z_{\alpha}$ | Dos colas, $z_{\alpha/2}$ | Nivel de confianza, $1 - \alpha$ |
+|:-:|:-:|:-:|:-:|
+| 0.10 | 1.282 | 1.645 | 90 % |
+| 0.05 | 1.645 | 1.960 | 95 % |
+| 0.02 | 2.054 | 2.326 | 98 % |
+| 0.01 | 2.326 | 2.576 | 99 % |
+| 0.001 | 3.090 | 3.291 | 99.9 % |
+
+: Valores críticos de la normal estándar. {#tbl-ph-z-criticos}
+
+Observe que una misma cifra aparece en dos lugares: 1.645 es el valor de una cola con $\alpha = 0.05$ y también el de dos colas con $\alpha = 0.10$, porque en los dos casos queda 0.05 en cada cola usada. Confundir las dos columnas es uno de los errores más frecuentes.
+
+Con la $t$, la tabla del apéndice ya da el área a la derecha. Se entra por la fila de los grados de libertad, $\nu = n - 1$ en las pruebas para una media, y por la columna de $\alpha$ (una cola) o de $\alpha/2$ (dos colas). En el control de las varillas, con $\nu = 9$ y prueba bilateral con $\alpha = 0.05$, se busca la columna 0.025 y se lee $t_{0.025,\,9} = 2.262$ en el @tbl-apa-t. Si la prueba hubiera sido unilateral, la columna sería 0.05 y el valor, 1.833. La $\chi^2$, que no es simétrica, se explica en la @sec-una-zonas.
+
+En R no hace falta tabla. Las funciones `qnorm()`, `qt()` y `qchisq()` reciben el área a la izquierda, así que el valor que deja $\alpha$ a la derecha se pide con `1 - alfa`:
+
+```{r}
+alfa <- 0.05
+qnorm(1 - alfa)            # z de una cola: 1.645
+qnorm(1 - alfa / 2)        # z de dos colas: 1.960
+qt(1 - alfa / 2, df = 9)   # t de dos colas con 9 g. l.: 2.262
+```
+
+
 ## El valor *p* {#sec-ph-valor-p}
 
 Comparar el estadístico con el valor crítico da una respuesta de sí o no. El valor $p$ da más información: es la probabilidad de obtener, si $H_0$ fuera cierta, un estadístico tan extremo o más que el observado, en la dirección de $H_1$ [@wasserstein2016asa]. Según la forma de la prueba:
@@ -565,12 +624,13 @@ ver_datos("datos/varillas_fluencia_hipoteticas.csv",
 
 **Solución:**
 
+0. Datos conocidos: $\mu_0 = 300$ MPa, $n = 10$ varillas y $\alpha = 0.05$. No se conoce $\sigma$: la variabilidad se estima con $s$ de la misma muestra.
 1. Hipótesis: $H_0: \mu = 300$ MPa y $H_1: \mu \neq 300$ MPa. La prueba es bilateral, porque interesa un cambio en cualquier dirección.
 2. Nivel de significancia: $\alpha = 0.05$.
 3. Estadístico: como $\sigma$ es desconocida y $n = 10$, se usa la $t$ de la @eq-ph-t con $\nu = 9$ grados de libertad. Se supone que el esfuerzo de fluencia es aproximadamente normal.
 4. Cálculo: $\bar{x} = 296.35$ MPa, $s = 3.344$ MPa y $s/\sqrt{n} = 1.057$ MPa, así que
    $t = (296.35 - 300)/1.057 = -3.65/1.057 = -3.452$.
-5. Decisión: el valor crítico es $t_{0.025,\,9} = 2.262$. Como $|t| = 3.452 > 2.262$, el estadístico cae en la región de rechazo. El valor $p$ es $2\,P(T_9 \ge 3.452) = 0.0073$, menor que 0.05.
+5. Decisión: como la prueba es bilateral, $\alpha$ se reparte en dos colas de 0.025; en el @tbl-apa-t, fila 9 y columna 0.025, el valor crítico es $t_{0.025,\,9} = 2.262$. Se rechaza $H_0$ si $t \le -2.262$ o $t \ge 2.262$. Como $t = -3.452 < -2.262$, el estadístico cae en la región de rechazo de la izquierda (@fig-ph-varillas). El valor $p$ es $2\,P(T_9 \ge 3.452) = 0.0073$, menor que 0.05.
 6. Conclusión: se rechaza $H_0$. Con 5 % de significancia, hay evidencia de que el esfuerzo de fluencia medio es distinto de 300 MPa.
 
 **Pseudocódigo**
@@ -624,6 +684,65 @@ ggplot(curva, aes(t, d)) +
 ```
 
 **Interpretación.** La @fig-ph-varillas muestra que el estadístico queda bien adentro de la cola izquierda. Si la media de la producción siguiera en 300 MPa, una muestra tan baja como esta saldría menos de una vez en cien controles. Lo razonable es revisar el proceso. La estimación del efecto completa la conclusión: el esfuerzo medio está entre 294.0 y 298.7 MPa con 95 % de confianza, es decir, entre 1.3 y 6.0 MPa por debajo del objetivo.
+
+:::
+
+El ejemplo de las varillas usó la $t$, porque $\sigma$ se estimó con la muestra. El siguiente sigue los mismos pasos con la $z$, en un caso en el que $\sigma$ se conoce de verdad.
+
+::: {.callout-note title="Ejemplo: verificación de una báscula de pesaje de camiones"}
+
+**Planteamiento.** Una estación de pesaje en carretera verifica su báscula con un camión patrón de masa conocida, 25.00 t. La ficha técnica hipotética de la báscula indica que la desviación estándar de sus lecturas es $\sigma = 0.12$ t, y ese valor se ha confirmado en verificaciones anteriores. En la verificación de hoy, el camión patrón se pesó 16 veces y la media de las lecturas fue 25.07 t. Con $\alpha = 0.05$, ¿hay evidencia de que la báscula tiene un sesgo?
+
+**Solución:**
+
+0. Datos conocidos: $\mu_0 = 25.00$ t (la masa del patrón), $\sigma = 0.12$ t (de la báscula, conocida), $n = 16$ pesadas, $\bar{x} = 25.07$ t y $\alpha = 0.05$.
+1. Hipótesis: un sesgo puede ser hacia arriba o hacia abajo, y los dos importan: con lecturas altas se multa a transportistas que cumplen, y con lecturas bajas pasan camiones sobrecargados que dañan el pavimento. $H_0: \mu = 25.00$ t y $H_1: \mu \neq 25.00$ t, donde $\mu$ es la lectura media de la báscula con el camión patrón.
+2. Nivel de significancia: $\alpha = 0.05$, con 0.025 en cada cola.
+3. Estadístico: $\sigma$ se conoce y las lecturas de un instrumento son aproximadamente normales, así que se usa la $z$: $z = (\bar{x} - \mu_0)/(\sigma/\sqrt{n})$, que sigue la normal estándar si $H_0$ es cierta.
+4. Cálculo: el error estándar es $0.12/\sqrt{16} = 0.03$ t, y $z = (25.07 - 25.00)/0.03 = 2.333$.
+5. Decisión: en el @tbl-ph-z-criticos, la columna de dos colas con $\alpha = 0.05$ da $\pm 1.960$. Como $2.333 > 1.960$, el estadístico cae en la zona de rechazo de la derecha (@fig-ph-bascula) y se rechaza $H_0$. El valor $p$ suma las dos colas: $2\,P(Z \ge 2.333) = 0.020$.
+6. Conclusión: con 5 % de significancia, hay evidencia de que la báscula tiene un sesgo. Lee en promedio 0.07 t de más; con 95 % de confianza, el sesgo está entre $0.07 \pm 1.96 \times 0.03$, es decir, entre 0.011 y 0.129 t.
+
+**Pseudocódigo**
+
+1. Guardar $\bar{x}$, $\mu_0$, $\sigma$, $n$ y $\alpha$.
+2. Calcular el error estándar y el estadístico $z$.
+3. Calcular el valor crítico con `qnorm(1 - alfa / 2)` y el valor $p$ bilateral con `pnorm()`.
+4. Decidir y calcular el intervalo del sesgo.
+
+```{r}
+# 1) Datos (t)
+media <- 25.07
+mu0 <- 25.00
+sigma <- 0.12
+n <- 16
+alfa <- 0.05
+
+# 2) Error estándar y estadístico z
+ee <- sigma / sqrt(n)
+z <- (media - mu0) / ee
+
+# 3) Valor crítico de dos colas y valor p bilateral
+z_crit <- qnorm(1 - alfa / 2)
+p_valor <- 2 * (1 - pnorm(abs(z)))
+c(ee = ee, z = z, critico = z_crit, p = p_valor)
+
+# 4) Decisión e intervalo del 95 % para el sesgo (t)
+if (abs(z) >= z_crit) "Se rechaza H0" else "No se rechaza H0"
+(media - mu0) + c(-1, 1) * z_crit * ee
+```
+
+```{r}
+#| label: fig-ph-bascula
+#| fig-cap: "Prueba z bilateral de la báscula de camiones."
+#| fig-alt: "Curva normal estándar con las dos colas sombreadas más allá de menos 1.96 y 1.96. El estadístico z igual a 2.333 cae dentro de la cola derecha, con valor p de 0.020."
+#| echo: false
+
+source("R/zonas_rechazo.R")
+graf_zona("z", "bilateral", alfa = 0.05, obs = 2.333)
+```
+
+**Interpretación.** Un sesgo de 70 kg en 25 t es pequeño, 0.28 %, pero la prueba lo detecta porque la báscula es muy repetible y se hicieron 16 pesadas. Para la operación, lo que importa es si ese sesgo supera la tolerancia de la norma de metrología que aplique a la báscula; si la supera, hay que recalibrarla antes de seguir multando. Observe que el intervalo del sesgo no incluye el cero, que es otra forma de ver la misma decisión (@sec-ph-intervalos).
 
 :::
 
@@ -1052,7 +1171,10 @@ Los errores de interpretación de las pruebas de hipótesis son tan frecuentes q
 5. **Escoger la forma de $H_1$ o el valor de $\alpha$ después de ver los datos.** Cambia el riesgo real de error tipo I sin que nadie lo note.
 6. **Hacer muchas pruebas y reportar solo la que salió significativa.** Con 20 pruebas al 5 % se espera una falsa alarma aunque nada haya cambiado.
 7. **Olvidar los supuestos.** La prueba $t$ supone datos independientes. Diez mediciones tomadas el mismo día en el mismo punto no son diez datos independientes del mes.
-8. **No calcular la potencia antes de muestrear.** Un estudio con potencia de 0.3 tiene más probabilidad de no detectar un efecto real que de detectarlo; si no rechaza, no se aprende casi nada.
+8. **Confundir las columnas de una y dos colas.** Con $\alpha = 0.05$, el valor crítico de $z$ es 1.645 en una cola y 1.960 en dos (@tbl-ph-z-criticos). En la bilateral se usa $\alpha/2$.
+9. **Llamar "zona crítica" a la zona donde no se rechaza.** La zona crítica es la zona de rechazo. Si el estadístico cae en ella, se rechaza $H_0$ (@sec-una-zonas).
+10. **Usar la $z$ con la desviación estándar de la muestra.** Si $\sigma$ se estima con $s$, el estadístico es la $t$, salvo que la muestra sea muy grande.
+11. **No calcular la potencia antes de muestrear.** Un estudio con potencia de 0.3 tiene más probabilidad de no detectar un efecto real que de detectarlo; si no rechaza, no se aprende casi nada.
 
 ## Ejercicios propuestos
 
@@ -1066,6 +1188,9 @@ Los errores de interpretación de las pruebas de hipótesis son tan frecuentes q
 8. En la @fig-ph-int-valor-p, fije $t = 2.0$ y compare el valor $p$ bilateral con 3, 10 y 60 grados de libertad. Explique por qué cambia.
 9. Repita el ejemplo del ruido con la mitad de las mediciones (las seis primeras). ¿Qué pasa con el estadístico y con la decisión? ¿Qué tipo de error podría estar cometiéndose?
 10. Con el simulador de la @fig-ph-int-simulador, fije la media real en 298 MPa y busque el número de varillas por control con el que cerca de 80 de cada 100 controles rechazan $H_0$. Compare con la @eq-ph-n-potencia.
+11. Con el @tbl-apa-z-pos, busque los valores críticos de $z$ para $\alpha = 0.10$, 0.05 y 0.01, en una y en dos colas, y compruébelos con `qnorm()`. Explique por qué 2.326 aparece en las dos columnas.
+12. Con el @tbl-apa-t, busque el valor crítico de una prueba $t$ con 15 datos, $\alpha = 0.01$, para las tres formas de $H_1$. Dibuje las tres curvas con su zona de rechazo.
+13. Un medidor de caudal ultrasónico tiene una desviación estándar conocida de 0.8 L/s. Al compararlo 20 veces con un caudal patrón de 50.0 L/s, la lectura media fue 49.6 L/s. Con $\alpha = 0.05$, ¿hay evidencia de sesgo? Resuelva con los pasos del ejemplo de la báscula y dibuje la zona de rechazo.
 
 ## Lecturas recomendadas
 

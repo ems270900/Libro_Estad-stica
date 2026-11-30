@@ -17,3 +17,11 @@ Fecha: 2026-11-25. Estado: borrador.
 - Diagramas con `R/diagramas.R`: pasos de la prueba y guía de elección. Ejercicios 7 a 10.
 - Fuentes nuevas: Greenland et al. (2016); Cohen (1988); Wasserman (2004).
 - Leyendas cortas, títulos sin la forma "De X a Y", ejemplos nuevos fuera del concreto.
+
+## Ampliación con la presentación de la semana 6 (2026-11-30)
+
+- Cuadro nuevo con el vocabulario de una prueba (parámetro, hipótesis, estadístico, distribución bajo H₀, α, nivel de confianza, zona de rechazo, valor crítico, valor p, decisión y conclusión), con su valor en el control de las varillas.
+- Sección nueva: cómo buscar el valor crítico en las tablas Z y t, paso a paso, con el cuadro de valores críticos de z para una y dos colas y el código de R.
+- Ejemplo de las varillas con paso 0 (datos conocidos) y lectura de la tabla t.
+- Ejemplo nuevo: verificación de una báscula de pesaje de camiones (prueba z bilateral con σ conocida, con gráfica de la zona de rechazo hecha con `R/zonas_rechazo.R`).
+- Errores comunes 8 a 10 y ejercicios 11 a 13 nuevos.
