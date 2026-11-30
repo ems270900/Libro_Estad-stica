@@ -120,3 +120,7 @@
 
 - Palabras finales: la frase "un concreto que a ratos falla" se reemplazó por dos lotes con la misma media de 30 MPa y distinta dispersión, donde el de mayor dispersión deja más cilindros bajo la resistencia especificada (@aci2011guide). Se corrigió el mismo error en el capítulo 12 (errores frecuentes, punto 3). Cambio solo de texto; se compila con el libro completo.
 - Por pedido del autor (2026-11-30), la frase de las palabras finales se hizo general de la ingeniería civil (río irregular y carretera con tránsito concentrado, mismo promedio y distinta variabilidad), sin cita normativa.
+
+## Menos ejemplos de concreto (2026-11-30)
+
+- A pedido del autor se cambiaron siete ejemplos y seis ejercicios de concreto a otras ramas (capítulos 6, 9, 10, 11, 13, 14, 17, 18 y 23), sin cambiar los números. El detalle está en la bitácora de cada capítulo. Siguen con concreto, por ser hilos de datos de varios capítulos, los ensayos del proyecto Edificio (Parte I), los doce cilindros (caps. 7 y 9), los 60 cilindros (cap. 16), el lote de 25 cilindros (caps. 18 a 21), el aditivo (cap. 22) y los 48 cilindros (caps. 24, 26 y 27). Falta compilar esos capítulos en la nube para refrescar `_freeze/`.

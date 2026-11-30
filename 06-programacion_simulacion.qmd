@@ -726,7 +726,7 @@ Cuando una función da un error, `traceback()`, ejecutado justo después, muestr
 4. Escriba un ciclo `for` que recorra los tres proyectos (`unique(ensayos$proyecto)`) e imprima la resistencia media a 28 días de cada uno. Compruebe los resultados con `aggregate()`.
 5. Simule 1000 lanzamientos de una moneda con `set.seed(1)` y calcule la proporción de caras. Repita con 10, 100 y 100 000 lanzamientos. ¿Qué ocurre con la proporción a medida que crece el número de lanzamientos?
 6. Calcule a mano la probabilidad de que la suma de dos dados sea mayor que 9 y compruébela con una simulación de 10 000 lanzamientos.
-7. Un lote tiene 10 cilindros, de los cuales 1 no cumple. Si se eligen 3 cilindros al azar sin reemplazo, ¿con qué frecuencia aparece el que no cumple en la muestra? Estímela con 5000 simulaciones usando `sample()` y un ciclo. En el capítulo 11 se verá cómo calcular este valor exacto.
+7. Una red de alcantarillado tiene 10 tramos, de los cuales 1 tiene una fisura. Si se eligen 3 tramos al azar sin reemplazo para inspeccionarlos con cámara, ¿con qué frecuencia aparece el tramo fisurado en la muestra? Estímela con 5000 simulaciones usando `sample()` y un ciclo. En el capítulo 11 se verá cómo calcular este valor exacto.
 8. En la @fig-prog-interactivo, presione varias veces el botón con 10 lanzamientos y luego con 10 000. Describa con sus palabras la diferencia entre los dos casos.
 9. Escriba una función `area_circulo(d)` que devuelva el área de un círculo de diámetro `d` y que se detenga con `stop()` si el diámetro es negativo. Pruébela con 150 y con -150.
 10. Modifique `resumen_lote()` para que devuelva también la desviación estándar (`sd()`) y la proporción de cilindros que cumplen. Úsela con los 10 cilindros del edificio a 28 días.

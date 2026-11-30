@@ -4,17 +4,17 @@ bibliography: references.bib
 suppress-bibliography: true
 ---
 
-La probabilidad clásica del capítulo anterior es un cociente: casos favorables entre casos posibles. Con un dado los casos se cuentan con los dedos, pero con un lote de 15 pernos del que se sacan 3 para inspección ya hay 455 muestras posibles, y nadie quiere escribirlas todas. Las técnicas de conteo son reglas para saber cuántos elementos tiene un conjunto sin hacer la lista completa. Además de servir para calcular probabilidades, responden preguntas de planificación: cuántas mezclas de prueba hay que preparar, cuántas rutas de inspección existen o de cuántas formas se puede escoger una muestra. Todas salen de una sola idea, el principio multiplicativo, y se diferencian en dos preguntas: si importa el orden y si los elementos se pueden repetir.
+La probabilidad clásica del capítulo anterior es un cociente: casos favorables entre casos posibles. Con un dado los casos se cuentan con los dedos, pero con un lote de 15 pernos del que se sacan 3 para inspección ya hay 455 muestras posibles, y nadie quiere escribirlas todas. Las técnicas de conteo son reglas para saber cuántos elementos tiene un conjunto sin hacer la lista completa. Además de servir para calcular probabilidades, responden preguntas de planificación: cuántas jarras lleva una prueba de tratabilidad del agua, cuántas rutas de inspección existen o de cuántas formas se puede escoger una muestra. Todas salen de una sola idea, el principio multiplicativo, y se diferencian en dos preguntas: si importa el orden y si los elementos se pueden repetir.
 
 Este capítulo sigue a @bertsekas2008introduction [sec. 1.6], @laneintroduction [cap. 5] y @watkinsintroduction [sec. 5.4]. El tratamiento clásico de estas técnicas, con muchos problemas de ocupación y de muestreo, está en @feller1968introduction [cap. 2]. En R se usan funciones de base: `factorial()`, `choose()`, `prod()`, `expand.grid()` y `combn()`.
 
 ## Principio multiplicativo {#sec-conteo-multiplicativo}
 
 ::: {.pregunta}
-Si hay 3 tipos de cemento, 4 agregados y 2 aditivos, ¿cuántas mezclas de prueba distintas se pueden preparar?
+Si en una prueba de jarras hay 3 coagulantes, 4 dosis y 2 velocidades de mezcla, ¿cuántas jarras distintas se pueden preparar?
 :::
 
-Una mezcla se arma en tres pasos: escoger el cemento, escoger el agregado y escoger el aditivo. Por cada uno de los 3 cementos hay 4 agregados posibles, lo que da $3 \times 4 = 12$ parejas. Por cada pareja hay 2 aditivos, lo que da $12 \times 2 = 24$ mezclas. Esa es la regla general.
+Cada jarra se arma en tres pasos: escoger el coagulante, escoger la dosis y escoger la velocidad de mezcla. Por cada uno de los 3 coagulantes hay 4 dosis posibles, lo que da $3 \times 4 = 12$ parejas. Por cada pareja hay 2 velocidades, lo que da $12 \times 2 = 24$ jarras. Esa es la regla general.
 
 Si un procedimiento se hace en $k$ etapas, y la primera etapa se puede hacer de $n_1$ formas, la segunda de $n_2$ formas (sin importar qué se eligió en la primera), y así hasta la etapa $k$ con $n_k$ formas, el número total de resultados es el producto [@bertsekas2008introduction, sec. 1.6]:
 
@@ -24,56 +24,56 @@ $$ {#eq-conteo-multiplicativo}
 
 donde $N$ es el número total de resultados y $n_i$ es el número de opciones de la etapa $i$.
 
-La @fig-conteo-arbol muestra el principio con un caso más pequeño: 2 cementos y 3 agregados. Cada rama del primer nivel se abre en 3 ramas, y al final hay $2 \times 3 = 6$ hojas, una por cada combinación. Este dibujo se llama diagrama de árbol y se usa mucho en el capítulo 12.
+La @fig-conteo-arbol muestra el principio con un caso más pequeño: 2 coagulantes y 3 dosis. Cada rama del primer nivel se abre en 3 ramas, y al final hay $2 \times 3 = 6$ hojas, una por cada combinación. Este dibujo se llama diagrama de árbol y se usa mucho en el capítulo 12.
 
 ```{r}
 #| label: fig-conteo-arbol
-#| fig-cap: "Diagrama de árbol de cemento y agregado."
-#| fig-alt: "Árbol que parte de un punto, se abre en dos ramas C1 y C2, y cada una se abre en tres ramas A1, A2 y A3, para un total de seis hojas"
+#| fig-cap: "Diagrama de árbol de coagulante y dosis."
+#| fig-alt: "Árbol que parte de un punto, se abre en dos ramas K1 y K2, y cada una se abre en tres ramas D1, D2 y D3, para un total de seis hojas"
 #| echo: false
 
 library(ggplot2)
 source("R/diagramas.R")
-dg_arbol(nivel1 = c("C1", "C2"), nivel2 = c("A1", "A2", "A3"),
-         resultados = paste(rep(c("C1", "C2"), each = 3), rep(c("A1", "A2", "A3"), 2), sep = "–"),
-         encabezados = c("Cemento", "Agregado", "Resultado"),
-         titulo = "Diagrama de árbol de cemento y agregado")
+dg_arbol(nivel1 = c("K1", "K2"), nivel2 = c("D1", "D2", "D3"),
+         resultados = paste(rep(c("K1", "K2"), each = 3), rep(c("D1", "D2", "D3"), 2), sep = "–"),
+         encabezados = c("Coagulante", "Dosis", "Resultado"),
+         titulo = "Diagrama de árbol de coagulante y dosis")
 ```
 
-::: {.callout-note title="Ejemplo: mezclas de prueba de concreto"}
+::: {.callout-note title="Ejemplo: jarras de una prueba de tratabilidad"}
 
-**Planteamiento.** Un laboratorio quiere probar todas las mezclas posibles con 3 tipos de cemento (C1, C2, C3), 4 agregados (A1 a A4) y 2 aditivos (D1, D2). Calcule cuántas mezclas debe preparar y obtenga la lista completa con R.
+**Planteamiento.** Una planta potabilizadora quiere elegir el coagulante para el agua cruda de un río con una prueba de jarras. Se quieren probar todas las combinaciones de 3 coagulantes (K1, K2, K3), 4 dosis (D1 a D4) y 2 velocidades de mezcla rápida (V1, V2). Calcule cuántas jarras hay que preparar y obtenga la lista completa con R.
 
 **Solución:**
 
-1. Hay tres etapas: cemento ($n_1 = 3$), agregado ($n_2 = 4$) y aditivo ($n_3 = 2$).
+1. Hay tres etapas: coagulante ($n_1 = 3$), dosis ($n_2 = 4$) y velocidad ($n_3 = 2$).
 2. La elección de una etapa no cambia las opciones de las otras, así que se aplica la @eq-conteo-multiplicativo:
-   $N = 3 \times 4 \times 2 = 24$ mezclas.
+   $N = 3 \times 4 \times 2 = 24$ jarras.
 
 **Pseudocódigo**
 
 1. Escribir las opciones de cada etapa como vectores.
 2. Multiplicar el número de opciones de cada etapa.
-3. Generar la lista de todas las mezclas con `expand.grid()` y contar sus filas.
+3. Generar la lista de todas las jarras con `expand.grid()` y contar sus filas.
 
 ```{r}
 # 1) Opciones de cada etapa
-cemento <- c("C1", "C2", "C3")
-agregado <- c("A1", "A2", "A3", "A4")
-aditivo <- c("D1", "D2")
+coagulante <- c("K1", "K2", "K3")
+dosis <- c("D1", "D2", "D3", "D4")
+velocidad <- c("V1", "V2")
 
 # 2) Principio multiplicativo
-length(cemento) * length(agregado) * length(aditivo)
+length(coagulante) * length(dosis) * length(velocidad)
 
-# 3) Lista completa de mezclas
-mezclas <- expand.grid(cemento = cemento, agregado = agregado, aditivo = aditivo)
-head(mezclas, 8)
-nrow(mezclas)
+# 3) Lista completa de jarras
+jarras <- expand.grid(coagulante = coagulante, dosis = dosis, velocidad = velocidad)
+head(jarras, 8)
+nrow(jarras)
 ```
 
 `expand.grid()` forma todas las combinaciones de los vectores que recibe, una por fila. Contar las filas con `nrow()` es una forma directa de comprobar el principio multiplicativo.
 
-**Interpretación.** Hacen falta 24 mezclas. Si de cada una se ensayan 3 cilindros a 7 y a 28 días, son $24 \times 3 \times 2 = 144$ cilindros. El principio multiplicativo sirve para estimar el tamaño de una campaña de ensayos antes de empezarla y, si resulta demasiado grande, para decidir qué factor recortar.
+**Interpretación.** Hacen falta 24 jarras. Si cada combinación se repite 3 veces y en cada jarra se mide la turbiedad a los 10 y a los 30 minutos de sedimentación, son $24 \times 3 \times 2 = 144$ lecturas. El principio multiplicativo sirve para estimar el tamaño de una campaña de ensayos antes de empezarla y, si resulta demasiado grande, para decidir qué factor recortar.
 
 :::
 
@@ -839,7 +839,7 @@ Estos son los errores que más aparecen en los problemas de conteo [@laneintrodu
 6. ¿Cuántas palabras distintas se pueden formar con todas las letras de PAVIMENTO? ¿Y con las de CANALETA?
 7. Un laboratorio tiene 8 muestras de suelo y quiere enviar 3 a un laboratorio externo para comprobación. (a) ¿Cuántos grupos de 3 se pueden escoger? (b) Si 2 de las 8 muestras son de un sitio crítico y al menos una de ellas debe ir en el envío, ¿cuántos grupos hay? Resuelva (b) por casos y por complemento, y compruebe con `combn()`.
 8. Una planta de prefabricados produce 4 tipos de bloques. Un pedido de prueba tiene 6 bloques y solo importa cuántos hay de cada tipo. ¿Cuántos pedidos distintos hay? Compruébelo con `expand.grid()`.
-9. Para cada situación, diga si importa el orden y si hay repetición, y escoja la fórmula del @tbl-conteo-formulas: (a) la clave de 6 dígitos de una caja fuerte; (b) los 5 cilindros de un lote de 30 que se ensayan; (c) el orden en que se vacían 4 losas distintas; (d) las 3 bolas de helado de un cono, con 10 sabores disponibles.
+9. Para cada situación, diga si importa el orden y si hay repetición, y escoja la fórmula del @tbl-conteo-formulas: (a) la clave de 6 dígitos de una caja fuerte; (b) los 5 pozos, de 30, que se muestrean; (c) el orden en que se vacían 4 losas distintas; (d) las 3 bolas de helado de un cono, con 10 sabores disponibles.
 10. Un lote de 20 vigas prefabricadas tiene 3 con fisuras. Se escogen 4 vigas al azar para una prueba de carga. Calcule a mano la probabilidad de que ninguna tenga fisuras y la de que exactamente una tenga fisuras. Compruebe con una simulación de 20 000 muestras.
 11. En un grupo de $m$ personas, la probabilidad de que al menos dos cumplan años el mismo día (sin contar el 29 de febrero y suponiendo los 365 días igual de probables) es $1 - P(365, m)/365^m$. Escriba una función de R que la calcule para cualquier $m$ y encuentre el menor $m$ con el que la probabilidad pasa de 0.5. Sugerencia: para evitar números enormes, calcule $P(365, m)/365^m$ como `prod((365 - m + 1):365 / 365)`.
 12. Con la @fig-conteo-int-calculadora, tome $n = 4$ y $k = 3$ y compare la lista de permutaciones con la de combinaciones. ¿Cuántas permutaciones le corresponden a cada combinación? ¿Qué número de la fórmula de la @eq-conteo-combinaciones explica esa relación?
