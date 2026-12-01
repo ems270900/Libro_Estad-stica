@@ -1,0 +1,2617 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Apéndice C — Glosario español-inglés – Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./B-funciones_r.html" rel="prev">
+<link href="./assets/img/favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-01681a44d3a2f6fd3915b4d56b0994bb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-47c0c178f2f3c07e1e60377bb3981796.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./A-tablas_estadisticas.html">Apéndices</a></li><li class="breadcrumb-item"><a href="./C-glosario.html"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glosario español-inglés</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/ems270900/Libro_Estad-stica" title="Ejecutar el código" class="quarto-navigation-tool px-1" aria-label="Ejecutar el código"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alternar modo lector">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+    <div id="quarto-search" class="quarto-navigation-tool px-1" title="Buscar"></div>
+</div>
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./welcome.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introducción</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Primeros pasos con R y RStudio</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-r_rstudio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Instalación y primer recorrido por RStudio</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-objetos_operadores.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">R como calculadora: objetos, tipos de datos y operadores</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-datos_dataframes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Datos en R: data frames y manipulación</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-graficos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Gráficos en R</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-rmarkdown.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Documentos reproducibles con R Markdown</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-programacion_simulacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Programación y simulación en R</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Estadística descriptiva</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-estadistica_ingenieria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">La estadística en la ingeniería civil</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-presentacion_datos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Presentación de datos: cuadros y gráficos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-medidas_descriptivas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Medidas de tendencia central, posición y variabilidad</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Probabilidad</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-experimentos_eventos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Experimentos, eventos y axiomas de la probabilidad</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-tecnicas_conteo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Técnicas de conteo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-probabilidad_condicional.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Probabilidad condicional, independencia y teorema de Bayes</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Variables aleatorias y distribuciones</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-variables_aleatorias.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Variables aleatorias</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-distribuciones_discretas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Distribuciones discretas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-distribuciones_continuas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Distribuciones continuas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-distribucion_normal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">La distribución normal y sus aproximaciones</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-distribuciones_muestrales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Muestreo, distribuciones muestrales y teorema del límite central</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Inferencia estadística</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./18-estimacion_puntual.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Estimación puntual</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-intervalos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Intervalos de confianza, de predicción y de tolerancia</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-pruebas_fundamentos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Pruebas de hipótesis: fundamentos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-pruebas_una_poblacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Pruebas para una población</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-pruebas_dos_poblaciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pruebas para dos poblaciones</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./23-pruebas_chi_cuadrado.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Pruebas chi-cuadrado</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Correlación y regresión</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-correlacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Asociación y correlación</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./25-regresion_simple.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Regresión lineal simple</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-regresion_multiple.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Regresión lineal múltiple</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./27-diagnostico_regresion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Supuestos, diagnóstico y medidas remediales</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Diseño de experimentos</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./28-anova_un_factor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Principios del diseño experimental y ANOVA de un factor</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./29-comparaciones_bloques.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Comparaciones múltiples y diseño en bloques</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./30-factoriales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Diseños factoriales</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./epilogo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Palabras finales</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./99-Referencias.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencias</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apéndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./A-tablas_estadisticas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Tablas estadísticas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-funciones_r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Funciones de R usadas en el libro</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./C-glosario.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glosario español-inglés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#sec-apc-buscar" id="toc-sec-apc-buscar" class="nav-link active" data-scroll-target="#sec-apc-buscar"><span class="header-section-number">C.1</span> Buscar un término</a></li>
+  <li><a href="#sec-apc-terminos" id="toc-sec-apc-terminos" class="nav-link" data-scroll-target="#sec-apc-terminos"><span class="header-section-number">C.2</span> Términos estadísticos</a></li>
+  <li><a href="#sec-apc-salidas" id="toc-sec-apc-salidas" class="nav-link" data-scroll-target="#sec-apc-salidas"><span class="header-section-number">C.3</span> Palabras de las salidas de R</a></li>
+  <li><a href="#sec-apc-errores" id="toc-sec-apc-errores" class="nav-link" data-scroll-target="#sec-apc-errores"><span class="header-section-number">C.4</span> Mensajes de error y advertencia</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./A-tablas_estadisticas.html">Apéndices</a></li><li class="breadcrumb-item"><a href="./C-glosario.html"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glosario español-inglés</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Apéndice C — Glosario español-inglés</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>La mayoría de los libros de estadística, la ayuda de R y los mensajes que R escribe en la consola están en inglés. Este glosario da la traducción de los términos del libro y una definición corta, en palabras sencillas, para recordar qué significa cada uno. La definición completa está en el capítulo donde se presenta el término.</p>
+<p>El <a href="#tbl-apc-glosario" class="quarto-xref">Cuadro&nbsp;<span>C.1</span></a> va en orden alfabético del español. El <a href="#tbl-apc-salidas" class="quarto-xref">Cuadro&nbsp;<span>C.2</span></a> traduce las palabras que aparecen en las salidas de las funciones de R, y el <a href="#tbl-apc-errores" class="quarto-xref">Cuadro&nbsp;<span>C.3</span></a>, los mensajes de error y de advertencia más comunes.</p>
+<section id="sec-apc-buscar" class="level2" data-number="C.1">
+<h2 data-number="C.1" class="anchored" data-anchor-id="sec-apc-buscar"><span class="header-section-number">C.1</span> Buscar un término</h2>
+<p>Escriba una palabra en español o en inglés. Los cuadros muestran solo las filas que la contienen.</p>
+<div class="interactivo buscador" id="buscar-glosario">
+  <label><span>Buscar:</span>
+    <input type="search" placeholder="Por ejemplo: varianza, p-value, residual" aria-label="Buscar un término en el glosario"></label>
+  <p class="resultado" aria-live="polite"></p>
+</div>
+</section>
+<section id="sec-apc-terminos" class="level2" data-number="C.2">
+<h2 data-number="C.2" class="anchored" data-anchor-id="sec-apc-terminos"><span class="header-section-number">C.2</span> Términos estadísticos</h2>
+<div id="tbl-apc-glosario" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-apc-glosario-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Cuadro&nbsp;C.1: Glosario de términos estadísticos, en orden alfabético del español.
+</figcaption>
+<div aria-describedby="tbl-apc-glosario-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Español</th>
+<th style="text-align: left;">Inglés</th>
+<th style="text-align: left;">Qué significa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Aleatorización</td>
+<td style="text-align: left;">Randomization</td>
+<td style="text-align: left;">Asignar los tratamientos a las unidades experimentales al azar.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alias</td>
+<td style="text-align: left;">Alias</td>
+<td style="text-align: left;">En un factorial fraccionado, dos efectos que se estiman con la misma columna de signos y no se pueden separar.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Análisis de varianza (ANOVA)</td>
+<td style="text-align: left;">Analysis of variance (ANOVA)</td>
+<td style="text-align: left;">Método que compara las medias de varios grupos a partir de sus varianzas.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ANOVA de Welch</td>
+<td style="text-align: left;">Welch ANOVA</td>
+<td style="text-align: left;">Versión del ANOVA de un factor que no supone varianzas iguales entre los grupos.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Apalancamiento</td>
+<td style="text-align: left;">Leverage</td>
+<td style="text-align: left;">Cuánto pesa una observación en la recta de regresión por tener un valor de <span class="math inline">\(x\)</span> alejado de los demás.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Asimetría</td>
+<td style="text-align: left;">Skewness</td>
+<td style="text-align: left;">Falta de simetría de una distribución: una cola más larga que la otra.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Atípico, valor atípico</td>
+<td style="text-align: left;">Outlier</td>
+<td style="text-align: left;">Dato muy alejado del resto.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Axioma</td>
+<td style="text-align: left;">Axiom</td>
+<td style="text-align: left;">Regla básica que se acepta sin demostración; la probabilidad se construye con tres.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bigote</td>
+<td style="text-align: left;">Whisker</td>
+<td style="text-align: left;">Línea del diagrama de caja que va del borde de la caja al dato más alejado que todavía queda dentro de los límites inferior y superior; termina en un dato real, no en el límite.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bloque</td>
+<td style="text-align: left;">Block</td>
+<td style="text-align: left;">Grupo de unidades parecidas entre sí, que se usa para quitar una fuente de variación conocida.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bondad de ajuste</td>
+<td style="text-align: left;">Goodness of fit</td>
+<td style="text-align: left;">Qué tan bien describe un modelo o una distribución a los datos observados.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Caja y bigotes, diagrama de</td>
+<td style="text-align: left;">Box plot, box-and-whisker plot</td>
+<td style="text-align: left;">Gráfico que muestra la mediana, los cuartiles y los valores atípicos.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Coeficiente de correlación</td>
+<td style="text-align: left;">Correlation coefficient</td>
+<td style="text-align: left;">Número entre −1 y 1 que mide la fuerza de la relación lineal entre dos variables.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Coeficiente de determinación (<span class="math inline">\(R^2\)</span>)</td>
+<td style="text-align: left;">Coefficient of determination</td>
+<td style="text-align: left;">Fracción de la variación de <span class="math inline">\(y\)</span> que explica el modelo de regresión.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Coeficiente de variación</td>
+<td style="text-align: left;">Coefficient of variation</td>
+<td style="text-align: left;">Desviación estándar dividida entre la media; mide la variabilidad relativa.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Combinación</td>
+<td style="text-align: left;">Combination</td>
+<td style="text-align: left;">Forma de elegir <span class="math inline">\(k\)</span> elementos de <span class="math inline">\(n\)</span> sin que importe el orden.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Comparaciones múltiples</td>
+<td style="text-align: left;">Multiple comparisons</td>
+<td style="text-align: left;">Pruebas que comparan los grupos de dos en dos después de un ANOVA.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Contraste</td>
+<td style="text-align: left;">Contrast</td>
+<td style="text-align: left;">Combinación de medias de tratamientos con coeficientes que suman cero; sirve para hacer comparaciones planeadas.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Corrección de continuidad</td>
+<td style="text-align: left;">Continuity correction</td>
+<td style="text-align: left;">Ajuste de 0.5 al aproximar una distribución discreta con una continua.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Covarianza</td>
+<td style="text-align: left;">Covariance</td>
+<td style="text-align: left;">Medida de cómo varían juntas dos variables.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cuadrado medio</td>
+<td style="text-align: left;">Mean square</td>
+<td style="text-align: left;">Suma de cuadrados dividida entre sus grados de libertad.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cuadro de contingencia</td>
+<td style="text-align: left;">Contingency table</td>
+<td style="text-align: left;">Cuadro que cuenta cuántas observaciones caen en cada combinación de dos variables categóricas.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cuadro de frecuencias</td>
+<td style="text-align: left;">Frequency table</td>
+<td style="text-align: left;">Cuadro que dice cuántas veces aparece cada valor o cada intervalo.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cuantil</td>
+<td style="text-align: left;">Quantile</td>
+<td style="text-align: left;">Valor que deja por debajo una fracción dada de los datos.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cuartil</td>
+<td style="text-align: left;">Quartile</td>
+<td style="text-align: left;">Cuantil que divide los datos en cuatro partes iguales.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dato</td>
+<td style="text-align: left;">Data point, observation</td>
+<td style="text-align: left;">Un valor medido o registrado.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Datos</td>
+<td style="text-align: left;">Data</td>
+<td style="text-align: left;">Conjunto de valores medidos o registrados.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Desigualdad de Chebyshev</td>
+<td style="text-align: left;">Chebyshev’s inequality</td>
+<td style="text-align: left;">Cota que vale para cualquier distribución: la probabilidad de alejarse más de k desviaciones estándar de la media es a lo sumo 1/k².</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Desviación estándar</td>
+<td style="text-align: left;">Standard deviation</td>
+<td style="text-align: left;">Medida de dispersión: distancia típica de los datos a su media, en las mismas unidades.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diagrama de dispersión</td>
+<td style="text-align: left;">Scatter plot</td>
+<td style="text-align: left;">Gráfico de puntos de una variable contra otra.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diagrama de Venn</td>
+<td style="text-align: left;">Venn diagram</td>
+<td style="text-align: left;">Dibujo de los eventos como regiones dentro del espacio muestral.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diferencia honestamente significativa (HSD)</td>
+<td style="text-align: left;">Honestly significant difference</td>
+<td style="text-align: left;">Distancia mínima entre dos medias, en el método de Tukey, para declararlas distintas.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diseño de experimentos</td>
+<td style="text-align: left;">Design of experiments (DOE)</td>
+<td style="text-align: left;">Planear un ensayo para obtener la mayor información con el menor número de corridas.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diseño factorial</td>
+<td style="text-align: left;">Factorial design</td>
+<td style="text-align: left;">Experimento que prueba todas las combinaciones de los niveles de dos o más factores.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Distancia de Cook</td>
+<td style="text-align: left;">Cook’s distance</td>
+<td style="text-align: left;">Medida de cuánto cambia la regresión si se quita una observación.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Distribución de Gumbel</td>
+<td style="text-align: left;">Gumbel distribution</td>
+<td style="text-align: left;">Distribución de valores extremos que se usa para el máximo anual de caudales, lluvias o vientos.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Distribución de probabilidad</td>
+<td style="text-align: left;">Probability distribution</td>
+<td style="text-align: left;">Regla que dice qué valores puede tomar una variable aleatoria y con qué probabilidad.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Distribución muestral</td>
+<td style="text-align: left;">Sampling distribution</td>
+<td style="text-align: left;">Distribución de un estadístico, como la media, al repetir el muestreo muchas veces.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Distribución normal</td>
+<td style="text-align: left;">Normal distribution</td>
+<td style="text-align: left;">Distribución continua con forma de campana, simétrica alrededor de la media.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Efecto principal</td>
+<td style="text-align: left;">Main effect</td>
+<td style="text-align: left;">Cambio promedio de la respuesta al pasar de un nivel a otro de un factor.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Efecto simple</td>
+<td style="text-align: left;">Simple effect</td>
+<td style="text-align: left;">Efecto de un factor dentro de un nivel fijo de otro factor.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Error cuadrático medio</td>
+<td style="text-align: left;">Mean squared error (MSE)</td>
+<td style="text-align: left;">Promedio de los errores al cuadrado de un estimador: su varianza más su sesgo al cuadrado.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Error estándar</td>
+<td style="text-align: left;">Standard error</td>
+<td style="text-align: left;">Desviación estándar de un estimador; mide cuánto cambiaría de una muestra a otra.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Error tipo I</td>
+<td style="text-align: left;">Type I error</td>
+<td style="text-align: left;">Rechazar la hipótesis nula cuando es verdadera.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Error tipo II</td>
+<td style="text-align: left;">Type II error</td>
+<td style="text-align: left;">No rechazar la hipótesis nula cuando es falsa.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Espacio muestral</td>
+<td style="text-align: left;">Sample space</td>
+<td style="text-align: left;">Conjunto de todos los resultados posibles de un experimento aleatorio.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Estadística descriptiva</td>
+<td style="text-align: left;">Descriptive statistics</td>
+<td style="text-align: left;">Resumir y presentar datos con cuadros, gráficos y medidas.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Estadística inferencial</td>
+<td style="text-align: left;">Inferential statistics</td>
+<td style="text-align: left;">Sacar conclusiones sobre una población a partir de una muestra.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Estadístico</td>
+<td style="text-align: left;">Statistic</td>
+<td style="text-align: left;">Número calculado con los datos de una muestra, como la media muestral.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Estadístico de prueba</td>
+<td style="text-align: left;">Test statistic</td>
+<td style="text-align: left;">Número calculado con la muestra que se compara con un valor crítico para decidir.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Estimación</td>
+<td style="text-align: left;">Estimate</td>
+<td style="text-align: left;">Valor numérico que da un estimador con una muestra concreta.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Estimador</td>
+<td style="text-align: left;">Estimator</td>
+<td style="text-align: left;">Fórmula que se usa para estimar un parámetro a partir de la muestra.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Estimador insesgado</td>
+<td style="text-align: left;">Unbiased estimator</td>
+<td style="text-align: left;">Estimador cuyo valor promedio es igual al parámetro que estima.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Estudio observacional</td>
+<td style="text-align: left;">Observational study</td>
+<td style="text-align: left;">Estudio en el que se mide sin intervenir ni asignar tratamientos.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Eta cuadrado parcial</td>
+<td style="text-align: left;">Partial eta squared</td>
+<td style="text-align: left;">Proporción de la variación que explica un efecto, sin contar la de los otros efectos del diseño.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Evento</td>
+<td style="text-align: left;">Event</td>
+<td style="text-align: left;">Conjunto de resultados del espacio muestral.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Eventos independientes</td>
+<td style="text-align: left;">Independent events</td>
+<td style="text-align: left;">Eventos en los que saber que ocurrió uno no cambia la probabilidad del otro.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Eventos mutuamente excluyentes</td>
+<td style="text-align: left;">Mutually exclusive events</td>
+<td style="text-align: left;">Eventos que no pueden ocurrir al mismo tiempo.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Experimento</td>
+<td style="text-align: left;">Experiment</td>
+<td style="text-align: left;">Estudio en el que se aplican tratamientos y se mide la respuesta.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Factor</td>
+<td style="text-align: left;">Factor</td>
+<td style="text-align: left;">Variable que se controla en un experimento; en R, vector de categorías.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Factorial fraccionado</td>
+<td style="text-align: left;">Fractional factorial design</td>
+<td style="text-align: left;">Diseño que ensaya solo una fracción de las combinaciones de un factorial 2^k.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Frecuencia relativa</td>
+<td style="text-align: left;">Relative frequency</td>
+<td style="text-align: left;">Número de veces que aparece un valor dividido entre el total de datos.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Función de densidad de probabilidad (FDP)</td>
+<td style="text-align: left;">Probability density function (PDF)</td>
+<td style="text-align: left;">Curva cuya área entre dos valores da la probabilidad de una variable continua.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Función de distribución acumulada (FDA)</td>
+<td style="text-align: left;">Cumulative distribution function (CDF)</td>
+<td style="text-align: left;">Probabilidad de que la variable sea menor o igual que un valor: <span class="math inline">\(P(X \le x)\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Función de probabilidad</td>
+<td style="text-align: left;">Probability mass function (PMF)</td>
+<td style="text-align: left;">Probabilidad de cada valor de una variable discreta.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Función de riesgo</td>
+<td style="text-align: left;">Hazard function</td>
+<td style="text-align: left;">Tasa de falla instantánea de un componente que ha sobrevivido hasta cierto tiempo; en la Weibull crece, decrece o es constante según la forma.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Grados de libertad</td>
+<td style="text-align: left;">Degrees of freedom</td>
+<td style="text-align: left;">Número de valores que pueden variar libremente; define la forma de <span class="math inline">\(t\)</span>, <span class="math inline">\(\chi^2\)</span> y <span class="math inline">\(F\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Heterocedasticidad</td>
+<td style="text-align: left;">Heteroscedasticity</td>
+<td style="text-align: left;">Cuando la varianza de los residuos cambia a lo largo de los valores ajustados.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hipótesis alternativa (<span class="math inline">\(H_1\)</span>)</td>
+<td style="text-align: left;">Alternative hypothesis</td>
+<td style="text-align: left;">Lo que se quiere demostrar con la prueba.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hipótesis nula (<span class="math inline">\(H_0\)</span>)</td>
+<td style="text-align: left;">Null hypothesis</td>
+<td style="text-align: left;">Afirmación que se mantiene mientras los datos no muestren lo contrario.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Histograma</td>
+<td style="text-align: left;">Histogram</td>
+<td style="text-align: left;">Gráfico de barras pegadas que muestra cuántos datos caen en cada intervalo.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Homocedasticidad</td>
+<td style="text-align: left;">Homoscedasticity</td>
+<td style="text-align: left;">Varianza constante de los residuos.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Índice de confiabilidad</td>
+<td style="text-align: left;">Reliability index</td>
+<td style="text-align: left;">Número de desviaciones estándar que separan la media del margen de seguridad del valor cero; con margen normal, la probabilidad de falla es Φ(−β).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Interacción</td>
+<td style="text-align: left;">Interaction</td>
+<td style="text-align: left;">Cuando el efecto de un factor depende del nivel de otro factor.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Intervalo de confianza</td>
+<td style="text-align: left;">Confidence interval</td>
+<td style="text-align: left;">Rango de valores que, con cierto nivel de confianza, contiene al parámetro.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Intervalo de predicción</td>
+<td style="text-align: left;">Prediction interval</td>
+<td style="text-align: left;">Rango donde se espera que caiga una observación nueva.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Intervalo de tolerancia</td>
+<td style="text-align: left;">Tolerance interval</td>
+<td style="text-align: left;">Rango que contiene una fracción dada de la población con cierto nivel de confianza.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ley de los grandes números</td>
+<td style="text-align: left;">Law of large numbers</td>
+<td style="text-align: left;">Al repetir un experimento muchas veces, la frecuencia relativa se acerca a la probabilidad.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Límite inferior, límite superior (de Tukey)</td>
+<td style="text-align: left;">Lower fence, upper fence</td>
+<td style="text-align: left;"><span class="math inline">\(Q_1 - 1.5\,\text{RIC}\)</span> y <span class="math inline">\(Q_3 + 1.5\,\text{RIC}\)</span>; los datos fuera de ellos se marcan como posibles atípicos. En otros textos, vallas o cercas.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Margen de seguridad</td>
+<td style="text-align: left;">Safety margin</td>
+<td style="text-align: left;">Diferencia entre la resistencia y la carga; la falla ocurre cuando es negativa.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Máxima verosimilitud</td>
+<td style="text-align: left;">Maximum likelihood</td>
+<td style="text-align: left;">Método que elige los parámetros que hacen más probables los datos observados.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Media</td>
+<td style="text-align: left;">Mean</td>
+<td style="text-align: left;">Suma de los datos dividida entre su número (promedio).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Media geométrica</td>
+<td style="text-align: left;">Geometric mean</td>
+<td style="text-align: left;">Raíz <span class="math inline">\(n\)</span>-ésima del producto de <span class="math inline">\(n\)</span> datos; se usa para promediar tasas de cambio.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Media ponderada</td>
+<td style="text-align: left;">Weighted mean</td>
+<td style="text-align: left;">Promedio en el que cada dato pesa distinto.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mediana</td>
+<td style="text-align: left;">Median</td>
+<td style="text-align: left;">Valor central de los datos ordenados.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Medida de tendencia central</td>
+<td style="text-align: left;">Measure of central tendency</td>
+<td style="text-align: left;">Número que indica el centro de los datos: media, mediana o moda.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Método de Holm</td>
+<td style="text-align: left;">Holm method</td>
+<td style="text-align: left;">Ajuste por pasos de los valores p que controla el error familiar con más potencia que Bonferroni.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mínimos cuadrados</td>
+<td style="text-align: left;">Least squares</td>
+<td style="text-align: left;">Método que ajusta la recta que hace mínima la suma de los residuos al cuadrado.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Moda</td>
+<td style="text-align: left;">Mode</td>
+<td style="text-align: left;">Valor que más se repite.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Muestra</td>
+<td style="text-align: left;">Sample</td>
+<td style="text-align: left;">Parte de la población que se mide.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Muestra aleatoria</td>
+<td style="text-align: left;">Random sample</td>
+<td style="text-align: left;">Muestra en la que cada elemento de la población tiene la misma oportunidad de salir.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Muestras pareadas</td>
+<td style="text-align: left;">Paired samples</td>
+<td style="text-align: left;">Dos mediciones hechas sobre el mismo elemento, como antes y después.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Multicolinealidad</td>
+<td style="text-align: left;">Multicollinearity</td>
+<td style="text-align: left;">Cuando dos o más predictores de una regresión están muy relacionados entre sí.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nivel de confianza</td>
+<td style="text-align: left;">Confidence level</td>
+<td style="text-align: left;">Porcentaje de intervalos que contendrían al parámetro si se repitiera el muestreo.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nivel de significancia (<span class="math inline">\(\alpha\)</span>)</td>
+<td style="text-align: left;">Significance level</td>
+<td style="text-align: left;">Probabilidad de error tipo I que se acepta al decidir.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ojiva</td>
+<td style="text-align: left;">Ogive, cumulative frequency plot</td>
+<td style="text-align: left;">Gráfico de frecuencias acumuladas.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Omega cuadrado</td>
+<td style="text-align: left;">Omega squared</td>
+<td style="text-align: left;">Medida del tamaño del efecto en el ANOVA, corregida para no sobrestimar como el eta cuadrado.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Parámetro</td>
+<td style="text-align: left;">Parameter</td>
+<td style="text-align: left;">Número que describe a la población, como la media poblacional <span class="math inline">\(\mu\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Percentil</td>
+<td style="text-align: left;">Percentile</td>
+<td style="text-align: left;">Cuantil expresado en porcentaje: el percentil 90 deja por debajo el 90 % de los datos.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Periodo de retorno</td>
+<td style="text-align: left;">Return period</td>
+<td style="text-align: left;">Tiempo promedio entre excedencias de un valor; es el inverso de la probabilidad anual de excedencia.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Permutación</td>
+<td style="text-align: left;">Permutation</td>
+<td style="text-align: left;">Forma de ordenar <span class="math inline">\(k\)</span> elementos elegidos de <span class="math inline">\(n\)</span>, cuando importa el orden.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Población</td>
+<td style="text-align: left;">Population</td>
+<td style="text-align: left;">Conjunto completo de elementos que se quiere estudiar.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Potencia de una prueba</td>
+<td style="text-align: left;">Power of a test</td>
+<td style="text-align: left;">Probabilidad de rechazar la hipótesis nula cuando es falsa.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Probabilidad</td>
+<td style="text-align: left;">Probability</td>
+<td style="text-align: left;">Número entre 0 y 1 que mide qué tan posible es un evento.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Probabilidad condicional</td>
+<td style="text-align: left;">Conditional probability</td>
+<td style="text-align: left;">Probabilidad de un evento sabiendo que ocurrió otro.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Probabilidad total</td>
+<td style="text-align: left;">Total probability</td>
+<td style="text-align: left;">Regla que suma las probabilidades de un evento en cada uno de los casos posibles.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Proporción</td>
+<td style="text-align: left;">Proportion</td>
+<td style="text-align: left;">Fracción de los elementos que cumplen una condición.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Prueba bilateral</td>
+<td style="text-align: left;">Two-sided test, two-tailed test</td>
+<td style="text-align: left;">Prueba en la que la hipótesis alternativa es “distinto de”.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Prueba de Friedman</td>
+<td style="text-align: left;">Friedman test</td>
+<td style="text-align: left;">Alternativa por rangos al ANOVA de un diseño en bloques.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Prueba de hipótesis</td>
+<td style="text-align: left;">Hypothesis test</td>
+<td style="text-align: left;">Procedimiento para decidir con datos si se rechaza la hipótesis nula.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Prueba de Kruskal-Wallis</td>
+<td style="text-align: left;">Kruskal-Wallis test</td>
+<td style="text-align: left;">Alternativa al ANOVA de un factor que usa rangos y no supone normalidad.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Prueba unilateral</td>
+<td style="text-align: left;">One-sided test, one-tailed test</td>
+<td style="text-align: left;">Prueba en la que la hipótesis alternativa es “mayor que” o “menor que”.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pseudorreplicación</td>
+<td style="text-align: left;">Pseudoreplication</td>
+<td style="text-align: left;">Tratar como independientes mediciones que vienen de la misma unidad experimental.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Punto central</td>
+<td style="text-align: left;">Center point</td>
+<td style="text-align: left;">Corrida con todos los factores en el valor medio de su rango; sirve para detectar curvatura.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Rango</td>
+<td style="text-align: left;">Range</td>
+<td style="text-align: left;">Diferencia entre el valor máximo y el mínimo.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rango estudentizado</td>
+<td style="text-align: left;">Studentized range</td>
+<td style="text-align: left;">Diferencia entre la media mayor y la menor dividida entre su error estándar; base del método de Tukey.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Rango intercuartílico</td>
+<td style="text-align: left;">Interquartile range (IQR)</td>
+<td style="text-align: left;">Diferencia entre el tercer y el primer cuartil.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Regresión lineal</td>
+<td style="text-align: left;">Linear regression</td>
+<td style="text-align: left;">Modelo que describe una variable como una recta en función de otra u otras.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Repetición</td>
+<td style="text-align: left;">Replication</td>
+<td style="text-align: left;">Aplicar el mismo tratamiento a varias unidades experimentales.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuo</td>
+<td style="text-align: left;">Residual</td>
+<td style="text-align: left;">Diferencia entre el valor observado y el que predice el modelo.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Riesgo de excedencia</td>
+<td style="text-align: left;">Exceedance risk</td>
+<td style="text-align: left;">Probabilidad de que un valor de diseño se supere al menos una vez durante la vida útil de una obra.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sesgo</td>
+<td style="text-align: left;">Bias</td>
+<td style="text-align: left;">Diferencia entre el valor promedio de un estimador y el parámetro que estima.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Simulación</td>
+<td style="text-align: left;">Simulation</td>
+<td style="text-align: left;">Repetir un experimento en la computadora con números al azar.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sobredispersión</td>
+<td style="text-align: left;">Overdispersion</td>
+<td style="text-align: left;">Situación en que la varianza de un conteo supera a su media; sugiere una binomial negativa en vez de una Poisson.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Suma de cuadrados</td>
+<td style="text-align: left;">Sum of squares</td>
+<td style="text-align: left;">Suma de las desviaciones al cuadrado; mide la variación.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Supuesto</td>
+<td style="text-align: left;">Assumption</td>
+<td style="text-align: left;">Condición que debe cumplirse para que un método dé resultados válidos.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tamaño de muestra</td>
+<td style="text-align: left;">Sample size</td>
+<td style="text-align: left;">Número de elementos de la muestra, <span class="math inline">\(n\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Teorema de Bayes</td>
+<td style="text-align: left;">Bayes’ theorem</td>
+<td style="text-align: left;">Regla para actualizar una probabilidad cuando se conoce nueva información.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Teorema del límite central</td>
+<td style="text-align: left;">Central limit theorem</td>
+<td style="text-align: left;">La media de muchas observaciones sigue aproximadamente una normal, sea cual sea la distribución original.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Transformación</td>
+<td style="text-align: left;">Transformation</td>
+<td style="text-align: left;">Cambio de escala de una variable (logaritmo, raíz cuadrada) para que se cumplan los supuestos de un modelo.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tratamiento</td>
+<td style="text-align: left;">Treatment</td>
+<td style="text-align: left;">Condición que se aplica a una unidad experimental, como un tipo de mezcla.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unidad experimental</td>
+<td style="text-align: left;">Experimental unit</td>
+<td style="text-align: left;">Elemento al que se le aplica un tratamiento, como un cilindro o una viga.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Valor <span class="math inline">\(p\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(p\)</span>-value</td>
+<td style="text-align: left;">Probabilidad de obtener un resultado tan extremo como el observado si <span class="math inline">\(H_0\)</span> fuera cierta.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Valor crítico</td>
+<td style="text-align: left;">Critical value</td>
+<td style="text-align: left;">Valor que separa la región donde se rechaza la hipótesis nula de la región donde no.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Valor esperado</td>
+<td style="text-align: left;">Expected value</td>
+<td style="text-align: left;">Promedio a largo plazo de una variable aleatoria.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Valor <span class="math inline">\(p\)</span> ajustado</td>
+<td style="text-align: left;">Adjusted <span class="math inline">\(p\)</span>-value</td>
+<td style="text-align: left;">Menor error familiar con el que una comparación se declararía significativa.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Variable aleatoria</td>
+<td style="text-align: left;">Random variable</td>
+<td style="text-align: left;">Número cuyo valor depende del resultado de un experimento aleatorio.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Variable categórica</td>
+<td style="text-align: left;">Categorical variable</td>
+<td style="text-align: left;">Variable cuyos valores son categorías, como el tipo de suelo.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Variable continua</td>
+<td style="text-align: left;">Continuous variable</td>
+<td style="text-align: left;">Variable que puede tomar cualquier valor en un intervalo, como una resistencia.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Variable de confusión</td>
+<td style="text-align: left;">Confounding variable</td>
+<td style="text-align: left;">Variable que influye en la respuesta y en el tratamiento recibido, y mezcla su efecto con el de este.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Variable dependiente, de respuesta</td>
+<td style="text-align: left;">Response variable, dependent variable</td>
+<td style="text-align: left;">Variable que se quiere explicar o predecir.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Variable discreta</td>
+<td style="text-align: left;">Discrete variable</td>
+<td style="text-align: left;">Variable que toma valores separados, como un conteo de vehículos.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Variable independiente, predictora</td>
+<td style="text-align: left;">Predictor, explanatory variable</td>
+<td style="text-align: left;">Variable que se usa para explicar o predecir otra.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Variable indicadora</td>
+<td style="text-align: left;">Indicator variable</td>
+<td style="text-align: left;">Variable que vale 1 si ocurre un evento y 0 si no; su media es la probabilidad del evento.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Varianza</td>
+<td style="text-align: left;">Variance</td>
+<td style="text-align: left;">Promedio de las distancias al cuadrado de los datos a su media.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-apc-salidas" class="level2" data-number="C.3">
+<h2 data-number="C.3" class="anchored" data-anchor-id="sec-apc-salidas"><span class="header-section-number">C.3</span> Palabras de las salidas de R</h2>
+<p>Las funciones de R escriben sus resultados en inglés. El <a href="#tbl-apc-salidas" class="quarto-xref">Cuadro&nbsp;<span>C.2</span></a> traduce las palabras que aparecen en las salidas de <code>summary()</code>, <code>t.test()</code>, <code>lm()</code>, <code>anova()</code>, <code>aov()</code> y las demás pruebas del libro.</p>
+<div id="tbl-apc-salidas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-apc-salidas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Cuadro&nbsp;C.2: Palabras en inglés de las salidas de R.
+</figcaption>
+<div aria-describedby="tbl-apc-salidas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Aparece en R</th>
+<th style="text-align: left;">Significa</th>
+<th style="text-align: left;">Dónde aparece</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>Min.</code>, <code>Max.</code></td>
+<td style="text-align: left;">Mínimo, máximo</td>
+<td style="text-align: left;"><code>summary()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>1st Qu.</code>, <code>3rd Qu.</code></td>
+<td style="text-align: left;">Primer cuartil, tercer cuartil</td>
+<td style="text-align: left;"><code>summary()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Median</code>, <code>Mean</code></td>
+<td style="text-align: left;">Mediana, media</td>
+<td style="text-align: left;"><code>summary()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>NA</code> (<em>not available</em>)</td>
+<td style="text-align: left;">Valor faltante</td>
+<td style="text-align: left;">Cualquier salida</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>One Sample t-test</code></td>
+<td style="text-align: left;">Prueba <span class="math inline">\(t\)</span> para una muestra</td>
+<td style="text-align: left;"><code>t.test()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Welch Two Sample t-test</code></td>
+<td style="text-align: left;">Prueba <span class="math inline">\(t\)</span> para dos muestras con varianzas distintas</td>
+<td style="text-align: left;"><code>t.test()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Paired t-test</code></td>
+<td style="text-align: left;">Prueba <span class="math inline">\(t\)</span> para muestras pareadas</td>
+<td style="text-align: left;"><code>t.test(..., paired = TRUE)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>data:</code></td>
+<td style="text-align: left;">Datos que se usaron</td>
+<td style="text-align: left;">Todas las pruebas</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>t</code>, <code>df</code></td>
+<td style="text-align: left;">Estadístico <span class="math inline">\(t\)</span>, grados de libertad</td>
+<td style="text-align: left;"><code>t.test()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>p-value</code></td>
+<td style="text-align: left;">Valor <span class="math inline">\(p\)</span></td>
+<td style="text-align: left;">Todas las pruebas</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>alternative hypothesis: true mean is not equal to 28</code></td>
+<td style="text-align: left;">Hipótesis alternativa: la media verdadera es distinta de 28</td>
+<td style="text-align: left;"><code>t.test()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>95 percent confidence interval</code></td>
+<td style="text-align: left;">Intervalo de confianza de 95 %</td>
+<td style="text-align: left;"><code>t.test()</code>, <code>prop.test()</code>, <code>cor.test()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>sample estimates</code>, <code>mean of x</code></td>
+<td style="text-align: left;">Estimaciones con la muestra, media de x</td>
+<td style="text-align: left;"><code>t.test()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Pearson's Chi-squared test</code></td>
+<td style="text-align: left;">Prueba chi-cuadrado de Pearson</td>
+<td style="text-align: left;"><code>chisq.test()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>with Yates' continuity correction</code></td>
+<td style="text-align: left;">Con la corrección de continuidad de Yates</td>
+<td style="text-align: left;"><code>chisq.test()</code>, <code>prop.test()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>X-squared</code></td>
+<td style="text-align: left;">Estadístico chi-cuadrado</td>
+<td style="text-align: left;"><code>chisq.test()</code>, <code>prop.test()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Pearson's product-moment correlation</code></td>
+<td style="text-align: left;">Correlación de Pearson</td>
+<td style="text-align: left;"><code>cor.test()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>F test to compare two variances</code></td>
+<td style="text-align: left;">Prueba <span class="math inline">\(F\)</span> para comparar dos varianzas</td>
+<td style="text-align: left;"><code>var.test()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>num df</code>, <code>denom df</code></td>
+<td style="text-align: left;">Grados de libertad del numerador y del denominador</td>
+<td style="text-align: left;"><code>var.test()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>ratio of variances</code></td>
+<td style="text-align: left;">Cociente de las varianzas</td>
+<td style="text-align: left;"><code>var.test()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Shapiro-Wilk normality test</code></td>
+<td style="text-align: left;">Prueba de normalidad de Shapiro-Wilk</td>
+<td style="text-align: left;"><code>shapiro.test()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Call:</code></td>
+<td style="text-align: left;">Instrucción con la que se ajustó el modelo</td>
+<td style="text-align: left;"><code>summary(lm())</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Residuals:</code></td>
+<td style="text-align: left;">Resumen de los residuos</td>
+<td style="text-align: left;"><code>summary(lm())</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Coefficients:</code></td>
+<td style="text-align: left;">Coeficientes del modelo</td>
+<td style="text-align: left;"><code>summary(lm())</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Estimate</code></td>
+<td style="text-align: left;">Valor estimado del coeficiente</td>
+<td style="text-align: left;"><code>summary(lm())</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Std. Error</code></td>
+<td style="text-align: left;">Error estándar del coeficiente</td>
+<td style="text-align: left;"><code>summary(lm())</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>t value</code>, <code>Pr(&gt;\|t\|)</code></td>
+<td style="text-align: left;">Estadístico <span class="math inline">\(t\)</span> y su valor <span class="math inline">\(p\)</span></td>
+<td style="text-align: left;"><code>summary(lm())</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>(Intercept)</code></td>
+<td style="text-align: left;">Intercepto (ordenada en el origen)</td>
+<td style="text-align: left;"><code>summary(lm())</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Signif. codes</code></td>
+<td style="text-align: left;">Códigos de significancia (asteriscos según el valor <span class="math inline">\(p\)</span>)</td>
+<td style="text-align: left;"><code>summary(lm())</code>, <code>summary(aov())</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Residual standard error</code></td>
+<td style="text-align: left;">Desviación estándar de los residuos</td>
+<td style="text-align: left;"><code>summary(lm())</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>on 6 degrees of freedom</code></td>
+<td style="text-align: left;">Con 6 grados de libertad</td>
+<td style="text-align: left;"><code>summary(lm())</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Multiple R-squared</code>, <code>Adjusted R-squared</code></td>
+<td style="text-align: left;"><span class="math inline">\(R^2\)</span> y <span class="math inline">\(R^2\)</span> ajustado</td>
+<td style="text-align: left;"><code>summary(lm())</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>F-statistic: ... on 1 and 6 DF</code></td>
+<td style="text-align: left;">Estadístico <span class="math inline">\(F\)</span> con 1 y 6 grados de libertad</td>
+<td style="text-align: left;"><code>summary(lm())</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Analysis of Variance Table</code></td>
+<td style="text-align: left;">Cuadro de análisis de varianza</td>
+<td style="text-align: left;"><code>anova()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Response:</code></td>
+<td style="text-align: left;">Variable de respuesta</td>
+<td style="text-align: left;"><code>anova()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Df</code></td>
+<td style="text-align: left;">Grados de libertad</td>
+<td style="text-align: left;"><code>anova()</code>, <code>summary(aov())</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Sum Sq</code></td>
+<td style="text-align: left;">Suma de cuadrados</td>
+<td style="text-align: left;"><code>anova()</code>, <code>summary(aov())</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Mean Sq</code></td>
+<td style="text-align: left;">Cuadrado medio (suma de cuadrados entre grados de libertad)</td>
+<td style="text-align: left;"><code>anova()</code>, <code>summary(aov())</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>F value</code>, <code>Pr(&gt;F)</code></td>
+<td style="text-align: left;">Estadístico <span class="math inline">\(F\)</span> y su valor <span class="math inline">\(p\)</span></td>
+<td style="text-align: left;"><code>anova()</code>, <code>summary(aov())</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Tukey multiple comparisons of means</code></td>
+<td style="text-align: left;">Comparaciones múltiples de medias de Tukey</td>
+<td style="text-align: left;"><code>TukeyHSD()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>95% family-wise confidence level</code></td>
+<td style="text-align: left;">Nivel de confianza de 95 % para el conjunto de comparaciones</td>
+<td style="text-align: left;"><code>TukeyHSD()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>diff</code>, <code>lwr</code>, <code>upr</code>, <code>p adj</code></td>
+<td style="text-align: left;">Diferencia, límite inferior, límite superior, valor <span class="math inline">\(p\)</span> ajustado</td>
+<td style="text-align: left;"><code>TukeyHSD()</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-apc-errores" class="level2" data-number="C.4">
+<h2 data-number="C.4" class="anchored" data-anchor-id="sec-apc-errores"><span class="header-section-number">C.4</span> Mensajes de error y advertencia</h2>
+<p>Un mensaje que empieza con <code>Error</code> detiene la instrucción. Uno que empieza con <code>Warning</code> es una advertencia: R hizo el cálculo, pero algo puede estar mal y conviene revisarlo. El <a href="#tbl-apc-errores" class="quarto-xref">Cuadro&nbsp;<span>C.3</span></a> traduce los mensajes que más aparecen al empezar y dice qué revisar.</p>
+<div id="tbl-apc-errores" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-apc-errores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Cuadro&nbsp;C.3: Mensajes frecuentes de error y advertencia de R.
+</figcaption>
+<div aria-describedby="tbl-apc-errores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Mensaje de R</th>
+<th style="text-align: left;">Qué quiere decir</th>
+<th style="text-align: left;">Qué revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>object 'x' not found</code></td>
+<td style="text-align: left;">No existe un objeto llamado <code>x</code></td>
+<td style="text-align: left;">Que el objeto se haya creado antes y que el nombre esté bien escrito, con las mismas mayúsculas.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>could not find function "f"</code></td>
+<td style="text-align: left;">No existe una función llamada <code>f</code></td>
+<td style="text-align: left;">El nombre de la función o que se haya cargado su paquete con <code>library()</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>there is no package called 'x'</code></td>
+<td style="text-align: left;">El paquete no está instalado</td>
+<td style="text-align: left;">Instalarlo con <code>install.packages("x")</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>unexpected symbol</code></td>
+<td style="text-align: left;">Hay algo de más o de menos en la instrucción</td>
+<td style="text-align: left;">Una coma, un paréntesis o unas comillas que faltan.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>unexpected ')'</code></td>
+<td style="text-align: left;">Sobra un paréntesis</td>
+<td style="text-align: left;">Contar los paréntesis que abren y los que cierran.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cannot open file 'x.csv': No such file or directory</code></td>
+<td style="text-align: left;">El archivo no está donde R lo busca</td>
+<td style="text-align: left;">El nombre del archivo y la carpeta de trabajo (<code>getwd()</code>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>non-numeric argument to binary operator</code></td>
+<td style="text-align: left;">Se intentó hacer una cuenta con un texto</td>
+<td style="text-align: left;">Que la columna sea numérica (<code>class()</code>, <code>str()</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>NAs introduced by coercion</code></td>
+<td style="text-align: left;">Al convertir a número, algunos valores no se pudieron convertir y quedaron como <code>NA</code></td>
+<td style="text-align: left;">Textos o comas decimales dentro de una columna de números.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>argument is not numeric or logical: returning NA</code></td>
+<td style="text-align: left;">Se pidió un promedio de algo que no es numérico</td>
+<td style="text-align: left;">El tipo de la columna con <code>class()</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<script>
+(function () {
+  var caja = document.getElementById("buscar-glosario");
+  if (!caja) return;
+  var entrada = caja.querySelector("input"), aviso = caja.querySelector(".resultado");
+  // Filas de los cuadros de este apéndice (sus etiquetas empiezan con tbl-apc-)
+  var filas = Array.prototype.slice.call(document.querySelectorAll('[id^="tbl-apc-"] tbody tr'));
+  // Quita tildes y mayúsculas para comparar
+  function limpiar(t) { return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  var textos = filas.map(function (tr) { return limpiar(tr.textContent); });
+  entrada.addEventListener("input", function () {
+    var q = limpiar(entrada.value.trim()), n = 0;
+    filas.forEach(function (tr, i) {
+      var ok = !q || textos[i].indexOf(q) >= 0;
+      tr.style.display = ok ? "" : "none";
+      if (ok) n++;
+    });
+    aviso.textContent = !q ? "" : n === 0 ? "Ningún término coincide. Pruebe con otra palabra." :
+      n === 1 ? "Una fila coincide." : n + " filas coinciden.";
+  });
+})();
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<!--
+  Herramientas de lectura del libro: búsqueda en todo el texto (funciona sin
+  internet) y ajustes de accesibilidad (tamaño de letra, alto contraste y
+  fuente más legible). Los ajustes se guardan en el navegador del lector.
+  Lo insertan _quarto.yml (libro web) y herramientas/publicar.R (un solo archivo).
+  En el libro web, Quarto ya trae su propia búsqueda, así que aquí no se agrega.
+-->
+<style>
+  #barra-lectura {
+    position: fixed; top: 0.6rem; right: 1rem; z-index: 1060;
+    display: flex; gap: 0.35rem; align-items: center;
+  }
+  #barra-lectura > button, #barra-lectura > a.boton-barra, #barra-lectura > .quarto-color-scheme-toggle,
+  #barra-lectura #quarto-search .aa-DetachedSearchButton {
+    position: static; display: inline-flex; align-items: center; justify-content: center;
+    min-width: 2.3rem; height: 2.3rem; padding: 0 0.55rem;
+    background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #212529);
+    border: 1px solid var(--bs-border-color, #ced4da); border-radius: 0.45rem;
+    font: 600 0.95rem/1 system-ui, sans-serif; cursor: pointer; text-decoration: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  }
+  #barra-lectura > a.boton-barra:hover, #barra-lectura > .quarto-color-scheme-toggle:hover,
+  #barra-lectura #quarto-search .aa-DetachedSearchButton:hover,
+  #barra-lectura > button:hover, #barra-lectura > button[aria-expanded="true"] {
+    border-color: var(--acento-2); color: var(--acento-2);
+  }
+  #barra-lectura > button:focus-visible, .panel-lectura button:focus-visible,
+  .panel-lectura input:focus-visible { outline: 3px solid var(--acento-2); outline-offset: 2px; }
+  #barra-lectura svg { width: 1.05rem; height: 1.05rem; }
+  #barra-lectura > a.boton-barra:focus-visible { outline: 3px solid var(--acento-2); outline-offset: 2px; }
+  /* Búsqueda de Quarto (libro web) con la misma forma que los demás botones */
+  #barra-lectura #quarto-search { position: static; margin: 0; padding: 0; }
+  #barra-lectura #quarto-search .aa-DetachedSearchButton { margin: 0; }
+  /* Libro web: el índice del capítulo, a la derecha, empieza debajo de la barra */
+  #quarto-margin-sidebar { padding-top: 2.6rem; }
+  #barra-lectura #quarto-search .aa-Autocomplete, #barra-lectura #quarto-search .aa-DetachedSearchButton { width: auto; }
+  #barra-lectura #quarto-search .aa-DetachedSearchButtonIcon { width: auto; color: inherit; cursor: pointer; }
+  #barra-lectura #quarto-search .aa-DetachedSearchButtonPlaceholder,
+  #barra-lectura #quarto-search .aa-DetachedSearchButtonQuery { display: none; }
+  #barra-lectura #quarto-search .aa-DetachedSearchButtonIcon svg { color: currentColor; }
+  /* Icono propio del interruptor de modo oscuro (luna en modo claro, sol en
+     modo oscuro), dibujado con el color del texto para que se vea en ambos */
+  #barra-lectura > .quarto-color-scheme-toggle .bi::before {
+    content: ""; display: inline-block; width: 1.05rem; height: 1.05rem;
+    background: currentColor; -webkit-mask: var(--icono-modo) center / contain no-repeat; mask: var(--icono-modo) center / contain no-repeat;
+  }
+  #barra-lectura > .quarto-color-scheme-toggle {
+    --icono-modo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278'/%3E%3C/svg%3E");
+  }
+  #barra-lectura > .quarto-color-scheme-toggle.alternate {
+    --icono-modo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708'/%3E%3C/svg%3E");
+  }
+
+  .panel-lectura {
+    position: fixed; top: 3.4rem; right: 1rem; z-index: 1060; display: none;
+    width: min(24rem, calc(100vw - 2rem)); max-height: calc(100vh - 5rem); overflow: auto;
+    background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #212529);
+    border: 1px solid var(--bs-border-color, #ced4da); border-radius: 0.6rem;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); padding: 1rem;
+    font-family: system-ui, sans-serif; font-size: 0.95rem;
+  }
+  .panel-lectura.abierto { display: block; }
+  .panel-lectura h2 { font-size: 1rem; margin: 0 0 0.75rem; font-weight: 700; border: 0; padding: 0; }
+  .panel-lectura .fila { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0.6rem 0; }
+  .panel-lectura .grupo { display: inline-flex; gap: 0.3rem; }
+  .panel-lectura .grupo button, .panel-lectura .restablecer {
+    min-width: 2.4rem; padding: 0.3rem 0.6rem; border-radius: 0.4rem; cursor: pointer;
+    border: 1px solid var(--bs-border-color, #ced4da);
+    background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #212529); font: inherit;
+  }
+  .panel-lectura button[aria-pressed="true"] { background: var(--acento-2); border-color: var(--acento-2); color: #fff; }
+  body.quarto-dark .panel-lectura button[aria-pressed="true"] { color: #111; }
+  .panel-lectura .restablecer { width: 100%; margin-top: 0.6rem; }
+  .panel-lectura .nota { color: var(--bs-secondary-color, #6c757d); font-size: 0.85rem; margin: 0.6rem 0 0; }
+
+  #caja-busqueda {
+    width: 100%; padding: 0.5rem 0.65rem; font: inherit; border-radius: 0.4rem;
+    border: 1px solid var(--bs-border-color, #ced4da);
+    background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #212529);
+  }
+  #resultados-busqueda { list-style: none; margin: 0.6rem 0 0; padding: 0; }
+  #resultados-busqueda li { border-top: 1px solid var(--bs-border-color, #e9ecef); }
+  #resultados-busqueda a { display: block; padding: 0.5rem 0.2rem; text-decoration: none; color: inherit; }
+  #resultados-busqueda a:hover, #resultados-busqueda a:focus { background: color-mix(in srgb, var(--acento-2) 8%, transparent); }
+  #resultados-busqueda .lugar { display: block; font-size: 0.8rem; color: var(--acento-2); font-weight: 600; }
+  #resultados-busqueda mark { padding: 0; background: #ffe58a; color: #000; }
+  .resaltado-busqueda { outline: 3px solid #f0ad4e; outline-offset: 3px; transition: outline-color 1s; }
+
+  /* Fuente más legible: sin serifa, más espacio entre letras y líneas */
+  body.lectura-legible #quarto-document-content :is(p, li, td, th, dd, dt, figcaption, blockquote, .callout-body-container),
+  body.lectura-legible #TOC {
+    font-family: Verdana, Tahoma, "Segoe UI", sans-serif !important;
+    letter-spacing: 0.02em; word-spacing: 0.08em; line-height: 1.75;
+  }
+  body.lectura-legible #quarto-document-content :is(h1, h2, h3, h4) {
+    font-family: Verdana, Tahoma, "Segoe UI", sans-serif !important;
+  }
+
+  /* Alto contraste: texto negro sobre blanco (o blanco sobre negro en modo oscuro) */
+  body.lectura-contraste.quarto-light { --bs-body-color: #000; --bs-body-bg: #fff; background: #fff !important; color: #000 !important; }
+  body.lectura-contraste.quarto-light #quarto-document-content *:not(mark):not(code):not(pre) { color: #000 !important; }
+  body.lectura-contraste.quarto-light #quarto-document-content a { color: #0033cc !important; text-decoration: underline !important; }
+  body.lectura-contraste.quarto-dark { --bs-body-color: #fff; --bs-body-bg: #000; background: #000 !important; color: #fff !important; }
+  body.lectura-contraste.quarto-dark #quarto-document-content *:not(mark):not(code):not(pre) { color: #fff !important; }
+  body.lectura-contraste.quarto-dark #quarto-document-content a { color: #ffd84d !important; text-decoration: underline !important; }
+  body.lectura-contraste #quarto-document-content :is(.callout, table, th, td) { border-color: currentColor !important; }
+
+  @media (max-width: 767.98px) {
+    #barra-lectura { top: 0.4rem; right: 0.5rem; }
+    .panel-lectura { right: 0.5rem; top: 3.1rem; }
+  }
+  @media print { #barra-lectura, .panel-lectura { display: none !important; } }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var CLAVE = "libro-estadistica-lectura";
+  var ESCALAS = [0.9, 1, 1.12, 1.25, 1.4];
+  var ajustes = { escala: 1, contraste: false, legible: false };
+  try {
+    var guardado = JSON.parse(localStorage.getItem(CLAVE) || "null");
+    if (guardado) Object.assign(ajustes, guardado);
+  } catch (e) { /* sin almacenamiento: se usan los valores de fábrica */ }
+
+  function guardar() {
+    try { localStorage.setItem(CLAVE, JSON.stringify(ajustes)); } catch (e) {}
+  }
+  function aplicar() {
+    document.documentElement.style.fontSize = ajustes.escala === 1 ? "" : (ajustes.escala * 100) + "%";
+    document.body.classList.toggle("lectura-contraste", !!ajustes.contraste);
+    document.body.classList.toggle("lectura-legible", !!ajustes.legible);
+    var b;
+    if ((b = document.getElementById("lect-contraste"))) b.setAttribute("aria-pressed", String(!!ajustes.contraste));
+    if ((b = document.getElementById("lect-legible"))) b.setAttribute("aria-pressed", String(!!ajustes.legible));
+    if ((b = document.getElementById("lect-tamano"))) b.textContent = Math.round(ajustes.escala * 100) + " %";
+  }
+  aplicar();
+
+  var main = document.getElementById("quarto-document-content") || document.querySelector("main");
+  var hayBusquedaQuarto = !!document.getElementById("quarto-search");
+
+  // --- Barra de botones, arriba a la derecha, junto al modo oscuro ---
+  var barra = document.createElement("div");
+  barra.id = "barra-lectura";
+  var iconoLupa = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.74 10.34a6.5 6.5 0 1 0-1.4 1.4l3.85 3.85a1 1 0 0 0 1.4-1.4zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></svg>';
+  var iconoCasa = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h3a.5.5 0 0 0 .5-.5V11h2v3.5a.5.5 0 0 0 .5.5h3a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5H10v-3.5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5V14H3.5a.5.5 0 0 1-.5-.5V7.207l5-5z"/></svg>';
+  // Botón de inicio: en el libro web abre index.html; en el HTML de un solo
+  // archivo (sin barra lateral de Quarto) vuelve a la primera página, la portada.
+  // Se decide al hacer clic, porque la barra lateral puede cargarse después.
+  var html = '<a id="boton-inicio" class="boton-barra" href="./index.html"' +
+    ' aria-label="Ir a la portada" title="Ir a la portada">' + iconoCasa + '</a>';
+  // Presentaciones de clase (publicadas junto al libro en /clases/)
+  var iconoPizarra = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a.5.5 0 0 1 .473.337L9.046 2H14a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1.85l1.323 3.837a.5.5 0 1 1-.946.326L11.092 11H8.5v3a.5.5 0 0 1-1 0v-3H4.908l-1.435 4.163a.5.5 0 1 1-.946-.326L3.85 11H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h4.954L7.527.337A.5.5 0 0 1 8 0M2 3v7h12V3z"/></svg>';
+  html += '<a id="boton-clases" class="boton-barra" href="https://ems270900.github.io/Libro_Estad-stica/clases/"' +
+    ' aria-label="Presentaciones de clase" title="Presentaciones de clase">' + iconoPizarra + '</a>';
+  if (!hayBusquedaQuarto) {
+    html += '<button type="button" id="boton-busqueda" aria-label="Buscar en el libro" aria-expanded="false" aria-controls="panel-busqueda" title="Buscar en el libro (Ctrl+K)">' + iconoLupa + '</button>';
+  }
+  html += '<button type="button" id="boton-acceso" aria-label="Opciones de lectura: tamaño de letra, contraste y fuente" aria-expanded="false" aria-controls="panel-acceso" title="Tamaño de letra, contraste y fuente">Aa</button>';
+  barra.innerHTML = html;
+  document.body.appendChild(barra);
+  document.getElementById("boton-inicio").addEventListener("click", function (e) {
+    // Libro web: el enlace normal a index.html
+    if (document.querySelector("#quarto-sidebar .sidebar-menu-container")) return;
+    // HTML de un solo archivo: volver a la primera página, la portada
+    e.preventDefault();
+    // Sin destino en la dirección, assets/js/paginas.html muestra la portada
+    history.pushState(null, "", location.pathname + location.search);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    window.scrollTo(0, 0);
+  });
+  // Libro web: la búsqueda de Quarto (botón con lupa) pasa a la misma barra
+  var busquedaQuarto = document.getElementById("quarto-search");
+  if (busquedaQuarto) {
+    busquedaQuarto.classList.remove("px-1", "quarto-navigation-tool");
+    barra.insertBefore(busquedaQuarto, document.getElementById("boton-acceso"));
+  }
+
+  // El interruptor de modo oscuro de Quarto pasa a la misma barra, que está
+  // fija arriba a la derecha y se ve en todos los capítulos. En el libro de un
+  // solo archivo Quarto crea el interruptor después de este código, así que se
+  // intenta de nuevo cuando la página termina de cargar.
+  function moverInterruptor() {
+    var interruptor = document.querySelector("body > .quarto-color-scheme-toggle.top-right") ||
+      document.querySelector("#quarto-sidebar .sidebar-tools-main .quarto-color-scheme-toggle");
+    if (!interruptor) return;
+    interruptor.classList.remove("top-right", "quarto-navigation-tool", "px-1");
+    interruptor.setAttribute("aria-label", "Cambiar entre modo claro y oscuro");
+    interruptor.title = "Modo claro u oscuro";
+    barra.appendChild(interruptor);
+    // Quarto no recuerda el modo cuando el libro se abre como archivo local;
+    // se guarda aquí para que se mantenga al volver a abrirlo
+    interruptor.addEventListener("click", function () {
+      setTimeout(function () {
+        try { localStorage.setItem("libro-modo-oscuro", document.body.classList.contains("quarto-dark") ? "1" : "0"); } catch (e) {}
+      }, 0);
+    });
+    var oscuro = null;
+    try { oscuro = localStorage.getItem("libro-modo-oscuro"); } catch (e) {}
+    if (oscuro === "1" && !document.body.classList.contains("quarto-dark") && window.quartoToggleColorScheme) {
+      window.quartoToggleColorScheme();
+    }
+  }
+  moverInterruptor();
+  document.addEventListener("DOMContentLoaded", moverInterruptor);
+  window.addEventListener("load", moverInterruptor);
+
+  // --- Panel de accesibilidad ---
+  var panelAcceso = document.createElement("div");
+  panelAcceso.className = "panel-lectura";
+  panelAcceso.id = "panel-acceso";
+  panelAcceso.setAttribute("role", "dialog");
+  panelAcceso.setAttribute("aria-label", "Opciones de lectura");
+  panelAcceso.innerHTML =
+    '<h2>Opciones de lectura</h2>' +
+    '<div class="fila"><span>Tamaño de letra</span><span class="grupo">' +
+      '<button type="button" id="lect-menos" aria-label="Letra más pequeña">A&minus;</button>' +
+      '<button type="button" id="lect-tamano" aria-label="Volver al tamaño normal" title="Tamaño normal">100 %</button>' +
+      '<button type="button" id="lect-mas" aria-label="Letra más grande">A+</button></span></div>' +
+    '<div class="fila"><span>Alto contraste</span><span class="grupo">' +
+      '<button type="button" id="lect-contraste" aria-pressed="false">Activar</button></span></div>' +
+    '<div class="fila"><span>Fuente más legible</span><span class="grupo">' +
+      '<button type="button" id="lect-legible" aria-pressed="false">Activar</button></span></div>' +
+    '<button type="button" class="restablecer" id="lect-restablecer">Restablecer</button>' +
+    '<p class="nota">Los ajustes se guardan en este navegador. El modo oscuro está en el botón de al lado.</p>';
+  document.body.appendChild(panelAcceso);
+
+  function cambiarEscala(paso) {
+    var i = ESCALAS.indexOf(ajustes.escala);
+    if (i < 0) i = 1;
+    i = paso === 0 ? 1 : Math.min(ESCALAS.length - 1, Math.max(0, i + paso));
+    ajustes.escala = ESCALAS[i];
+    aplicar(); guardar();
+  }
+  document.getElementById("lect-menos").addEventListener("click", function () { cambiarEscala(-1); });
+  document.getElementById("lect-mas").addEventListener("click", function () { cambiarEscala(1); });
+  document.getElementById("lect-tamano").addEventListener("click", function () { cambiarEscala(0); });
+  document.getElementById("lect-contraste").addEventListener("click", function () {
+    ajustes.contraste = !ajustes.contraste; aplicar(); guardar();
+  });
+  document.getElementById("lect-legible").addEventListener("click", function () {
+    ajustes.legible = !ajustes.legible; aplicar(); guardar();
+  });
+  document.getElementById("lect-restablecer").addEventListener("click", function () {
+    ajustes = { escala: 1, contraste: false, legible: false }; aplicar(); guardar();
+  });
+  aplicar();
+
+  // --- Panel de búsqueda (solo en el libro de un archivo) ---
+  var panelBusqueda = null;
+  if (!hayBusquedaQuarto && main) {
+    panelBusqueda = document.createElement("div");
+    panelBusqueda.className = "panel-lectura";
+    panelBusqueda.id = "panel-busqueda";
+    panelBusqueda.setAttribute("role", "dialog");
+    panelBusqueda.setAttribute("aria-label", "Buscar en el libro");
+    panelBusqueda.innerHTML =
+      '<h2>Buscar en el libro</h2>' +
+      '<input type="search" id="caja-busqueda" placeholder="Por ejemplo: Thiessen, curva masa…" autocomplete="off" aria-describedby="estado-busqueda">' +
+      '<p class="nota" id="estado-busqueda" aria-live="polite">Escriba al menos 3 letras. No distingue tildes ni mayúsculas.</p>' +
+      '<ul id="resultados-busqueda"></ul>';
+    document.body.appendChild(panelBusqueda);
+  }
+
+  function normalizar(t) {
+    return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  }
+
+  // Índice: cada párrafo, elemento de lista, celda o leyenda, con su capítulo y sección
+  var indice = null;
+  function construirIndice() {
+    indice = [];
+    var nodos = main.querySelectorAll("p, li, td, th, figcaption, h1, h2, h3, h4, .callout-title-container");
+    Array.prototype.forEach.call(nodos, function (el) {
+      if (el.closest(".nav-capitulos, #TOC, .panel-lectura, pre, .sourceCode, script, style")) return;
+      if (el.tagName === "LI" && el.querySelector("p")) return;   // ya se indexan sus párrafos
+      var texto = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (texto.length < 3) return;
+      var sec = el.closest("section[id]");
+      var cap = el.closest("section.level1");
+      var h1 = cap ? cap.querySelector("h1") : null;
+      var hs = sec && sec !== cap ? sec.querySelector(":scope > h2, :scope > h3, :scope > h4") : null;
+      indice.push({
+        el: el, texto: texto, norm: normalizar(texto),
+        destino: (sec || cap || {}).id || "",
+        capitulo: h1 ? h1.textContent.replace(/\s+/g, " ").trim() : "",
+        seccion: hs ? hs.textContent.replace(/\s+/g, " ").trim() : ""
+      });
+    });
+  }
+
+  function escaparHtml(t) {
+    return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+  function fragmento(item, palabras) {
+    var pos = item.norm.indexOf(palabras[0]);
+    var ini = Math.max(0, pos - 60), fin = Math.min(item.texto.length, pos + 140);
+    var trozo = item.texto.slice(ini, fin), trozoNorm = item.norm.slice(ini, fin);
+    // Resalta cada palabra buscada (las posiciones coinciden porque normalizar no cambia la longitud
+    // de los caracteres comunes del español)
+    var marcas = [];
+    palabras.forEach(function (w) {
+      var k = trozoNorm.indexOf(w);
+      while (k >= 0) { marcas.push([k, k + w.length]); k = trozoNorm.indexOf(w, k + w.length); }
+    });
+    marcas.sort(function (a, b) { return a[0] - b[0]; });
+    var salida = "", ultimo = 0;
+    marcas.forEach(function (m) {
+      if (m[0] < ultimo) return;
+      salida += escaparHtml(trozo.slice(ultimo, m[0])) + "<mark>" + escaparHtml(trozo.slice(m[0], m[1])) + "</mark>";
+      ultimo = m[1];
+    });
+    salida += escaparHtml(trozo.slice(ultimo));
+    return (ini > 0 ? "… " : "") + salida + (fin < item.texto.length ? " …" : "");
+  }
+
+  var temporizador = null;
+  function buscar() {
+    var caja = document.getElementById("caja-busqueda");
+    var estado = document.getElementById("estado-busqueda");
+    var lista = document.getElementById("resultados-busqueda");
+    var consulta = normalizar(caja.value.trim());
+    lista.innerHTML = "";
+    if (consulta.length < 3) {
+      estado.textContent = "Escriba al menos 3 letras. No distingue tildes ni mayúsculas.";
+      return;
+    }
+    if (!indice) construirIndice();
+    var palabras = consulta.split(/\s+/).filter(Boolean);
+    var hallados = indice.filter(function (it) {
+      return palabras.every(function (w) { return it.norm.indexOf(w) >= 0; });
+    });
+    var MAX = 60;
+    estado.textContent = hallados.length === 0 ? "Sin resultados." :
+      (hallados.length > MAX ? "Se muestran " + MAX + " de " + hallados.length + " resultados." :
+       hallados.length + (hallados.length === 1 ? " resultado." : " resultados."));
+    hallados.slice(0, MAX).forEach(function (it) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + it.destino;
+      var lugar = it.capitulo + (it.seccion && it.seccion !== it.capitulo ? " › " + it.seccion : "");
+      a.innerHTML = '<span class="lugar">' + escaparHtml(lugar) + "</span>" + fragmento(it, palabras);
+      a.addEventListener("click", function () {
+        cerrarPaneles();
+        // La navegación por capítulos abre la página; después se lleva al párrafo exacto
+        setTimeout(function () {
+          it.el.scrollIntoView({ block: "center" });
+          it.el.classList.add("resaltado-busqueda");
+          setTimeout(function () { it.el.classList.remove("resaltado-busqueda"); }, 2500);
+        }, 60);
+      });
+      li.appendChild(a);
+      lista.appendChild(li);
+    });
+  }
+
+  // --- Abrir y cerrar paneles ---
+  function cerrarPaneles() {
+    [panelAcceso, panelBusqueda].forEach(function (p) { if (p) p.classList.remove("abierto"); });
+    Array.prototype.forEach.call(barra.querySelectorAll("button[aria-expanded]"), function (b) {
+      b.setAttribute("aria-expanded", "false");
+    });
+  }
+  function alternar(panel, boton, foco) {
+    var abrir = !panel.classList.contains("abierto");
+    cerrarPaneles();
+    if (abrir) {
+      panel.classList.add("abierto");
+      boton.setAttribute("aria-expanded", "true");
+      if (foco) foco.focus();
+    }
+  }
+  document.getElementById("boton-acceso").addEventListener("click", function () {
+    alternar(panelAcceso, this, document.getElementById("lect-mas"));
+  });
+  if (panelBusqueda) {
+    var caja = document.getElementById("caja-busqueda");
+    document.getElementById("boton-busqueda").addEventListener("click", function () {
+      alternar(panelBusqueda, this, caja);
+    });
+    caja.addEventListener("input", function () {
+      clearTimeout(temporizador);
+      temporizador = setTimeout(buscar, 200);
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") cerrarPaneles();
+    if (panelBusqueda && (e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
+      e.preventDefault();
+      alternar(panelBusqueda, document.getElementById("boton-busqueda"), document.getElementById("caja-busqueda"));
+    }
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".panel-lectura, #barra-lectura")) cerrarPaneles();
+  });
+});
+</script>
+
+<!--
+  Notas al pie de los cuadros hechos con kableExtra: Quarto parte la celda que
+  ocupa todo el ancho en una celda por columna, y la nota queda apretada en la
+  primera columna. Aquí se vuelve a unir en una sola celda de todo el ancho.
+-->
+<style>
+  tfoot td.nota-cuadro { text-align: left !important; padding: 0.4rem 0.5rem !important;
+    font-size: 0.9em; white-space: normal; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("tfoot tr").forEach(function (fila) {
+    var celdas = Array.prototype.slice.call(fila.cells);
+    if (celdas.length < 2 || celdas[0].textContent.trim() === "") return;
+    var vacias = celdas.slice(1).every(function (c) { return c.textContent.trim() === ""; });
+    if (!vacias) return;
+    celdas[0].colSpan = celdas.length;
+    celdas[0].classList.add("nota-cuadro");
+    celdas.slice(1).forEach(function (c) { c.remove(); });
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/ems270900\.github\.io\/Libro_Estad-stica\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+          // target, if specified
+          link.setAttribute("target", "_blank");
+          if (link.getAttribute("rel") === null) {
+            link.setAttribute("rel", "noopener");
+          }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./B-funciones_r.html" class="pagination-link" aria-label="Funciones de R usadas en el libro">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Funciones de R usadas en el libro</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Ing. Edwin Matarrita Segura. Texto bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>; código R bajo licencia <a href="https://github.com/ems270900/Libro_Estad-stica/blob/main/LICENSE-CODE">MIT</a>.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Este libro fue construido con <a href="https://quarto.org/">Quarto</a> y <a href="https://posit.co/download/rstudio-desktop/">RStudio</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

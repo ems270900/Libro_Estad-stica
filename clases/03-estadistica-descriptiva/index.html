@@ -1,0 +1,3102 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.6.42">
+
+  <title>Tema 3. Estadística descriptiva</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-9bb2db00d83e67e15c0be69460674273.css">
+  <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+
+<section id="section" class="slide level2 portada-clase" data-background-gradient="linear-gradient(120deg, #062a30 0%, #0f5560 60%, #2b8a96 100%)" data-capitulo="https://ems270900.github.io/Libro_Estad-stica/09-medidas_descriptivas.html">
+<h2></h2>
+<p><span class="tema">Tema 3</span></p>
+<p><span class="titulo-portada">Estadística descriptiva</span></p>
+<p>Presentación de clase basada en el libro <em>Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil</em></p>
+<p><span class="autor">Ing. Edwin Matarrita Segura</span><br> <span class="afiliacion">Escuela de Ingeniería Civil, Universidad de Costa Rica</span></p>
+<div class="logos">
+<p><img data-src="../assets/img/logoeic.png" height="80"> <img data-src="../assets/img/logoucr.png" height="80"></p>
+</div>
+</section>
+<section id="indice" class="slide level2">
+<h2>Clases del tema</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Clase</th>
+<th style="text-align: left;">Contenido</th>
+<th style="text-align: center;">Capítulos del libro</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">3.1</td>
+<td style="text-align: left;"><a href="#//clase1">Datos, cuadros y gráficos</a></td>
+<td style="text-align: center;"><a href="https://ems270900.github.io/Libro_Estad-stica/07-estadistica_ingenieria.html">7</a>, <a href="https://ems270900.github.io/Libro_Estad-stica/08-presentacion_datos.html">8</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3.2</td>
+<td style="text-align: left;"><a href="#//clase2">Medidas de tendencia central</a></td>
+<td style="text-align: center;"><a href="https://ems270900.github.io/Libro_Estad-stica/09-medidas_descriptivas.html#sec-med-centro">9</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3.3</td>
+<td style="text-align: left;"><a href="#//clase3">Medidas de posición y de variabilidad</a></td>
+<td style="text-align: center;"><a href="https://ems270900.github.io/Libro_Estad-stica/09-medidas_descriptivas.html#sec-med-posicion">9</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3.4</td>
+<td style="text-align: left;"><a href="#//clase4">Diagrama de caja, resistencia y repaso</a></td>
+<td style="text-align: center;"><a href="https://ems270900.github.io/Libro_Estad-stica/09-medidas_descriptivas.html#sec-med-atipicos">9</a></td>
+</tr>
+</tbody>
+</table>
+<p>Datos de los ejemplos (CSV): <a href="datos/caudal_maximo_anual.csv" class="boton-datos" download="caudal_maximo_anual.csv">Caudal máximo anual</a> <a href="datos/precipitacion_maxima_diaria.csv" class="boton-datos" download="precipitacion_maxima_diaria.csv">Lluvia máxima diaria</a> <a href="datos/velocidades_punto_hipoteticas.csv" class="boton-datos" download="velocidades_punto_hipoteticas.csv">Velocidades (hipotéticas)</a></p>
+<!-- ===================================================================== -->
+</section>
+<section>
+<section id="clase1" class="title-slide slide level1 separador center" data-background-color="#0f5560">
+<h1>3.1 Datos, cuadros y gráficos</h1>
+<p>Capítulos 7 y 8 del libro</p>
+</section>
+<section id="qué-es-la-estadística-descriptiva" class="slide level2">
+<h2>Qué es la estadística descriptiva</h2>
+<div class="pregunta">
+<p>El registro de caudales máximos de un río tiene 53 años: 53 números que llenan una hoja. ¿Cómo se explica en un minuto lo que dicen?</p>
+</div>
+<ul>
+<li>La estadística descriptiva ordena y resume los datos que se tienen, con cuadros, gráficos y unos pocos números.</li>
+<li>Responde cuatro preguntas: dónde está el centro de los datos (un valor típico), cuánto varían, qué forma tiene su distribución y si hay datos raros.</li>
+<li>Es el primer paso de cualquier estudio: primero se miran los datos.</li>
+</ul>
+<div class="idea">
+<p>La descriptiva habla solo de los datos medidos. Concluir sobre lo que no se midió es trabajo de la inferencia.</p>
+</div>
+</section>
+<section id="descriptiva-e-inferencial" class="slide level2">
+<h2>Descriptiva e inferencial</h2>
+<div class="columns">
+<div class="column" style="width:47%;">
+<p>Descriptiva: “En los 53 años de registro, el caudal máximo anual promedio fue 637 m³/s.”</p>
+<p>Inferencial: “El caudal máximo medio del río, contando los años no medidos, está con alta confianza entre unos 540 y 735 m³/s.”</p>
+<p>La segunda frase habla de algo que no se midió completo y necesita probabilidad para dar su margen de error (tema 6).</p>
+</div><div class="column" style="width:53%;">
+<svg viewbox="0 0 600 360" width="100%" role="img" aria-label="Población grande a la izquierda y muestra pequeña a la derecha; una flecha de muestreo va de la población a la muestra y otra de inferencia regresa">
+  <defs><marker id="s3-fl" viewbox="0 0 10 10" refx="8.5" refy="5" markerwidth="7" markerheight="7" orient="auto"><path d="M0,1L9.5,5L0,9Z" fill="#7d8a94"></path></marker>
+  <marker id="s3-fla" viewbox="0 0 10 10" refx="8.5" refy="5" markerwidth="7" markerheight="7" orient="auto"><path d="M0,1L9.5,5L0,9Z" fill="#a26800"></path></marker></defs>
+  <ellipse cx="160" cy="185" rx="145" ry="105" fill="#ffffff" stroke="#a9cdd1" stroke-width="2"></ellipse>
+  <ellipse cx="480" cy="185" rx="85" ry="62" fill="#e4f0f1" stroke="#0f5560" stroke-width="2"></ellipse>
+  <g fill="#9aa5ad"><circle cx="90" cy="150" r="5"></circle><circle cx="120" cy="210" r="5"></circle><circle cx="150" cy="130" r="5"></circle><circle cx="185" cy="240" r="5"></circle><circle cx="210" cy="170" r="5"></circle><circle cx="240" cy="215" r="5"></circle><circle cx="70" cy="200" r="5"></circle><circle cx="130" cy="260" r="5"></circle><circle cx="230" cy="125" r="5"></circle><circle cx="165" cy="185" r="5"></circle><circle cx="105" cy="115" r="5"></circle><circle cx="260" cy="170" r="5"></circle></g>
+  <g fill="#1b7f8c"><circle cx="440" cy="170" r="6"></circle><circle cx="470" cy="205" r="6"></circle><circle cx="500" cy="160" r="6"></circle><circle cx="520" cy="200" r="6"></circle><circle cx="455" cy="190" r="6"></circle></g>
+  <text x="160" y="62" text-anchor="middle" font-size="22" font-weight="600" fill="#1d2327">Población (N)</text>
+  <text x="160" y="318" text-anchor="middle" font-size="19" fill="#58626c">parámetros: μ, σ</text>
+  <text x="480" y="105" text-anchor="middle" font-size="22" font-weight="600" fill="#1d2327">Muestra (n)</text>
+  <text x="480" y="275" text-anchor="middle" font-size="19" fill="#8a5a00" font-weight="600">estadísticos: x̄, s</text>
+  <text x="480" y="300" text-anchor="middle" font-size="19" fill="#8a5a00" font-style="italic">estadística descriptiva</text>
+  <path d="M250,100 C330,30 380,40 430,128" fill="none" stroke="#7d8a94" stroke-width="2.5" marker-end="url(#s3-fl)"></path>
+  <text x="340" y="38" text-anchor="middle" font-size="19" fill="#58626c">muestreo</text>
+  <path d="M410,225 C380,330 320,345 262,262" fill="none" stroke="#a26800" stroke-width="2.5" marker-end="url(#s3-fla)"></path>
+  <text x="330" y="352" text-anchor="middle" font-size="19" fill="#8a5a00">inferencia (con probabilidad)</text>
+</svg>
+</div></div>
+<p><span class="nota">m³/s: metros cúbicos por segundo, unidad de caudal (volumen de agua que pasa por una sección en un segundo).</span></p>
+</section>
+<section id="unidad-característica-y-observación" class="slide level2">
+<h2>Unidad, característica y observación</h2>
+<ul>
+<li><strong>Unidad estadística.</strong> Cada elemento que se estudia y del que se obtienen datos: un puente, un año de registro, una muestra de agua.</li>
+<li><strong>Característica (variable).</strong> Lo que interesa de cada unidad. Se llama variable porque cambia de una unidad a otra.</li>
+<li><strong>Observación (dato).</strong> El valor que toma la variable en una unidad concreta.</li>
+</ul>
+<div class="tabla-compacta">
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Estudio</th>
+<th style="text-align: left;">Unidad estadística</th>
+<th style="text-align: left;">Características</th>
+<th style="text-align: left;">Observaciones de una unidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Estado de los puentes de una región</td>
+<td style="text-align: left;">Cada puente inspeccionado</td>
+<td style="text-align: left;">Material, estado, longitud (m), carriles</td>
+<td style="text-align: left;">Concreto, regular, 48.3 m, 2 carriles</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Crecidas de un río</td>
+<td style="text-align: left;">Cada año de registro</td>
+<td style="text-align: left;">Caudal máximo (m³/s), época del año, nivel del río (m)</td>
+<td style="text-align: left;">1020 m³/s, lluviosa, 5.3 m</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Calidad del agua potable</td>
+<td style="text-align: left;">Cada muestra de agua</td>
+<td style="text-align: left;">Turbiedad (UNT), cloro residual (mg/L)</td>
+<td style="text-align: left;">0.8 UNT, 0.6 mg/L</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="nota">UNT: unidades nefelométricas de turbiedad (qué tan turbia está el agua). mg/L: miligramos por litro.</span></p>
+</section>
+<section id="cómo-se-ordenan-los-datos" class="slide level2">
+<h2>Cómo se ordenan los datos</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<table class="caption-top" data-quarto-postprocess="true" style="font-size:0.8em;margin-top:0.6em">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Puente</th>
+<th data-quarto-table-cell-role="th">Material</th>
+<th data-quarto-table-cell-role="th">Estado</th>
+<th data-quarto-table-cell-role="th">Carriles</th>
+<th data-quarto-table-cell-role="th" style="background: rgba(162,104,0,0.15)">Longitud (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P01</td>
+<td>Concreto</td>
+<td>Regular</td>
+<td>2</td>
+<td style="background: rgba(162,104,0,0.15)">48.3</td>
+</tr>
+<tr class="even" style="background:rgba(29,138,153,0.16)">
+<td>P02</td>
+<td>Acero</td>
+<td>Bueno</td>
+<td>2</td>
+<td style="background: #a26800; color: #fff; font-weight: 700">61.0</td>
+</tr>
+<tr class="odd">
+<td>P03</td>
+<td>Madera</td>
+<td>Malo</td>
+<td>1</td>
+<td style="background: rgba(162,104,0,0.15)">22.5</td>
+</tr>
+<tr class="even">
+<td>P04</td>
+<td>Mixto</td>
+<td>Regular</td>
+<td>4</td>
+<td style="background: rgba(162,104,0,0.15)">35.8</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:45%;">
+<ul>
+<li><strong>Fila:</strong> una unidad estadística (fila celeste: el puente P02).</li>
+<li><strong>Columna:</strong> una característica (columna ámbar: la longitud).</li>
+<li><strong>Celda:</strong> una observación (61.0 m).</li>
+</ul>
+<p>Así se arma una hoja de cálculo. Los datos con esta forma se llaman ordenados <span class="citation" data-cites="wickham2014tidy">(<a href="#/referencias" role="doc-biblioref" onclick="">Wickham, 2014</a>)</span>.</p>
+</div></div>
+</section>
+<section id="tipos-de-variables-repaso-del-tema-1" class="slide level2">
+<h2>Tipos de variables (repaso del tema 1)</h2>
+<p>Los tipos de variables se explicaron en el tema 1 (<a href="https://ems270900.github.io/Libro_Estad-stica/07-estadistica_ingenieria.html#sec-est-variables">libro, sección 7.5</a>). El tipo decide qué resumen y qué gráfico se pueden usar:</p>
+<div class="tabla-compacta">
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Ejemplo</th>
+<th style="text-align: left;">Centro</th>
+<th style="text-align: left;">Variabilidad</th>
+<th style="text-align: left;">Gráfico</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cualitativa nominal</td>
+<td style="text-align: left;">Material del puente</td>
+<td style="text-align: left;">Moda</td>
+<td style="text-align: left;">Proporciones</td>
+<td style="text-align: left;">Barras ordenadas por frecuencia</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cualitativa ordinal</td>
+<td style="text-align: left;">Estado del puente</td>
+<td style="text-align: left;">Moda y mediana</td>
+<td style="text-align: left;">Cuartiles</td>
+<td style="text-align: left;">Barras en el orden natural</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cuantitativa discreta</td>
+<td style="text-align: left;">Número de carriles</td>
+<td style="text-align: left;">Media, mediana y moda</td>
+<td style="text-align: left;">Desviación estándar, RIC</td>
+<td style="text-align: left;">Barras (pocos valores) o histograma</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cuantitativa continua</td>
+<td style="text-align: left;">Caudal máximo (m³/s)</td>
+<td style="text-align: left;">Media y mediana</td>
+<td style="text-align: left;">Desviación estándar, RIC</td>
+<td style="text-align: left;">Histograma, diagrama de caja</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="nota">Las medidas de este cuadro se explican en las clases 3.2 a 3.4. RIC: rango intercuartílico (clase 3.3).</span></p>
+</section>
+<section id="formas-de-presentar-los-datos" class="slide level2">
+<h2>Formas de presentar los datos</h2>
+<p>Los datos se presentan de tres formas, según cuántos sean y qué se quiera mostrar:</p>
+<ol type="1">
+<li><strong>Textual.</strong> Los números van dentro de la redacción.</li>
+<li><strong>Semitextual (cuadro).</strong> El texto se acompaña de un cuadro que separa las características de las observaciones, en filas y columnas.</li>
+<li><strong>Gráfica.</strong> Un dibujo muestra la forma de los datos, las tendencias y los valores raros.</li>
+</ol>
+<div class="idea">
+<p>Un informe técnico suele combinar las tres: el cuadro da las cifras exactas, el gráfico la forma, y una o dos oraciones dicen qué debe mirar quien lee <span class="citation" data-cites="wilke2019fundamentals">(<a href="#/referencias" role="doc-biblioref" onclick="">Wilke, 2019</a>)</span>.</p>
+</div>
+</section>
+<section id="presentación-textual" class="slide level2">
+<h2>Presentación textual</h2>
+<p>Se usa cuando hay pocas cifras y se quiere destacar alguna. Ejemplo (datos hipotéticos):</p>
+<blockquote>
+<p>“De los 40 puentes inspeccionados en el cantón, 16 son de concreto, 13 de acero, 7 mixtos y 4 de madera. El de madera más antiguo tiene 52 años.”</p>
+</blockquote>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Ventaja</strong></p>
+<ul>
+<li>La comparación se puede escribir explícita: “el concreto es el material más común”.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>Desventajas</strong></p>
+<ul>
+<li>Hay que leer todo el párrafo para entender las cifras.</li>
+<li>Con más de cuatro o cinco números el texto se vuelve difícil de seguir.</li>
+</ul>
+</div></div>
+</section>
+<section id="presentación-semitextual-el-cuadro" class="slide level2">
+<h2>Presentación semitextual: el cuadro</h2>
+<p>“La red vial del cantón mide 410.0 km. El 51.6 % está en lastre y solo el 39.2 % está asfaltada:”</p>
+<div class="tabla-compacta">
+<table class="table-striped caption-top">
+<caption>Longitud de la red vial según superficie (datos hipotéticos).</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Superficie</th>
+<th style="text-align: right;">Rutas nacionales (km)</th>
+<th style="text-align: right;">Rutas cantonales (km)</th>
+<th style="text-align: right;">Total (km)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Asfalto</td>
+<td style="text-align: right;">42.5</td>
+<td style="text-align: right;">118.3</td>
+<td style="text-align: right;">160.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lastre</td>
+<td style="text-align: right;">6.0</td>
+<td style="text-align: right;">205.7</td>
+<td style="text-align: right;">211.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tierra</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">37.5</td>
+<td style="text-align: right;">37.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: right;"><strong>48.5</strong></td>
+<td style="text-align: right;"><strong>361.5</strong></td>
+<td style="text-align: right;"><strong>410.0</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>El título va arriba y dice qué hay en el cuadro; la fuente va abajo.</li>
+<li>Las unidades van en el encabezado de la columna, no en cada celda.</li>
+<li>Los totales permiten comprobar las cifras: 160.8 / 410.0 = 39.2 %.</li>
+</ul>
+</section>
+<section id="presentación-gráfica-qué-es-y-para-qué-sirve" class="slide level2">
+<h2>Presentación gráfica: qué es y para qué sirve</h2>
+<p>Un gráfico muestra de un vistazo lo que en un cuadro pasaría inadvertido: dónde se concentran los datos, si cambian con el tiempo o si hay valores muy alejados. Se pierde la cifra exacta y se gana la vista del conjunto.</p>
+<div class="tabla-compacta">
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Gráfico</th>
+<th style="text-align: left;">Para qué datos</th>
+<th style="text-align: left;">Pregunta que responde</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Barras</td>
+<td style="text-align: left;">Cualitativos, series cronológicas, datos por región</td>
+<td style="text-align: left;">¿Cuántos hay en cada categoría?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Histograma</td>
+<td style="text-align: left;">Cuantitativos continuos</td>
+<td style="text-align: left;">¿Cómo se reparten los valores?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Circular</td>
+<td style="text-align: left;">Partes de un todo que suma 100 %</td>
+<td style="text-align: left;">¿Qué parte del total es cada categoría?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diagrama lineal</td>
+<td style="text-align: left;">Series de tiempo</td>
+<td style="text-align: left;">¿Cómo cambia la variable con el tiempo?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Semilogarítmico</td>
+<td style="text-align: left;">Series con valores pequeños y grandes</td>
+<td style="text-align: left;">¿Cuánto cambia en términos relativos?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pictograma</td>
+<td style="text-align: left;">Conteos para público general</td>
+<td style="text-align: left;">Igual que las barras, con dibujos</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="nota">El pictograma reemplaza las barras por figuras repetidas; llama la atención, pero se lee con menos precisión y casi no se usa en informes técnicos.</span></p>
+</section>
+<section id="gráfico-de-barras" class="slide level2">
+<h2>Gráfico de barras</h2>
+<p>Cada categoría tiene una barra, y su altura o largo es la frecuencia: el número de datos de esa categoría.</p>
+
+<img data-src="index_files/figure-revealjs/s3-barras-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="1056"><p><span class="nota">Izquierda: precio del acero de refuerzo, 2015–2024. Derecha: proyectos de una empresa por tipo de obra. Datos hipotéticos.</span></p>
+</section>
+<section id="barras-verticales-u-horizontales" class="slide level2">
+<h2>Barras verticales u horizontales</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Verticales</strong></p>
+<ul>
+<li>Series cronológicas: un año o un mes por barra, en orden de izquierda a derecha.</li>
+<li>Pocas categorías con nombres cortos.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>Horizontales</strong></p>
+<ul>
+<li>Variables cualitativas con nombres largos o muchas categorías.</li>
+<li>Datos por subdivisiones geográficas (provincias, cantones, cuencas).</li>
+</ul>
+</div></div>
+<ul>
+<li>Se ordenan de mayor a menor, salvo que tengan un orden natural (bueno, regular, malo).</li>
+<li>El eje empieza siempre en cero: el largo de la barra es la cantidad.</li>
+</ul>
+<div class="idea">
+<p>El histograma no es un gráfico de barras: sus barras se tocan porque el eje es continuo. Las barras son para categorías.</p>
+</div>
+</section>
+<section id="dónde-empieza-el-eje-de-las-barras" class="slide level2">
+<h2>Dónde empieza el eje de las barras</h2>
+<div class="explorador" id="s3-eje">
+  <div class="explorador-controles">
+    <label>El eje vertical empieza en (min): <output id="s3-eje-val">0</output>
+      <input type="range" id="s3-eje-rango" min="0" max="27" step="0.5" value="0"></label>
+  </div>
+  <svg id="s3-eje-svg" viewbox="0 0 900 290" role="img" aria-label="Tres barras de tiempo medio de viaje con el eje vertical que empieza en el valor elegido"></svg>
+  <p id="s3-eje-texto" style="font-size:1.15em;margin:0.3em 0 0"></p>
+</div>
+<script>
+(function () {
+  var rutas = ["Ruta A", "Ruta B", "Ruta C"], val = [27.5, 28.4, 30.0];
+  var rango = document.getElementById("s3-eje-rango"), salida = document.getElementById("s3-eje-val");
+  var svg = document.getElementById("s3-eje-svg"), texto = document.getElementById("s3-eje-texto");
+  var w = 900, h = 290, ml = 80, mb = 44, mt = 26, ymax = 31;
+  function dibujar() {
+    var y0 = parseFloat(rango.value); salida.textContent = y0.toFixed(1);
+    var sy = function (y) { return h - mb - (y - y0) / (ymax - y0) * (h - mt - mb); };
+    var s = "", paso = (ymax - y0) > 10 ? 5 : 1;
+    for (var t = Math.ceil(y0 / paso) * paso; t <= ymax; t += paso) {
+      s += '<line x1="' + ml + '" x2="' + (w - 30) + '" y1="' + sy(t) + '" y2="' + sy(t) + '" stroke="#999" stroke-opacity="0.35"/>' +
+        '<text x="' + (ml - 8) + '" y="' + (sy(t) + 6) + '" text-anchor="end" font-size="18" fill="#333">' + t + '</text>';
+    }
+    val.forEach(function (v, i) {
+      var x = 190 + i * 230;
+      s += '<rect x="' + x + '" y="' + sy(v).toFixed(1) + '" width="130" height="' + (sy(y0) - sy(v)).toFixed(1) + '" fill="#1b7f8c"/>' +
+        '<text x="' + (x + 65) + '" y="' + (sy(v) - 8) + '" text-anchor="middle" font-size="19" fill="#333">' + v.toFixed(1) + '</text>' +
+        '<text x="' + (x + 65) + '" y="' + (h - mb + 26) + '" text-anchor="middle" font-size="19" fill="#333">' + rutas[i] + '</text>';
+    });
+    s += '<line x1="' + ml + '" x2="' + (w - 30) + '" y1="' + sy(y0) + '" y2="' + sy(y0) + '" stroke="#333"/>' +
+      '<text x="22" y="' + ((mt + h - mb) / 2) + '" text-anchor="middle" font-size="18" fill="#333" transform="rotate(-90 22 ' + ((mt + h - mb) / 2) + ')">Tiempo medio de viaje (min)</text>';
+    svg.innerHTML = s;
+    var real = val[2] / val[0], visto = (val[2] - y0) / (val[0] - y0);
+    texto.textContent = "La ruta C tarda " + (100 * (real - 1)).toFixed(0) + " % más que la A, pero su barra se ve " +
+      (100 * (visto - 1)).toFixed(0) + " % más alta. Factor de mentira: " + ((visto - 1) / (real - 1)).toFixed(1) + ".";
+  }
+  rango.addEventListener("input", dibujar);
+  dibujar();
+})();
+</script>
+<p><span class="nota">Factor de mentira: efecto que se ve entre efecto real; cerca de 1 si el gráfico es honesto <span class="citation" data-cites="tufte2001visual">(<a href="#/referencias" role="doc-biblioref" onclick="">Tufte, 2001</a>)</span>.</span></p>
+</section>
+<section id="histograma" class="slide level2">
+<h2>Histograma</h2>
+<div class="columns">
+<div class="column" style="width:46%;">
+<p>En una variable continua, como la lluvia, cada valor es distinto. Los datos se agrupan en clases de igual ancho y se cuenta cuántos caen en cada una (la frecuencia).</p>
+<ul>
+<li>Las barras se tocan: el eje es continuo.</li>
+<li>Muestra la forma: muchos años entre 60 y 76 mm y pocos años muy lluviosos a la derecha.</li>
+</ul>
+</div><div class="column" style="width:54%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/s3-histograma-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<p><span class="nota">65 lluvias máximas diarias anuales, 1956–2020 (datos reales anonimizados). Cómo escoger las clases: <a href="https://ems270900.github.io/Libro_Estad-stica/08-presentacion_datos.html#sec-pres-cuantitativa">libro, sección 8.3</a>.</span></p>
+</section>
+<section id="gráfico-circular" class="slide level2">
+<h2>Gráfico circular</h2>
+<div class="columns">
+<div class="column" style="width:44%;">
+<ul>
+<li>Divide un círculo en sectores proporcionales a cada parte de un todo. Los porcentajes deben sumar 100 %.</li>
+<li>El ojo compara mal ángulos y áreas, y bien longitudes alineadas <span class="citation" data-cites="cleveland1984graphical">(<a href="#/referencias" role="doc-biblioref" onclick="">Cleveland &amp; McGill, 1984</a>)</span>: en el círculo cuesta ver si hay más acero o concreto.</li>
+<li>Conviene con dos o tres categorías, con el porcentaje en cada sector y sin 3D.</li>
+</ul>
+</div><div class="column" style="width:56%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/s3-circular-1.svg" class="quarto-figure quarto-figure-center" width="720"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<p><span class="nota">Material de 40 puentes (datos hipotéticos).</span></p>
+</section>
+<section id="diagrama-lineal" class="slide level2">
+<h2>Diagrama lineal</h2>
+
+<img data-src="index_files/figure-revealjs/s3-serie-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="1056"><p>Une los valores de una serie de tiempo, en orden. Se ve que los caudales más altos se concentran después de 2005, algo que en un cuadro de 53 filas no se nota.</p>
+<p><span class="nota">Estación fluviométrica: sitio donde se mide el caudal de un río. Datos reales anonimizados.</span></p>
+</section>
+<section id="diagrama-lineal-recomendaciones" class="slide level2">
+<h2>Diagrama lineal: recomendaciones</h2>
+<p>No hay un procedimiento único, pero estas reglas facilitan la lectura:</p>
+<ol type="1">
+<li><strong>Escala fácil de leer.</strong> Marcas en valores redondos (cada 400 m³/s, cada 4 años).</li>
+<li><strong>Inicio del eje.</strong> A diferencia de las barras, en las líneas el eje no tiene que empezar en cero: si los valores están lejos de cero, puede empezar en otro valor para que se vea la variación.</li>
+<li><strong>Curvas que resaltan.</strong> Cada curva con su color y su trazo; nunca solo rojo contra verde, que muchas personas no distinguen.</li>
+<li><strong>Puntos en series cortas.</strong> Muestran cuántos datos hay y dónde falta alguno.</li>
+<li><strong>Ejes con nombre y unidad.</strong> “Caudal máximo (m³/s)”, no solo “Caudal”.</li>
+</ol>
+<p><span class="nota">Fuente: con base en <span class="citation" data-cites="wilke2019fundamentals">Wilke (<a href="#/referencias" role="doc-biblioref" onclick="">2019</a>)</span>.</span></p>
+</section>
+<section id="diagrama-semilogarítmico" class="slide level2">
+<h2>Diagrama semilogarítmico</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<ul>
+<li>El eje vertical es logarítmico: cada marca vale 10 veces la anterior (100, 1000, 10 000). Distancias iguales significan multiplicar por el mismo factor.</li>
+<li>Una tasa de crecimiento constante se ve como una recta.</li>
+<li>Sirve para ver variaciones relativas, comparar magnitudes muy distintas o series de distinta unidad, y series con valores pequeños y grandes.</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/s3-escala-log-1.svg" class="quarto-figure quarto-figure-center" width="528"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<p><span class="nota">Fuente: <span class="citation" data-cites="wilke2019fundamentals">Wilke (<a href="#/referencias" role="doc-biblioref" onclick="">2019</a>)</span>, capítulo 3. Datos hipotéticos.</span></p>
+</section>
+<section id="ejemplo-tránsito-de-dos-rutas" class="slide level2">
+<h2>Ejemplo: tránsito de dos rutas</h2>
+<div class="explorador" id="s3-semilog">
+  <div class="explorador-controles">
+    <span>Eje vertical:</span>
+    <label><input type="radio" name="s3-semilog-esc" value="lin" checked=""> lineal</label>
+    <label><input type="radio" name="s3-semilog-esc" value="log"> logarítmico</label>
+  </div>
+  <svg id="s3-semilog-svg" viewbox="0 0 900 290" role="img" aria-label="Tránsito promedio diario de dos rutas de 2010 a 2025 en escala lineal o logarítmica"></svg>
+  <p id="s3-semilog-texto" style="font-size:1.1em;margin:0.3em 0 0"></p>
+</div>
+<script>
+(function () {
+  var anios = [], nac = [], can = [];
+  for (var a = 2010; a <= 2025; a++) { anios.push(a); nac.push(18000 * Math.pow(1.03, a - 2010)); can.push(900 * Math.pow(1.06, a - 2010)); }
+  var svg = document.getElementById("s3-semilog-svg"), texto = document.getElementById("s3-semilog-texto");
+  var w = 900, h = 290, ml = 100, mr = 190, mt = 18, mb = 44;
+  function sx(a) { return ml + (a - 2010) / 15 * (w - ml - mr); }
+  function dibujar() {
+    var log = document.querySelector('input[name="s3-semilog-esc"]:checked').value === "log";
+    var sy, marcas;
+    if (log) {
+      var l0 = Math.log10(500), l1 = Math.log10(50000);
+      sy = function (v) { return h - mb - (Math.log10(v) - l0) / (l1 - l0) * (h - mt - mb); };
+      marcas = [500, 1000, 2000, 5000, 10000, 20000, 50000];
+    } else {
+      sy = function (v) { return h - mb - v / 30000 * (h - mt - mb); };
+      marcas = [0, 5000, 10000, 15000, 20000, 25000, 30000];
+    }
+    var s = "";
+    marcas.forEach(function (m) {
+      s += '<line x1="' + ml + '" x2="' + (w - mr) + '" y1="' + sy(m) + '" y2="' + sy(m) + '" stroke="#999" stroke-opacity="0.35"/>' +
+        '<text x="' + (ml - 8) + '" y="' + (sy(m) + 6) + '" text-anchor="end" font-size="17" fill="#333">' + m.toLocaleString("es-CR").replace(/ |\./g, " ") + '</text>';
+    });
+    for (var a = 2010; a <= 2025; a += 5) s += '<text x="' + sx(a) + '" y="' + (h - mb + 24) + '" text-anchor="middle" font-size="17" fill="#333">' + a + '</text>';
+    function linea(v, color, rot) {
+      var d = v.map(function (y, i) { return (i ? "L" : "M") + sx(anios[i]).toFixed(1) + "," + sy(y).toFixed(1); }).join("");
+      var u = v.length - 1;
+      return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="3"/>' +
+        '<text x="' + (sx(2025) + 10) + '" y="' + (sy(v[u]) + 6) + '" font-size="17" fill="' + color + '">' + rot + '</text>';
+    }
+    s += linea(nac, "#0f5560", "Nacional (+3 %/año)") + linea(can, "#a26800", "Cantonal (+6 %/año)");
+    s += '<text x="24" y="' + ((mt + h - mb) / 2) + '" text-anchor="middle" font-size="17" fill="#333" transform="rotate(-90 24 ' + ((mt + h - mb) / 2) + ')">TPD (vehículos/día)</text>';
+    svg.innerHTML = s;
+    texto.textContent = log
+      ? "Escala logarítmica: la pendiente es la tasa de crecimiento. La ruta cantonal sube más rápido (×2.40 en 15 años) que la nacional (×1.56)."
+      : "Escala lineal: la ruta nacional parece crecer mucho (+10 000 veh/d) y la cantonal casi nada (+1 260 veh/d).";
+  }
+  document.querySelectorAll('input[name="s3-semilog-esc"]').forEach(function (r) { r.addEventListener("change", dibujar); });
+  dibujar();
+})();
+</script>
+<p><span class="nota">TPD: tránsito promedio diario, vehículos que pasan por un punto en un día. Datos hipotéticos.</span></p>
+</section></section>
+<section>
+<section id="clase2" class="title-slide slide level1 separador center" data-background-color="#0f5560">
+<h1>3.2 Medidas de tendencia central</h1>
+<p>Capítulo 9 del libro</p>
+</section>
+<section id="medidas-descriptivas" class="slide level2">
+<h2>Medidas descriptivas</h2>
+<p>Un informe necesita, además de gráficos, unos pocos números que resuman los datos: las medidas descriptivas. Ejemplo con datos hipotéticos:</p>
+
+<img data-src="index_files/figure-revealjs/s3-centro-dispersion-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="1056"><ul>
+<li><strong>Tendencia central:</strong> dónde está el centro (clase 3.2).</li>
+<li><strong>Posición y variabilidad:</strong> qué valor deja por debajo una fracción de los datos y cuánto se alejan del centro (clase 3.3).</li>
+</ul>
+</section>
+<section id="parámetros-y-estadísticos" class="slide level2">
+<h2>Parámetros y estadísticos</h2>
+<ul>
+<li><strong>Población:</strong> todas las unidades de interés (<span class="math inline">\(N\)</span> unidades). Sus medidas se llaman parámetros y se escriben con letras griegas.</li>
+<li><strong>Muestra:</strong> las unidades que se midieron (<span class="math inline">\(n\)</span> unidades). Sus medidas se llaman estadísticos y se escriben con letras latinas.</li>
+</ul>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Medida</th>
+<th style="text-align: center;">Parámetro (población)</th>
+<th style="text-align: center;">Estadístico (muestra)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Media</td>
+<td style="text-align: center;"><span class="math inline">\(\mu\)</span> (mu)</td>
+<td style="text-align: center;"><span class="math inline">\(\bar{x}\)</span> (equis barra)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Varianza</td>
+<td style="text-align: center;"><span class="math inline">\(\sigma^2\)</span> (sigma cuadrado)</td>
+<td style="text-align: center;"><span class="math inline">\(s^2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Desviación estándar</td>
+<td style="text-align: center;"><span class="math inline">\(\sigma\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(s\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Número de datos</td>
+<td style="text-align: center;"><span class="math inline">\(N\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(n\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="idea">
+<p>En ingeniería casi siempre se tiene una muestra: 53 años de caudales, no todos los años del río. Por eso las fórmulas de este tema usan <span class="math inline">\(\bar{x}\)</span>, <span class="math inline">\(s\)</span> y <span class="math inline">\(n\)</span>.</p>
+</div>
+</section>
+<section id="la-notación-de-sumatoria" class="slide level2">
+<h2>La notación de sumatoria</h2>
+<p>Casi todas las fórmulas del tema usan el símbolo <span class="math inline">\(\sum\)</span> (sigma mayúscula), que significa “sumar”:</p>
+<div class="formula">
+<p><span class="math display">\[
+\sum_{i=1}^{n} x_i = x_1 + x_2 + \cdots + x_n
+\]</span></p>
+</div>
+<p>donde <span class="math inline">\(x_i\)</span> es el dato número <span class="math inline">\(i\)</span> (en las unidades de la variable), <span class="math inline">\(i\)</span> es un contador que va de 1 a <span class="math inline">\(n\)</span> y <span class="math inline">\(n\)</span> es el número de datos.</p>
+<p>Ejemplo: Asentamientos de tres zapatas: <span class="math inline">\(x_1 = 12\)</span> mm, <span class="math inline">\(x_2 = 15\)</span> mm y <span class="math inline">\(x_3 = 16\)</span> mm, así que <span class="math inline">\(\sum_{i=1}^{3} x_i = 12 + 15 + 16 = 43\)</span> mm.</p>
+<p><span class="nota">Zapata: cimiento que reparte sobre el suelo la carga de una columna. Asentamiento: cuánto baja la zapata cuando se carga (mm).</span></p>
+</section>
+<section id="media-aritmética" class="slide level2">
+<h2>Media aritmética</h2>
+<p>Es la suma de los datos dividida entre el número de datos <span class="citation" data-cites="illowsky2013introductory">(<a href="#/referencias" role="doc-biblioref" onclick="">Illowsky &amp; Dean, 2013</a>)</span>:</p>
+<div class="formula">
+<p><span class="math display">\[
+\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+\]</span></p>
+</div>
+<p>donde <span class="math inline">\(\bar{x}\)</span> es la media muestral (en las unidades de los datos), <span class="math inline">\(x_i\)</span> es cada dato y <span class="math inline">\(n\)</span> es el número de datos. Si los datos son toda la población, la misma cuenta da <span class="math inline">\(\mu\)</span> y se divide entre <span class="math inline">\(N\)</span>.</p>
+<div class="idea">
+<p>La media es el punto de equilibrio. Si cada dato fuera una pesa sobre una regla, la regla se equilibraría en <span class="math inline">\(\bar{x}\)</span>. Por eso las desviaciones <span class="math inline">\(x_i - \bar{x}\)</span> (distancia de cada dato a la media) siempre suman cero.</p>
+</div>
+</section>
+<section id="ejemplo-asentamiento-medio-de-siete-zapatas" class="slide level2">
+<h2>Ejemplo: asentamiento medio de siete zapatas</h2>
+<div class="columns">
+<div class="column" style="width:38%;">
+<div class="cuadro-centro">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(i\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(x_i\)</span> (mm)</th>
+<th style="text-align: right;"><span class="math inline">\(x_i - \bar{x}\)</span> (mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">−8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">−5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">−4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">−2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">+1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">+5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">+13</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Suma</strong></td>
+<td style="text-align: right;"><strong>140</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Solución: <span class="math inline">\(\bar{x} = 140 / 7 = 20\)</span> mm.</p>
+</div><div class="column" style="width:62%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/s3-balanza-1.svg" class="quarto-figure quarto-figure-center" width="729"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<p><span class="nota">Datos hipotéticos. La zapata de 33 mm equilibra sola a las tres más bajas: cuenta la distancia al apoyo, como el momento de una fuerza en estática.</span></p>
+</section>
+<section id="mediana" class="slide level2">
+<h2>Mediana</h2>
+<p>Es el valor del centro de los datos ordenados: la mitad queda por debajo y la mitad por encima <span class="citation" data-cites="illowsky2013introductory">(<a href="#/referencias" role="doc-biblioref" onclick="">Illowsky &amp; Dean, 2013</a>)</span>. Se ordenan los datos; si <span class="math inline">\(n\)</span> es impar, la mediana es el dato de la posición <span class="math inline">\((n + 1)/2\)</span>; si <span class="math inline">\(n\)</span> es par, el promedio de los de las posiciones <span class="math inline">\(n/2\)</span> y <span class="math inline">\(n/2 + 1\)</span>.</p>
+<div class="cuadro-centro">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Posición</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">7 viajes (min)</td>
+<td style="text-align: center;">39</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">41</td>
+<td style="text-align: center;"><strong>43</strong></td>
+<td style="text-align: center;">44</td>
+<td style="text-align: center;">52</td>
+<td style="text-align: center;">61</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">8 viajes (min)</td>
+<td style="text-align: center;">39</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">41</td>
+<td style="text-align: center;"><strong>43</strong></td>
+<td style="text-align: center;"><strong>44</strong></td>
+<td style="text-align: center;">47</td>
+<td style="text-align: center;">52</td>
+<td style="text-align: center;">61</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Con 7 datos: posición <span class="math inline">\((7 + 1)/2 = 4\)</span>, mediana = 43 min.</li>
+<li>Con 8 datos: posiciones 4 y 5, mediana = <span class="math inline">\((43 + 44)/2 = 43.5\)</span> min.</li>
+</ul>
+<p><span class="nota">Tiempo de viaje en bus (datos hipotéticos). La media de los 7 viajes es 45.7 min: el viaje de 61 min la jala hacia arriba.</span></p>
+</section>
+<section id="moda" class="slide level2">
+<h2>Moda</h2>
+<p>Es el valor que más se repite.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li>Es la única medida de centro para variables cualitativas: en 40 puentes, la moda del material es el concreto (16 puentes).</li>
+<li>Puede haber una moda (unimodal), dos (bimodal) o ninguna, si ningún valor se repite.</li>
+<li>En variables continuas medidas con decimales casi nada se repite. Se habla entonces de la clase modal: la clase del histograma con más datos (para la lluvia, 60 a 76 mm).</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p>Ejemplo: Días por semana en que la lluvia detuvo una obra, durante 9 semanas (datos hipotéticos):</p>
+<p>0, 1, 1, 2, 1, 3, 0, 1, 2</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Días</th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Semanas</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Solución: la moda es 1 día por semana, que aparece 4 veces.</p>
+</div></div>
+</section>
+<section id="media-ponderada" class="slide level2">
+<h2>Media ponderada</h2>
+<p>Cuando no todos los datos pesan lo mismo, cada dato <span class="math inline">\(x_i\)</span> se multiplica por su peso <span class="math inline">\(w_i\)</span>:</p>
+<div class="formula">
+<p><span class="math display">\[
+\bar{x}_w = \frac{\sum w_i \, x_i}{\sum w_i}
+\]</span></p>
+</div>
+<p>donde <span class="math inline">\(\bar{x}_w\)</span> es la media ponderada (en las unidades de <span class="math inline">\(x\)</span>), <span class="math inline">\(x_i\)</span> es cada dato y <span class="math inline">\(w_i\)</span> su peso (por ejemplo, una longitud, un área o un número de ensayos).</p>
+<ul>
+<li>Se usa cuando cada dato representa una cantidad distinta: tramos de distinta longitud, zonas de distinta área.</li>
+<li>La media de un cuadro de frecuencias es una media ponderada, con las frecuencias como pesos.</li>
+</ul>
+</section>
+<section id="ejemplo-compactación-de-una-base-por-tramos" class="slide level2">
+<h2>Ejemplo: compactación de una base por tramos</h2>
+<p>Compactación de una base granular medida en cuatro tramos de distinta longitud (datos hipotéticos). ¿Cuál es la compactación media de los 800 m?</p>
+<div class="columns">
+<div class="column" style="width:56%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Tramo</th>
+<th style="text-align: right;"><span class="math inline">\(w_i\)</span> (m)</th>
+<th style="text-align: right;"><span class="math inline">\(x_i\)</span> (%)</th>
+<th style="text-align: right;"><span class="math inline">\(w_i \, x_i\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">94.5</td>
+<td style="text-align: right;">11 340</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">350</td>
+<td style="text-align: right;">97.0</td>
+<td style="text-align: right;">33 950</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">91.0</td>
+<td style="text-align: right;">7 280</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">96.0</td>
+<td style="text-align: right;">24 000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>Suma</strong></td>
+<td style="text-align: right;"><strong>800</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>76 570</strong></td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:44%;">
+<p>Solución:</p>
+<ol type="1">
+<li><span class="math inline">\(\bar{x}_w = 76\,570 / 800 = 95.71\)</span> %.</li>
+<li>Promedio simple: <span class="math inline">\(378.5/4 = 94.63\)</span> %.</li>
+</ol>
+</div></div>
+<p><span class="nota">Compactación: densidad lograda en el campo como porcentaje de la densidad máxima del ensayo de laboratorio. Base granular: capa de material pétreo bajo el pavimento.</span></p>
+</section>
+<section id="ejemplo-qué-dice-el-resultado" class="slide level2">
+<h2>Ejemplo: qué dice el resultado</h2>
+<div class="idea">
+<p>El promedio simple (94.63 %) le da al tramo de 80 m el mismo peso que al de 350 m. La media ponderada (95.71 %) hace que cada metro cuente igual y representa mejor los 800 m de base.</p>
+</div>
+<ul>
+<li>El tramo 3, el de menor compactación, es también el más corto; por eso el promedio simple sale más bajo que la media ponderada.</li>
+<li>Un promedio bueno no corrige un tramo malo: el tramo 3 (91.0 %) puede incumplir la especificación por sí solo. El control de calidad se hace tramo por tramo.</li>
+</ul>
+</section>
+<section id="media-geométrica-qué-es-y-cuándo-se-usa" class="slide level2">
+<h2>Media geométrica: qué es y cuándo se usa</h2>
+<p>Cuando los datos son factores de crecimiento que se multiplican entre sí (la variación anual del tránsito o de un precio), se usa la media geométrica:</p>
+<div class="formula">
+<p><span class="math display">\[
+\bar{x}_g = \sqrt[n]{x_1 \, x_2 \cdots x_n} = \left( \prod_{i=1}^{n} x_i \right)^{1/n}
+\]</span></p>
+</div>
+<p>donde <span class="math inline">\(\prod\)</span> (pi mayúscula) significa “multiplicar todos los datos” y cada <span class="math inline">\(x_i\)</span> es un factor de crecimiento, sin unidades: 1.05 para un aumento del 5 %, 0.85 para una baja del 15 %.</p>
+<ul>
+<li>Solo se aplica a datos positivos.</li>
+<li>Siempre es menor o igual que la media aritmética, y se separa más de ella cuanto más varían los factores.</li>
+</ul>
+</section>
+<section id="ejemplo-crecimiento-del-tránsito" class="slide level2">
+<h2>Ejemplo: crecimiento del tránsito</h2>
+<p>Factores de crecimiento anual del TPD de una ruta en cinco años (datos hipotéticos): 1.05, 1.08, 1.02, 1.07, 1.03.</p>
+<p>Solución:</p>
+<ol type="1">
+<li>Producto: <span class="math inline">\(1.05 \times 1.08 \times 1.02 \times 1.07 \times 1.03 = 1.2748\)</span>.</li>
+<li>Media geométrica: <span class="math inline">\(\bar{x}_g = 1.2748^{1/5} = 1.0498\)</span>, un crecimiento de 4.98 % anual.</li>
+<li>Media aritmética (es la suma entre 5, no el producto):</li>
+</ol>
+<p><span class="math display">\[
+\bar{x} = \frac{1.05 + 1.08 + 1.02 + 1.07 + 1.03}{5} = \frac{5.25}{5} = 1.0500
+\]</span></p>
+<p><span class="nota">Con factores tan parecidos las dos medias casi coinciden (1.0498 y 1.0500). Se separan cuando los factores varían mucho, como en el ejemplo siguiente.</span></p>
+</section>
+<section id="ejemplo-precio-del-acero-de-refuerzo" class="slide level2">
+<h2>Ejemplo: precio del acero de refuerzo</h2>
+<p>Precio de la tonelada en cinco años consecutivos (datos hipotéticos): 600, 780, 650, 845 y 720 dólares.</p>
+<div class="columns">
+<div class="column" style="width:45%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Año</th>
+<th style="text-align: right;">Precio (USD)</th>
+<th style="text-align: right;">Factor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">780</td>
+<td style="text-align: right;">1.300</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">650</td>
+<td style="text-align: right;">0.833</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">845</td>
+<td style="text-align: right;">1.300</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">720</td>
+<td style="text-align: right;">0.852</td>
+</tr>
+</tbody>
+</table>
+<p><span class="nota">Factor = precio del año entre el del anterior (780/600 = 1.300). Subir 30 % y bajar 15 % no deja el precio igual: 1.30 × 0.85 = 1.105.</span></p>
+</div><div class="column" style="width:55%;">
+<p>Solución:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Paso</th>
+<th style="text-align: left;">Cálculo</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Media aritmética</td>
+<td style="text-align: left;">4.285 / 4</td>
+<td style="text-align: right;">1.071 (+7.1 %)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Producto de factores</td>
+<td style="text-align: left;">720 / 600</td>
+<td style="text-align: right;">1.200</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Media geométrica</td>
+<td style="text-align: left;"><span class="math inline">\(1.200^{1/4}\)</span></td>
+<td style="text-align: right;">1.047 (+4.7 %)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Comprobación con <span class="math inline">\(\bar{x}_g\)</span></td>
+<td style="text-align: left;">600 × 1.047⁴</td>
+<td style="text-align: right;">720 USD</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Comprobación con <span class="math inline">\(\bar{x}\)</span></td>
+<td style="text-align: left;">600 × 1.071⁴</td>
+<td style="text-align: right;">790 USD</td>
+</tr>
+</tbody>
+</table>
+<p><span class="nota">Solo la media geométrica reproduce el precio real del año 5; la aritmética sobrestima el crecimiento.</span></p>
+</div></div>
+</section>
+<section id="cuál-medida-de-centro-usar" class="slide level2">
+<h2>Cuál medida de centro usar</h2>
+<div class="cuadro-centro">
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Caso</th>
+<th style="text-align: left;">Medida recomendada</th>
+<th style="text-align: left;">Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Datos simétricos, sin valores raros</td>
+<td style="text-align: left;">Media (y mediana para comprobar)</td>
+<td style="text-align: left;">Espesor de una carpeta asfáltica</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Datos asimétricos o con valores raros</td>
+<td style="text-align: left;">Mediana</td>
+<td style="text-align: left;">Tiempo de viaje, caudales, concentraciones</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Interesa un total (volumen, costo, carga)</td>
+<td style="text-align: left;">Media</td>
+<td style="text-align: left;">Caudal medio para calcular un volumen anual</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Variable ordinal</td>
+<td style="text-align: left;">Mediana o moda</td>
+<td style="text-align: left;">Estado de mantenimiento de puentes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Variable nominal</td>
+<td style="text-align: left;">Moda</td>
+<td style="text-align: left;">Material más común en un inventario</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Factores de crecimiento</td>
+<td style="text-align: left;">Media geométrica</td>
+<td style="text-align: left;">Crecimiento anual del tránsito</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Datos con distinto peso</td>
+<td style="text-align: left;">Media ponderada</td>
+<td style="text-align: left;">Compactación de tramos de distinta longitud</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="nota">Fuente: con base en <span class="citation" data-cites="helsel2020statistical">Helsel et&nbsp;al. (<a href="#/referencias" role="doc-biblioref" onclick="">2020</a>)</span> y el capítulo 9 del libro.</span></p>
+</section></section>
+<section>
+<section id="clase3" class="title-slide slide level1 separador center" data-background-color="#0f5560">
+<h1>3.3 Medidas de posición y de variabilidad</h1>
+<p>Capítulo 9 del libro</p>
+</section>
+<section id="medidas-de-posición" class="slide level2">
+<h2>Medidas de posición</h2>
+<p>Dicen qué valor deja por debajo una fracción dada de los datos ordenados. La mediana deja por debajo la mitad.</p>
+<div class="columns">
+<div class="column" style="width:48%;">
+<ul>
+<li><strong>Cuartiles.</strong> Dividen los datos en 4 partes con igual número de datos: <span class="math inline">\(Q_1\)</span> (25 %), <span class="math inline">\(Q_2\)</span> = mediana (50 %), <span class="math inline">\(Q_3\)</span> (75 %).</li>
+<li><strong>Deciles.</strong> 10 partes: de <span class="math inline">\(D_1\)</span> a <span class="math inline">\(D_9\)</span>.</li>
+<li><strong>Percentiles.</strong> 100 partes: <span class="math inline">\(P_{85}\)</span> deja por debajo el 85 %; <span class="math inline">\(Q_1 = P_{25}\)</span>, <span class="math inline">\(Q_3 = P_{75}\)</span>.</li>
+<li><strong>Uso.</strong> El <span class="math inline">\(P_{85}\)</span> de la velocidad sirve para fijar límites de velocidad.</li>
+</ul>
+</div><div class="column" style="width:52%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/s3-cuartiles-1.svg" class="quarto-figure quarto-figure-center" width="633"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="cómo-se-calcula-un-cuantil" class="slide level2">
+<h2>Cómo se calcula un cuantil</h2>
+<ol type="1">
+<li>Se ordenan los datos de menor a mayor: <span class="math inline">\(x_{(1)} \le x_{(2)} \le \cdots \le x_{(n)}\)</span>. El subíndice entre paréntesis es la posición después de ordenar.</li>
+<li>Se calcula la posición del cuantil de orden <span class="math inline">\(p\)</span> (0.25 para <span class="math inline">\(Q_1\)</span>, 0.50 para la mediana, 0.75 para <span class="math inline">\(Q_3\)</span>):</li>
+</ol>
+<div class="formula">
+<p><span class="math display">\[
+L = p\,(n + 1)
+\]</span></p>
+</div>
+<p>donde <span class="math inline">\(L\)</span> es la posición (un número de orden, sin unidades), <span class="math inline">\(p\)</span> el orden del cuantil y <span class="math inline">\(n\)</span> el número de datos. Para los cuartiles, <span class="math inline">\(L = k\,(n+1)/4\)</span> con <span class="math inline">\(k = 1, 2, 3\)</span>.</p>
+</section>
+<section id="cómo-se-calcula-un-cuantil-interpolación" class="slide level2">
+<h2>Cómo se calcula un cuantil: interpolación</h2>
+<ol start="3" type="1">
+<li>Si <span class="math inline">\(L\)</span> es entero, el cuantil es el dato <span class="math inline">\(x_{(L)}\)</span>. Si no, se separa <span class="math inline">\(L\)</span> en su parte entera <span class="math inline">\(j\)</span> y su parte decimal <span class="math inline">\(d\)</span>, y se interpola entre los datos de las posiciones <span class="math inline">\(j\)</span> y <span class="math inline">\(j + 1\)</span>:</li>
+</ol>
+<div class="formula">
+<p><span class="math display">\[
+Q_p = x_{(j)} + d\,\left[\,x_{(j+1)} - x_{(j)}\,\right]
+\]</span></p>
+</div>
+<p>donde <span class="math inline">\(Q_p\)</span> es el cuantil (en las unidades de los datos), <span class="math inline">\(x_{(j)}\)</span> y <span class="math inline">\(x_{(j+1)}\)</span> son los datos de las posiciones vecinas y <span class="math inline">\(d\)</span> es la fracción del camino entre ellos. Si <span class="math inline">\(L &lt; 1\)</span> se toma el menor dato, y si <span class="math inline">\(L &gt; n\)</span>, el mayor.</p>
+<div class="idea">
+<p>Ejemplo rápido: si <span class="math inline">\(L = 6.15\)</span>, entonces <span class="math inline">\(j = 6\)</span> y <span class="math inline">\(d = 0.15\)</span>. El cuantil está a 15 % del camino entre el sexto y el séptimo dato.</p>
+</div>
+</section>
+<section id="cuidado-hay-varias-definiciones-de-cuantil" class="slide level2">
+<h2>Cuidado: hay varias definiciones de cuantil</h2>
+<p><span class="citation" data-cites="hyndman1996sample">Hyndman &amp; Fan (<a href="#/referencias" role="doc-biblioref" onclick="">1996</a>)</span> describen nueve definiciones de cuantil que usan distintos programas. Con muchos datos dan casi lo mismo; con pocos, no.</p>
+<ul>
+<li>Este curso y el libro usan <span class="math inline">\(L = p\,(n+1)\)</span>, el tipo 6 de esa clasificación.</li>
+<li>Muchos programas de cómputo usan por omisión el tipo 7, con <span class="math inline">\(L = 1 + p\,(n-1)\)</span>. Con pocos datos su resultado puede diferir un poco del cálculo a mano.</li>
+<li>Otra regla común toma la mediana de cada mitad de los datos (bisagras de Tukey).</li>
+</ul>
+<div class="idea">
+<p>Los resultados de definiciones distintas no se promedian: cada una es una convención completa y su promedio no corresponde a ninguna regla publicada. Se escoge una, se usa en todo el informe y se dice cuál.</p>
+</div>
+</section>
+<section id="ejemplo-cuartiles-de-diez-datos" class="slide level2">
+<h2>Ejemplo: cuartiles de diez datos</h2>
+<p>Tiempos de espera en un semáforo (s), ya ordenados (datos hipotéticos): 10, 20, 30, 40, 50, 60, 70, 80, 90, 100. Con <span class="math inline">\(n = 10\)</span>, <span class="math inline">\(n + 1 = 11\)</span>.</p>
+<div class="cuadro-centro">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Cuartil</th>
+<th style="text-align: center;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(L = p \times 11\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(j\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(d\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_{(j)}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_{(j+1)}\)</span></th>
+<th style="text-align: center;">Interpolación</th>
+<th style="text-align: center;"><span class="math inline">\(Q_p\)</span> (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(Q_1\)</span></td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">2.75</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0.75</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">20 + 0.75 × 10</td>
+<td style="text-align: center;"><strong>27.5</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(Q_2\)</span></td>
+<td style="text-align: center;">0.50</td>
+<td style="text-align: center;">5.50</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0.50</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">50 + 0.50 × 10</td>
+<td style="text-align: center;"><strong>55.0</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(Q_3\)</span></td>
+<td style="text-align: center;">0.75</td>
+<td style="text-align: center;">8.25</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">80</td>
+<td style="text-align: center;">90</td>
+<td style="text-align: center;">80 + 0.25 × 10</td>
+<td style="text-align: center;"><strong>82.5</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="idea">
+<p>Con la mediana de cada mitad (bisagras de Tukey) se obtendría 30 y 80 s. No es un error de cálculo, es otra definición; en este curso se usa la de la posición <span class="math inline">\(L = p\,(n+1)\)</span>.</p>
+</div>
+</section>
+<section id="ejemplo-percentil-85-de-la-velocidad" class="slide level2">
+<h2>Ejemplo: percentil 85 de la velocidad</h2>
+<p>Velocidad de 40 vehículos en flujo libre medida con radar (km/h), ordenada (datos hipotéticos):</p>
+<p><span style="font-size:0.8em">42, 45, 46, 46, 46, <strong>48</strong>, <strong>51</strong>, 54, 54, 54, 55, 55, 55, 57, 57, 58, 58, 59, 60, <strong>61</strong>, <strong>61</strong>, 61, 61, 62, 62, 62, 62, 64, 64, 64, 65, 67, 69, <strong>69</strong>, <strong>69</strong>, 69, 71, 71, 75, 77</span></p>
+<p>Solución, con <span class="math inline">\(n + 1 = 41\)</span>:</p>
+<div class="tabla-compacta">
+<table class="caption-top">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Percentil</th>
+<th style="text-align: center;"><span class="math inline">\(L = p \times 41\)</span></th>
+<th style="text-align: center;">Datos vecinos</th>
+<th style="text-align: center;">Interpolación</th>
+<th style="text-align: right;">Resultado (km/h)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(P_{15}\)</span></td>
+<td style="text-align: center;">6.15</td>
+<td style="text-align: center;"><span class="math inline">\(x_{(6)} = 48\)</span>, <span class="math inline">\(x_{(7)} = 51\)</span></td>
+<td style="text-align: center;">48 + 0.15 × 3</td>
+<td style="text-align: right;"><strong>48.45</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(P_{50}\)</span></td>
+<td style="text-align: center;">20.50</td>
+<td style="text-align: center;"><span class="math inline">\(x_{(20)} = 61\)</span>, <span class="math inline">\(x_{(21)} = 61\)</span></td>
+<td style="text-align: center;">61 + 0.50 × 0</td>
+<td style="text-align: right;"><strong>61</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(P_{85}\)</span></td>
+<td style="text-align: center;">34.85</td>
+<td style="text-align: center;"><span class="math inline">\(x_{(34)} = 69\)</span>, <span class="math inline">\(x_{(35)} = 69\)</span></td>
+<td style="text-align: center;">69 + 0.85 × 0</td>
+<td style="text-align: right;"><strong>69</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="nota">El MUTCD recomienda que el límite de velocidad quede a no más de 5 mph (8 km/h) del <span class="math inline">\(P_{85}\)</span> <span class="citation" data-cites="fhwa2009mutcd">(<a href="#/referencias" role="doc-biblioref" onclick="">Federal Highway Administration, 2009</a>)</span>: aquí, 60 o 70 km/h.</span></p>
+</section>
+<section id="cómo-se-interpola-un-percentil" class="slide level2">
+<h2>Cómo se interpola un percentil</h2>
+<div class="explorador" id="s3-percentil">
+  <div class="explorador-controles">
+    <label>Orden del percentil <i>p</i>: <output id="s3-percentil-val">0.85</output>
+      <input type="range" id="s3-percentil-rango" min="0.02" max="0.98" step="0.01" value="0.85"></label>
+  </div>
+  <p id="s3-percentil-texto" style="font-size:1.15em;margin:0.2em 0" aria-live="polite"></p>
+  <svg id="s3-percentil-svg" viewbox="0 0 900 300" role="img" aria-label="Cuarenta barras de velocidades ordenadas con la posición del percentil marcada entre dos datos"></svg>
+</div>
+<script>
+(function () {
+  var v = [42,45,46,46,46,48,51,54,54,54,55,55,55,57,57,58,58,59,60,61,61,61,61,62,62,62,62,64,64,64,65,67,69,69,69,69,71,71,75,77];
+  var n = v.length;
+  var rango = document.getElementById("s3-percentil-rango"), salida = document.getElementById("s3-percentil-val");
+  var texto = document.getElementById("s3-percentil-texto"), svg = document.getElementById("s3-percentil-svg");
+  var w = 900, h = 300, ml = 70, mr = 14, mt = 14, mb = 56, y0 = 35, y1 = 80;
+  function sx(i) { return ml + (i - 0.5) / n * (w - ml - mr); }
+  function sy(y) { return h - mb - (y - y0) / (y1 - y0) * (h - mt - mb); }
+  function dibujar() {
+    var p = parseFloat(rango.value); salida.textContent = p.toFixed(2);
+    var L = p * (n + 1), j = Math.floor(L), d = L - j, q;
+    if (j < 1) { q = v[0]; } else if (j >= n) { q = v[n - 1]; } else { q = v[j - 1] + d * (v[j] - v[j - 1]); }
+    var s = "", bw = (w - ml - mr) / n * 0.7;
+    for (var t = 40; t <= 80; t += 10) s += '<line x1="' + ml + '" x2="' + (w - mr) + '" y1="' + sy(t) + '" y2="' + sy(t) + '" stroke="#999" stroke-opacity="0.3"/>' +
+      '<text x="' + (ml - 8) + '" y="' + (sy(t) + 6) + '" text-anchor="end" font-size="17" fill="#333">' + t + '</text>';
+    for (var i = 1; i <= n; i++) {
+      var vecino = (i === j || i === j + 1);
+      s += '<rect x="' + (sx(i) - bw / 2).toFixed(1) + '" y="' + sy(v[i - 1]).toFixed(1) + '" width="' + bw.toFixed(1) +
+        '" height="' + (sy(y0) - sy(v[i - 1])).toFixed(1) + '" fill="' + (vecino ? '#E69F00' : '#1b7f8c') + '" fill-opacity="' + (vecino ? 1 : 0.45) + '"/>';
+    }
+    for (var k = 5; k <= 40; k += 5) s += '<text x="' + sx(k) + '" y="' + (h - mb + 22) + '" text-anchor="middle" font-size="17" fill="#333">' + k + '</text>';
+    var xL = sx(Math.min(Math.max(L, 1), n));
+    s += '<line x1="' + xL + '" x2="' + xL + '" y1="' + mt + '" y2="' + sy(y0) + '" stroke="#212529" stroke-dasharray="6 5" stroke-width="2"/>' +
+      '<line x1="' + ml + '" x2="' + (w - mr) + '" y1="' + sy(q) + '" y2="' + sy(q) + '" stroke="#212529" stroke-dasharray="2 4"/>' +
+      '<circle cx="' + xL + '" cy="' + sy(q) + '" r="6" fill="#212529"/>' +
+      '<text x="' + ((ml + w - mr) / 2) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="17" fill="#333">Posición en los datos ordenados</text>' +
+      '<text x="20" y="' + ((mt + h - mb) / 2) + '" text-anchor="middle" font-size="17" fill="#333" transform="rotate(-90 20 ' + ((mt + h - mb) / 2) + ')">Velocidad (km/h)</text>';
+    svg.innerHTML = s;
+    var detalle = (j < 1) ? "L < 1: se toma el menor dato." : (j >= n) ? "L ≥ n: se toma el mayor dato." :
+      "Datos " + j + " y " + (j + 1) + ": " + v[j - 1] + " y " + v[j] + " km/h.   P = " + v[j - 1] + " + " + d.toFixed(2) + " × (" + v[j] + " − " + v[j - 1] + ") = " + q.toFixed(2) + " km/h";
+    texto.textContent = "L = " + p.toFixed(2) + " × 41 = " + L.toFixed(2) + ".   " + detalle;
+  }
+  rango.addEventListener("input", dibujar);
+  dibujar();
+})();
+</script>
+<p><span class="nota">Las barras anaranjadas son los dos datos entre los que se interpola. Datos hipotéticos.</span></p>
+</section>
+<section id="medidas-de-variabilidad" class="slide level2">
+<h2>Medidas de variabilidad</h2>
+<div class="pregunta">
+<p>Dos rutas de bus tardan en promedio 45 min. En una el viaje dura de 41 a 49 min; en la otra, de 30 a 62 min. ¿Cuál conviene para llegar a tiempo a un examen?</p>
+</div>
+
+<img data-src="index_files/figure-revealjs/s3-variabilidad-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="1056"><p>Miden cuánto se alejan los datos de su centro. Con igual media, la ruta 2 es más riesgosa: la variabilidad decide los márgenes de seguridad. <span class="nota">Datos hipotéticos.</span></p>
+</section>
+<section id="rango" class="slide level2">
+<h2>Rango</h2>
+<p>Es la diferencia entre el mayor y el menor dato:</p>
+<div class="formula">
+<p><span class="math display">\[
+R = x_{\max} - x_{\min}
+\]</span></p>
+</div>
+<p>donde <span class="math inline">\(x_{\max}\)</span> es el mayor dato y <span class="math inline">\(x_{\min}\)</span> el menor; <span class="math inline">\(R\)</span> queda en las unidades de los datos.</p>
+<p>Ejemplo. Espesor de la carpeta asfáltica en nueve núcleos extraídos del pavimento (mm, hipotéticos): 8, 10, 12, 14, 15, 18, 22, 24, 30. Solución: <span class="math inline">\(R = 30 - 8 = 22\)</span> mm.</p>
+<ul>
+<li>Depende solo de los dos extremos: un valor raro lo cambia todo.</li>
+<li>Crece al aumentar el número de datos y no dice cómo se reparten entre los extremos.</li>
+</ul>
+</section>
+<section id="rango-intercuartílico" class="slide level2">
+<h2>Rango intercuartílico</h2>
+<p>Es la distancia entre el tercer y el primer cuartil:</p>
+<div class="formula">
+<p><span class="math display">\[
+\text{RIC} = Q_3 - Q_1
+\]</span></p>
+</div>
+<p>donde RIC, <span class="math inline">\(Q_1\)</span> y <span class="math inline">\(Q_3\)</span> están en las unidades de los datos.</p>
+<ul>
+<li>Mide el ancho del 50 % central de los datos.</li>
+<li>No depende de los extremos: si el dato mayor se multiplica por diez, el RIC no cambia. Es resistente a los atípicos <span class="citation" data-cites="helsel2020statistical">(<a href="#/referencias" role="doc-biblioref" onclick="">Helsel et&nbsp;al., 2020</a>)</span>.</li>
+<li>Es la base del diagrama de caja (clase 3.4).</li>
+</ul>
+<p>Ejemplo: Con los tiempos de espera en el semáforo: <span class="math inline">\(\text{RIC} = 82.5 - 27.5 = 55\)</span> s. La mitad central de las esperas dura entre 27.5 y 82.5 s.</p>
+</section>
+<section id="varianza-la-idea" class="slide level2">
+<h2>Varianza: la idea</h2>
+<ol type="1">
+<li>Las desviaciones <span class="math inline">\(x_i - \bar{x}\)</span> dicen cuánto se aleja cada dato de la media, pero suman cero: las positivas compensan a las negativas.</li>
+<li>Se elevan al cuadrado para que todas sean positivas.</li>
+<li>Se promedian. El resultado es la varianza muestral <span class="citation" data-cites="montgomery2014applied">(<a href="#/referencias" role="doc-biblioref" onclick="">Montgomery &amp; Runger, 2014</a>)</span>:</li>
+</ol>
+<div class="formula">
+<p><span class="math display">\[
+s^2 = \frac{1}{n-1}\sum_{i=1}^{n}\left(x_i - \bar{x}\right)^2
+\]</span></p>
+</div>
+<p>donde <span class="math inline">\(s^2\)</span> es la varianza muestral, <span class="math inline">\(x_i\)</span> cada dato, <span class="math inline">\(\bar{x}\)</span> la media muestral y <span class="math inline">\(n\)</span> el número de datos. Tiene las unidades de los datos al cuadrado (mm², %²).</p>
+</section>
+<section id="varianza-de-la-muestra-y-de-la-población" class="slide level2">
+<h2>Varianza de la muestra y de la población</h2>
+<p>Si los datos son toda la población, se usa la media poblacional <span class="math inline">\(\mu\)</span> y se divide entre <span class="math inline">\(N\)</span>, el número de unidades:</p>
+<div class="formula">
+<p><span class="math display">\[
+\sigma^2 = \frac{1}{N}\sum_{i=1}^{N}\left(x_i - \mu\right)^2
+\]</span></p>
+</div>
+<div class="idea">
+<p>¿Por qué la muestral divide entre <span class="math inline">\(n - 1\)</span>? Los datos de una muestra están más cerca de su propia media <span class="math inline">\(\bar{x}\)</span> que de la media verdadera <span class="math inline">\(\mu\)</span>. Dividir entre <span class="math inline">\(n\)</span> daría una varianza menor que la real; <span class="math inline">\(n - 1\)</span> corrige ese defecto <span class="citation" data-cites="wasserman2004all">(<a href="#/referencias" role="doc-biblioref" onclick="">Wasserman, 2004</a>)</span>.</p>
+</div>
+<p>Con <span class="math inline">\(n = 5\)</span>, dividir entre <span class="math inline">\(n\)</span> o entre <span class="math inline">\(n - 1\)</span> cambia el resultado en 25 %; con <span class="math inline">\(n = 100\)</span>, en 1 %.</p>
+</section>
+<section id="ejemplo-varianza-paso-a-paso" class="slide level2">
+<h2>Ejemplo: varianza paso a paso</h2>
+<p>Contenido de humedad de cinco muestras de suelo (%, datos hipotéticos): 10, 12, 14, 15, 18. Estime la varianza muestral.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cuadro-centro">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(i\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(x_i\)</span> (%)</th>
+<th style="text-align: right;"><span class="math inline">\(x_i - \bar{x}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\((x_i - \bar{x})^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">−3.8</td>
+<td style="text-align: right;">14.44</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">−1.8</td>
+<td style="text-align: right;">3.24</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.04</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">1.44</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">4.2</td>
+<td style="text-align: right;">17.64</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Suma</strong></td>
+<td style="text-align: right;"><strong>69</strong></td>
+<td style="text-align: right;"><strong>0.0</strong></td>
+<td style="text-align: right;"><strong>36.80</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><div class="column" style="width:50%;">
+<p>Solución:</p>
+<ol type="1">
+<li>Media: <span class="math inline">\(\bar{x} = 69/5 = 13.8\)</span> %.</li>
+<li>Suma de cuadrados: 36.80 %².</li>
+<li>Varianza: <span class="math inline">\(s^2 = \dfrac{36.80}{5 - 1} = 9.20\)</span> %².</li>
+<li>Desviación estándar: <span class="math inline">\(s = \sqrt{9.20} = 3.03\)</span> %.</li>
+</ol>
+</div></div>
+<p><span class="nota">La columna de desviaciones suma 0.0: sirve para comprobar que la media está bien calculada.</span></p>
+</section>
+<section id="la-varianza-como-área-de-cuadrados" class="slide level2">
+<h2>La varianza como área de cuadrados</h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/s3-cuadrados-1.svg" class="quarto-figure quarto-figure-center" width="806"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:30%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;"><span class="math inline">\(x_i\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(x_i - \bar{x}\)</span></th>
+<th style="text-align: right;">Área</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">−8</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">−5</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">−4</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">−2</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">169</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Suma</td>
+<td style="text-align: right;">304</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<p>Cada desviación es el lado de un cuadrado: <span class="math inline">\(s^2 = 304/6 = 50.67\)</span> mm² y <span class="math inline">\(s = 7.12\)</span> mm. La zapata de 33 mm aporta 169 de los 304 mm²: una desviación doble pesa cuatro veces más.</p>
+</section>
+<section id="desviación-estándar-y-coeficiente-de-variación" class="slide level2">
+<h2>Desviación estándar y coeficiente de variación</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Desviación estándar</strong></p>
+<div class="formula">
+<p><span class="math display">\[
+\begin{aligned} s &amp;= \sqrt{s^2} &amp;&amp; \text{muestra} \\ \sigma &amp;= \sqrt{\sigma^2} &amp;&amp; \text{población} \end{aligned}
+\]</span></p>
+</div>
+<ul>
+<li>Vuelve a las unidades de los datos (mm, %, m³/s).</li>
+<li>Es la distancia típica de un dato a la media. Pesa más las desviaciones grandes.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>Coeficiente de variación</strong></p>
+<div class="formula">
+<p><span class="math display">\[
+CV = \frac{s}{\bar{x}} \times 100\ \%
+\]</span></p>
+</div>
+<ul>
+<li>Expresa <span class="math inline">\(s\)</span> como porcentaje de la media; no tiene unidades.</li>
+<li>Compara la variabilidad de variables con medias o unidades distintas.</li>
+<li>Solo para variables con cero absoluto y media positiva (no para °C).</li>
+</ul>
+</div></div>
+</section>
+<section id="ejemplo-variabilidad-de-la-lluvia-y-del-caudal" class="slide level2">
+<h2>Ejemplo: variabilidad de la lluvia y del caudal</h2>
+<p>¿Qué serie es más irregular: la lluvia máxima diaria (mm) o el caudal máximo anual (m³/s)? Sus desviaciones estándar no se pueden comparar directamente, porque están en unidades distintas.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Serie</th>
+<th style="text-align: center;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\bar{x}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(s\)</span></th>
+<th style="text-align: center;">Cálculo</th>
+<th style="text-align: right;"><span class="math inline">\(CV\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Lluvia (mm)</td>
+<td style="text-align: center;">65</td>
+<td style="text-align: right;">75.72</td>
+<td style="text-align: right;">21.16</td>
+<td style="text-align: center;">21.16 / 75.72</td>
+<td style="text-align: right;">27.9 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Caudal (m³/s)</td>
+<td style="text-align: center;">53</td>
+<td style="text-align: right;">637.0</td>
+<td style="text-align: right;">357.9</td>
+<td style="text-align: center;">357.9 / 637.0</td>
+<td style="text-align: right;">56.2 %</td>
+</tr>
+</tbody>
+</table>
+<div class="idea">
+<p>En proporción a su media, el caudal máximo es el doble de variable que la lluvia máxima: su desviación estándar supera la mitad de la media.</p>
+</div>
+<p><span class="nota">Datos reales anonimizados de dos estaciones distintas (descarga en la diapositiva de clases del tema).</span></p>
+</section></section>
+<section>
+<section id="clase4" class="title-slide slide level1 separador center" data-background-color="#0f5560">
+<h1>3.4 Diagrama de caja, resistencia y repaso</h1>
+<p>Capítulo 9 del libro</p>
+</section>
+<section id="diagrama-de-caja-qué-es-y-para-qué-sirve" class="slide level2">
+<h2>Diagrama de caja: qué es y para qué sirve</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<ul>
+<li>Lo propuso <span class="citation" data-cites="tukey1977exploratory">Tukey (<a href="#/referencias" role="doc-biblioref" onclick="">1977</a>)</span>. Resume una variable cuantitativa con los cuartiles y marca los posibles valores atípicos.</li>
+<li>En un vistazo muestra el centro (la mediana), la dispersión (el largo de la caja), la simetría y los datos raros.</li>
+<li>Ocupa poco espacio: caben muchas cajas una al lado de otra, y por eso es el gráfico preferido para comparar grupos <span class="citation" data-cites="wilke2019fundamentals">(<a href="#/referencias" role="doc-biblioref" onclick="">Wilke, 2019</a>)</span>.</li>
+<li>No conviene con muy pocos datos ni cuando los datos tienen dos grupos (dos picos en el histograma): la caja los esconde.</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<div class="idea">
+<p>Un valor atípico es un dato que queda muy lejos del resto. Puede ser un error (de medición, de transcripción, de unidades) o un dato real pero poco frecuente, como una crecida extraordinaria. El primero se corrige; el segundo es información valiosa y no se borra.</p>
+</div>
+</div></div>
+</section>
+<section id="límites-inferior-y-superior" class="slide level2">
+<h2>Límites inferior y superior</h2>
+<p>Tukey propuso marcar como posible atípico todo dato a más de 1.5 veces el RIC por debajo de <span class="math inline">\(Q_1\)</span> o por encima de <span class="math inline">\(Q_3\)</span>:</p>
+<div class="formula">
+<p><span class="math display">\[
+\text{Límite inferior} = Q_1 - 1.5\,\text{RIC} \qquad\qquad \text{Límite superior} = Q_3 + 1.5\,\text{RIC}
+\]</span></p>
+</div>
+<p>donde <span class="math inline">\(Q_1\)</span>, <span class="math inline">\(Q_3\)</span> y RIC están en las unidades de los datos <span class="citation" data-cites="tukey1977exploratory">(<a href="#/referencias" role="doc-biblioref" onclick="">Tukey, 1977</a>)</span>.</p>
+<ul>
+<li>Un dato fuera de los límites es un posible atípico: se revisa antes de decidir si es un error.</li>
+<li>Los límites son fronteras calculadas y casi nunca coinciden con un dato.</li>
+<li>¿Por qué 1.5? Es un compromiso práctico de Tukey: un factor menor marcaría muchos datos normales, y uno mayor dejaría pasar errores evidentes.</li>
+</ul>
+</section>
+<section id="cómo-se-dibuja-la-caja" class="slide level2">
+<h2>Cómo se dibuja la caja</h2>
+<ol type="1">
+<li><strong>Caja:</strong> va de <span class="math inline">\(Q_1\)</span> a <span class="math inline">\(Q_3\)</span>; contiene el 50 % central de los datos.</li>
+<li><strong>Línea dentro de la caja:</strong> la mediana (<span class="math inline">\(Q_2\)</span>).</li>
+<li><strong>Bigotes:</strong> van de la caja hasta el dato más alejado que todavía queda dentro de los límites. Terminan en un dato real, no en el límite.</li>
+<li><strong>Puntos sueltos:</strong> cada dato fuera de los límites, un posible atípico que hay que revisar.</li>
+</ol>
+<div class="idea">
+<p>El extremo del bigote siempre es un dato observado; el límite, no. Por eso un bigote casi nunca llega hasta el límite.</p>
+</div>
+</section>
+<section id="partes-de-un-diagrama-de-caja" class="slide level2">
+<h2>Partes de un diagrama de caja</h2>
+
+<img data-src="index_files/figure-revealjs/s3-caja-anatomia-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="1056"><p><span class="nota">Lluvia máxima diaria, 1956–2020 (65 datos reales anonimizados). El límite inferior (21.2 mm) queda fuera del dibujo; el superior se traza solo para explicar.</span></p>
+</section>
+<section id="ejemplo-diagrama-de-caja-de-diez-datos" class="slide level2">
+<h2>Ejemplo: diagrama de caja de diez datos</h2>
+<p>Caudal de una quebrada en diez aforos (L/s), ordenado (datos hipotéticos): 10, 12, 14, 15, 18, 22, 24, 28, 30, 35.</p>
+<div class="cuadro-centro">
+<table class="caption-top">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Paso</th>
+<th style="text-align: left;">Cálculo</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><span class="math inline">\(Q_1\)</span>: <span class="math inline">\(L = 0.25 \times 11 = 2.75\)</span>; entre <span class="math inline">\(x_{(2)} = 12\)</span> y <span class="math inline">\(x_{(3)} = 14\)</span>: <span class="math inline">\(12 + 0.75 \times 2\)</span></td>
+<td style="text-align: right;">13.5 L/s</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><span class="math inline">\(Q_2\)</span>: <span class="math inline">\(L = 0.50 \times 11 = 5.5\)</span>; entre <span class="math inline">\(x_{(5)} = 18\)</span> y <span class="math inline">\(x_{(6)} = 22\)</span>: <span class="math inline">\(18 + 0.5 \times 4\)</span></td>
+<td style="text-align: right;">20.0 L/s</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><span class="math inline">\(Q_3\)</span>: <span class="math inline">\(L = 0.75 \times 11 = 8.25\)</span>; entre <span class="math inline">\(x_{(8)} = 28\)</span> y <span class="math inline">\(x_{(9)} = 30\)</span>: <span class="math inline">\(28 + 0.25 \times 2\)</span></td>
+<td style="text-align: right;">28.5 L/s</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><span class="math inline">\(\text{RIC} = 28.5 - 13.5\)</span></td>
+<td style="text-align: right;">15.0 L/s</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="nota">Aforo: medición del caudal en un cauce. L/s: litros por segundo.</span></p>
+</section>
+<section id="ejemplo-límites-y-diagrama" class="slide level2">
+<h2>Ejemplo: límites y diagrama</h2>
+<div class="tabla-compacta">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Paso</th>
+<th style="text-align: left;">Cálculo</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Límite inferior <span class="math inline">\(= 13.5 - 1.5 \times 15\)</span></td>
+<td style="text-align: right;">−9.0 L/s</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Límite superior <span class="math inline">\(= 28.5 + 1.5 \times 15\)</span></td>
+<td style="text-align: right;">51.0 L/s</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Datos fuera de los límites</td>
+<td style="text-align: right;">ninguno</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Bigotes: menor y mayor dato dentro de los límites</td>
+<td style="text-align: right;">10 y 35 L/s</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="columns">
+<div class="column" style="width:58%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/s3-caja-diez-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:42%;">
+<ul>
+<li>Mediana a la izquierda del centro de la caja y bigote derecho más largo: algo de cola hacia los valores altos.</li>
+<li>Sin puntos sueltos. Un límite negativo solo dice que no puede haber atípicos por abajo.</li>
+</ul>
+</div></div>
+</section>
+<section id="cómo-se-lee-la-forma" class="slide level2">
+<h2>Cómo se lee la forma</h2>
+
+<img data-src="index_files/figure-revealjs/s3-caja-formas-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="1056"><ul>
+<li><strong>Simétrica:</strong> mediana en el centro de la caja y bigotes de largo parecido.</li>
+<li><strong>Cola a la derecha:</strong> mediana cerca de <span class="math inline">\(Q_1\)</span>, bigote derecho largo y atípicos por arriba.</li>
+<li><strong>Cola a la izquierda:</strong> lo contrario; mediana cerca de <span class="math inline">\(Q_3\)</span> y bigote izquierdo largo. <span class="nota">Datos simulados.</span></li>
+</ul>
+</section>
+<section id="cajas-lado-a-lado" class="slide level2">
+<h2>Cajas lado a lado</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/s3-cajas-periodos-1.svg" class="quarto-figure quarto-figure-center" width="633"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:45%;">
+<p>Caudal máximo anual en dos periodos de la misma estación:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Periodo</th>
+<th style="text-align: center;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(Q_1\)</span></th>
+<th style="text-align: right;">Mediana</th>
+<th style="text-align: right;"><span class="math inline">\(Q_3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1966–1991</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: right;">299</td>
+<td style="text-align: right;">557.5</td>
+<td style="text-align: right;">704</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1992–2018</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">700</td>
+<td style="text-align: right;">950</td>
+</tr>
+</tbody>
+</table>
+<p><span class="nota">Cuartiles en m³/s, con <span class="math inline">\(L = p\,(n+1)\)</span>.</span></p>
+<p>Los máximos del segundo periodo son mayores. Si esa diferencia es real o pudo darse por azar se decide con las pruebas de hipótesis del tema 6.</p>
+</div></div>
+</section>
+<section id="robustez-y-resistencia" class="slide level2">
+<h2>Robustez y resistencia</h2>
+<p>Dos propiedades que dicen qué tan confiable es un método cuando los datos no son ideales <span class="citation" data-cites="helsel2020statistical">(<a href="#/referencias" role="doc-biblioref" onclick="">Helsel et&nbsp;al., 2020, pp. 1, 6</a>)</span>:</p>
+<ul>
+<li><strong>Resistente.</strong> Una medida es resistente si cambia poco cuando se altera una parte pequeña de los datos, aunque el cambio sea enorme. La mediana y el RIC son resistentes; la media y la desviación estándar no.</li>
+<li><strong>Robusto.</strong> Un método es robusto si funciona razonablemente bien en muchas situaciones, aunque no sea el mejor en ninguna. La media es la mejor medida del centro con datos simétricos en forma de campana, pero falla con datos asimétricos o con atípicos.</li>
+</ul>
+<div class="idea">
+<p>Si la media y la mediana, o la desviación estándar y el RIC, difieren mucho, hay que buscar datos raros o mal digitados.</p>
+</div>
+</section>
+<section id="ejemplo-un-dato-mal-digitado" class="slide level2">
+<h2>Ejemplo: un dato mal digitado</h2>
+<p>Nueve mediciones (datos hipotéticos): 11, 12, 13, 14, 15, 16, 17, 18, 19. Al pasarlas a la computadora, el 19 se escribe 91.</p>
+<div class="cuadro-centro">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Datos</th>
+<th style="text-align: right;">Media</th>
+<th style="text-align: right;">Mediana</th>
+<th style="text-align: right;">Desviación estándar</th>
+<th style="text-align: right;">RIC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">11, 12, …, 18, 19</td>
+<td style="text-align: right;">15.0</td>
+<td style="text-align: right;">15.0</td>
+<td style="text-align: right;">2.74</td>
+<td style="text-align: right;">5.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">11, 12, …, 18, <strong>91</strong></td>
+<td style="text-align: right;"><strong>23.0</strong></td>
+<td style="text-align: right;">15.0</td>
+<td style="text-align: right;"><strong>25.60</strong></td>
+<td style="text-align: right;">5.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>La media pasa de 15 a 23: queda por encima de ocho de los nueve datos.</li>
+<li>La desviación estándar se multiplica por más de nueve.</li>
+<li>La mediana y el RIC no cambian, porque solo dependen del orden de los datos.</li>
+</ul>
+</section>
+<section id="un-dato-que-se-aleja" class="slide level2">
+<h2>Un dato que se aleja</h2>
+<div class="explorador" id="s3-resistente">
+  <div class="explorador-controles">
+    <label>Valor del noveno dato: <output id="s3-resistente-val">19</output>
+      <input type="range" id="s3-resistente-rango" min="19" max="200" step="1" value="19"></label>
+  </div>
+  <svg id="s3-resistente-svg" viewbox="0 0 900 230" role="img" aria-label="Nueve datos sobre un eje con la media y la mediana marcadas; el último dato se mueve con el control"></svg>
+  <div id="s3-resistente-tabla" style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.2em 1em;max-width:780px;margin:0.2em auto 0;font-size:1.25em;text-align:center"></div>
+</div>
+<script>
+(function () {
+  var base = [11, 12, 13, 14, 15, 16, 17, 18];
+  var rango = document.getElementById("s3-resistente-rango"), salida = document.getElementById("s3-resistente-val");
+  var svg = document.getElementById("s3-resistente-svg"), tabla = document.getElementById("s3-resistente-tabla");
+  var w = 900, h = 230, ml = 30, mr = 30, x0 = 0, x1 = 205;
+  function sx(x) { return ml + (x - x0) / (x1 - x0) * (w - ml - mr); }
+  function cuantil(o, p) { var n = o.length, L = p * (n + 1), j = Math.floor(L), d = L - j;
+    if (j < 1) return o[0]; if (j >= n) return o[n - 1]; return o[j - 1] + d * (o[j] - o[j - 1]); }
+  function dibujar() {
+    var u = parseFloat(rango.value); salida.textContent = u;
+    var x = base.concat([u]), o = x.slice().sort(function (a, b) { return a - b; }), n = x.length;
+    var m = x.reduce(function (a, b) { return a + b; }, 0) / n;
+    var s2 = x.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / (n - 1);
+    var med = cuantil(o, 0.5), ric = cuantil(o, 0.75) - cuantil(o, 0.25);
+    var s = '<line x1="' + ml + '" x2="' + (w - mr) + '" y1="150" y2="150" stroke="#333"/>';
+    for (var t = 0; t <= 200; t += 20) s += '<line x1="' + sx(t) + '" x2="' + sx(t) + '" y1="150" y2="157" stroke="#333"/>' +
+      '<text x="' + sx(t) + '" y="182" text-anchor="middle" font-size="18" fill="#333">' + t + '</text>';
+    x.forEach(function (v, i) { s += '<circle cx="' + sx(v) + '" cy="' + (128 - (i % 3) * 14) + '" r="8" fill="' + (i === 8 ? '#D55E00' : '#1b7f8c') + '" fill-opacity="0.85"/>'; });
+    s += '<line x1="' + sx(med) + '" x2="' + sx(med) + '" y1="40" y2="150" stroke="#0f5560" stroke-width="3"/>' +
+      '<text x="' + (sx(med) - 6) + '" y="32" text-anchor="end" font-size="18" fill="#0f5560">mediana</text>' +
+      '<line x1="' + sx(m) + '" x2="' + sx(m) + '" y1="40" y2="150" stroke="#a26800" stroke-width="3" stroke-dasharray="7 4"/>' +
+      '<text x="' + (sx(m) + 6) + '" y="' + (m - med < 6 ? 60 : 32) + '" text-anchor="start" font-size="18" fill="#a26800">media</text>' +
+      '<text x="' + ((ml + w - mr) / 2) + '" y="218" text-anchor="middle" font-size="17" fill="#333">Valor del dato</text>';
+    svg.innerHTML = s;
+    var et = ["Media", "Mediana", "Desv. estándar", "RIC"], va = [m, med, Math.sqrt(s2), ric], col = ["#a26800", "#0f5560", "#a26800", "#0f5560"];
+    tabla.innerHTML = et.map(function (e, i) { return '<b style="color:' + col[i] + '">' + e + '</b>'; }).join("") +
+      va.map(function (x) { return '<span>' + x.toFixed(2) + '</span>'; }).join("");
+  }
+  rango.addEventListener("input", dibujar);
+  dibujar();
+})();
+</script>
+<p><span class="nota">Mueva el control para alejar el noveno dato. La media y la desviación estándar lo siguen; la mediana y el RIC se quedan quietos.</span></p>
+</section>
+<section id="repaso-general-enunciado" class="slide level2">
+<h2>Repaso general: enunciado</h2>
+<p>Vehículos pesados contados en 30 intervalos de 5 minutos en una carretera (datos hipotéticos):</p>
+<div class="formula">
+<p>5, 2, 9, 8, 1, 7, 9, 9, 8, 9, 7, 6, 4, 5, 9, 4, 1, 3, 3, 3, 5, 6, 2, 1, 4, 6, 6, 8, 3, 6</p>
+</div>
+<p>Estime:</p>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Promedio</td>
+<td style="text-align: center;">Varianza</td>
+<td style="text-align: center;">Desviación estándar</td>
+<td style="text-align: center;">Moda</td>
+<td style="text-align: center;">Rango</td>
+<td style="text-align: center;">Mediana</td>
+<td style="text-align: center;">Diagrama de caja</td>
+</tr>
+</tbody>
+</table>
+<p>En el diagrama de caja: <span class="math inline">\(Q_1\)</span>, <span class="math inline">\(Q_2\)</span> y <span class="math inline">\(Q_3\)</span>, el RIC, los límites inferior y superior y los valores atípicos, si los hay.</p>
+</section>
+<section id="repaso-media-y-varianza" class="slide level2">
+<h2>Repaso: media y varianza</h2>
+<p>Con muchos datos repetidos conviene un cuadro de frecuencias: cada valor <span class="math inline">\(x\)</span> con el número de veces <span class="math inline">\(f\)</span> que aparece.</p>
+<div class="columns">
+<div class="column" style="width:56%;">
+<div class="tabla-compacta">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(f\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(f\,x\)</span></th>
+<th style="text-align: right;"><span class="math inline">\((x - \bar{x})^2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(f\,(x - \bar{x})^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">18.49</td>
+<td style="text-align: right;">55.47</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10.89</td>
+<td style="text-align: right;">21.78</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">5.29</td>
+<td style="text-align: right;">21.16</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1.69</td>
+<td style="text-align: right;">5.07</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.27</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">2.45</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">2.89</td>
+<td style="text-align: right;">5.78</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">7.29</td>
+<td style="text-align: right;">21.87</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">13.69</td>
+<td style="text-align: right;">68.45</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Suma</strong></td>
+<td style="text-align: center;"><strong>30</strong></td>
+<td style="text-align: right;"><strong>159</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>202.30</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><div class="column" style="width:44%;">
+<p>Solución:</p>
+<ol type="1">
+<li><span class="math inline">\(\bar{x} = \dfrac{\sum f\,x}{n} = \dfrac{159}{30} = 5.3\)</span> vehículos.</li>
+<li><span class="math inline">\(s^2 = \dfrac{202.30}{30 - 1} = 6.9759\)</span> vehículos².</li>
+<li><span class="math inline">\(s = \sqrt{6.9759} = 2.6412\)</span> vehículos.</li>
+</ol>
+<p><span class="nota"><span class="math inline">\(\sum f\,(x - \bar{x})^2\)</span> es la misma suma de cuadrados de las 30 desviaciones, agrupada por valor.</span></p>
+</div></div>
+</section>
+<section id="repaso-moda-rango-y-mediana" class="slide level2">
+<h2>Repaso: moda, rango y mediana</h2>
+<div class="columns">
+<div class="column" style="width:44%;">
+<div class="tabla-compacta">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(f\)</span></th>
+<th style="text-align: center;">Acumulada</th>
+<th style="text-align: center;">Posiciones</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1–3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4–5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">6–9</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">10–12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">13–<strong>15</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;"><strong>5</strong></td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;"><strong>16</strong>–20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">21–22</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">23–25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;"><strong>5</strong></td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">26–30</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><div class="column" style="width:56%;">
+<p>Solución:</p>
+<ol start="4" type="1">
+<li><strong>Moda.</strong> El 6 y el 9 aparecen 5 veces cada uno: la distribución es bimodal, con modas 6 y 9 vehículos.</li>
+<li><strong>Rango.</strong> <span class="math inline">\(R = 9 - 1 = 8\)</span> vehículos.</li>
+<li><strong>Mediana.</strong> <span class="math inline">\(n = 30\)</span> es par: se promedian las posiciones 15 y 16. La columna de posiciones dice que <span class="math inline">\(x_{(15)} = 5\)</span> y <span class="math inline">\(x_{(16)} = 6\)</span>, así que la mediana es <span class="math inline">\((5 + 6)/2 = 5.5\)</span> vehículos.</li>
+</ol>
+<p><span class="nota">La frecuencia acumulada suma las frecuencias hasta cada valor y dice qué posiciones ocupa ese valor en los datos ordenados.</span></p>
+</div></div>
+</section>
+<section id="repaso-cuartiles" class="slide level2">
+<h2>Repaso: cuartiles</h2>
+<p>Con <span class="math inline">\(n + 1 = 31\)</span> y las posiciones del cuadro anterior:</p>
+<div class="cuadro-centro">
+<table class="caption-top">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Cuartil</th>
+<th style="text-align: center;"><span class="math inline">\(L = p \times 31\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(j\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(d\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_{(j)}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_{(j+1)}\)</span></th>
+<th style="text-align: center;">Interpolación</th>
+<th style="text-align: center;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(Q_1\)</span></td>
+<td style="text-align: center;">7.75</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">0.75</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3 + 0.75 × 0</td>
+<td style="text-align: center;"><strong>3</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(Q_2\)</span></td>
+<td style="text-align: center;">15.50</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">0.50</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">5 + 0.50 × 1</td>
+<td style="text-align: center;"><strong>5.5</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(Q_3\)</span></td>
+<td style="text-align: center;">23.25</td>
+<td style="text-align: center;">23</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">8 + 0.25 × 0</td>
+<td style="text-align: center;"><strong>8</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Las posiciones 6 a 9 son treses, así que <span class="math inline">\(x_{(7)} = x_{(8)} = 3\)</span>.</li>
+<li>Las posiciones 23 a 25 son ochos, así que <span class="math inline">\(x_{(23)} = x_{(24)} = 8\)</span>.</li>
+<li><span class="math inline">\(Q_2\)</span> coincide con la mediana calculada antes, como debe ser.</li>
+</ul>
+</section>
+<section id="repaso-límites-y-diagrama-de-caja" class="slide level2">
+<h2>Repaso: límites y diagrama de caja</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p>Solución:</p>
+<ol start="7" type="1">
+<li><span class="math inline">\(\text{RIC} = 8 - 3 = 5\)</span> vehículos.</li>
+<li>Límite inferior <span class="math inline">\(= 3 - 1.5 \times 5 = -4.5\)</span>.</li>
+<li>Límite superior <span class="math inline">\(= 8 + 1.5 \times 5 = 15.5\)</span>.</li>
+<li>Ningún dato está fuera de <span class="math inline">\([-4.5,\ 15.5]\)</span>: no hay atípicos. Los bigotes llegan a 1 y 9.</li>
+</ol>
+<div class="tabla-compacta">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(Q_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(Q_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(Q_3\)</span></th>
+<th style="text-align: center;">RIC</th>
+<th style="text-align: center;">Lím. inf.</th>
+<th style="text-align: center;">Lím. sup.</th>
+<th style="text-align: center;">Atípicos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">5.5</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">−4.5</td>
+<td style="text-align: center;">15.5</td>
+<td style="text-align: center;">ninguno</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><div class="column" style="width:52%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/s3-caja-repaso-1.svg" class="quarto-figure quarto-figure-center" width="614"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="referencias" class="slide level2 smaller scrollable">
+<h2>Referencias</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-cleveland1984graphical" class="csl-entry" role="listitem">
+Cleveland, W. S., &amp; McGill, R. (1984). Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods. <em>Journal of the American Statistical Association</em>, <em>79</em>(387), 531-554. <a href="https://doi.org/10.1080/01621459.1984.10478080">https://doi.org/10.1080/01621459.1984.10478080</a>
+</div>
+<div id="ref-fhwa2009mutcd" class="csl-entry" role="listitem">
+Federal Highway Administration. (2009). <em>Manual on Uniform Traffic Control Devices for Streets and Highways</em> (2009.ª ed.). U.S. Department of Transportation.
+</div>
+<div id="ref-helsel2020statistical" class="csl-entry" role="listitem">
+Helsel, D. R., Hirsch, R. M., Ryberg, K. R., Archfield, S. A., &amp; Gilroy, E. J. (2020). <em>Statistical Methods in Water Resources</em> (Techniques and Methods 4-A3). U.S. Geological Survey. <a href="https://doi.org/10.3133/tm4A3">https://doi.org/10.3133/tm4A3</a>
+</div>
+<div id="ref-hyndman1996sample" class="csl-entry" role="listitem">
+Hyndman, R. J., &amp; Fan, Y. (1996). Sample Quantiles in Statistical Packages. <em>The American Statistician</em>, <em>50</em>(4), 361-365. <a href="https://doi.org/10.1080/00031305.1996.10473566">https://doi.org/10.1080/00031305.1996.10473566</a>
+</div>
+<div id="ref-illowsky2013introductory" class="csl-entry" role="listitem">
+Illowsky, B., &amp; Dean, S. (2013). <em>Introductory Statistics</em>. OpenStax. <a href="https://openstax.org/details/books/introductory-statistics">https://openstax.org/details/books/introductory-statistics</a>
+</div>
+<div id="ref-montgomery2014applied" class="csl-entry" role="listitem">
+Montgomery, D. C., &amp; Runger, G. C. (2014). <em>Applied Statistics and Probability for Engineers</em> (6.ª ed.). Wiley.
+</div>
+<div id="ref-tufte2001visual" class="csl-entry" role="listitem">
+Tufte, E. R. (2001). <em>The Visual Display of Quantitative Information</em> (2.ª ed.). Graphics Press.
+</div>
+<div id="ref-tukey1977exploratory" class="csl-entry" role="listitem">
+Tukey, J. W. (1977). <em>Exploratory Data Analysis</em>. Addison-Wesley.
+</div>
+<div id="ref-wasserman2004all" class="csl-entry" role="listitem">
+Wasserman, L. (2004). <em>All of statistics: A concise course in statistical inference</em>. Springer. <a href="https://doi.org/10.1007/978-0-387-21736-9">https://doi.org/10.1007/978-0-387-21736-9</a>
+</div>
+<div id="ref-wickham2014tidy" class="csl-entry" role="listitem">
+Wickham, H. (2014). Tidy Data. <em>Journal of Statistical Software</em>, <em>59</em>(10), 1-23. <a href="https://doi.org/10.18637/jss.v059.i10">https://doi.org/10.18637/jss.v059.i10</a>
+</div>
+<div id="ref-wilke2019fundamentals" class="csl-entry" role="listitem">
+Wilke, C. O. (2019). <em>Fundamentals of Data Visualization</em>. O’Reilly Media. <a href="https://clauswilke.com/dataviz/">https://clauswilke.com/dataviz/</a>
+</div>
+</div>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="index_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="index_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true,"numbers":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'fast',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 6.0e-2,
+
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <!--
+      Botones de arriba a la derecha, con el mismo aspecto que los del libro:
+      Aa (tamaño de letra, alto contraste y fuente legible), modo oscuro,
+      casita (índice de clases), libro (capítulo de la clase), pantalla completa
+      y versión para imprimir o guardar en PDF. El capítulo se toma del atributo
+      data-capitulo de la portada (.portada-clase). Los ajustes se guardan en el
+      navegador de quien mira la presentación.
+    -->
+    <style>
+      #barra-clase {
+        position: fixed; top: 0.6rem; right: 1rem; z-index: 40;
+        display: flex; gap: 0.35rem; align-items: center;
+      }
+      #barra-clase a, #barra-clase button {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 2.3rem; height: 2.3rem; padding: 0 0.55rem;
+        background: #fff; color: #212529;
+        border: 1px solid #ced4da; border-radius: 0.45rem;
+        font: 600 0.95rem/1 system-ui, sans-serif; cursor: pointer; text-decoration: none;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      }
+      #barra-clase a:hover, #barra-clase button:hover, #barra-clase button[aria-expanded="true"] { border-color: #1d8a99; color: #1d8a99; }
+      #barra-clase svg { width: 1.05rem; height: 1.05rem; }
+
+      #panel-clase {
+        position: fixed; top: 3.4rem; right: 1rem; z-index: 41; display: none;
+        width: 20rem; background: #fff; color: #212529;
+        border: 1px solid #ced4da; border-radius: 0.6rem;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); padding: 1rem;
+        font: 0.95rem/1.4 system-ui, sans-serif; text-align: left;
+      }
+      #panel-clase.abierto { display: block; }
+      #panel-clase .titulo { font-weight: 700; margin-bottom: 0.5rem; }
+      #panel-clase .fila { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0.6rem 0; }
+      #panel-clase button {
+        min-width: 2.4rem; padding: 0.3rem 0.6rem; border-radius: 0.4rem; cursor: pointer;
+        border: 1px solid #ced4da; background: #fff; color: #212529; font: inherit;
+      }
+      #panel-clase button[aria-pressed="true"] { background: #1d8a99; border-color: #1d8a99; color: #fff; }
+      #panel-clase .restablecer { width: 100%; margin-top: 0.4rem; }
+
+      /* Botón del menú (abajo a la izquierda): visible sobre cualquier fondo */
+      .reveal .slide-menu-button { left: 12px !important; bottom: 10px !important; }
+      .reveal .slide-menu-button > a {
+        display: inline-flex !important; align-items: center; justify-content: center;
+        width: 2.4rem; height: 2.4rem; background: #fff !important; color: #0f5560 !important;
+        border: 1px solid #ced4da; border-radius: 0.45rem; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+        opacity: 1 !important; font-size: 1.1rem;
+      }
+      .reveal .slide-menu-button > a:hover { border-color: #1d8a99; color: #1d8a99 !important; }
+      .reveal .slide-menu-button svg, .reveal .slide-menu-button i { color: #0f5560 !important; fill: #0f5560 !important; }
+
+      /* Fuente legible */
+      html.clase-legible .reveal .slides, html.clase-legible .reveal .slides :is(h1, h2, h3, p, li, td, th, figcaption, caption) {
+        font-family: Verdana, Tahoma, "Segoe UI", sans-serif !important; letter-spacing: 0.01em;
+      }
+
+      /* Alto contraste */
+      html.clase-contraste .reveal .slides section:not(.portada-clase):not(.separador) :is(p, li, td, th, h2, h3, span, figcaption, caption) { color: #000 !important; }
+      html.clase-contraste .reveal .slides a { color: #0033cc !important; text-decoration: underline !important; }
+
+      /* Modo oscuro */
+      html.clase-oscuro .reveal-viewport, html.clase-oscuro body { background: #16191f !important; }
+      html.clase-oscuro .reveal { color: #dee2e6; }
+      html.clase-oscuro .reveal .slides section:not(.portada-clase):not(.separador) :is(p, li, td, figcaption, caption, span, div) { color: #dee2e6; }
+      html.clase-oscuro .reveal h2, html.clase-oscuro .reveal h3, html.clase-oscuro .reveal table th { color: #7fd0da !important; border-color: rgba(127, 208, 218, 0.35) !important; }
+      html.clase-oscuro .reveal a { color: #7fd0da; }
+      html.clase-oscuro .reveal table td { border-color: #3a3f47 !important; }
+      html.clase-oscuro .reveal table tr:hover td { background: #1e3a3f; }
+      html.clase-oscuro .reveal .slides img, html.clase-oscuro .reveal .slides svg:not(#barra-clase svg) { background: #fff; border-radius: 6px; }
+      html.clase-oscuro .reveal .explorador svg text { fill: #333; }
+      html.clase-oscuro .reveal div.callout { background: #1f242c !important; }
+      html.clase-oscuro .reveal .pregunta { background: rgba(127, 208, 218, 0.10); }
+      html.clase-oscuro .reveal pre, html.clase-oscuro .reveal pre code, html.clase-oscuro .reveal div.sourceCode { background: #1f242c !important; color: #dee2e6; }
+      html.clase-oscuro .reveal code { color: #f0b37e; }
+      html.clase-oscuro .reveal .explorador input, html.clase-oscuro .reveal .explorador select { background: #1f242c; color: #dee2e6; border: 1px solid #555; }
+      html.clase-oscuro .reveal .footer, html.clase-oscuro .reveal .slide-number { color: #9aa0a6 !important; }
+      html.clase-oscuro.clase-contraste .reveal .slides section:not(.portada-clase):not(.separador) :is(p, li, td, th, h2, h3, span, figcaption, caption) { color: #fff !important; }
+      html.clase-oscuro.clase-contraste .reveal .slides a { color: #ffd84d !important; }
+
+      @media print { #barra-clase, #panel-clase { display: none !important; } }
+    </style>
+    <script>
+    (function () {
+      var CLAVE = "clases-estadistica-lectura";
+      var ESCALAS = [0.9, 1, 1.12, 1.25, 1.4];
+      var ajustes = { escala: 1, contraste: false, legible: false, oscuro: false };
+      try {
+        var guardado = JSON.parse(localStorage.getItem(CLAVE) || "null");
+        if (guardado) Object.assign(ajustes, guardado);
+      } catch (e) { /* sin almacenamiento: valores de fábrica */ }
+      function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(ajustes)); } catch (e) {} }
+
+      var ICONO_LUNA = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg>';
+      var ICONO_SOL = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg>';
+
+      var barra = document.createElement("div");
+      barra.id = "barra-clase";
+      var portada = document.querySelector(".portada-clase");
+      var cap = portada ? portada.getAttribute("data-capitulo") : null;
+      var html = '<button type="button" id="boton-acceso" aria-expanded="false" aria-controls="panel-clase" title="Tamaño de letra, contraste y fuente" aria-label="Opciones de lectura">Aa</button>';
+      html += '<button type="button" id="boton-oscuro" title="Modo claro u oscuro" aria-label="Cambiar entre modo claro y oscuro"></button>';
+      html += '<a href="#/indice" id="boton-indice" title="Índice de clases del tema" aria-label="Índice de clases del tema">' +
+        '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"/></svg></a>';
+      if (cap) {
+        html += '<a href="' + cap + '" target="_blank" rel="noopener" title="Abrir el capítulo del libro" aria-label="Abrir el capítulo del libro">' +
+          '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/></svg></a>';
+      }
+      html += '<button type="button" id="boton-pantalla" title="Pantalla completa (tecla F)" aria-label="Pantalla completa">' +
+        '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.5 1a.5.5 0 0 0-.5.5v4a.5.5 0 0 1-1 0v-4A1.5 1.5 0 0 1 1.5 0h4a.5.5 0 0 1 0 1zM10 .5a.5.5 0 0 1 .5-.5h4A1.5 1.5 0 0 1 16 1.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 1-.5-.5M.5 10a.5.5 0 0 1 .5.5v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 1 0 1h-4A1.5 1.5 0 0 1 0 14.5v-4a.5.5 0 0 1 .5-.5m15 0a.5.5 0 0 1 .5.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a.5.5 0 0 1 0-1h4a.5.5 0 0 0 .5-.5v-4a.5.5 0 0 1 .5-.5"/></svg></button>';
+      html += '<a href="?print-pdf" target="_blank" title="Versión para imprimir o guardar en PDF" aria-label="Versión para imprimir">' +
+        '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"/><path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1"/></svg></a>';
+      barra.innerHTML = html;
+      document.body.appendChild(barra);
+      // La casita lleva a la diapositiva con el índice de clases del mismo archivo,
+      // así funciona también sin conexión y con el archivo descargado.
+      document.getElementById("boton-indice").addEventListener("click", function (e) {
+        var s = document.getElementById("indice");
+        if (s && window.Reveal) {
+          e.preventDefault();
+          var k = Reveal.getIndices(s);
+          Reveal.slide(k.h, k.v);
+        }
+      });
+
+      var panel = document.createElement("div");
+      panel.id = "panel-clase";
+      panel.setAttribute("role", "dialog");
+      panel.setAttribute("aria-label", "Opciones de lectura");
+      panel.innerHTML = '<div class="titulo">Opciones de lectura</div>' +
+        '<div class="fila"><span>Tamaño del texto</span><span>' +
+          '<button type="button" id="lect-menos" aria-label="Texto más pequeño">A−</button> ' +
+          '<button type="button" id="lect-tamano" title="Tamaño normal">100 %</button> ' +
+          '<button type="button" id="lect-mas" aria-label="Texto más grande">A+</button></span></div>' +
+        '<div class="fila"><span>Alto contraste</span><button type="button" id="lect-contraste" aria-pressed="false">Activar</button></div>' +
+        '<div class="fila"><span>Fuente más legible</span><button type="button" id="lect-legible" aria-pressed="false">Activar</button></div>' +
+        '<button type="button" class="restablecer" id="lect-restablecer">Restablecer</button>';
+      document.body.appendChild(panel);
+
+      function aplicar() {
+        var raiz = document.documentElement;
+        var reveal = document.querySelector(".reveal");
+        if (reveal) reveal.style.setProperty("--r-main-font-size", (32 * ajustes.escala) + "px");
+        if (reveal) reveal.style.fontSize = ajustes.escala === 1 ? "" : (32 * ajustes.escala) + "px";
+        raiz.classList.toggle("clase-contraste", !!ajustes.contraste);
+        raiz.classList.toggle("clase-legible", !!ajustes.legible);
+        raiz.classList.toggle("clase-oscuro", !!ajustes.oscuro);
+        document.getElementById("lect-contraste").setAttribute("aria-pressed", String(!!ajustes.contraste));
+        document.getElementById("lect-contraste").textContent = ajustes.contraste ? "Activo" : "Activar";
+        document.getElementById("lect-legible").setAttribute("aria-pressed", String(!!ajustes.legible));
+        document.getElementById("lect-legible").textContent = ajustes.legible ? "Activo" : "Activar";
+        document.getElementById("lect-tamano").textContent = Math.round(ajustes.escala * 100) + " %";
+        document.getElementById("boton-oscuro").innerHTML = ajustes.oscuro ? ICONO_SOL : ICONO_LUNA;
+      }
+      function cambiarEscala(paso) {
+        var k = ESCALAS.indexOf(ajustes.escala);
+        if (k < 0) k = 1;
+        ajustes.escala = paso === 0 ? 1 : ESCALAS[Math.min(Math.max(k + paso, 0), ESCALAS.length - 1)];
+        aplicar(); guardar();
+        if (window.Reveal && Reveal.layout) Reveal.layout();
+      }
+      document.getElementById("lect-menos").addEventListener("click", function () { cambiarEscala(-1); });
+      document.getElementById("lect-mas").addEventListener("click", function () { cambiarEscala(1); });
+      document.getElementById("lect-tamano").addEventListener("click", function () { cambiarEscala(0); });
+      document.getElementById("lect-contraste").addEventListener("click", function () { ajustes.contraste = !ajustes.contraste; aplicar(); guardar(); });
+      document.getElementById("lect-legible").addEventListener("click", function () { ajustes.legible = !ajustes.legible; aplicar(); guardar(); });
+      document.getElementById("lect-restablecer").addEventListener("click", function () {
+        ajustes = { escala: 1, contraste: false, legible: false, oscuro: ajustes.oscuro }; aplicar(); guardar();
+      });
+      var botonAcceso = document.getElementById("boton-acceso");
+      botonAcceso.addEventListener("click", function () {
+        var abierto = panel.classList.toggle("abierto");
+        botonAcceso.setAttribute("aria-expanded", String(abierto));
+      });
+      document.addEventListener("click", function (e) {
+        if (panel.classList.contains("abierto") && !panel.contains(e.target) && e.target !== botonAcceso) {
+          panel.classList.remove("abierto"); botonAcceso.setAttribute("aria-expanded", "false");
+        }
+      });
+      // Que las teclas del panel no muevan las diapositivas
+      panel.addEventListener("keydown", function (e) { e.stopPropagation(); });
+      document.getElementById("boton-oscuro").addEventListener("click", function () {
+        ajustes.oscuro = !ajustes.oscuro; aplicar(); guardar();
+      });
+      document.getElementById("boton-pantalla").addEventListener("click", function () {
+        var el = document.documentElement;
+        if (!document.fullscreenElement) { if (el.requestFullscreen) el.requestFullscreen(); }
+        else if (document.exitFullscreen) document.exitFullscreen();
+      });
+      aplicar();
+    })();
+    </script>
+    <!--
+      Ampliar imágenes con un clic: muestra la imagen sobre la diapositiva, al
+      tamaño de la ventana. Se cierra con otro clic o con la tecla Esc.
+      No aplica a la portada ni a los logos.
+    -->
+    <style>
+      #zoom-clase {
+        position: fixed; inset: 0; z-index: 60; display: none;
+        background: rgba(0, 0, 0, 0.82); cursor: zoom-out;
+        align-items: center; justify-content: center;
+      }
+      #zoom-clase.abierto { display: flex; }
+      #zoom-clase img {
+        max-width: 94vw; max-height: 92vh; width: auto; height: auto;
+        background: #fff; border-radius: 6px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      }
+      #zoom-clase .cerrar {
+        position: absolute; top: 0.8rem; right: 1.1rem; color: #fff;
+        font: 600 1rem/1 system-ui, sans-serif; opacity: 0.85;
+      }
+    </style>
+    <script>
+    (function () {
+      var capa = document.createElement("div");
+      capa.id = "zoom-clase";
+      capa.setAttribute("role", "dialog");
+      capa.setAttribute("aria-label", "Imagen ampliada");
+      capa.innerHTML = '<span class="cerrar">Esc o clic para cerrar</span><img alt="">';
+      document.body.appendChild(capa);
+      var grande = capa.querySelector("img");
+      function cerrar() { capa.classList.remove("abierto"); grande.removeAttribute("src"); }
+      capa.addEventListener("click", cerrar);
+      document.addEventListener("keydown", function (e) {
+        if (capa.classList.contains("abierto")) { e.stopPropagation(); e.preventDefault(); if (e.key === "Escape" || e.key === " " || e.key === "Enter") cerrar(); }
+      }, true);
+      function marcar() {
+        document.querySelectorAll(".reveal .slides section:not(.portada-clase) img").forEach(function (im) {
+          if (im.closest(".logos") || im.classList.contains("ampliable")) return;
+          im.classList.add("ampliable");
+          im.addEventListener("click", function (e) {
+            e.preventDefault(); e.stopPropagation();
+            grande.src = im.currentSrc || im.src;
+            grande.alt = im.alt || "";
+            capa.classList.add("abierto");
+          });
+        });
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", marcar); else marcar();
+      window.addEventListener("load", marcar);
+    })();
+    </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
+    <script id="quarto-html-after-body" type="application/javascript">
+    window.document.addEventListener("DOMContentLoaded", function (event) {
+      const toggleBodyColorMode = (bsSheetEl) => {
+        const mode = bsSheetEl.getAttribute("data-mode");
+        const bodyEl = window.document.querySelector("body");
+        if (mode === "dark") {
+          bodyEl.classList.add("quarto-dark");
+          bodyEl.classList.remove("quarto-light");
+        } else {
+          bodyEl.classList.add("quarto-light");
+          bodyEl.classList.remove("quarto-dark");
+        }
+      }
+      const toggleBodyColorPrimary = () => {
+        const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+        if (bsSheetEl) {
+          toggleBodyColorMode(bsSheetEl);
+        }
+      }
+      toggleBodyColorPrimary();  
+      const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+      tabsets.forEach(function(tabset) {
+        const tabby = new Tabby('#' + tabset.id);
+      });
+      const isCodeAnnotation = (el) => {
+        for (const clz of el.classList) {
+          if (clz.startsWith('code-annotation-')) {                     
+            return true;
+          }
+        }
+        return false;
+      }
+      const onCopySuccess = function(e) {
+        // button target
+        const button = e.trigger;
+        // don't keep focus
+        button.blur();
+        // flash "checked"
+        button.classList.add('code-copy-button-checked');
+        var currentTitle = button.getAttribute("title");
+        button.setAttribute("title", "Copiado");
+        let tooltip;
+        if (window.bootstrap) {
+          button.setAttribute("data-bs-toggle", "tooltip");
+          button.setAttribute("data-bs-placement", "left");
+          button.setAttribute("data-bs-title", "Copiado");
+          tooltip = new bootstrap.Tooltip(button, 
+            { trigger: "manual", 
+              customClass: "code-copy-button-tooltip",
+              offset: [0, -8]});
+          tooltip.show();    
+        }
+        setTimeout(function() {
+          if (tooltip) {
+            tooltip.hide();
+            button.removeAttribute("data-bs-title");
+            button.removeAttribute("data-bs-toggle");
+            button.removeAttribute("data-bs-placement");
+          }
+          button.setAttribute("title", currentTitle);
+          button.classList.remove('code-copy-button-checked');
+        }, 1000);
+        // clear code selection
+        e.clearSelection();
+      }
+      const getTextToCopy = function(trigger) {
+          const codeEl = trigger.previousElementSibling.cloneNode(true);
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+      }
+      const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+        text: getTextToCopy
+      });
+      clipboard.on('success', onCopySuccess);
+      if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+        const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+          text: getTextToCopy,
+          container: window.document.getElementById('quarto-embedded-source-code-modal')
+        });
+        clipboardModal.on('success', onCopySuccess);
+      }
+        var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+        var mailtoRegex = new RegExp(/^mailto:/);
+          var filterRegex = new RegExp('/' + window.location.host + '/');
+        var isInternal = (href) => {
+            return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+        }
+        // Inspect non-navigation links and adorn them if external
+     	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+        for (var i=0; i<links.length; i++) {
+          const link = links[i];
+          if (!isInternal(link.href)) {
+            // undo the damage that might have been done by quarto-nav.js in the case of
+            // links that we want to consider external
+            if (link.dataset.originalHref !== undefined) {
+              link.href = link.dataset.originalHref;
+            }
+              // target, if specified
+              link.setAttribute("target", "_blank");
+              if (link.getAttribute("rel") === null) {
+                link.setAttribute("rel", "noopener");
+              }
+          }
+        }
+      function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+        const config = {
+          allowHTML: true,
+          maxWidth: 500,
+          delay: 100,
+          arrow: false,
+          appendTo: function(el) {
+              return el.closest('section.slide') || el.parentElement;
+          },
+          interactive: true,
+          interactiveBorder: 10,
+          theme: 'light-border',
+          placement: 'bottom-start',
+        };
+        if (contentFn) {
+          config.content = contentFn;
+        }
+        if (onTriggerFn) {
+          config.onTrigger = onTriggerFn;
+        }
+        if (onUntriggerFn) {
+          config.onUntrigger = onUntriggerFn;
+        }
+          config['offset'] = [0,0];
+          config['maxWidth'] = 700;
+        window.tippy(el, config); 
+      }
+      const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+      for (var i=0; i<noterefs.length; i++) {
+        const ref = noterefs[i];
+        tippyHover(ref, function() {
+          // use id or data attribute instead here
+          let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+          try { href = new URL(href).hash; } catch {}
+          const id = href.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note) {
+            return note.innerHTML;
+          } else {
+            return "";
+          }
+        });
+      }
+      const findCites = (el) => {
+        const parentEl = el.parentElement;
+        if (parentEl) {
+          const cites = parentEl.dataset.cites;
+          if (cites) {
+            return {
+              el,
+              cites: cites.split(' ')
+            };
+          } else {
+            return findCites(el.parentElement)
+          }
+        } else {
+          return undefined;
+        }
+      };
+      var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+      for (var i=0; i<bibliorefs.length; i++) {
+        const ref = bibliorefs[i];
+        const citeInfo = findCites(ref);
+        if (citeInfo) {
+          tippyHover(citeInfo.el, function() {
+            var popup = window.document.createElement('div');
+            citeInfo.cites.forEach(function(cite) {
+              var citeDiv = window.document.createElement('div');
+              citeDiv.classList.add('hanging-indent');
+              citeDiv.classList.add('csl-entry');
+              var biblioDiv = window.document.getElementById('ref-' + cite);
+              if (biblioDiv) {
+                citeDiv.innerHTML = biblioDiv.innerHTML;
+              }
+              popup.appendChild(citeDiv);
+            });
+            return popup.innerHTML;
+          });
+        }
+      }
+    });
+    </script>
+    
+
+</body></html>

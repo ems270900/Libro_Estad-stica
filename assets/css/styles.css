@@ -1,0 +1,1341 @@
+/* =============================================================================
+   PALETA DE COLORES DE LA INTERFAZ
+   Todos los colores de acento del libro salen de estas variables. Para cambiar
+   la paleta basta con editar este bloque (y assets/css/paleta-*.scss, que da el
+   color de los enlaces y botones de Bootstrap).
+     --acento          capítulo seleccionado, rótulos de partes, h4, fichas
+     --acento-hover    color al pasar el mouse por la tabla de contenidos
+     --acento-2        recuadros, botones y deslizadores de los interactivos
+     --serie-1         serie principal de los gráficos interactivos
+     --portada-1..3    degradado de la banda de la portada (igual en ambos modos)
+   ============================================================================= */
+:root {
+  /* Paleta 6 de la galería: petróleo y ámbar (elegida por el autor, 2026-11-25) */
+  --acento: #0f5560;          /* petróleo */
+  --acento-hover: #1d8a99;
+  --acento-2: #a26800;        /* ámbar */
+  --acento-2-hover: #7f5200;
+  --serie-1: #1b7f8c;         /* serie principal de los interactivos (contrasta con el naranja #E69F00) */
+  --portada-1: #062a30;
+  --portada-2: #0f5560;
+  --portada-3: #2b8a96;
+}
+body.quarto-dark {
+  --acento: #7fd0da;
+  --acento-hover: #b5e6ec;
+  --acento-2: #ffc357;
+  --acento-2-hover: #ffd88f;
+  --serie-1: #7fd0da;
+}
+
+/* Tipografía y ancho del contenido */
+body {
+  font-family: "Roboto", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+main.content {
+  max-width: 1200px;
+}
+
+/* Títulos de capítulo */
+h1.title {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* Código (por si en algún momento se muestra) */
+pre code {
+  font-size: 0.9rem;
+}
+
+/* Tablas */
+table.table {
+  font-size: 0.9rem;
+}
+
+/* ===== Portada personalizada ===== */
+
+.custom-cover {
+  text-align: center;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+}
+
+/* Logos EIC + UCR */
+.cover-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.cover-logos img {
+  height: 70px;
+  width: auto;
+}
+
+.logo-eic {
+  /* ajustes específicos si los necesitas */
+}
+
+.logo-ucr {
+  /* ajustes específicos si los necesitas */
+}
+
+/* Títulos de portada */
+.cover-title {
+  font-size: 2.3rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.cover-subtitle {
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin-bottom: 1.2rem;
+  color: #555555;
+}
+
+/* Autor y afiliación */
+.cover-author {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.cover-affiliation {
+  font-size: 0.95rem;
+  color: #555555;
+  margin-bottom: 1.8rem;
+}
+
+/* Imagen principal de portada */
+.cover-hero {
+  display: flex;
+  justify-content: center;
+}
+
+.cover-image {
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* Opcional: ocultar cualquier imagen de portada automática
+   por si en algún momento vuelves a usar `cover-image` en el YAML */
+/*
+.quarto-cover-image {
+  display: none;
+}
+*/
+
+/* Justificación del texto, con división de palabras para que no queden
+   espacios grandes entre palabras en líneas cortas */
+p, li {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Fuente tipo LaTeX (Computer Modern) */
+body {
+  font-family: "Latin Modern Roman", "Computer Modern Serif", "CMU Serif", serif;
+}
+
+/* Tamaño del texto e interlineado */
+body {
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+p {
+  margin-bottom: 0.8rem;
+}
+
+/* Listas más compactas */
+li > p {
+  margin-bottom: 0.3rem;
+}
+
+/* Menos aire alrededor de las figuras */
+.quarto-figure {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.cover-author {
+  font-size: 1.08rem;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.cover-affiliation {
+  font-size: 1.0rem;
+  font-weight: 400;
+  text-align: center;
+  margin-top: -0.5rem;
+}
+
+/* Centrar subtítulos de figuras */
+.figure-caption,
+.figcaption,
+.quarto-figure > figcaption {
+  text-align: center !important;
+}
+
+.figure-caption {
+  margin: auto;
+  text-align: center;
+}
+
+.fig-border img {
+  border: 3px solid #000000;   /* borde negro */
+  border-radius: 4px;          /* curva opcional, quitar si no lo querés */
+}
+
+
+
+/* Bloque de cita estilo R4DS */
+.quote-block {
+  border-left: 4px solid var(--acento);   /* color elegante */
+  background: color-mix(in srgb, var(--acento) 4%, #ffffff);
+  padding: 1.2em 1.5em;
+  margin: 1.5em 0;
+  border-radius: 4px;
+  font-style: italic;
+  color: #333;
+}
+
+.quote-block p {
+  margin: 0.2em 0;
+}
+
+
+/* ------- TIMELINE HIDROLOGÍA ------- */
+
+.timeline {
+  border-left: 4px solid var(--acento);
+  margin: 2rem 0;
+  padding-left: 1.5rem;
+}
+
+.timeline-block {
+  margin-bottom: 2.2rem;
+  position: relative;
+}
+
+.timeline-block::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: var(--acento);
+  border-radius: 50%;
+  position: absolute;
+  left: -31px;
+  top: 4px;
+}
+
+.timeline-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--acento);
+  margin-bottom: 0.3rem;
+}
+
+.timeline-sub {
+  font-style: italic;
+  color: #555;
+  margin-bottom: 0.8rem;
+}
+
+.timeline ul {
+  margin-top: -0.5rem;
+}
+
+/* Línea de tiempo histórica de la hidrología */
+
+.timeline {
+  margin: 1.5rem 0 2rem;
+  padding-left: 1.75rem;
+  border-left: 3px solid var(--acento);        /* línea vertical */
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.timeline-item {
+  position: relative;
+  background: #f8f9fa;
+  border: 1px solid #e1e5ea;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -1.95rem;
+  top: 0.9rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--acento);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+}
+
+.timeline-era {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--acento);
+  margin-bottom: 0.1rem;
+}
+
+.timeline-title {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.timeline-item ul {
+  margin-bottom: 0;
+}
+
+.instituciones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.inst-card {
+  background: color-mix(in srgb, var(--acento) 4%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--acento) 25%, #ffffff);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.inst-card h3 {
+  margin-top: 0;
+  margin-bottom: .4rem;
+  color: var(--acento);
+  font-weight: 700;
+  text-align: center;
+}
+
+.inst-card p {
+  margin: 0;
+  text-align: justify;
+}
+
+/* --- Hidrología en Costa Rica: tarjetas --- */
+
+.cr-hidro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  margin: 1.5rem 0 1rem 0;
+}
+
+.cr-card {
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  border: 1px solid #d0d0d0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  font-size: 0.96rem;
+}
+
+/* Colores por categoría */
+.cr-card.cr-public {
+  background-color: color-mix(in srgb, var(--acento) 8%, #ffffff);
+  border-left: 4px solid var(--acento);
+}
+
+.cr-card.cr-academic {
+  background-color: #e8f5e9;           /* verde muy claro */
+  border-left: 4px solid #388e3c;
+}
+
+.cr-card.cr-private {
+  background-color: #fff8e1;           /* amarillo muy claro */
+  border-left: 4px solid #f9a825;
+}
+
+/* Títulos dentro de tarjetas */
+.cr-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.4rem;
+  font-size: 1.02rem;
+}
+
+/* Pie de tarjeta (texto aclaratorio) */
+.cr-card-foot {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Nota internacional al final */
+.cr-international-note {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  font-style: italic;
+  text-align: justify;
+}
+
+/* Eliminar numeración de la portada */
+.quarto-title-block .quarto-title-meta {
+  counter-reset: none;
+}
+
+.quarto-title-block h1.title {
+  counter-reset: none;
+}
+
+.sidebar-title {
+  color: var(--acento);
+}
+
+div.sidebar-item-container .active {
+  font-weight: bold;
+}
+
+
+
+/* Tamaño de letra de los enlaces Siguiente / Anterior */
+.page-navigation .nav-page .nav-page-text {
+  font-size: 1.05rem !important;  /* prueba 1.1rem si quieres más grande */
+}
+
+/* (opcional) hacer un poco más grande la flecha */
+.page-navigation .nav-page i.bi {
+  font-size: 1.15rem !important;
+}
+
+/* Aumentar tamaño de letra del TOC (sidebar) */
+.sidebar .sidebar-item-text {
+  font-size: 0.9rem !important;   /* Ajusta: 1.0, 1.1, 1.15, 1.2 */
+}
+
+/* Aumentar tamaño de las secciones principales */
+.sidebar .sidebar-section .sidebar-item-text {
+  font-size: 0.9rem !important;
+  font-weight: 600;
+}
+
+/* Aumentar tamaño del título del TOC */
+.sidebar-title {
+  font-size: 1.2rem !important;
+  font-weight: 700 !important;
+}
+
+
+/* --- Footer como en R4DS: izquierda + derecha --- */
+
+footer.footer .nav-footer {
+  display: flex !important;
+  justify-content: space-between !important;  /* izquierda y derecha separadas */
+  align-items: center;
+  padding: 0 1.5rem;                          /* margen horizontal suave */
+}
+
+/* bloque izquierdo: tu nombre/libro */
+footer.footer .nav-footer-left {
+  text-align: left;
+  flex: 0 0 auto;
+}
+
+/* bloque central: si no lo usas, que no estorbe */
+footer.footer .nav-footer-center {
+  flex: 1 1 auto;
+  text-align: center;
+}
+
+/* bloque derecho: "Este libro fue construido con Quarto" pegado a la derecha */
+footer.footer .nav-footer-right {
+  flex: 0 0 auto;
+  margin-left: auto !important;
+  text-align: right !important;
+  white-space: nowrap;   /* evita que se rompa la línea */
+}
+
+/* === TOC estilo R4DS === */
+
+/* Color y peso base para TODOS los ítems del TOC */
+.sidebar .sidebar-item-text,
+.sidebar .sidebar-link {
+  color: #444444 !important;      /* gris neutro */
+  font-weight: 400 !important;    /* normal */
+}
+
+/* Secciones (grupos) del TOC: un poco más gruesas, pero mismo color */
+.sidebar .sidebar-section > .sidebar-item-container > .sidebar-item-text {
+  font-weight: 600 !important;    /* similar a R4DS */
+}
+
+/* Solo la página ACTIVA resaltada */
+.sidebar .sidebar-item-container .active,
+.sidebar nav[role=doc-toc] ul > li > a.active,
+.sidebar nav[role=doc-toc] ul > li > ul > li > a.active {
+  color: var(--acento) !important;      /* tu azul */
+  font-weight: 700 !important;    /* más grueso */
+}
+
+h1.center-title {
+  text-align: center !important;
+}
+
+.table-footnote {
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-top: 0.25rem;
+}
+
+.table > caption {
+  text-align: left !important;
+  padding-left: 0 !important;
+}
+
+/* Reducir tamaño de letra del footer del libro */
+footer.footer .nav-footer {
+  font-size: 0.8rem !important;   /* prueba 0.75 o 0.7 si lo quieres aún más pequeño */
+}
+
+/* Si quieres ser más explícito: */
+footer.footer .nav-footer-left,
+footer.footer .nav-footer-right {
+  font-size: 0.8rem !important;
+}
+
+/* No justificar el texto dentro de la barra lateral (TOC) */
+.sidebar li,
+.sidebar .sidebar-item-text,
+.sidebar .sidebar-link {
+  text-align: left !important;
+  text-justify: auto !important;
+}
+
+/* Leyenda de figura: espacio pequeño debajo de la imagen */
+.quarto-figure > figcaption {
+  margin-top: 0.4rem;
+  margin-bottom: 0;            /* pegado a la fuente */
+}
+
+/* Párrafo de la fuente de figura */
+.fig-source {
+  font-size: 0.8em;
+  font-style: italic;
+  margin-top: 0.1rem;          /* casi sin espacio con el caption */
+  margin-bottom: 0.5rem;       /* espacio normal hacia lo que sigue */
+  color: inherit;              /* mismo color que el texto normal */
+}
+
+.fig-source p {
+  margin: 0;               /* quita margen interno del <p> */
+}
+
+.firebrick {
+  color: firebrick;
+}
+
+.highlight-blue {
+  color: var(--acento);
+}
+
+/* Cuadros escritos en Markdown (| a | b |): Quarto solo les pone la clase
+   "table", mientras que a los de kable les agrega table-sm y table-striped.
+   Aquí reciben el mismo formato: celdas compactas y filas alternas. */
+main table.table:not(.table-sm) > :not(caption) > * > * {
+  padding: 0.25rem 0.25rem;
+}
+main table.table:not(.table-sm) > tbody > tr:nth-of-type(odd) > * {
+  --bs-table-color-type: var(--bs-table-striped-color);
+  --bs-table-bg-type: var(--bs-table-striped-bg);
+  --bs-table-accent-bg: var(--bs-table-striped-bg);
+}
+
+/* Fila bajo el cursor en los cuadros: azul suave, distinto del gris de las
+   filas alternas (striped), para que no se pierda. Cubre los cuadros de
+   kableExtra/Bootstrap, los de datos de ejemplo (DT) y los paginados. */
+:root {
+  --hover-cuadro: color-mix(in srgb, var(--acento-2) 16%, #ffffff);   /* ámbar suave */
+}
+body.quarto-dark {
+  --hover-cuadro: color-mix(in srgb, #ffc357 20%, transparent);
+}
+.table {
+  --bs-table-hover-bg: var(--hover-cuadro);
+}
+main table.table > tbody > tr:hover > *,
+.table-hover > tbody > tr:hover > *,
+.tabla-hover-custom tbody tr:hover > *,
+table.dataTable.hover > tbody > tr:hover > *,
+table.dataTable.display > tbody > tr:hover > *,
+.pagedtable tbody tr:hover > td {
+  --bs-table-bg-state: var(--hover-cuadro);
+  --bs-table-accent-bg: var(--hover-cuadro);
+  background-color: var(--hover-cuadro) !important;
+  box-shadow: inset 0 0 0 9999px var(--hover-cuadro) !important;
+}
+
+#TOC a,
+#TOC a:visited {
+  transition: background-color 0.15s ease, color 0.15s ease, border-left-color 0.15s ease;
+  border-left: 3px solid transparent;
+  border-radius: 6px;
+  padding: 0.10rem 0.35rem;
+  text-decoration: none;
+}
+
+#TOC a:hover,
+#TOC a:focus {
+  background-color: color-mix(in srgb, var(--acento) 10%, transparent);
+  color: var(--acento);
+  border-left-color: var(--acento);
+  outline: none;
+}
+
+
+
+#quarto-sidebar .sidebar-item-container a,
+#quarto-sidebar .sidebar-item-container a:visited {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-decoration: none !important;
+}
+
+#quarto-sidebar .sidebar-item-text {
+  background: transparent !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#quarto-sidebar .sidebar-item-container a:hover,
+#quarto-sidebar .sidebar-item-container a:focus,
+#quarto-sidebar .sidebar-item-container a:hover .sidebar-item-text,
+#quarto-sidebar .sidebar-item-container a:focus .sidebar-item-text {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--acento-hover) !important;
+  text-decoration: none !important;
+  outline: none !important;
+}
+
+#quarto-sidebar .sidebar-item-container a:hover .sidebar-item-text,
+#quarto-sidebar .sidebar-item-container a:focus .sidebar-item-text {
+  font-weight: inherit !important;
+}
+
+#quarto-sidebar .sidebar-item-container a:hover .sidebar-item-text * ,
+#quarto-sidebar .sidebar-item-container a:focus .sidebar-item-text * {
+  color: var(--acento-hover) !important;
+}
+
+/* opcional: si querés un resaltado solo-tipográfico (sin fondo) */
+#quarto-sidebar .sidebar-item-container a:hover .sidebar-item-text,
+#quarto-sidebar .sidebar-item-container a:focus .sidebar-item-text {
+  text-decoration: underline !important;
+  text-decoration-color: var(--acento-hover) !important;
+  text-decoration-thickness: 0.08em !important;
+  text-underline-offset: 0.16em !important;
+}
+
+.cover-license{
+  margin-top: 30px;
+  text-align: center;
+  opacity: 0.9;
+}
+
+.cover-license img{
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cover-citation{
+  margin-top: 25px;
+  padding-top: 10px;
+  border-top: 1px solid #cccccc;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.cover-hidden {
+  display: none;
+}
+
+/* ===== Código R plegable ===== */
+details.code-fold > summary {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--acento);
+  cursor: pointer;
+}
+
+/* Cuadros: ancho según el contenido y centrados, sin barra de desplazamiento
+   cuando caben en la página. Los cuadros anchos siguen pudiendo desplazarse. */
+.quarto-float-tbl table.table,
+table.table.lightable-classic {
+  width: auto;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Enlace a videos en el HTML de un archivo (YouTube no se reproduce desde el disco) */
+a.video-enlace {
+  display: inline-block;
+  margin: 0.5rem 0 1rem;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid #c4302b;
+  border-radius: 6px;
+  color: #c4302b;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a.video-enlace:hover {
+  background: #c4302b;
+  color: #fff;
+}
+
+/* === Tabla de contenidos: jerarquía de partes y capítulos === */
+
+/* Sin división de palabras ni texto justificado en la tabla de contenidos */
+#TOC, #TOC li, #TOC a, .sidebar li, .sidebar .sidebar-item-text {
+  hyphens: manual !important;
+  -webkit-hyphens: manual !important;
+  text-align: left !important;
+}
+
+#TOC #toc-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6c757d;
+  margin-bottom: 0.75rem;
+}
+
+#TOC > ul > li > a {
+  font-size: 0.9rem;
+  line-height: 1.3;
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+}
+
+/* Partes: rótulo en versalitas, separado del bloque anterior */
+#TOC > ul > li.toc-parte {
+  margin-top: 1.1rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid #e5e7eb;
+}
+#TOC > ul > li.toc-parte > a {
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--acento) !important;
+  line-height: 1.35;
+}
+
+/* Capítulos: número en una columna fija y sangría francesa */
+#TOC > ul > li.toc-capitulo > a {
+  display: flex;
+  gap: 0.35rem;
+}
+#TOC > ul > li.toc-capitulo > a > .header-section-number {
+  flex: 0 0 1.6rem;
+  color: #6c757d;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Páginas preliminares (prefacio, introducción) en cursiva discreta */
+#TOC > ul > li.toc-preliminar > a {
+  font-style: italic;
+}
+
+/* Subsecciones de un capítulo */
+#TOC ul ul a {
+  font-size: 0.82rem;
+  color: #555 !important;
+}
+
+/* Versión web de varias páginas: rótulos de las partes */
+.sidebar .sidebar-section > .sidebar-item-container > a > .menu-text,
+.sidebar .sidebar-section > .sidebar-item-container > .sidebar-item-text {
+  font-size: 0.74rem !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--acento) !important;
+}
+
+/* === Portada === */
+
+.portada-titulo-oculto > h1 {
+  position: absolute !important;
+  width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* La portada llena la pantalla: la imagen toma el alto que dejan la banda y el
+   pie (unos 21rem) y el ancho sigue la proporción de la imagen (1.85), sin
+   pasar del espacio libre a la derecha del índice */
+.portada {
+  --reserva-portada: 21rem;
+  width: clamp(100%, calc((100vh - var(--reserva-portada)) * 1.85), calc(100vw - 28rem));
+  height: calc(100vh - 2.5rem);
+  min-height: 30rem;
+  margin: 0 0 2rem;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+.portada p { hyphens: manual; -webkit-hyphens: manual; }
+
+/* Banda del título: texto a la izquierda, autor abajo a la derecha */
+.portada-banda {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  background: linear-gradient(120deg, var(--portada-1) 0%, var(--portada-2) 60%, var(--portada-3) 100%);
+  color: #ffffff;
+  padding: 1.8rem 2.2rem 1.6rem;
+}
+.portada-banda p { text-align: left; }
+.portada-sobre {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: 0.7rem !important;
+}
+.portada-titulo {
+  font-size: clamp(2rem, 3vw, 2.9rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  margin-bottom: 0.6rem !important;
+}
+.portada-subtitulo {
+  font-size: 1.05rem;
+  font-style: italic;
+  opacity: 0.9;
+  margin-bottom: 0 !important;
+}
+.portada-banda-autor {
+  flex: 0 0 auto;
+  padding-left: 1.2rem;
+  border-left: 2px solid rgba(255, 255, 255, 0.55);
+}
+.portada-banda .portada-autor {
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-align: right;
+  margin-bottom: 0.35rem !important;
+}
+.portada-banda .portada-correo {
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-align: right;
+  margin-bottom: 0.1rem !important;
+}
+.portada-correo a,
+.portada-correo a:visited { color: #ffffff !important; text-decoration: none; opacity: 0.92; }
+.portada-correo a:hover { text-decoration: underline; opacity: 1; }
+
+/* Imagen: su alto se ajusta para que toda la portada quepa en la pantalla */
+.portada-imagen {
+  margin: 0;
+  position: relative;
+  background: #ffffff;
+  flex: 1 1 0;
+  min-height: 0;
+}
+/* La banda y el pie ocupan unos 29rem; la imagen toma el resto de la pantalla
+   y, si no cabe completa, se achica sin recortarse */
+.portada-imagen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.portada-imagen figcaption {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.4rem;
+  font-size: 0.68rem;
+  color: #495057;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 0.05rem 0.4rem;
+  border-radius: 3px;
+}
+
+/* Pie: logos, cómo citar y licencia en una sola franja */
+.portada-pie {
+  display: grid;
+  grid-template-columns: auto 1.4fr 1fr;
+  gap: 1.6rem;
+  align-items: start;
+  flex: 0 0 auto;
+  background: #f7f7f6;
+  border-top: 3px solid var(--acento-2);
+  padding: 0.9rem 1.4rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.portada-pie p { text-align: left; margin-bottom: 0.2rem; }
+.portada-logos {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-right: 1.4rem;
+  border-right: 1px solid #d5dbe3;
+  align-self: center;
+}
+.portada-logos img { height: 46px; width: auto; }
+.portada-ficha-titulo {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--acento);
+  margin-bottom: 0.15rem !important;
+}
+.portada-cc {
+  height: 18px; vertical-align: middle; margin-right: 0.25rem;
+  position: relative; transform-origin: left bottom;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+/* Al pasar el mouse, la insignia de licencia se agranda; vuelve sola al salir */
+.portada-cc:hover {
+  transform: scale(3.5); z-index: 5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+body.quarto-dark .portada-pie { background: #25282c; border-top-color: var(--acento-2); }
+body.quarto-dark .portada-logos { border-right-color: #3d4045; }
+
+@media (max-width: 900px) {
+  .portada { width: 100%; height: auto; min-height: 0; }
+  .portada-imagen { flex: 0 0 auto; }
+  .portada-banda { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem 1.4rem; }
+  .portada-banda .portada-autor, .portada-banda .portada-correo { text-align: left; }
+  .portada-imagen img { height: auto; }
+  .portada-pie { grid-template-columns: 1fr; gap: 0.9rem; }
+  .portada-logos { border-right: none; padding-right: 0; justify-content: center; }
+}
+
+/* Pregunta al lector, al inicio de una sección (ver GUIA_ESTILO.md, sección 8) */
+.pregunta {
+  margin: 1.2rem 0 1.4rem;
+  padding: 0.9rem 1.1rem 0.9rem 3.2rem;
+  position: relative;
+  border-left: 4px solid var(--acento-2);
+  background: color-mix(in srgb, var(--acento-2) 7%, transparent);
+  border-radius: 0 0.4rem 0.4rem 0;
+  font-size: 1.08em;
+  font-weight: 600;
+  text-align: left;
+  hyphens: manual;
+}
+.pregunta::before {
+  content: "?";
+  position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%);
+  width: 1.7rem; height: 1.7rem; line-height: 1.7rem; text-align: center;
+  border-radius: 50%; background: var(--acento-2); color: #fff; font-weight: 700;
+}
+.pregunta p { margin: 0; }
+
+/* === Datos de los ejemplos: botón de descarga y vista paginada (R/ver_datos.R) === */
+.datos-ejemplo { margin: 0.6rem 0 1.2rem; }
+.datos-ejemplo a.boton-datos {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--acento);
+  border-radius: 6px;
+  color: var(--acento);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.datos-ejemplo a.boton-datos code { color: inherit; background: transparent; padding: 0; }
+.datos-ejemplo a.boton-datos:hover { background: var(--acento); color: #fff; }
+.datos-ejemplo .dataTables_wrapper { font-size: 0.85rem; }
+.datos-ejemplo table.dataTable td,
+.datos-ejemplo table.dataTable th { text-align: center !important; }
+
+/* === Capítulo actual en la tabla de contenidos === */
+/* Libro web de varias páginas: Quarto marca el enlace con .active, pero el
+   color gris de .sidebar-item-text lo tapaba. */
+#quarto-sidebar .sidebar-item-container a.active .sidebar-item-text,
+#quarto-sidebar .sidebar-item-container a.active .menu-text,
+#quarto-sidebar .sidebar-item-container a.active .chapter-number,
+#quarto-sidebar .sidebar-item-container a.active .chapter-title {
+  color: var(--acento) !important;
+  font-weight: 700 !important;
+}
+#quarto-sidebar .sidebar-item-container a.active {
+  border-left: 3px solid var(--acento) !important;
+  padding-left: 0.4rem !important;
+  background-color: color-mix(in srgb, var(--acento) 7%, transparent) !important;
+}
+/* HTML de un solo archivo: assets/js/paginas.html marca el capítulo visible */
+#TOC > ul > li.toc-actual > a {
+  color: var(--acento) !important;
+  font-weight: 700 !important;
+  background-color: color-mix(in srgb, var(--acento) 7%, transparent);
+  border-left-color: var(--acento) !important;
+}
+#TOC > ul > li.toc-actual > a > .header-section-number { color: var(--acento); }
+
+/* === Modo oscuro: el azul oscuro del libro no se lee sobre fondo negro === */
+body.quarto-dark .sidebar-title,
+body.quarto-dark .highlight-blue,
+body.quarto-dark .portada-ficha-titulo,
+body.quarto-dark #TOC > ul > li.toc-parte > a,
+body.quarto-dark .sidebar .sidebar-section > .sidebar-item-container > .sidebar-item-text,
+body.quarto-dark .sidebar nav[role=doc-toc] ul > li > ul > li > a.active,
+body.quarto-dark #quarto-sidebar .sidebar-item-container a.active .sidebar-item-text,
+body.quarto-dark #quarto-sidebar .sidebar-item-container a.active .menu-text,
+body.quarto-dark #quarto-sidebar .sidebar-item-container a.active .chapter-number,
+body.quarto-dark #quarto-sidebar .sidebar-item-container a.active .chapter-title,
+body.quarto-dark #TOC > ul > li.toc-actual > a,
+body.quarto-dark #TOC > ul > li.toc-actual > a > .header-section-number,
+body.quarto-dark #toc-capitulo a:hover,
+body.quarto-dark #toc-capitulo a.activo,
+body.quarto-dark .datos-ejemplo a.boton-datos {
+  color: var(--acento) !important;
+}
+body.quarto-dark #quarto-sidebar .sidebar-item-container a.active,
+body.quarto-dark #TOC > ul > li.toc-actual > a,
+body.quarto-dark #toc-capitulo a.activo {
+  border-left-color: var(--acento) !important;
+  background-color: color-mix(in srgb, var(--acento) 12%, transparent) !important;
+}
+body.quarto-dark #toc-capitulo a { color: #c3c7cf; border-left-color: #444; }
+body.quarto-dark .datos-ejemplo a.boton-datos { border-color: var(--acento); }
+body.quarto-dark .datos-ejemplo a.boton-datos:hover { background: var(--acento); color: #111 !important; }
+
+/* Subtítulos de cuarto nivel (por ejemplo, 35.6.1.1): se destacan del texto
+   con color y una línea a la izquierda para que no se confundan con un párrafo. */
+main h4 {
+  color: var(--acento);
+  font-weight: 600;
+  border-left: 3px solid var(--acento);
+  padding-left: 0.5rem;
+  margin-top: 1.6rem;
+}
+body.quarto-dark main h4 {
+  color: var(--acento);
+  border-left-color: var(--acento);
+}
+
+/* === Interactivos propios (HTML + JavaScript sin bibliotecas externas) ===
+   Funcionan sin internet y en el HTML de un solo archivo. */
+.interactivo {
+  margin: 0.8rem auto 0.4rem;
+  max-width: 680px;
+  padding: 0.8rem 1rem;
+  border: 1px solid #d5dbe3;
+  border-radius: 8px;
+  background: #fafafa;
+  box-sizing: border-box;
+}
+/* Ningún control se sale del panel: los anchos incluyen relleno y borde,
+   y los cuadros de texto ocupan como máximo el ancho interior del panel. */
+.interactivo *, .interactivo *::before, .interactivo *::after { box-sizing: border-box; }
+.interactivo textarea { display: block; width: 100%; max-width: 100%; margin: 0.3rem 0; resize: vertical; }
+.interactivo input[type=text], .interactivo input[type=search], .interactivo select { max-width: 100%; min-width: 0; }
+.interactivo label { max-width: 100%; min-width: 0; }
+/* Cuadros de entrada anchos: en pantallas angostas se desplazan dentro del panel. */
+.interactivo table.entrada { display: block; max-width: 100%; overflow-x: auto; }
+@media (max-width: 480px) { .interactivo input[type=number] { width: 4.2rem; } }
+.interactivo label { display: flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; flex-wrap: wrap; }
+.interactivo input[type=range] { flex: 1 1 12rem; accent-color: var(--acento-2); }
+.interactivo output { min-width: 2.5rem; font-variant-numeric: tabular-nums; font-weight: 600; }
+.interactivo svg { width: 100%; height: auto; display: block; }
+.interactivo .curva { fill: none; stroke: var(--serie-1); stroke-width: 2.5; }
+.interactivo .eje { stroke: #6c757d; stroke-width: 1; }
+.interactivo .eje-texto { fill: #495057; font-size: 12px; font-family: system-ui, sans-serif; }
+body.quarto-dark .interactivo { background: #25282c; border-color: #3d4045; }
+body.quarto-dark .interactivo .curva { stroke: var(--serie-1); }
+body.quarto-dark .interactivo .eje { stroke: #9aa3ad; }
+body.quarto-dark .interactivo .eje-texto { fill: #c3c7cf; }
+.interactivo button { margin: 0.5rem 0 0.2rem; padding: 0.3rem 0.9rem; font-size: 0.9rem; color: #fff; background: var(--acento-2); border: none; border-radius: 4px; cursor: pointer; }
+.interactivo button:hover, .interactivo button:focus-visible { background: var(--acento-2-hover); }
+.interactivo .resultado { margin: 0.4rem 0 0.2rem; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+body.quarto-dark .interactivo button { background: var(--acento-2); color: #111111; }
+
+/* Portada con título largo (tres líneas): el bloque del título ocupa el ancho
+   libre de la banda y, si con el autor al lado no cabe, el autor baja a la
+   línea siguiente en vez de partir el título (pantallas de portátil). */
+.portada-banda { flex-wrap: wrap; row-gap: 0.8rem; }
+.portada-banda-texto { flex: 1 1 24rem; min-width: 0; }
+.portada-banda-autor { margin-left: auto; }
+.portada-titulo.portada-titulo-largo { font-size: clamp(1.7rem, 2.5vw, 2.6rem); }
+@media (max-width: 900px) {
+  .portada-banda-texto { flex: 0 0 auto; }
+  .portada-banda-autor { margin-left: 0; }
+}
+
+/* Interactivos de la Parte V (inferencia): intervalos que aciertan o fallan,
+   áreas de error tipo I y II, segunda curva y casillas para escribir números. */
+.interactivo .ic-cubre { stroke: var(--serie-1); fill: var(--serie-1); stroke-width: 2; }
+.interactivo .ic-falla { stroke: #D55E00; fill: #D55E00; stroke-width: 2.5; }
+.interactivo .area-alfa { fill: #E69F00; opacity: 0.75; }
+.interactivo .area-beta { fill: #9aa3ad; opacity: 0.45; }
+.interactivo .curva-2 { stroke: #009E73; stroke-dasharray: 6 3; }
+.interactivo .barra-obs { fill: var(--serie-1); }
+.interactivo .barra-esp { fill: #E69F00; opacity: 0.8; }
+.interactivo input[type=number] { width: 5.5rem; padding: 0.15rem 0.3rem; font-variant-numeric: tabular-nums; }
+.interactivo table.entrada { border-collapse: collapse; margin: 0.4rem 0; }
+.interactivo table.entrada td, .interactivo table.entrada th { padding: 0.2rem 0.5rem; text-align: center; }
+body.quarto-dark .interactivo .ic-cubre { stroke: var(--serie-1); fill: var(--serie-1); }
+body.quarto-dark .interactivo .curva-2 { stroke: #5fd3a8; }
+body.quarto-dark .interactivo input[type=number] { background: #2e3135; color: #e6e6e6; border: 1px solid #4d5055; }
+
+/* Interactivos de la Parte VII (diseño de experimentos) */
+.interactivo .int-resultado { margin: 0.5rem 0 0; font-size: 0.93rem; }
+.interactivo .barra { fill: color-mix(in srgb, var(--serie-1) 38%, #ffffff); }
+.interactivo .barra-activa { fill: var(--serie-1); }
+.interactivo .punto { fill: var(--serie-1); fill-opacity: 0.75; }
+.interactivo .punto-b { fill: #E69F00; fill-opacity: 0.85; }
+.interactivo .media-grupo { stroke: #B3541E; stroke-width: 3; }
+.interactivo .media-general { stroke: #6c757d; stroke-width: 1.5; stroke-dasharray: 6,4; }
+.interactivo .linea-a { fill: none; stroke: var(--serie-1); stroke-width: 3; }
+.interactivo .linea-b { fill: none; stroke: #E69F00; stroke-width: 3; }
+.interactivo .linea-lote { fill: none; stroke: #6c757d; stroke-width: 1.2; stroke-opacity: 0.7; }
+.interactivo table.int-cuadro { margin: 0.5rem auto 0; font-size: 0.9rem; border-collapse: collapse; }
+.interactivo table.int-cuadro th, .interactivo table.int-cuadro td { padding: 0.15rem 0.6rem; border-bottom: 1px solid #d5dbe3; text-align: center; }
+body.quarto-dark .interactivo .barra { fill: color-mix(in srgb, var(--serie-1) 45%, #222222); }
+body.quarto-dark .interactivo .barra-activa { fill: var(--serie-1); }
+body.quarto-dark .interactivo .punto { fill: var(--serie-1); }
+body.quarto-dark .interactivo .linea-a { stroke: var(--serie-1); }
+body.quarto-dark .interactivo .media-grupo { stroke: #f0a06a; }
+body.quarto-dark .interactivo table.int-cuadro th, body.quarto-dark .interactivo table.int-cuadro td { border-color: #3d4045; }
+
+/* --- Interactivos de la Parte IV: barras, áreas, selectores --- */
+.interactivo .controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.3rem 1.2rem; margin-bottom: 0.4rem; }
+.interactivo select { font-size: 0.95rem; padding: 0.15rem 0.5rem; border: 1px solid #b8c2cc; border-radius: 5px; background: #fff; color: #212529; }
+.interactivo .barra-p4 { fill: color-mix(in srgb, var(--serie-1) 38%, #ffffff); stroke: var(--serie-1); stroke-width: 0.8; }
+.interactivo .barra-sel { fill: var(--serie-1); }
+.interactivo .area { fill: var(--serie-1); fill-opacity: 0.3; stroke: none; }
+.interactivo .curva-2 { fill: none; stroke: #E69F00; stroke-width: 2.5; }
+.interactivo .guia { stroke: #6c757d; stroke-width: 1; stroke-dasharray: 4 3; }
+body.quarto-dark .interactivo select { background: #2e3135; color: #e6e6e6; border-color: #4d5055; }
+body.quarto-dark .interactivo .barra-p4 { fill: color-mix(in srgb, var(--serie-1) 45%, #222222); stroke: var(--serie-1); }
+body.quarto-dark .interactivo .barra-sel { fill: var(--serie-1); }
+body.quarto-dark .interactivo .area { fill: var(--serie-1); fill-opacity: 0.35; }
+body.quarto-dark .interactivo .curva-2 { stroke: #f0b84a; }
+
+/* =============================================================================
+   TABLA DE CONTENIDOS DEL LIBRO WEB (varias páginas)
+   Misma forma que la del HTML de un solo archivo y la del libro de hidrología:
+   rótulo "Tabla de contenidos", prefacio e introducción en cursiva, partes en
+   mayúsculas con color y separadas por una línea, y el número del capítulo en
+   una columna aparte. El título del libro, la búsqueda y el modo oscuro pasan a
+   la barra de botones de arriba a la derecha (assets/js/accesibilidad.html).
+   ============================================================================= */
+#quarto-sidebar .sidebar-header,
+#quarto-sidebar .sidebar-search { display: none !important; }
+
+#quarto-sidebar .sidebar-menu-container::before {
+  content: "Tabla de contenidos";
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6c757d;
+  margin: 1.2rem 0 0.9rem;
+}
+
+/* La portada no se repite en la lista: se llega con el botón de inicio */
+#quarto-sidebar .sidebar-menu-container > ul > li:first-child { display: none; }
+
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item {
+  margin-left: 0.5rem;
+}
+/* Prefacio, introducción, palabras finales y referencias: cursiva, sin número */
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item:not(.sidebar-item-section) .menu-text {
+  font-style: italic;
+}
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item:not(.sidebar-item-section) {
+  padding: 0.12rem 0;
+}
+
+/* Partes: rótulo en mayúsculas con el color de acento y una línea encima */
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item-section {
+  margin: 1.1rem 0 0.2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--bs-border-color, #e5e7eb);
+}
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item-section + li.sidebar-item:not(.sidebar-item-section) {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--bs-border-color, #e5e7eb);
+}
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item-section > .sidebar-item-container > a.sidebar-item-text {
+  pointer-events: none;
+  cursor: default;
+}
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item-section > .sidebar-item-container .menu-text {
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--acento) !important;
+  font-style: normal;
+}
+/* Las partes siempre abiertas, sin flecha para plegarlas */
+#quarto-sidebar .sidebar-item-toggle { display: none !important; }
+#quarto-sidebar ul.sidebar-section.collapse { display: block !important; height: auto !important; }
+#quarto-sidebar ul.sidebar-section { padding-left: 0 !important; margin-top: 0.45rem; }
+
+/* Capítulos: número en una columna fija y sangría francesa */
+#quarto-sidebar ul.sidebar-section > li.sidebar-item { padding: 0.18rem 0; }
+#quarto-sidebar ul.sidebar-section .menu-text {
+  display: flex;
+  align-items: baseline;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+#quarto-sidebar ul.sidebar-section .chapter-number {
+  flex: 0 0 2rem;
+  margin-right: -0.35em;   /* compensa el espacio duro que Quarto pone después */
+  color: #6c757d;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+#quarto-sidebar ul.sidebar-section .chapter-title { flex: 1 1 auto; }
+
+/* Capítulo actual: color de acento, sin cambiar la columna del número */
+#quarto-sidebar .sidebar-item-container a.active {
+  border-left: 0 !important;
+  padding-left: 0 !important;
+  background-color: transparent !important;
+}
+#quarto-sidebar .sidebar-item-container a.active .menu-text {
+  box-shadow: -0.5rem 0 0 color-mix(in srgb, var(--acento) 10%, transparent), 0.3rem 0 0 color-mix(in srgb, var(--acento) 10%, transparent);
+  background-color: color-mix(in srgb, var(--acento) 10%, transparent);
+  border-radius: 2px;
+}
+/* Modo oscuro: el gris de los capítulos (#444) no se leía sobre fondo negro */
+body.quarto-dark #quarto-sidebar .sidebar-item-text,
+body.quarto-dark #quarto-sidebar .sidebar-link,
+body.quarto-dark #quarto-sidebar .sidebar-item-text .chapter-title { color: #c3c7cf !important; }
+body.quarto-dark #quarto-sidebar ul.sidebar-section .chapter-number { color: #8a929c; }
+body.quarto-dark #quarto-sidebar .sidebar-item-container a.active .menu-text,
+body.quarto-dark #quarto-sidebar .sidebar-item-container a.active .chapter-title,
+body.quarto-dark #quarto-sidebar .sidebar-item-container a.active .chapter-number { color: var(--acento) !important; }
+/* Portada del libro web (solo ahí): sin índice a la derecha, que solo tendría el título.
+   En el HTML de un archivo la portada convive con los capítulos, así que no aplica. */
+body:has(#quarto-sidebar .sidebar-menu-container):has(.portada) #quarto-margin-sidebar { display: none !important; }
+
+/* Capítulo 5: resultados de Markdown dentro de cuadros y vistas de un documento compilado */
+.md-h1 { font-size: 1.35em; font-weight: 600; }
+.md-h2 { font-size: 1.15em; font-weight: 600; }
+.md-cita { display: inline-block; padding-left: 0.6em; border-left: 3px solid #adb5bd; color: #6c757d; }
+.md-vista { text-align: left; padding: 0.2rem 0.9rem; border: 1px dashed #adb5bd; border-radius: 4px; }
+.doc-simulado { text-align: left; padding: 0.4rem 0.9rem; border: 1px dashed #adb5bd; border-radius: 4px; background: #fff; }
+.doc-simulado pre { margin: 0.4rem 0; padding: 0.4rem 0.6rem; font-size: 0.85rem; border-radius: 4px; background: #f4f4f3; white-space: pre-wrap; }
+.doc-simulado .doc-mensaje { color: #b35c00; }
+body.quarto-dark .doc-simulado { background: transparent; }
+body.quarto-dark .doc-simulado pre { background: #2e3135; }
+body.quarto-dark .doc-simulado .doc-mensaje { color: #f0b46b; }
+
+/* Capítulo 1: archivos del interactivo de rutas, como enlaces y no como botones grandes */
+.interactivo button.archivo { margin: 0; padding: 0 0.25rem; color: inherit; background: transparent; border-radius: 3px; font: inherit; text-decoration: underline dotted; }
+.interactivo button.archivo:hover, .interactivo button.archivo:focus-visible { background: color-mix(in srgb, var(--acento-2) 12%, transparent); }
+.interactivo button.archivo.elegido { background: color-mix(in srgb, var(--acento-2) 20%, transparent); font-weight: 700; text-decoration: none; }
+body.quarto-dark .interactivo button.archivo { background: transparent; }
+body.quarto-dark .interactivo button.archivo.elegido { background: color-mix(in srgb, var(--acento-2) 25%, transparent); }
+
+/* Capítulo 5: partes de un bloque de código */
+.anatomia-bloque { text-align: left; max-width: 720px; margin: 0 auto; }
+.anatomia-bloque pre { font-size: 0.85rem; padding: 0.6rem; border-radius: 6px; background: #f6f8fa; white-space: pre-wrap; }
+.anatomia-bloque ol { font-size: 0.92rem; margin-top: 0.5rem; }
+.anatomia-bloque .ab-1 { color: #6c757d; font-weight: 700; }
+.anatomia-bloque .ab-2 { color: #a26800; font-weight: 700; }
+.anatomia-bloque .ab-3 { color: #0f5560; font-weight: 700; }
+.anatomia-bloque .ab-4 { color: #7b3fa0; font-weight: 700; }
+.anatomia-bloque .ab-5 { color: #b5361c; }
+.anatomia-bloque .ab-6 { color: #1b5e20; }
+body.quarto-dark .anatomia-bloque pre { background: #2b2e33; }
+body.quarto-dark .anatomia-bloque .ab-1 { color: #aab2bd; }
+body.quarto-dark .anatomia-bloque .ab-2 { color: #ffc357; }
+body.quarto-dark .anatomia-bloque .ab-3 { color: #7fd0da; }
+body.quarto-dark .anatomia-bloque .ab-4 { color: #d0a8f0; }
+body.quarto-dark .anatomia-bloque .ab-5 { color: #ff9e85; }
+body.quarto-dark .anatomia-bloque .ab-6 { color: #9ad89e; }
+.interactivo input[type=text] { padding: 0.15rem 0.35rem; }
+body.quarto-dark .interactivo input[type=text], body.quarto-dark .interactivo select { background: #2e3135; color: #e6e6e6; border: 1px solid #4d5055; }
+
+/* Diagramas en SVG de la Parte I (se adaptan al modo oscuro) */
+svg.diagrama { width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; font-family: Roboto, "Segoe UI", system-ui, sans-serif; }
+svg.diagrama .d-caja { fill: #e4f0f1; stroke: #0f5560; stroke-width: 1.5; }
+svg.diagrama .d-acento { fill: #fbf3e3; stroke: #d9b56a; }
+svg.diagrama .d-gris { fill: #ffffff; stroke: #a9cdd1; }
+svg.diagrama .d-naranja { fill: #f9d9c4; stroke: #D55E00; }
+svg.diagrama .d-titulo { font-size: 15px; font-weight: 600; text-anchor: middle; fill: #1d2327; }
+svg.diagrama .d-texto { font-size: 13px; text-anchor: middle; fill: #1d2327; font-family: ui-monospace, monospace; }
+svg.diagrama .d-nota { font-size: 12px; text-anchor: middle; fill: #58626c; }
+svg.diagrama .d-linea { stroke: #7d8a94; stroke-width: 1.6; fill: none; stroke-linecap: round; }
+svg.diagrama .d-punta { fill: #7d8a94; }
+body.quarto-dark svg.diagrama .d-caja { fill: #173a40; stroke: #7fd0da; }
+body.quarto-dark svg.diagrama .d-acento { fill: #2b2414; stroke: #8f6a1c; }
+body.quarto-dark svg.diagrama .d-gris { fill: #1f2429; stroke: #3f7178; }
+body.quarto-dark svg.diagrama .d-naranja { fill: #4a2e20; stroke: #ff9e6b; }
+body.quarto-dark svg.diagrama .d-titulo, body.quarto-dark svg.diagrama .d-texto { fill: #e8eaed; }
+body.quarto-dark svg.diagrama .d-nota { fill: #aab2bb; }
+body.quarto-dark svg.diagrama .d-linea { stroke: #8d98a3; }
+body.quarto-dark svg.diagrama .d-punta { fill: #8d98a3; }
+
+/* Consola simplificada del capítulo 1 */
+.consola-pantalla { font-family: ui-monospace, monospace; font-size: 0.85rem; background: #fff; border: 1px solid #d5dbe3; border-radius: 4px; height: 13rem; overflow-y: auto; padding: 0.4rem 0.6rem; text-align: left; white-space: pre-wrap; }
+.consola-pantalla .c-cmd { color: #0f5560; }
+.consola-pantalla .c-err { color: #b5361c; }
+.consola-pantalla .c-info { color: #6c757d; font-style: italic; }
+.consola-linea { display: flex; align-items: center; gap: 0.4rem; margin: 0.4rem 0; font-family: ui-monospace, monospace; }
+.consola-linea input { flex: 1; font-family: ui-monospace, monospace; padding: 0.25rem 0.4rem; }
+.consola-prompt { color: #0f5560; font-weight: 700; }
+body.quarto-dark .consola-pantalla { background: #1e2023; border-color: #3d4045; }
+body.quarto-dark .consola-pantalla .c-cmd, body.quarto-dark .consola-prompt { color: #7fd0da; }
+body.quarto-dark .consola-pantalla .c-err { color: #ff9e85; }
+body.quarto-dark .consola-linea input { background: #2e3135; color: #e6e6e6; border: 1px solid #4d5055; }
+/* Selección de texto y barras de desplazamiento con la paleta del libro */
+::selection { background: color-mix(in srgb, var(--acento-2) 28%, transparent); }
+body.quarto-dark ::selection { background: color-mix(in srgb, #ffc357 35%, transparent); color: #fff; }
+html { scrollbar-color: color-mix(in srgb, var(--acento) 45%, #c8c8c8) transparent; }
+
+/* Zonas de rechazo (capítulos 20 a 23) */
+.interactivo .area-acepta { fill: var(--serie-1); opacity: 0.16; }
+.interactivo .linea-obs { stroke: #B3541E; stroke-width: 3; }
+.interactivo .texto-obs { fill: #B3541E; font-size: 13px; font-weight: 700; font-family: system-ui, sans-serif; }
+.interactivo .texto-zona { fill: #7f5200; font-size: 12px; font-family: system-ui, sans-serif; }
+.interactivo .texto-acepta { fill: #0f5560; font-size: 12px; font-family: system-ui, sans-serif; }
+body.quarto-dark .interactivo .linea-obs { stroke: #ff9a5c; }
+body.quarto-dark .interactivo .texto-obs { fill: #ff9a5c; }
+body.quarto-dark .interactivo .texto-zona { fill: #ffc357; }
+body.quarto-dark .interactivo .texto-acepta { fill: #7fd0da; }

@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.6.42">
+
+  <title>Tema 4. Distribuciones de probabilidad</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-9bb2db00d83e67e15c0be69460674273.css">
+  <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+
+<section id="section" class="slide level2 portada-clase" data-background-gradient="linear-gradient(120deg, #062a30 0%, #0f5560 60%, #2b8a96 100%)" data-capitulo="https://ems270900.github.io/Libro_Estad-stica/13-variables_aleatorias.html">
+<h2></h2>
+<p><span class="tema">Tema 4</span></p>
+<p><span class="titulo-portada">Distribuciones de probabilidad</span></p>
+<p>Presentación de clase basada en el libro <em>Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil</em></p>
+<p><span class="autor">Ing. Edwin Matarrita Segura</span><br> <span class="afiliacion">Escuela de Ingeniería Civil, Universidad de Costa Rica</span></p>
+<div class="logos">
+<p><img data-src="../assets/img/logoeic.png" height="80"> <img data-src="../assets/img/logoucr.png" height="80"></p>
+</div>
+</section>
+<section id="indice" class="slide level2">
+<h2>Clases del tema</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Clase</th>
+<th style="text-align: left;">Contenido</th>
+<th style="text-align: center;">Capítulos del libro</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">4.1</td>
+<td style="text-align: left;"><a href="#//clase1">Variables aleatorias</a></td>
+<td style="text-align: center;"><a href="https://ems270900.github.io/Libro_Estad-stica/13-variables_aleatorias.html">13</a>, <a href="https://ems270900.github.io/Libro_Estad-stica/07-estadistica_ingenieria.html#sec-est-variables">7</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4.2</td>
+<td style="text-align: left;"><a href="#//clase2">Función de probabilidad y FDA de una variable discreta</a></td>
+<td style="text-align: center;"><a href="https://ems270900.github.io/Libro_Estad-stica/13-variables_aleatorias.html#sec-va-fmp">13</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4.3</td>
+<td style="text-align: left;"><a href="#//clase3">Valor esperado y varianza</a></td>
+<td style="text-align: center;"><a href="https://ems270900.github.io/Libro_Estad-stica/13-variables_aleatorias.html#sec-va-esperanza">13</a>, <a href="https://ems270900.github.io/Libro_Estad-stica/14-distribuciones_discretas.html#sec-disc-bernoulli">14</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4.4</td>
+<td style="text-align: left;"><a href="#//clase4">Variables continuas y función de densidad</a></td>
+<td style="text-align: center;"><a href="https://ems270900.github.io/Libro_Estad-stica/13-variables_aleatorias.html#sec-va-fdp">13</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4.5</td>
+<td style="text-align: left;"><a href="#//clase5">Ejercicios de repaso</a></td>
+<td style="text-align: center;"><a href="https://ems270900.github.io/Libro_Estad-stica/13-variables_aleatorias.html#sec-va-resumen">13</a></td>
+</tr>
+</tbody>
+</table>
+<div class="nota">
+<p>Este tema usa el espacio muestral, los eventos y la probabilidad condicional de los temas 1 y 2. Las distribuciones con nombre propio (binomial, Poisson, normal y otras) se estudian en el tema 5.</p>
+</div>
+</section>
+<section>
+<section id="clase1" class="title-slide slide level1 separador center" data-background-color="#0f5560">
+<h1>4.1 Variables aleatorias</h1>
+<p>Capítulo 13 del libro</p>
+</section>
+<section id="qué-número-conviene-anotar" class="slide level2">
+<h2>Qué número conviene anotar</h2>
+<div class="pregunta">
+<p>Si al lanzar tres monedas sale “cara, escudo, escudo”, ¿qué número conviene anotar?</p>
+</div>
+<ul>
+<li>Depende de lo que interese. Si interesa cuántos escudos salieron, se anota 2.</li>
+<li>Esa regla, que a cada resultado del experimento le asigna un número, es una variable aleatoria.</li>
+<li>En ingeniería pasa lo mismo: de una hora de tránsito en un peaje se anota cuántos vehículos pasaron; de un sondeo, a qué profundidad apareció la roca.</li>
+</ul>
+<div class="idea">
+<p>Una variable aleatoria convierte el resultado de un experimento en un número, para poder calcular con él.</p>
+</div>
+</section>
+<section id="definición" class="slide level2">
+<h2>Definición</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p>Una variable aleatoria <span class="math inline">\(X\)</span> es una función que va del espacio muestral a los números reales:</p>
+<div class="formula">
+<p><span class="math display">\[X:\Omega \to \mathbb{R}\]</span></p>
+</div>
+<p>Se define sobre un espacio de probabilidad <span class="math inline">\((\Omega, \mathcal{F}, P)\)</span>:</p>
+<ul>
+<li><span class="math inline">\(\Omega\)</span>: espacio muestral.</li>
+<li><span class="math inline">\(\mathcal{F}\)</span>: eventos a los que se asigna probabilidad.</li>
+<li><span class="math inline">\(P\)</span>: probabilidad de cada evento.</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<p><strong>Notación</strong></p>
+<ul>
+<li>Mayúscula para la variable: <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, <span class="math inline">\(T\)</span>.</li>
+<li>Minúscula para un valor: <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, <span class="math inline">\(t\)</span>.</li>
+<li><span class="math inline">\(P(X = 2)\)</span>: probabilidad de que <span class="math inline">\(X\)</span> valga 2.</li>
+<li><span class="math inline">\(R_X\)</span>: rango, los valores posibles.</li>
+</ul>
+<div class="idea">
+<p>La regla no tiene nada de azar. Lo aleatorio es el resultado del experimento; una vez que se conoce, <span class="math inline">\(X\)</span> queda fijo.</p>
+</div>
+</div></div>
+</section>
+<section id="la-variable-aleatoria-como-regla" class="slide level2">
+<h2>La variable aleatoria como regla</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="cell" data-layout-align="center">
+<div id="fig-s4-regla" class="cell-output-display quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-s4-regla-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<svg class="dg" id="dg1" viewbox="0 0 543.4 424.0" width="100%" style="max-width:543px" role="img" aria-label="La variable aleatoria como regla" xmlns="http://www.w3.org/2000/svg"><title>La variable aleatoria como regla</title><style>
+.dg{display:block;margin:0 auto;height:auto;font-family:Roboto,'Segoe UI',system-ui,-apple-system,sans-serif}
+.dg text{dominant-baseline:central}
+.dg .c0{fill:#0f5560;stroke:#0f5560}
+.dg .c1{fill:#e4f0f1;stroke:#0f5560}
+.dg .c2{fill:#ffffff;stroke:#a9cdd1}
+.dg .c3{fill:#fbf3e3;stroke:#d9b56a}
+.dg .t0{fill:#ffffff;font-weight:600}
+.dg .t1{fill:#1d2327;font-weight:600}
+.dg .t2{fill:#58626c}
+.dg .te{fill:#8a5a00;font-style:italic}
+.dg .tv{fill:#8a5a00;font-weight:600}
+.dg .tm{fill:#1d2327;font-style:italic;font-family:'STIX Two Text','Cambria Math','Times New Roman',serif}
+.dg .enc{fill:#58626c;font-weight:600;letter-spacing:.08em}
+.dg .ln{fill:none;stroke:#7d8a94;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dg .fl{fill:#7d8a94}
+.dg .gr{fill:none;stroke:#a26800;stroke-width:1.5;stroke-dasharray:7 5}
+.dg .num{fill:#a26800}
+.dg .tn{fill:#ffffff;font-weight:700}
+.dg .nd{fill:#0f5560}
+.dg .pi{fill:#ffffff;stroke:#e3c98f}
+.dg .vs{fill:#f6f8f9;stroke:#3b3f45;stroke-width:1.4}
+.dg .vz{fill:#4a9ea8}
+.dg .vz2{fill:#cfe3e6}
+.dg .vc{fill:none;stroke:#1d2327;stroke-width:1.6}
+.dg .vd{fill:none;stroke:#1d2327;stroke-width:1.6;stroke-dasharray:6 5}
+.dg .bar{fill:#0f5560}
+.dg .tb{fill:#ffffff;font-weight:600}
+body.quarto-dark .dg .c0{fill:#7fd0da;stroke:#7fd0da}
+body.quarto-dark .dg .c1{fill:#173a40;stroke:#7fd0da}
+body.quarto-dark .dg .c2{fill:#1f2429;stroke:#3f7178}
+body.quarto-dark .dg .c3{fill:#2b2414;stroke:#8f6a1c}
+body.quarto-dark .dg .t0{fill:#062a30}
+body.quarto-dark .dg .t1{fill:#e8eaed}
+body.quarto-dark .dg .t2{fill:#aab2bb}
+body.quarto-dark .dg .te,body.quarto-dark .dg .tv{fill:#ffc357}
+body.quarto-dark .dg .tm{fill:#e8eaed}
+body.quarto-dark .dg .enc{fill:#aab2bb}
+body.quarto-dark .dg .ln{stroke:#8d98a3}
+body.quarto-dark .dg .fl{fill:#8d98a3}
+body.quarto-dark .dg .gr{stroke:#ffc357}
+body.quarto-dark .dg .num{fill:#ffc357}
+body.quarto-dark .dg .tn{fill:#1d1606}
+body.quarto-dark .dg .nd{fill:#7fd0da}
+body.quarto-dark .dg .pi{fill:#24211a;stroke:#806020}
+body.quarto-dark .dg .vs{fill:#1f2429;stroke:#aab2bb}
+body.quarto-dark .dg .vz{fill:#4f8f97}
+body.quarto-dark .dg .vz2{fill:#2c4a4f}
+body.quarto-dark .dg .vc,body.quarto-dark .dg .vd{stroke:#e8eaed}
+body.quarto-dark .dg .bar{fill:#2b8a96}
+
+.dg .c4{fill:#a26800;stroke:#a26800}
+.dg .pt{fill:#a3abb4}
+.dg .ptsel{fill:#0f5560}
+.dg .anillo{fill:none;stroke:#b8c0c8;stroke-width:1.4}
+.dg .cruz{stroke:#3b3f45;stroke-width:2}
+.dg .lnA{fill:none;stroke:#a26800;stroke-width:2.2}
+.dg .flA{fill:#a26800}
+.dg .seg{fill:none;stroke:#0f5560;stroke-width:3;stroke-linecap:round}
+.dg .segA{fill:none;stroke:#e09a1a;stroke-width:9;stroke-linecap:round;stroke-opacity:.75}
+.dg .v1{fill:#0f5560;fill-opacity:.16;stroke:#0f5560;stroke-width:1.8}
+.dg .v2{fill:#a26800;fill-opacity:.16;stroke:#a26800;stroke-width:1.8}
+.dg .v3{fill:#b5533c;fill-opacity:.14;stroke:#b5533c;stroke-width:1.8}
+body.quarto-dark .dg .c4{fill:#ffc357;stroke:#ffc357}
+body.quarto-dark .dg .pt{fill:#5d6670}
+body.quarto-dark .dg .ptsel{fill:#7fd0da}
+body.quarto-dark .dg .anillo{stroke:#4b545e}
+body.quarto-dark .dg .cruz{stroke:#e8eaed}
+body.quarto-dark .dg .lnA{stroke:#ffc357}
+body.quarto-dark .dg .flA{fill:#ffc357}
+body.quarto-dark .dg .seg{stroke:#7fd0da}
+body.quarto-dark .dg .segA{stroke:#ffc357}
+body.quarto-dark .dg .v1{fill:#7fd0da;stroke:#7fd0da;fill-opacity:.16}
+body.quarto-dark .dg .v2{fill:#ffc357;stroke:#ffc357;fill-opacity:.14}
+body.quarto-dark .dg .v3{fill:#f0a596;stroke:#f0a596;fill-opacity:.14}
+
+.dg .vy{fill:none;stroke:#0f5560;stroke-width:3;stroke-linecap:round}
+.dg .vh{fill:none;stroke:#a26800;stroke-width:3;stroke-linecap:round}
+.dg .ve{fill:none;stroke:#b5533c;stroke-width:2.4;stroke-dasharray:8 6}
+.dg .ang{fill:none;stroke:#b5533c;stroke-width:1.6}
+.dg .flY{fill:#0f5560}
+.dg .tY{fill:#0f5560;font-weight:600}
+.dg .tH{fill:#8a5a00;font-weight:600}
+.dg .tE{fill:#b5533c;font-weight:600}
+body.quarto-dark .dg .vy{stroke:#7fd0da}
+body.quarto-dark .dg .vh{stroke:#ffc357}
+body.quarto-dark .dg .ve,body.quarto-dark .dg .ang{stroke:#f0a596}
+body.quarto-dark .dg .flY{fill:#7fd0da}
+body.quarto-dark .dg .tY{fill:#7fd0da}
+body.quarto-dark .dg .tH{fill:#ffc357}
+body.quarto-dark .dg .tE{fill:#f0a596}
+</style><defs><marker id="dgf1" viewbox="0 0 10 10" refx="8.5" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path class="fl" d="M0,0.8L9.5,5L0,9.2Z"></path></marker><marker id="dga1" viewbox="0 0 10 10" refx="8.5" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path class="flA" d="M0,0.8L9.5,5L0,9.2Z"></path></marker><filter id="dgs1" x="-10%" y="-20%" width="120%" height="150%"><fedropshadow dx="0" dy="2" stddeviation="2.5" flood-color="#062a30" flood-opacity="0.16"></fedropshadow></filter></defs><style>
+.dg .lnA{fill:none;stroke:#a26800;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dg .lnS{fill:none;stroke:#58626c;stroke-width:1.6}
+.dg .zn{fill:#eef4f5;stroke:none}
+.dg .zA{fill:#fbf3e3;stroke:none}
+body.quarto-dark .dg .lnA{stroke:#ffc357}
+body.quarto-dark .dg .lnS{stroke:#aab2bb}
+body.quarto-dark .dg .zn{fill:#172a2e}
+body.quarto-dark .dg .zA{fill:#2b2414}
+</style><defs><marker id="dgrA1" viewbox="0 0 10 10" refx="8.5" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path class="num" d="M0,0.8L9.5,5L0,9.2Z"></path></marker></defs><g transform="translate(36.9,15.5)"><path class="lnS" d="M420,44V384"></path><path class="ln" d="M114.0,64.0L410.0,64.0" marker-end="url(#dgf1)"></path><path class="ln" d="M114.0,115.4L410.1,165.0" marker-end="url(#dgf1)"></path><path class="ln" d="M114.0,153.8L410.0,166.2" marker-end="url(#dgf1)"></path><path class="ln" d="M114.0,192.3L410.0,167.5" marker-end="url(#dgf1)"></path><path class="ln" d="M114.0,243.7L410.0,268.5" marker-end="url(#dgf1)"></path><path class="ln" d="M114.0,282.2L410.0,269.8" marker-end="url(#dgf1)"></path><path class="ln" d="M114.0,320.6L410.1,271.0" marker-end="url(#dgf1)"></path><path class="ln" d="M114.0,372.0L410.0,372.0" marker-end="url(#dgf1)"></path><rect x="28.0" y="48.0" width="84.0" height="32.0" rx="10" class="c1" stroke-width="1.5" filter="url(#dgs1)"></rect><text x="70.0" y="64.0" class="t1" font-size="15" text-anchor="middle">CCC</text><rect x="28.0" y="92.0" width="84.0" height="32.0" rx="10" class="c1" stroke-width="1.5" filter="url(#dgs1)"></rect><text x="70.0" y="108.0" class="t1" font-size="15" text-anchor="middle">CCE</text><rect x="28.0" y="136.0" width="84.0" height="32.0" rx="10" class="c1" stroke-width="1.5" filter="url(#dgs1)"></rect><text x="70.0" y="152.0" class="t1" font-size="15" text-anchor="middle">CEC</text><rect x="28.0" y="180.0" width="84.0" height="32.0" rx="10" class="c1" stroke-width="1.5" filter="url(#dgs1)"></rect><text x="70.0" y="196.0" class="t1" font-size="15" text-anchor="middle">ECC</text><rect x="28.0" y="224.0" width="84.0" height="32.0" rx="10" class="c1" stroke-width="1.5" filter="url(#dgs1)"></rect><text x="70.0" y="240.0" class="t1" font-size="15" text-anchor="middle">CEE</text><rect x="28.0" y="268.0" width="84.0" height="32.0" rx="10" class="c1" stroke-width="1.5" filter="url(#dgs1)"></rect><text x="70.0" y="284.0" class="t1" font-size="15" text-anchor="middle">ECE</text><rect x="28.0" y="312.0" width="84.0" height="32.0" rx="10" class="c1" stroke-width="1.5" filter="url(#dgs1)"></rect><text x="70.0" y="328.0" class="t1" font-size="15" text-anchor="middle">EEC</text><rect x="28.0" y="356.0" width="84.0" height="32.0" rx="10" class="c1" stroke-width="1.5" filter="url(#dgs1)"></rect><text x="70.0" y="372.0" class="t1" font-size="15" text-anchor="middle">EEE</text><circle class="nd" cx="420.0" cy="64.0" r="6"></circle><text x="450.0" y="64.0" class="t1" font-size="17" text-anchor="middle">0</text><circle class="nd" cx="420.0" cy="166.7" r="6"></circle><text x="450.0" y="166.7" class="t1" font-size="17" text-anchor="middle">1</text><circle class="nd" cx="420.0" cy="269.3" r="6"></circle><text x="450.0" y="269.3" class="t1" font-size="17" text-anchor="middle">2</text><circle class="nd" cx="420.0" cy="372.0" r="6"></circle><text x="450.0" y="372.0" class="t1" font-size="17" text-anchor="middle">3</text><text x="70.0" y="20.0" class="enc" font-size="12" text-anchor="middle">ESPACIO MUESTRAL Ω</text><text x="432.0" y="20.0" class="enc" font-size="12" text-anchor="middle">VALOR DE X</text></g></svg>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-s4-regla-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Tres monedas: cada resultado apunta a su número de escudos.
+</figcaption>
+</figure>
+</div>
+</div>
+</div><div class="column" style="width:45%;">
+<ul>
+<li>C es cara y E es escudo.</li>
+<li>Los ocho resultados tienen probabilidad <span class="math inline">\(1/8\)</span>.</li>
+<li>Varios resultados pueden ir al mismo número (tres dan <span class="math inline">\(X = 1\)</span>).</li>
+<li>Ningún resultado va a dos números a la vez: eso es lo que hace de <span class="math inline">\(X\)</span> una función.</li>
+<li><span class="math inline">\(R_X = \{0, 1, 2, 3\}\)</span>.</li>
+</ul>
+</div></div>
+</section>
+<section id="repaso-tipos-de-variables" class="slide level2">
+<h2>Repaso: tipos de variables</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Cualitativas</strong> (categóricas): describen una cualidad.</p>
+<ul>
+<li>Nominales: tipo de suelo SUCS, material de una tubería.</li>
+<li>Ordinales: condición de un pavimento (buena, regular, mala).</li>
+</ul>
+<p><strong>Cuantitativas</strong>: se expresan con números.</p>
+<ul>
+<li>Discretas: se cuentan (0, 1, 2, …).</li>
+<li>Continuas: se miden en un intervalo.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>Escala de las cuantitativas</strong></p>
+<ul>
+<li>Razón: el cero significa ausencia (caudal, carga, longitud).</li>
+<li>Intervalo: el cero es arbitrario (temperatura en °C).</li>
+</ul>
+<div class="idea">
+<p>Una variable aleatoria es siempre cuantitativa: toma valores reales. Una variable cualitativa se vuelve aleatoria al codificarla con números, como 1 = cumple y 0 = no cumple.</p>
+</div>
+<p><span class="nota">Detalle en el <a href="https://ems270900.github.io/Libro_Estad-stica/07-estadistica_ingenieria.html#sec-est-variables">capítulo 7</a> del libro.</span></p>
+</div></div>
+</section>
+<section id="conjunto-numerable" class="slide level2">
+<h2>Conjunto numerable</h2>
+<div class="formula">
+<p><span class="math inline">\(A\)</span> es numerable si sus elementos se pueden poner en una lista, es decir, si existe una función biyectiva <span class="math inline">\(f:\mathbb{N} \to A\)</span>, o de un subconjunto <span class="math inline">\(\{1, \dots, n\}\)</span> de <span class="math inline">\(\mathbb{N}\)</span> en <span class="math inline">\(A\)</span> si <span class="math inline">\(A\)</span> es finito.</p>
+</div>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Numerables</strong></p>
+<ul>
+<li><span class="math inline">\(\{0, 1, 2, 3\}\)</span>: finito.</li>
+<li><span class="math inline">\(\{0, 1, 2, \dots\}\)</span>: infinito, pero se puede listar.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>No numerables</strong></p>
+<ul>
+<li>El intervalo <span class="math inline">\([0, 2]\)</span>: entre dos valores siempre hay infinitos otros.</li>
+</ul>
+</div></div>
+<div class="idea">
+<p>Si el rango <span class="math inline">\(R_X\)</span> es numerable, <span class="math inline">\(X\)</span> es discreta. Si <span class="math inline">\(X\)</span> toma cualquier valor de un intervalo, es continua.</p>
+</div>
+</section>
+<section id="discretas-y-continuas-en-cada-rama" class="slide level2">
+<h2>Discretas y continuas en cada rama</h2>
+<table class="tabla-compacta caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rama</th>
+<th style="text-align: left;">Discreta (“¿cuántos?”)</th>
+<th style="text-align: left;">Continua (“¿cuánto?”)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Estructuras</td>
+<td style="text-align: left;">Soldaduras defectuosas en una armadura</td>
+<td style="text-align: left;">Deflexión de una viga (mm)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Geotecnia</td>
+<td style="text-align: left;">Sondeos que encuentran roca antes de 10 m</td>
+<td style="text-align: left;">Asentamiento de una zapata (mm)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hidráulica e hidrología</td>
+<td style="text-align: left;">Años con inundación en 20 años</td>
+<td style="text-align: left;">Caudal máximo anual (m³/s)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Transportes</td>
+<td style="text-align: left;">Vehículos que llegan a un semáforo en un ciclo</td>
+<td style="text-align: left;">Velocidad de un vehículo (km/h)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Construcción y gestión</td>
+<td style="text-align: left;">Días de atraso por lluvia en un mes</td>
+<td style="text-align: left;">Duración de una actividad (días)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ambiental y sanitaria</td>
+<td style="text-align: left;">Muestras de agua que superan un límite</td>
+<td style="text-align: left;">DBO de un efluente (mg/L)</td>
+</tr>
+</tbody>
+</table>
+<div class="idea">
+<p>La distinción decide si las probabilidades se suman (discretas) o se integran (continuas).</p>
+</div>
+</section>
+<section id="distribuciones-paramétricas" class="slide level2">
+<h2>Distribuciones paramétricas</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<ul>
+<li>Una distribución paramétrica es una familia de formas descrita por una fórmula.</li>
+<li>Los parámetros escogen una forma concreta de la familia.</li>
+<li>Decir “la temperatura media de setiembre sigue una normal” dice poco. Decir “normal con <span class="math inline">\(\mu = 25.5\)</span> °C y <span class="math inline">\(\sigma = 1.4\)</span> °C” describe la variable completa.</li>
+<li>Las familias con nombre (binomial, Poisson, exponencial, normal) se estudian en el tema 5.</li>
+</ul>
+</div><div class="column" style="width:52%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-s4-parametrica" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-s4-parametrica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="index_files/figure-revealjs/fig-s4-parametrica-1.svg" class="quarto-figure quarto-figure-center" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-s4-parametrica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: Normal con μ = 25.5 °C y σ = 1.4 °C (valores hipotéticos).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section></section>
+<section>
+<section id="clase2" class="title-slide slide level1 separador center" data-background-color="#0f5560">
+<h1>4.2 Función de probabilidad y FDA de una variable discreta</h1>
+<p>Capítulo 13 del libro</p>
+</section>
+<section id="función-de-probabilidad" class="slide level2">
+<h2>Función de probabilidad</h2>
+<p>Para una variable discreta basta con decir qué probabilidad tiene cada valor posible:</p>
+<div class="formula">
+<p><span class="math display">\[f_X(x) = P(X = x), \qquad x \in R_X\]</span></p>
+</div>
+<p><span class="math inline">\(f_X\)</span> es una función de probabilidad válida si cumple dos condiciones:</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>1. Valores no negativos</strong></p>
+<p><span class="math display">\[f_X(x) \ge 0 \quad \text{para todo } x\]</span></p>
+<p>Ninguna probabilidad es negativa.</p>
+</div><div class="column" style="width:50%;">
+<p><strong>2. Suma igual a 1</strong></p>
+<p><span class="math display">\[\sum_{x \in R_X} f_X(x) = 1\]</span></p>
+<p>Los valores de <span class="math inline">\(R_X\)</span> cubren todo <span class="math inline">\(\Omega\)</span>, y <span class="math inline">\(P(\Omega) = 1\)</span>.</p>
+</div></div>
+</section>
+<section id="ejemplo-tres-monedas" class="slide level2">
+<h2>Ejemplo: tres monedas</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p><span class="math inline">\(X\)</span>: número de escudos al lanzar tres monedas equilibradas.</p>
+<p><span class="math inline">\(\Omega = \{CCC, CCE, CEC, ECC,\)</span> <span class="math inline">\(CEE, ECE, EEC, EEE\}\)</span></p>
+<p><strong>Solución:</strong> se cuentan los resultados que dan cada valor.</p>
+<table class="tabla-compacta caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: left;">Resultados</th>
+<th style="text-align: center;"><span class="math inline">\(f_X(x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: left;">CCC</td>
+<td style="text-align: center;">1/8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">CCE, CEC, ECC</td>
+<td style="text-align: center;">3/8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">CEE, ECE, EEC</td>
+<td style="text-align: center;">3/8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">EEE</td>
+<td style="text-align: center;">1/8</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:48%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-s4-monedas-fmp" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-s4-monedas-fmp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="index_files/figure-revealjs/fig-s4-monedas-fmp-1.svg" class="quarto-figure quarto-figure-center" width="528">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-s4-monedas-fmp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: Función de probabilidad del número de escudos.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Las barras son delgadas: entre un entero y el siguiente no hay probabilidad.</p>
+</div></div>
+</section>
+<section id="probabilidad-de-un-evento" class="slide level2">
+<h2>Probabilidad de un evento</h2>
+<p>Se suman las probabilidades de los valores que forman el evento.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Al menos un escudo</strong></p>
+<p><span class="math display">\[P(X \ge 1) = \tfrac{3}{8} + \tfrac{3}{8} + \tfrac{1}{8} = \tfrac{7}{8}\]</span></p>
+<p>Con el complemento es más corto:</p>
+<p><span class="math display">\[P(X \ge 1) = 1 - P(X = 0) = 1 - \tfrac{1}{8} = \tfrac{7}{8}\]</span></p>
+</div><div class="column" style="width:50%;">
+<p><strong>A lo sumo un escudo</strong></p>
+<p><span class="math display">\[P(X \le 1) = \tfrac{1}{8} + \tfrac{3}{8} = \tfrac{1}{2}\]</span></p>
+<p><strong>Menos de un escudo</strong></p>
+<p><span class="math display">\[P(X &lt; 1) = P(X = 0) = \tfrac{1}{8}\]</span></p>
+</div></div>
+<div class="idea">
+<p>En una discreta importa si la desigualdad es estricta. Antes de sumar, escriba la lista de valores: “al menos 2” es <span class="math inline">\(\{2, 3\}\)</span>, “más de 2” es <span class="math inline">\(\{3\}\)</span>, “a lo sumo 2” es <span class="math inline">\(\{0, 1, 2\}\)</span>.</p>
+</div>
+</section>
+<section id="función-de-distribución-acumulada" class="slide level2">
+<h2>Función de distribución acumulada</h2>
+<p>Muchas preguntas de diseño son de umbral: probabilidad de no superar una capacidad. Para eso está la función de distribución acumulada (FDA):</p>
+<div class="formula">
+<p><span class="math display">\[F_X(x) = P(X \le x) = \sum_{k \in R_X,\ k \le x} f_X(k)\]</span></p>
+</div>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>Está definida para cualquier número real <span class="math inline">\(x\)</span>, no solo para los valores de <span class="math inline">\(R_X\)</span>.</li>
+<li>Con valores <span class="math inline">\(x_1 &lt; x_2 &lt; \dots &lt; x_n\)</span>, la FDA es una escalera.</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<p><span class="math display">\[
+F_X(x) =
+\begin{cases}
+0 &amp; \text{si } x &lt; x_1 \\
+f_X(x_1) &amp; \text{si } x_1 \le x &lt; x_2 \\
+f_X(x_1) + f_X(x_2) &amp; \text{si } x_2 \le x &lt; x_3 \\
+\quad\vdots \\
+1 &amp; \text{si } x \ge x_n
+\end{cases}
+\]</span></p>
+</div></div>
+</section>
+<section id="fda-de-las-tres-monedas" class="slide level2">
+<h2>FDA de las tres monedas</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p><strong>Solución:</strong> se acumulan las probabilidades de la función de probabilidad.</p>
+<p><span class="math display">\[
+F_X(x) =
+\begin{cases}
+0 &amp; \text{si } x &lt; 0 \\
+1/8 &amp; \text{si } 0 \le x &lt; 1 \\
+4/8 &amp; \text{si } 1 \le x &lt; 2 \\
+7/8 &amp; \text{si } 2 \le x &lt; 3 \\
+1 &amp; \text{si } x \ge 3
+\end{cases}
+\]</span></p>
+<p><span class="math inline">\(F_X(1.7) = P(X \le 1.7) = 4/8\)</span>: entre 1 y 2 no se acumula nada.</p>
+</div><div class="column" style="width:55%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-s4-monedas-fda" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-s4-monedas-fda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="index_files/figure-revealjs/fig-s4-monedas-fda-1.svg" class="quarto-figure quarto-figure-center" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-s4-monedas-fda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4: FDA del número de escudos.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>El salto en cada valor es su probabilidad: <span class="math inline">\(f_X(2) = 7/8 - 4/8 = 3/8\)</span>.</p>
+</div></div>
+</section>
+<section id="propiedades-de-la-fda" class="slide level2">
+<h2>Propiedades de la FDA</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<ol type="1">
+<li><span class="math inline">\(0 \le F_X(x) \le 1\)</span> para todo <span class="math inline">\(x\)</span>.</li>
+<li>Nunca baja: <span class="math inline">\(F_X(a) \le F_X(b)\)</span> si <span class="math inline">\(a &lt; b\)</span>.</li>
+<li><span class="math inline">\(\lim\limits_{x \to -\infty} F_X(x) = 0\)</span> y <span class="math inline">\(\lim\limits_{x \to +\infty} F_X(x) = 1\)</span>.</li>
+<li><span class="math inline">\(P(X &gt; x) = 1 - F_X(x)\)</span>.</li>
+<li><span class="math inline">\(P(a &lt; X \le b) = F_X(b) - F_X(a)\)</span>, con <span class="math inline">\(a &lt; b\)</span>.</li>
+</ol>
+</div><div class="column" style="width:48%;">
+<div title="Cuidado">
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Cuidado</strong></p>
+</div>
+<div class="callout-content">
+<p>Con valores enteros, el valor <span class="math inline">\(a\)</span> debe quedar dentro:</p>
+<p><span class="math display">\[P(a \le X \le b) = F_X(b) - F_X(a - 1)\]</span></p>
+<p>Monedas:</p>
+<p><span class="math display">\[P(1 \le X \le 2) = F_X(2) - F_X(0) = \tfrac{6}{8}\]</span></p>
+<p>Si se resta <span class="math inline">\(F_X(1)\)</span>, se pierde <span class="math inline">\(P(X = 1)\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="ejemplo-hallar-la-constante-k" class="slide level2">
+<h2>Ejemplo: hallar la constante <span class="math inline">\(k\)</span></h2>
+<p>Sea <span class="math inline">\(X\)</span> una variable aleatoria con función de probabilidad</p>
+<p><span class="math display">\[
+f_X(x) =
+\begin{cases}
+\dfrac{k}{x!\,(3 - x)!} &amp; \text{si } x \in \{0, 1, 2, 3\} \\[6pt]
+0 &amp; \text{en otro caso}
+\end{cases}
+\]</span></p>
+<ol type="a">
+<li><p>Determine <span class="math inline">\(k\)</span> para que <span class="math inline">\(f_X\)</span> sea una función de probabilidad válida.</p></li>
+<li><p>Determine <span class="math inline">\(F_X(x)\)</span>.</p></li>
+<li><p>Determine <span class="math inline">\(E(X)\)</span> y <span class="math inline">\(\operatorname{Var}(X)\)</span> (se resuelve en la clase 4.3).</p></li>
+</ol>
+</section>
+<section id="hallar-k-solución" class="slide level2">
+<h2>Hallar <span class="math inline">\(k\)</span>: solución</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><strong>Solución:</strong> la suma de las probabilidades debe ser 1.</p>
+<p><span class="math display">\[\frac{k}{0!\,3!} + \frac{k}{1!\,2!} + \frac{k}{2!\,1!} + \frac{k}{3!\,0!} = 1\]</span></p>
+<p><span class="math display">\[\frac{k}{6} + \frac{k}{2} + \frac{k}{2} + \frac{k}{6} = \frac{4k}{3} = 1 \quad\Rightarrow\quad k = \frac{3}{4}\]</span></p>
+<p>Con <span class="math inline">\(k = 3/4\)</span>, la condición <span class="math inline">\(f_X(x) \ge 0\)</span> también se cumple.</p>
+</div><div class="column" style="width:45%;">
+<table class="tabla-compacta caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(f_X(x)\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(F_X(x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\frac{3/4}{6} = \frac{1}{8}\)</span></td>
+<td style="text-align: center;">1/8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">\(\frac{3/4}{2} = \frac{3}{8}\)</span></td>
+<td style="text-align: center;">4/8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><span class="math inline">\(\frac{3/4}{2} = \frac{3}{8}\)</span></td>
+<td style="text-align: center;">7/8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><span class="math inline">\(\frac{3/4}{6} = \frac{1}{8}\)</span></td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="idea">
+<p>Es la misma distribución de las tres monedas: <span class="math inline">\(\tfrac{3/4}{x!(3-x)!} = \tfrac{1}{8}\binom{3}{x}\)</span>. La FDA es, por tanto, la escalera de la diapositiva anterior.</p>
+</div>
+</section></section>
+<section>
+<section id="clase3" class="title-slide slide level1 separador center" data-background-color="#0f5560">
+<h1>4.3 Valor esperado y varianza</h1>
+<p>Capítulos 13 y 14 del libro</p>
+</section>
+<section id="el-promedio-de-muchos-lanzamientos" class="slide level2">
+<h2>El promedio de muchos lanzamientos</h2>
+<div class="pregunta">
+<p>Si se lanza un dado muchísimas veces y se promedian los resultados, ¿a qué número se acerca el promedio?</p>
+</div>
+<p>Se acerca a 3.5, aunque ningún lanzamiento da 3.5. Ese número es el valor esperado (esperanza o media) de <span class="math inline">\(X\)</span>:</p>
+<div class="formula">
+<p><span class="math display">\[E(X) = \mu = \sum_{x \in R_X} x\, f_X(x)\]</span></p>
+</div>
+<p>Dado: <span class="math inline">\(E(X) = 1 \cdot \tfrac{1}{6} + 2 \cdot \tfrac{1}{6} + \dots + 6 \cdot \tfrac{1}{6} = \tfrac{21}{6} = 3.5\)</span>.</p>
+<p><span class="nota">Si <span class="math inline">\(R_X\)</span> es infinito, <span class="math inline">\(E(X)\)</span> existe solo si <span class="math inline">\(\sum |x|\, f_X(x)\)</span> converge.</span></p>
+</section>
+<section id="dos-formas-de-entender-la-media" class="slide level2">
+<h2>Dos formas de entender la media</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><strong>Promedio a largo plazo</strong></p>
+<p>Si el experimento se repite muchas veces, el promedio de los resultados se acerca a <span class="math inline">\(E(X)\)</span> (ley de los grandes números, <a href="https://ems270900.github.io/Libro_Estad-stica/10-experimentos_eventos.html#sec-eventos-lgn">capítulo 10</a>).</p>
+<p><strong>Centro de gravedad</strong></p>
+<p>Si cada valor <span class="math inline">\(x\)</span> fuera una masa <span class="math inline">\(f_X(x)\)</span> sobre una regla, la regla se equilibraría en <span class="math inline">\(E(X)\)</span>. Es la fórmula del centroide de estática, con <span class="math inline">\(\sum m_i = 1\)</span>.</p>
+</div><div class="column" style="width:52%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-s4-balanza" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-s4-balanza-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="index_files/figure-revealjs/fig-s4-balanza-1.svg" class="quarto-figure quarto-figure-center" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-s4-balanza-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5: Tres monedas: la media como punto de equilibrio.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="lo-que-la-media-no-es" class="slide level2">
+<h2>Lo que la media no es</h2>
+<ol type="1">
+<li><strong>No es el valor más probable.</strong> Ese es la moda. En las monedas hay dos modas, 1 y 2; la media es 1.5.</li>
+<li><strong>No tiene por qué ser un valor posible.</strong> Nadie obtiene 1.5 escudos en tres lanzamientos; 1.5 es el promedio de muchas repeticiones del experimento.</li>
+<li><strong>No dice cuánto se aleja un resultado.</strong> Dos variables con la misma media pueden tener riesgos muy distintos. Para eso está la varianza.</li>
+</ol>
+<div class="idea">
+<p>Monedas: <span class="math inline">\(E(X) = 0 \cdot \tfrac{1}{8} + 1 \cdot \tfrac{3}{8} + 2 \cdot \tfrac{3}{8} + 3 \cdot \tfrac{1}{8} = \tfrac{12}{8} = 1.5\)</span> escudos. Es lo que dice la intuición: la mitad de tres lanzamientos.</p>
+</div>
+</section>
+<section id="valor-esperado-de-una-función" class="slide level2">
+<h2>Valor esperado de una función</h2>
+<p>Para calcular <span class="math inline">\(E\big(g(X)\big)\)</span> no hace falta la distribución de <span class="math inline">\(g(X)\)</span>: se pondera <span class="math inline">\(g(x)\)</span> por la probabilidad de cada <span class="math inline">\(x\)</span>.</p>
+<div class="formula">
+<p><span class="math display">\[E\big(g(X)\big) = \sum_{x \in R_X} g(x)\, f_X(x)\]</span></p>
+</div>
+<p>El caso más usado es <span class="math inline">\(g(x) = x^2\)</span>. Con las monedas:</p>
+<p><span class="math display">\[E(X^2) = 0^2 \cdot \tfrac{1}{8} + 1^2 \cdot \tfrac{3}{8} + 2^2 \cdot \tfrac{3}{8} + 3^2 \cdot \tfrac{1}{8} = \tfrac{24}{8} = 3\]</span></p>
+<p><span class="math inline">\(E(X^2)\)</span> es el promedio de los cuadrados. No tiene una lectura física directa, pero es el paso previo para la varianza.</p>
+</section>
+<section id="misma-media-distinta-dispersión" class="slide level2">
+<h2>Misma media, distinta dispersión</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>Dos rutas de bus tardan 30 min en promedio.</p>
+<ul>
+<li>Ruta 1: entre 27 y 33 min.</li>
+<li>Ruta 2: entre 15 y 45 min.</li>
+</ul>
+<p>Quien necesita llegar a tiempo elige la ruta 1. La media no distingue entre ellas: hace falta un número que mida la dispersión.</p>
+</div><div class="column" style="width:55%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-s4-misma-media" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-s4-misma-media-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="index_files/figure-revealjs/fig-s4-misma-media-1.svg" class="quarto-figure quarto-figure-center" width="595">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-s4-misma-media-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6: Dos tiempos de viaje con la misma media.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="varianza-y-desviación-estándar" class="slide level2">
+<h2>Varianza y desviación estándar</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>La varianza es el promedio ponderado de las distancias al cuadrado a la media:</p>
+<div class="formula">
+<p><span class="math display">\[\operatorname{Var}(X) = \sigma^2 = \sum_{x \in R_X} (x - \mu)^2 f_X(x)\]</span></p>
+</div>
+<p>Para calcular a mano es más cómoda esta forma:</p>
+<div class="formula">
+<p><span class="math display">\[\operatorname{Var}(X) = E(X^2) - \big[E(X)\big]^2\]</span></p>
+</div>
+</div><div class="column" style="width:45%;">
+<p>La desviación estándar tiene las unidades de <span class="math inline">\(X\)</span>:</p>
+<p><span class="math display">\[\sigma_X = \sqrt{\operatorname{Var}(X)}\]</span></p>
+<p><strong>Solución (monedas):</strong></p>
+<p><span class="math display">\[\operatorname{Var}(X) = 3 - 1.5^2 = 0.75\]</span></p>
+<p><span class="math display">\[\sigma_X = \sqrt{0.75} = 0.866 \text{ escudos}\]</span></p>
+<p><span class="nota">Cuidado: <span class="math inline">\(E(X^2) \ne [E(X)]^2\)</span>. Su diferencia es la varianza, que nunca es negativa.</span></p>
+</div></div>
+</section>
+<section id="para-qué-sirve-la-desviación-estándar" class="slide level2">
+<h2>Para qué sirve la desviación estándar</h2>
+<ul>
+<li>Mide qué tan lejos de la media caen los valores. <span class="math inline">\(\sigma\)</span> pequeña: valores concentrados cerca de <span class="math inline">\(\mu\)</span>. <span class="math inline">\(\sigma\)</span> grande: valores dispersos.</li>
+<li>Está en las mismas unidades que la variable (personas, mm, min), mientras que la varianza está en unidades al cuadrado.</li>
+<li>No es un “margen de error”. Con la media y <span class="math inline">\(\sigma\)</span> solamente, la desigualdad de Chebyshev garantiza que a lo sumo el 25 % de los valores queda a dos o más desviaciones estándar de la media.</li>
+</ul>
+<div class="idea">
+<p>Para comparar la dispersión de variables distintas se usa el coeficiente de variación, <span class="math inline">\(\text{CV} = \sigma / \mu\)</span>, que no tiene unidades.</p>
+</div>
+<p><span class="nota">Detalle de CV y Chebyshev en el <a href="https://ems270900.github.io/Libro_Estad-stica/13-variables_aleatorias.html#sec-va-varianza">capítulo 13</a>.</span></p>
+</section>
+<section id="propiedades-del-valor-esperado" class="slide level2">
+<h2>Propiedades del valor esperado</h2>
+<p>Sean <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> y <span class="math inline">\(c\)</span> constantes, y <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> variables aleatorias con valor esperado:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Propiedad</th>
+<th style="text-align: left;">Expresión</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1. Constante</td>
+<td style="text-align: left;"><span class="math inline">\(E(c) = c\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. Linealidad</td>
+<td style="text-align: left;"><span class="math inline">\(E(aX + b) = a\,E(X) + b\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3. Suma (vale siempre)</td>
+<td style="text-align: left;"><span class="math inline">\(E(X + Y) = E(X) + E(Y)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4. No negatividad</td>
+<td style="text-align: left;"><span class="math inline">\(X \ge 0 \;\Rightarrow\; E(X) \ge 0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5. Monotonía</td>
+<td style="text-align: left;"><span class="math inline">\(X \le Y \;\Rightarrow\; E(X) \le E(Y)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6. Acotación</td>
+<td style="text-align: left;"><span class="math inline">\(a \le X \le b \;\Rightarrow\; a \le E(X) \le b\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7. Producto, si <span class="math inline">\(X\)</span> y <span class="math inline">\(Y\)</span> son independientes</td>
+<td style="text-align: left;"><span class="math inline">\(E(XY) = E(X)\,E(Y)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="nota">Cuidado: sin independencia, en general <span class="math inline">\(E(XY) \ne E(X)\,E(Y)\)</span>.</span></p>
+</section>
+<section id="propiedades-de-la-varianza" class="slide level2">
+<h2>Propiedades de la varianza</h2>
+<div class="columns">
+<div class="column" style="width:58%;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: left;">Expresión</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Var}(X) \ge 0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Var}(c) = 0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Var}(aX + b) = a^2 \operatorname{Var}(X)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X, Y)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Independientes: <span class="math inline">\(\operatorname{Var}(X \pm Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Sumar <span class="math inline">\(b\)</span> no cambia la dispersión; <span class="math inline">\(\sigma\)</span> queda multiplicada por <span class="math inline">\(|a|\)</span>. Con independencia, <span class="math inline">\(\operatorname{Cov}(X, Y) = 0\)</span>.</p>
+<p><span class="nota">La covarianza se estudia en el <a href="https://ems270900.github.io/Libro_Estad-stica/24-correlacion.html">capítulo 24</a>.</span></p>
+</div><div class="column" style="width:42%;">
+<div title="Cuidado">
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Cuidado</strong></p>
+</div>
+<div class="callout-content">
+<p>Se suman las varianzas, no las desviaciones estándar.</p>
+<p>Dos cargas independientes, con <span class="math inline">\(\sigma_1 = 3\)</span> kN y <span class="math inline">\(\sigma_2 = 4\)</span> kN:</p>
+<p><span class="math display">\[\sigma = \sqrt{3^2 + 4^2} = 5 \text{ kN}\]</span></p>
+<p>y no 7 kN.</p>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="ensayos-de-bernoulli" class="slide level2">
+<h2>Ensayos de Bernoulli</h2>
+<p>Un ensayo de Bernoulli tiene solo dos resultados, éxito (1) y fracaso (0). “Éxito” es el resultado que se cuenta, aunque sea algo malo.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>Un proceso de Bernoulli es una serie de ensayos en la que:</p>
+<ol type="1">
+<li>Cada ensayo tiene dos resultados mutuamente excluyentes y colectivamente exhaustivos.</li>
+<li>La probabilidad de éxito <span class="math inline">\(p\)</span> es la misma en todos.</li>
+<li>Los ensayos son independientes.</li>
+</ol>
+</div><div class="column" style="width:50%;">
+<p><strong>Ejemplos</strong></p>
+<ul>
+<li>Una muestra de agua supera o no el límite de coliformes.</li>
+<li>Un sondeo encuentra o no roca antes de 10 m.</li>
+<li>Un vehículo que pasa por un radar excede o no el límite de velocidad.</li>
+<li>Un año tiene o no una creciente mayor que la de diseño.</li>
+</ul>
+</div></div>
+</section>
+<section id="bernoulli-media-y-varianza" class="slide level2">
+<h2>Bernoulli: media y varianza</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p><span class="math inline">\(X \sim \text{Bernoulli}(p)\)</span>:</p>
+<p><span class="math display">\[
+f_X(x) =
+\begin{cases}
+p^x (1 - p)^{1 - x} &amp; \text{si } x \in \{0, 1\} \\
+0 &amp; \text{en otro caso}
+\end{cases}
+\]</span></p>
+<p><span class="math display">\[P(X = 1) = p, \quad P(X = 0) = 1 - p\]</span></p>
+<p><span class="nota">La distribución de Bernoulli y la binomial se estudian en el tema 5 (<a href="https://ems270900.github.io/Libro_Estad-stica/14-distribuciones_discretas.html#sec-disc-bernoulli">capítulo 14</a>).</span></p>
+</div><div class="column" style="width:55%;">
+<p><strong>Solución:</strong></p>
+<p><span class="math display">\[E(X) = 0 \cdot (1 - p) + 1 \cdot p = p\]</span></p>
+<p><span class="math display">\[E(X^2) = 0^2 \cdot (1 - p) + 1^2 \cdot p = p\]</span></p>
+<p><span class="math display">\[\operatorname{Var}(X) = p - p^2 = p(1 - p)\]</span></p>
+<p><span class="math display">\[\sigma_X = \sqrt{p(1 - p)}\]</span></p>
+</div></div>
+</section>
+<section id="ejemplo-personas-por-vivienda" class="slide level2">
+<h2>Ejemplo: personas por vivienda</h2>
+<p>Para estimar la demanda de un acueducto se necesita el número de personas por vivienda. Sea <span class="math inline">\(X\)</span> el número de personas en una vivienda elegida al azar en un barrio, con estas probabilidades (datos hipotéticos):</p>
+<table class="tabla-compacta caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+<th style="text-align: center;">9</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(f_X(x)\)</span></td>
+<td style="text-align: center;">0.20</td>
+<td style="text-align: center;">0.11</td>
+<td style="text-align: center;">0.13</td>
+<td style="text-align: center;">0.24</td>
+<td style="text-align: center;">0.27</td>
+<td style="text-align: center;">0.02</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.01</td>
+</tr>
+</tbody>
+</table>
+<p>Calcule <span class="math inline">\(E(X)\)</span>, <span class="math inline">\(\operatorname{Var}(X)\)</span> y <span class="math inline">\(\sigma_X\)</span>. ¿Cómo se interpretan? ¿Cuántas personas se esperan en 400 viviendas?</p>
+<p><span class="nota"><span class="math inline">\(x = 0\)</span> corresponde a una vivienda desocupada.</span></p>
+</section>
+<section id="personas-por-vivienda-solución" class="slide level2">
+<h2>Personas por vivienda: solución</h2>
+<p><strong>Solución:</strong> se agregan al cuadro las filas <span class="math inline">\(x\,f_X(x)\)</span> y <span class="math inline">\(x^2 f_X(x)\)</span>, y se suma cada fila.</p>
+<table class="tabla-compacta caption-top">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+<th style="text-align: center;">9</th>
+<th style="text-align: center;">Suma</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(f_X(x)\)</span></td>
+<td style="text-align: center;">0.20</td>
+<td style="text-align: center;">0.11</td>
+<td style="text-align: center;">0.13</td>
+<td style="text-align: center;">0.24</td>
+<td style="text-align: center;">0.27</td>
+<td style="text-align: center;">0.02</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">1.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x\,f_X(x)\)</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.11</td>
+<td style="text-align: center;">0.26</td>
+<td style="text-align: center;">0.72</td>
+<td style="text-align: center;">1.08</td>
+<td style="text-align: center;">0.10</td>
+<td style="text-align: center;">0.06</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.08</td>
+<td style="text-align: center;">0.09</td>
+<td style="text-align: center;">2.50</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x^2 f_X(x)\)</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.11</td>
+<td style="text-align: center;">0.52</td>
+<td style="text-align: center;">2.16</td>
+<td style="text-align: center;">4.32</td>
+<td style="text-align: center;">0.50</td>
+<td style="text-align: center;">0.36</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.64</td>
+<td style="text-align: center;">0.81</td>
+<td style="text-align: center;">9.42</td>
+</tr>
+</tbody>
+</table>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p><span class="math display">\[E(X) = 2.50 \text{ personas}\]</span> <span class="math display">\[E(X^2) = 9.42\]</span></p>
+<p><span class="math display">\[\operatorname{Var}(X) = 9.42 - 2.50^2 = 3.17\]</span></p>
+<p><span class="math display">\[\sigma_X = \sqrt{3.17} = 1.78 \text{ personas}\]</span></p>
+</div><div class="column" style="width:55%;">
+<p>En 400 viviendas, por la propiedad de la suma:</p>
+<p><span class="math display">\[E(\text{total}) = 400 \times 2.50 = 1000 \text{ personas}\]</span></p>
+<p>Si las viviendas son independientes:</p>
+<p><span class="math display">\[\sigma_{\text{total}} = \sqrt{400} \times 1.78 = 35.6 \text{ personas}\]</span></p>
+</div></div>
+</section>
+<section id="personas-por-vivienda-interpretación" class="slide level2">
+<h2>Personas por vivienda: interpretación</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<ul>
+<li>En promedio hay 2.5 personas por vivienda. Ninguna vivienda tiene 2.5 personas: es el promedio de muchas viviendas.</li>
+<li>La desviación estándar, 1.78 personas, es la distancia típica entre una vivienda y la media. Es grande frente a 2.5 (<span class="math inline">\(\text{CV} = 71\)</span> %): hay muchas viviendas desocupadas y muchas con 3 o 4 personas.</li>
+<li>El total de 400 viviendas es mucho más predecible que una sola vivienda: su CV es solo de 3.6 % (<span class="math inline">\(35.6 / 1000\)</span>).</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-s4-personas" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-s4-personas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="index_files/figure-revealjs/fig-s4-personas-1.svg" class="quarto-figure quarto-figure-center" width="528">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-s4-personas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7: Personas por vivienda (datos hipotéticos).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="ejemplo-de-la-constante-k-inciso-c" class="slide level2">
+<h2>Ejemplo de la constante <span class="math inline">\(k\)</span>: inciso c</h2>
+<p>Con <span class="math inline">\(k = 3/4\)</span>, la función de probabilidad es <span class="math inline">\(f_X(0) = 1/8\)</span>, <span class="math inline">\(f_X(1) = 3/8\)</span>, <span class="math inline">\(f_X(2) = 3/8\)</span>, <span class="math inline">\(f_X(3) = 1/8\)</span>.</p>
+<p><strong>Solución:</strong></p>
+<p><span class="math display">\[E(X) = 0 \cdot \tfrac{1}{8} + 1 \cdot \tfrac{3}{8} + 2 \cdot \tfrac{3}{8} + 3 \cdot \tfrac{1}{8} = \tfrac{3}{8} + \tfrac{6}{8} + \tfrac{3}{8} = \tfrac{3}{2}\]</span></p>
+<p><span class="math display">\[E(X^2) = 0^2 \cdot \tfrac{1}{8} + 1^2 \cdot \tfrac{3}{8} + 2^2 \cdot \tfrac{3}{8} + 3^2 \cdot \tfrac{1}{8} = \tfrac{3}{8} + \tfrac{12}{8} + \tfrac{9}{8} = 3\]</span></p>
+<p><span class="math display">\[\operatorname{Var}(X) = 3 - \left(\tfrac{3}{2}\right)^2 = \tfrac{3}{4} \qquad \sigma_X = \sqrt{3/4} = 0.866\]</span></p>
+<div class="idea">
+<p>Son los mismos números de las tres monedas, como era de esperar: es la misma distribución.</p>
+</div>
+</section>
+<section id="arme-una-distribución-discreta" class="slide level2">
+<h2>Arme una distribución discreta</h2>
+<div id="s4-discreta" class="explorador">
+<div class="explorador-controles">
+<label>x = 0 <input type="range" min="0" max="100" value="20" data-x="0"></label>
+<label>x = 1 <input type="range" min="0" max="100" value="35" data-x="1"></label>
+<label>x = 2 <input type="range" min="0" max="100" value="25" data-x="2"></label>
+<label>x = 3 <input type="range" min="0" max="100" value="12" data-x="3"></label>
+<label>x = 4 <input type="range" min="0" max="100" value="6" data-x="4"></label>
+<label>x = 5 <input type="range" min="0" max="100" value="2" data-x="5"></label>
+</div>
+<svg id="s4-discreta-svg" viewbox="0 0 900 260" role="img" aria-label="Función de probabilidad con la media y la banda de una desviación estándar"></svg>
+<p id="s4-discreta-res" style="text-align:center;margin:0.2em 0 0;"></p>
+<script>
+(function () {
+  var raiz = document.getElementById("s4-discreta");
+  var rs = Array.prototype.slice.call(raiz.querySelectorAll("input[type=range]"));
+  var svg = document.getElementById("s4-discreta-svg"), res = document.getElementById("s4-discreta-res");
+  var W = 900, H = 260, mi = 50, md = 20, ms = 20, mb = 60;
+  function sx(x) { return mi + (x + 0.5) / 6 * (W - mi - md); }
+  function dibujar() {
+    var w = rs.map(function (r) { return +r.value; }), tot = w.reduce(function (a, b) { return a + b; }, 0);
+    if (tot === 0) { w = [1, 1, 1, 1, 1, 1]; tot = 6; }
+    var p = w.map(function (v) { return v / tot; });
+    var mu = 0, m2 = 0, pmax = 0;
+    p.forEach(function (pk, k) { mu += k * pk; m2 += k * k * pk; pmax = Math.max(pmax, pk); });
+    var sd = Math.sqrt(Math.max(0, m2 - mu * mu)), ymax = Math.max(pmax, 0.05) * 1.18;
+    function sy(y) { return H - mb - y / ymax * (H - mb - ms); }
+    var s = "", anc = (W - mi - md) / 6;
+    var b0 = Math.max(-0.5, mu - sd), b1 = Math.min(5.5, mu + sd);
+    s += '<rect x="' + sx(b0) + '" y="' + ms + '" width="' + (sx(b1) - sx(b0)) + '" height="' + (sy(0) - ms) + '" fill="#a26800" fill-opacity="0.10"/>';
+    s += '<text x="' + ((sx(b0) + sx(b1)) / 2) + '" y="' + (ms + 14) + '" text-anchor="middle" font-size="16" fill="#8a5a00">μ ± σ</text>';
+    for (var k = 0; k < 6; k++) {
+      s += '<rect x="' + (sx(k) - anc * 0.28) + '" y="' + sy(p[k]) + '" width="' + (anc * 0.56) + '" height="' + (sy(0) - sy(p[k])) + '" fill="#1b7f8c"/>';
+      s += '<text x="' + sx(k) + '" y="' + (sy(p[k]) - 6) + '" text-anchor="middle" font-size="17" fill="#333">' + p[k].toFixed(2) + '</text>';
+      s += '<text x="' + sx(k) + '" y="' + (sy(0) + 44) + '" text-anchor="middle" font-size="18" fill="#333">' + k + '</text>';
+    }
+    s += '<line x1="' + mi + '" x2="' + (W - md) + '" y1="' + sy(0) + '" y2="' + sy(0) + '" stroke="#444" stroke-width="3"/>';
+    var xm = sx(mu);
+    s += '<polygon points="' + xm + ',' + sy(0) + ' ' + (xm - 12) + ',' + (sy(0) + 20) + ' ' + (xm + 12) + ',' + (sy(0) + 20) + '" fill="#a26800"/>';
+    svg.innerHTML = s;
+    res.innerHTML = "<i>E</i>(<i>X</i>) = " + mu.toFixed(2) + " &nbsp;·&nbsp; Var(<i>X</i>) = " + (sd * sd).toFixed(2) +
+      " &nbsp;·&nbsp; <i>σ<sub>X</sub></i> = " + sd.toFixed(2) + " &nbsp;·&nbsp; <i>P</i>(<i>X</i> ≥ 2) = " + (1 - p[0] - p[1]).toFixed(2);
+  }
+  rs.forEach(function (r) { r.addEventListener("input", dibujar); });
+  dibujar();
+})();
+</script>
+</div>
+<p><span class="nota">Probabilidad = peso / suma de pesos. Pruebe subir solo <span class="math inline">\(x = 5\)</span> o dejar peso solo en 0 y 5.</span></p>
+</section></section>
+<section>
+<section id="clase4" class="title-slide slide level1 separador center" data-background-color="#0f5560">
+<h1>4.4 Variables continuas y función de densidad</h1>
+<p>Capítulo 13 del libro</p>
+</section>
+<section id="variable-aleatoria-continua" class="slide level2">
+<h2>Variable aleatoria continua</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>Toma cualquier valor de un intervalo, así que sus valores no se pueden listar.</p>
+<ul>
+<li>Un valor exacto tiene probabilidad cero: <span class="math inline">\(P(Y = y) = 0\)</span>.</li>
+<li>Se calcula la probabilidad de un intervalo: el área bajo la función de densidad de probabilidad (FDP) <span class="math inline">\(f_Y\)</span>.</li>
+</ul>
+<div class="formula">
+<p><span class="math display">\[P(a \le Y \le b) = \int_a^b f_Y(y)\, dy\]</span></p>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-s4-area" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-s4-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="index_files/figure-revealjs/fig-s4-area-1.svg" class="quarto-figure quarto-figure-center" width="537">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-s4-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8: La probabilidad es el área bajo la densidad.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="una-analogía-de-estática-la-carga-distribuida" class="slide level2">
+<h2>Una analogía de estática: la carga distribuida</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Carga distribuida <span class="math inline">\(w(x)\)</span> (kN/m)</strong></p>
+<ul>
+<li>No es una fuerza: es fuerza por unidad de longitud.</li>
+<li>La fuerza sobre un tramo es el área bajo <span class="math inline">\(w(x)\)</span>.</li>
+<li>La fuerza sobre un punto aislado es cero.</li>
+<li><span class="math inline">\(w(x) = 50\)</span> kN/m no significa 50 kN en ningún lado.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>Densidad <span class="math inline">\(f_Y(y)\)</span> (1/unidad de <span class="math inline">\(y\)</span>)</strong></p>
+<ul>
+<li>No es una probabilidad: es probabilidad por unidad de <span class="math inline">\(y\)</span>.</li>
+<li>La probabilidad de un intervalo es el área bajo <span class="math inline">\(f_Y\)</span>.</li>
+<li>La probabilidad de un punto es cero.</li>
+<li><span class="math inline">\(f_Y(y)\)</span> puede valer más de 1; el área total vale siempre 1.</li>
+</ul>
+</div></div>
+<div class="idea">
+<p>Donde la densidad es más alta hay más probabilidad por unidad de <span class="math inline">\(y\)</span>, igual que donde <span class="math inline">\(w(x)\)</span> es más alta hay más carga por metro.</p>
+</div>
+</section>
+<section id="función-de-densidad-válida" class="slide level2">
+<h2>Función de densidad válida</h2>
+<p><span class="math inline">\(f_Y\)</span> es una función de densidad si cumple dos condiciones:</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>1. Valores no negativos</strong></p>
+<p><span class="math display">\[f_Y(y) \ge 0 \quad \text{para todo } y \in \mathbb{R}\]</span></p>
+<p>La curva nunca baja del eje.</p>
+</div><div class="column" style="width:50%;">
+<p><strong>2. Área total igual a 1</strong></p>
+<p><span class="math display">\[\int_{-\infty}^{\infty} f_Y(y)\, dy = 1\]</span></p>
+<p>La probabilidad de todo <span class="math inline">\(\Omega\)</span> es 1.</p>
+</div></div>
+<div title="Cuidado">
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Cuidado</strong></p>
+</div>
+<div class="callout-content">
+<p>La condición 1 no exige <span class="math inline">\(f_Y(y) \le 1\)</span>. Una densidad puede pasar de 1, como <span class="math inline">\(f_Y(2) = 1.5\)</span> en la densidad <span class="math inline">\(f_Y(y) = \tfrac{3}{8}y^2\)</span> de la figura anterior. Lo que no puede pasar de 1 es un área.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="fda-de-una-variable-continua" class="slide level2">
+<h2>FDA de una variable continua</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p>La FDA es el área acumulada desde la izquierda:</p>
+<div class="formula">
+<p><span class="math display">\[F_Y(y_0) = P(Y \le y_0) = \int_{-\infty}^{y_0} f_Y(t)\, dt\]</span></p>
+</div>
+<p>y la densidad es la derivada de la FDA:</p>
+<div class="formula">
+<p><span class="math display">\[f_Y(y) = \frac{d}{dy} F_Y(y)\]</span></p>
+</div>
+<p><span class="nota"><span class="math inline">\(t\)</span> es solo la variable de integración.</span></p>
+</div><div class="column" style="width:52%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-s4-fdp-fda" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-s4-fdp-fda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="index_files/figure-revealjs/fig-s4-fdp-fda-1.svg" class="quarto-figure quarto-figure-center" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-s4-fdp-fda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;9: Densidad y FDA: el área hasta y₀ es la altura de F en y₀.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="propiedades-de-la-fda-continua" class="slide level2">
+<h2>Propiedades de la FDA continua</h2>
+<p>Sea <span class="math inline">\(Y\)</span> una variable aleatoria continua con FDA <span class="math inline">\(F_Y\)</span>:</p>
+<ol type="1">
+<li><span class="math inline">\(\lim\limits_{y \to -\infty} F_Y(y) = 0\)</span> y <span class="math inline">\(\lim\limits_{y \to +\infty} F_Y(y) = 1\)</span>.</li>
+<li>Nunca baja: si <span class="math inline">\(y_1 &lt; y_2\)</span>, entonces <span class="math inline">\(F_Y(y_1) \le F_Y(y_2)\)</span>.</li>
+<li>Es continua (no tiene saltos), porque ningún valor tiene probabilidad positiva.</li>
+<li><span class="math inline">\(P(a &lt; Y \le b) = F_Y(b) - F_Y(a)\)</span>, y lo mismo con <span class="math inline">\(&lt;\)</span> o <span class="math inline">\(\le\)</span> en cualquiera de los extremos.</li>
+<li><span class="math inline">\(f_Y(y) = \dfrac{d}{dy} F_Y(y)\)</span> donde <span class="math inline">\(F_Y\)</span> es derivable, y <span class="math inline">\(F_Y(y) = \displaystyle\int_{-\infty}^{y} f_Y(t)\, dt\)</span>.</li>
+</ol>
+<div class="idea">
+<p>De la densidad se pasa a la FDA integrando; de la FDA se vuelve a la densidad derivando. En el caso discreto se suma y se resta.</p>
+</div>
+</section>
+<section id="valor-esperado-y-varianza-continuos" class="slide level2">
+<h2>Valor esperado y varianza continuos</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Valor esperado</strong></p>
+<div class="formula">
+<p><span class="math display">\[E(Y) = \mu = \int_{-\infty}^{\infty} y\, f_Y(y)\, dy\]</span></p>
+</div>
+<p>Existe si <span class="math inline">\(\int_{-\infty}^{\infty} |y|\, f_Y(y)\, dy\)</span> es finita. Para una función <span class="math inline">\(g\)</span>:</p>
+<p><span class="math display">\[E\big(g(Y)\big) = \int_{-\infty}^{\infty} g(y)\, f_Y(y)\, dy\]</span></p>
+</div><div class="column" style="width:50%;">
+<p><strong>Varianza</strong></p>
+<div class="formula">
+<p><span class="math display">\[\operatorname{Var}(Y) = E(Y^2) - \big[E(Y)\big]^2\]</span></p>
+</div>
+<p>con</p>
+<p><span class="math display">\[E(Y^2) = \int_{-\infty}^{\infty} y^2 f_Y(y)\, dy\]</span></p>
+<p>Las propiedades de la clase 4.3 valen igual para variables continuas.</p>
+</div></div>
+</section>
+<section id="ejemplo-tiempo-de-reparación-de-una-fuga" class="slide level2">
+<h2>Ejemplo: tiempo de reparación de una fuga</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>En una red de acueducto, el tiempo <span class="math inline">\(Y\)</span> (h) que tarda una cuadrilla en reparar una fuga pequeña tiene la densidad (modelo hipotético)</p>
+<p><span class="math display">\[
+f_Y(y) =
+\begin{cases}
+\dfrac{3}{8}\, y^2 &amp; \text{si } 0 \le y \le 2 \\[6pt]
+0 &amp; \text{en otro caso}
+\end{cases}
+\]</span></p>
+<p>Calcule <span class="math inline">\(E(Y)\)</span>, <span class="math inline">\(\operatorname{Var}(Y)\)</span> y <span class="math inline">\(\sigma_Y\)</span>.</p>
+</div><div class="column" style="width:50%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-s4-reparacion" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-s4-reparacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="index_files/figure-revealjs/fig-s4-reparacion-1.svg" class="quarto-figure quarto-figure-center" width="537">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-s4-reparacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;10: Densidad del tiempo de reparación.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="tiempo-de-reparación-solución" class="slide level2">
+<h2>Tiempo de reparación: solución</h2>
+<p><strong>Solución:</strong> fuera de <span class="math inline">\([0, 2]\)</span> la densidad vale 0, así que se integra solo en ese intervalo.</p>
+<p><span class="math display">\[E(Y) = \int_0^2 y \cdot \tfrac{3}{8} y^2\, dy = \tfrac{3}{8} \cdot \tfrac{y^4}{4}\Big|_0^2 = \tfrac{3}{8} \cdot 4 = \tfrac{3}{2} = 1.5 \text{ h}\]</span></p>
+<p><span class="math display">\[E(Y^2) = \int_0^2 y^2 \cdot \tfrac{3}{8} y^2\, dy = \tfrac{3}{8} \cdot \tfrac{y^5}{5}\Big|_0^2 = \tfrac{3}{8} \cdot \tfrac{32}{5} = \tfrac{12}{5} = 2.4 \text{ h}^2\]</span></p>
+<p><span class="math display">\[\operatorname{Var}(Y) = \tfrac{12}{5} - \left(\tfrac{3}{2}\right)^2 = \tfrac{3}{20} = 0.15 \text{ h}^2 \qquad \sigma_Y = \sqrt{0.15} = 0.387 \text{ h} \approx 23 \text{ min}\]</span></p>
+<div class="idea">
+<p>Una reparación tarda en promedio 1.5 h, con una desviación estándar de unos 23 minutos. Como la densidad crece con <span class="math inline">\(y\)</span>, las reparaciones largas son más frecuentes que las cortas.</p>
+</div>
+</section>
+<section id="ejemplo-duración-de-una-actividad" class="slide level2">
+<h2>Ejemplo: duración de una actividad</h2>
+<p>La duración <span class="math inline">\(Y\)</span> (días) de una actividad de construcción tiene la FDA (modelo hipotético):</p>
+<p><span class="math display">\[
+F_Y(y) =
+\begin{cases}
+0 &amp; \text{si } y &lt; 0 \\
+\dfrac{y^2}{8} &amp; \text{si } 0 \le y &lt; 2 \\[6pt]
+y - \dfrac{y^2}{8} - 1 &amp; \text{si } 2 \le y &lt; 4 \\[6pt]
+1 &amp; \text{si } y \ge 4
+\end{cases}
+\]</span></p>
+<ol type="a">
+<li><p>Determine <span class="math inline">\(f_Y(y)\)</span>.</p></li>
+<li><p>Calcule <span class="math inline">\(E(Y)\)</span>, <span class="math inline">\(\operatorname{Var}(Y)\)</span> y <span class="math inline">\(\sigma_Y\)</span>.</p></li>
+<li><p>Calcule <span class="math inline">\(P\left(\tfrac{1}{2} \le Y \le 2 \mid Y &gt; 1\right)\)</span>.</p></li>
+</ol>
+</section>
+<section id="duración-densidad" class="slide level2">
+<h2>Duración: densidad</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Solución:</strong> se deriva la FDA en cada tramo.</p>
+<ul>
+<li><span class="math inline">\(0 \le y &lt; 2\)</span>: <span class="math inline">\(\dfrac{d}{dy}\left(\dfrac{y^2}{8}\right) = \dfrac{y}{4}\)</span></li>
+<li><span class="math inline">\(2 \le y &lt; 4\)</span>: <span class="math inline">\(\dfrac{d}{dy}\left(y - \dfrac{y^2}{8} - 1\right) = 1 - \dfrac{y}{4}\)</span></li>
+<li><span class="math inline">\(y &lt; 0\)</span> o <span class="math inline">\(y \ge 4\)</span>: <span class="math inline">\(F_Y\)</span> es constante, así que <span class="math inline">\(f_Y(y) = 0\)</span>.</li>
+</ul>
+<p><span class="math display">\[
+f_Y(y) =
+\begin{cases}
+y/4 &amp; \text{si } 0 \le y &lt; 2 \\
+1 - y/4 &amp; \text{si } 2 \le y &lt; 4 \\
+0 &amp; \text{en otro caso}
+\end{cases}
+\]</span></p>
+</div><div class="column" style="width:50%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-s4-triangular" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-s4-triangular-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="index_files/figure-revealjs/fig-s4-triangular-1.svg" class="quarto-figure quarto-figure-center" width="537">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-s4-triangular-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;11: Densidad triangular de la duración.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Comprobación: el triángulo tiene base 4 y altura 0.5, así que su área es <span class="math inline">\(4 \times 0.5 / 2 = 1\)</span>.</p>
+</div></div>
+</section>
+<section id="duración-media-y-varianza" class="slide level2">
+<h2>Duración: media y varianza</h2>
+<p><strong>Solución:</strong> se integra por tramos.</p>
+<p><span class="math display">\[E(Y) = \int_0^2 y \cdot \frac{y}{4}\, dy + \int_2^4 y \left(1 - \frac{y}{4}\right) dy = \frac{y^3}{12}\Big|_0^2 + \left(\frac{y^2}{2} - \frac{y^3}{12}\right)\Big|_2^4 = \frac{2}{3} + \frac{4}{3} = 2 \text{ días}\]</span></p>
+<p><span class="math display">\[E(Y^2) = \int_0^2 \frac{y^3}{4}\, dy + \int_2^4 \left(y^2 - \frac{y^3}{4}\right) dy = \frac{y^4}{16}\Big|_0^2 + \left(\frac{y^3}{3} - \frac{y^4}{16}\right)\Big|_2^4 = 1 + \frac{11}{3} = \frac{14}{3}\]</span></p>
+<p><span class="math display">\[\operatorname{Var}(Y) = \frac{14}{3} - 2^2 = \frac{2}{3} \text{ días}^2 \qquad \sigma_Y = \sqrt{2/3} = 0.816 \text{ días}\]</span></p>
+<div class="idea">
+<p><span class="math inline">\(E(Y) = 2\)</span> era de esperar: la densidad es simétrica alrededor de 2, que es su centro de gravedad.</p>
+</div>
+</section>
+<section id="duración-probabilidad-condicional" class="slide level2">
+<h2>Duración: probabilidad condicional</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p>Se usa la probabilidad condicional del tema 2, con <span class="math inline">\(A = \{\tfrac{1}{2} \le Y \le 2\}\)</span> y <span class="math inline">\(B = \{Y &gt; 1\}\)</span>, de modo que <span class="math inline">\(A \cap B = \{1 &lt; Y \le 2\}\)</span>.</p>
+<p><strong>Solución:</strong> con la FDA, <span class="math inline">\(F_Y(2) = \tfrac{1}{2}\)</span> y <span class="math inline">\(F_Y(1) = \tfrac{1}{8}\)</span>.</p>
+<p><span class="math display">\[P(A \mid B) = \frac{F_Y(2) - F_Y(1)}{1 - F_Y(1)} = \frac{3/8}{7/8} = \frac{3}{7}\]</span></p>
+<p><span class="math inline">\(P(A \mid B) = 0.429\)</span>.</p>
+</div><div class="column" style="width:48%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-s4-condicional" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-s4-condicional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="index_files/figure-revealjs/fig-s4-condicional-1.svg" class="quarto-figure quarto-figure-center" width="518">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-s4-condicional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;12: Área de A ∩ B (oscura) dentro de B (clara).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="explore-la-probabilidad-como-área" class="slide level2">
+<h2>Explore la probabilidad como área</h2>
+<div id="s4-continua" class="explorador">
+<div class="explorador-controles">
+<label>a = <output id="s4-continua-oa">1.0</output> <input id="s4-continua-a" type="range" min="0" max="4" step="0.1" value="1"></label>
+<label>b = <output id="s4-continua-ob">2.5</output> <input id="s4-continua-b" type="range" min="0" max="4" step="0.1" value="2.5"></label>
+</div>
+<svg id="s4-continua-svg" viewbox="0 0 900 260" role="img" aria-label="Densidad triangular con el área entre a y b sombreada"></svg>
+<p id="s4-continua-res" style="text-align:center;margin:0.2em 0 0;"></p>
+<script>
+(function () {
+  var ia = document.getElementById("s4-continua-a"), ib = document.getElementById("s4-continua-b");
+  var oa = document.getElementById("s4-continua-oa"), ob = document.getElementById("s4-continua-ob");
+  var svg = document.getElementById("s4-continua-svg"), res = document.getElementById("s4-continua-res");
+  var W = 900, H = 260, mi = 60, md = 30, ms = 20, mb = 50;
+  function f(y) { return y < 0 || y >= 4 ? 0 : (y < 2 ? y / 4 : 1 - y / 4); }
+  function F(y) { return y < 0 ? 0 : (y < 2 ? y * y / 8 : (y < 4 ? y - y * y / 8 - 1 : 1)); }
+  function sx(y) { return mi + (y + 0.5) / 5 * (W - mi - md); }
+  function sy(v) { return H - mb - v / 0.6 * (H - mb - ms); }
+  function dibujar() {
+    var a = +ia.value, b = +ib.value;
+    if (a > b) { var t = a; a = b; b = t; }
+    oa.textContent = (+ia.value).toFixed(1); ob.textContent = (+ib.value).toFixed(1);
+    var s = "", y, d = "M" + sx(a) + "," + sy(0);
+    for (y = a; y <= b + 1e-9; y += 0.02) d += "L" + sx(y).toFixed(1) + "," + sy(f(y)).toFixed(1);
+    d += "L" + sx(b) + "," + sy(f(b)) + "L" + sx(b) + "," + sy(0) + "Z";
+    s += '<path d="' + d + '" fill="#1b7f8c" fill-opacity="0.4"/>';
+    var c = "";
+    for (y = -0.5; y <= 4.5 + 1e-9; y += 0.02) c += (c ? "L" : "M") + sx(y).toFixed(1) + "," + sy(f(y)).toFixed(1);
+    s += '<path d="' + c + '" fill="none" stroke="#1b7f8c" stroke-width="3"/>';
+    s += '<line x1="' + mi + '" x2="' + (W - md) + '" y1="' + sy(0) + '" y2="' + sy(0) + '" stroke="#444" stroke-width="2"/>';
+    for (var k = 0; k <= 4; k++) s += '<text x="' + sx(k) + '" y="' + (sy(0) + 28) + '" text-anchor="middle" font-size="18" fill="#333">' + k + '</text>';
+    [a, b].forEach(function (v) { s += '<line x1="' + sx(v) + '" x2="' + sx(v) + '" y1="' + ms + '" y2="' + sy(0) + '" stroke="#a26800" stroke-width="2" stroke-dasharray="6 5"/>'; });
+    s += '<text x="' + (W - md) + '" y="' + (sy(0) + 28) + '" text-anchor="end" font-size="16" fill="#555">y (días)</text>';
+    svg.innerHTML = s;
+    res.innerHTML = "<i>P</i>(" + a.toFixed(1) + " ≤ <i>Y</i> ≤ " + b.toFixed(1) + ") = <i>F</i>(" + b.toFixed(1) + ") − <i>F</i>(" + a.toFixed(1) + ") = " +
+      F(b).toFixed(3) + " − " + F(a).toFixed(3) + " = <b>" + (F(b) - F(a)).toFixed(3) + "</b>";
+  }
+  ia.addEventListener("input", dibujar); ib.addEventListener("input", dibujar);
+  dibujar();
+})();
+</script>
+</div>
+<p><span class="nota">Duración de la actividad. Compruebe que <span class="math inline">\(P(Y \le 2) = 0.5\)</span> y que un intervalo de ancho 1 tiene más probabilidad cerca de 2 que en los extremos.</span></p>
+</section></section>
+<section>
+<section id="clase5" class="title-slide slide level1 separador center" data-background-color="#0f5560">
+<h1>4.5 Ejercicios de repaso</h1>
+<p>Capítulo 13 del libro</p>
+</section>
+<section id="repaso-1-estratos-en-un-sondeo" class="slide level2">
+<h2>Repaso 1: estratos en un sondeo</h2>
+<p>Sea <span class="math inline">\(X\)</span> el número de estratos distintos que atraviesa un sondeo de 15 m en un terreno, con estas probabilidades (datos hipotéticos):</p>
+<table class="tabla-compacta caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(f_X(x)\)</span></td>
+<td style="text-align: center;">1/10</td>
+<td style="text-align: center;">2/10</td>
+<td style="text-align: center;">4/10</td>
+<td style="text-align: center;">2/10</td>
+<td style="text-align: center;">1/10</td>
+</tr>
+</tbody>
+</table>
+<p>Calcule <span class="math inline">\(E(X)\)</span>, <span class="math inline">\(\operatorname{Var}(X)\)</span> y <span class="math inline">\(\sigma_X\)</span>.</p>
+<p><strong>Solución:</strong></p>
+<p><span class="math display">\[E(X) = 1\left(\tfrac{1}{10}\right) + 2\left(\tfrac{2}{10}\right) + 3\left(\tfrac{4}{10}\right) + 4\left(\tfrac{2}{10}\right) + 5\left(\tfrac{1}{10}\right) = \tfrac{1 + 4 + 12 + 8 + 5}{10} = 3\]</span></p>
+<p><span class="math display">\[E(X^2) = 1^2\left(\tfrac{1}{10}\right) + 2^2\left(\tfrac{2}{10}\right) + 3^2\left(\tfrac{4}{10}\right) + 4^2\left(\tfrac{2}{10}\right) + 5^2\left(\tfrac{1}{10}\right) = \tfrac{1 + 8 + 36 + 32 + 25}{10} = 10.2\]</span></p>
+<p><span class="math display">\[\operatorname{Var}(X) = 10.2 - 3^2 = 1.2 \qquad \sigma_X = \sqrt{1.2} = 1.10 \text{ estratos}\]</span></p>
+</section>
+<section id="repaso-2-accidentes-en-una-obra" class="slide level2">
+<h2>Repaso 2: accidentes en una obra</h2>
+<p>Como parte de una certificación para la aseguradora, quien dirige una obra debe presentar las probabilidades de accidente. La persona encargada de seguridad ocupacional entrega la distribución del número <span class="math inline">\(X\)</span> de accidentes por periodo (datos hipotéticos):</p>
+<table class="tabla-compacta caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(f_X(x)\)</span></td>
+<td style="text-align: center;">0.6561</td>
+<td style="text-align: center;">0.2916</td>
+<td style="text-align: center;">0.0486</td>
+<td style="text-align: center;">0.0036</td>
+<td style="text-align: center;">0.0001</td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li><p>Calcule <span class="math inline">\(E(X)\)</span>, <span class="math inline">\(\operatorname{Var}(X)\)</span> y <span class="math inline">\(\sigma_X\)</span>, e interprételos.</p></li>
+<li><p>Calcule la probabilidad de más de dos accidentes.</p></li>
+<li><p>Escriba <span class="math inline">\(F_X(x)\)</span>.</p></li>
+</ol>
+</section>
+<section id="accidentes-solución" class="slide level2">
+<h2>Accidentes: solución</h2>
+<p><strong>Solución:</strong></p>
+<ol type="a">
+<li>Valor esperado, segundo momento y varianza:</li>
+</ol>
+<p><span class="math display">\[E(X) = 0(0.6561) + 1(0.2916) + 2(0.0486) + 3(0.0036) + 4(0.0001) = 0.40\]</span></p>
+<p><span class="math display">\[E(X^2) = 0(0.6561) + 1(0.2916) + 4(0.0486) + 9(0.0036) + 16(0.0001) = 0.52\]</span></p>
+<p><span class="math display">\[\operatorname{Var}(X) = 0.52 - 0.40^2 = 0.36 \qquad \sigma_X = \sqrt{0.36} = 0.60 \text{ accidentes}\]</span></p>
+<ol start="2" type="a">
+<li>Con el complemento:</li>
+</ol>
+<p><span class="math display">\[P(X &gt; 2) = 1 - P(X \le 2) = 1 - (0.6561 + 0.2916 + 0.0486) = 1 - 0.9963 = 0.0037\]</span></p>
+</section>
+<section id="accidentes-fda" class="slide level2">
+<h2>Accidentes: FDA</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ol start="3" type="a">
+<li>Se acumulan las probabilidades:</li>
+</ol>
+<p><span class="math display">\[
+F_X(x) =
+\begin{cases}
+0 &amp; \text{si } x &lt; 0 \\
+0.6561 &amp; \text{si } 0 \le x &lt; 1 \\
+0.9477 &amp; \text{si } 1 \le x &lt; 2 \\
+0.9963 &amp; \text{si } 2 \le x &lt; 3 \\
+0.9999 &amp; \text{si } 3 \le x &lt; 4 \\
+1 &amp; \text{si } x \ge 4
+\end{cases}
+\]</span></p>
+</div><div class="column" style="width:55%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-s4-accidentes-fda" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-s4-accidentes-fda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="index_files/figure-revealjs/fig-s4-accidentes-fda-1.svg" class="quarto-figure quarto-figure-center" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-s4-accidentes-fda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;13: FDA del número de accidentes.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="accidentes-interpretación" class="slide level2">
+<h2>Accidentes: interpretación</h2>
+<ul>
+<li>En promedio ocurren 0.4 accidentes por periodo: en 10 periodos se esperan unos 4 accidentes.</li>
+<li>La desviación estándar, 0.6 accidentes, es la distancia típica entre el número de accidentes de un periodo y la media de 0.4.</li>
+<li>Más de dos accidentes en un periodo es raro: probabilidad 0.0037, unos 4 de cada 1000 periodos.</li>
+<li>Lo más probable (moda) es no tener accidentes: 0.6561.</li>
+</ul>
+<div class="idea">
+<p>Estas probabilidades no son arbitrarias: son las de una binomial con 4 ensayos y <span class="math inline">\(p = 0.1\)</span>. Por ejemplo, <span class="math inline">\(0.9^4 = 0.6561\)</span>. Esa distribución se estudia en el tema 5.</p>
+</div>
+</section>
+<section id="repaso-3-hallar-k-en-una-densidad" class="slide level2">
+<h2>Repaso 3: hallar <span class="math inline">\(k\)</span> en una densidad</h2>
+<p>La profundidad <span class="math inline">\(Y\)</span> (m) de socavación local al pie de una pila de puente tiene la densidad (modelo hipotético)</p>
+<p><span class="math display">\[
+f_Y(y) =
+\begin{cases}
+k\, y\,(y + 2) &amp; \text{si } 0 \le y \le 2 \\
+0 &amp; \text{en otro caso}
+\end{cases}
+\]</span></p>
+<ol type="a">
+<li><p>Determine <span class="math inline">\(k\)</span> para que <span class="math inline">\(f_Y\)</span> sea una densidad válida.</p></li>
+<li><p>Calcule <span class="math inline">\(P(1 \le Y \le 1.5)\)</span>.</p></li>
+<li><p>Calcule <span class="math inline">\(E(Y)\)</span> y <span class="math inline">\(\sigma_Y\)</span>.</p></li>
+</ol>
+</section>
+<section id="hallar-k-en-una-densidad-solución" class="slide level2">
+<h2>Hallar <span class="math inline">\(k\)</span> en una densidad: solución</h2>
+<p><strong>Solución:</strong></p>
+<ol type="a">
+<li>El área total debe ser 1:</li>
+</ol>
+<p><span class="math display">\[\int_0^2 k\,(y^2 + 2y)\, dy = k\left[\frac{y^3}{3} + y^2\right]_0^2 = k \left(\frac{8}{3} + 4\right) = k\,\frac{20}{3} = 1 \quad\Rightarrow\quad k = \frac{3}{20}\]</span></p>
+<ol start="2" type="a">
+<li>Con <span class="math inline">\(k = 3/20\)</span>:</li>
+</ol>
+<p><span class="math display">\[P(1 \le Y \le 1.5) = \frac{3}{20}\left[\frac{y^3}{3} + y^2\right]_1^{1.5} = \frac{3}{20}\big[(1.125 + 2.25) - (0.333 + 1)\big] = 0.306\]</span></p>
+</section>
+<section id="socavación-media-y-desviación-estándar" class="slide level2">
+<h2>Socavación: media y desviación estándar</h2>
+<p><strong>Solución:</strong></p>
+<ol start="3" type="a">
+<li>Valor esperado y segundo momento:</li>
+</ol>
+<p><span class="math display">\[E(Y) = \frac{3}{20}\int_0^2 (y^3 + 2y^2)\, dy = \frac{3}{20}\left[\frac{y^4}{4} + \frac{2y^3}{3}\right]_0^2 = \frac{3}{20} \cdot \frac{28}{3} = 1.4 \text{ m}\]</span></p>
+<p><span class="math display">\[E(Y^2) = \frac{3}{20}\int_0^2 (y^4 + 2y^3)\, dy = \frac{3}{20}\left[\frac{y^5}{5} + \frac{y^4}{2}\right]_0^2 = \frac{3}{20} \cdot \frac{72}{5} = 2.16 \text{ m}^2\]</span></p>
+<p><span class="math display">\[\operatorname{Var}(Y) = 2.16 - 1.4^2 = 0.20 \text{ m}^2 \qquad \sigma_Y = \sqrt{0.20} = 0.447 \text{ m}\]</span></p>
+</section>
+<section id="repaso-4-espera-en-un-semáforo" class="slide level2">
+<h2>Repaso 4: espera en un semáforo</h2>
+<p>El tiempo <span class="math inline">\(Y\)</span> (min) que espera un vehículo en una intersección tiene la FDA (modelo hipotético)</p>
+<p><span class="math display">\[
+F_Y(y) =
+\begin{cases}
+0 &amp; \text{si } y &lt; 0 \\
+\dfrac{y^2}{8} &amp; \text{si } 0 \le y &lt; 2 \\[6pt]
+0.5 + \dfrac{y - 2}{6} &amp; \text{si } 2 \le y &lt; 5 \\[6pt]
+1 &amp; \text{si } y \ge 5
+\end{cases}
+\]</span></p>
+<ol type="a">
+<li><p>Determine <span class="math inline">\(f_Y(y)\)</span>.</p></li>
+<li><p>Calcule <span class="math inline">\(E(Y)\)</span>, <span class="math inline">\(\operatorname{Var}(Y)\)</span> y <span class="math inline">\(\sigma_Y\)</span>.</p></li>
+<li><p>Calcule <span class="math inline">\(P\left(\tfrac{2}{3} \le Y \le 2 \mid Y &gt; 1\right)\)</span>.</p></li>
+</ol>
+</section>
+<section id="espera-en-un-semáforo-solución" class="slide level2">
+<h2>Espera en un semáforo: solución</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p><strong>Solución:</strong></p>
+<ol type="a">
+<li>Se deriva por tramos:</li>
+</ol>
+<p><span class="math display">\[
+f_Y(y) =
+\begin{cases}
+y/4 &amp; \text{si } 0 \le y &lt; 2 \\
+1/6 &amp; \text{si } 2 \le y &lt; 5 \\
+0 &amp; \text{en otro caso}
+\end{cases}
+\]</span></p>
+<p>Comprobación: <span class="math inline">\(\tfrac{2 \times 0.5}{2} + 3 \times \tfrac{1}{6} = 0.5 + 0.5 = 1\)</span>.</p>
+</div><div class="column" style="width:55%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-s4-semaforo" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-s4-semaforo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="index_files/figure-revealjs/fig-s4-semaforo-1.svg" class="quarto-figure quarto-figure-center" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-s4-semaforo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;14: Densidad del tiempo de espera.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="espera-en-un-semáforo-media-y-varianza" class="slide level2">
+<h2>Espera en un semáforo: media y varianza</h2>
+<p><strong>Solución:</strong></p>
+<ol start="2" type="a">
+<li><span class="math display">\[E(Y) = \int_0^2 \frac{y^2}{4}\, dy + \int_2^5 \frac{y}{6}\, dy = \frac{2}{3} + \frac{21}{12} = \frac{29}{12} = 2.42 \text{ min}\]</span></li>
+</ol>
+<p><span class="math display">\[E(Y^2) = \int_0^2 \frac{y^3}{4}\, dy + \int_2^5 \frac{y^2}{6}\, dy = 1 + 6.5 = 7.5 \text{ min}^2\]</span></p>
+<p><span class="math display">\[\operatorname{Var}(Y) = 7.5 - \left(\frac{29}{12}\right)^2 = \frac{239}{144} = 1.66 \text{ min}^2 \qquad \sigma_Y = 1.29 \text{ min}\]</span></p>
+</section>
+<section id="espera-en-un-semáforo-probabilidad-condicional" class="slide level2">
+<h2>Espera en un semáforo: probabilidad condicional</h2>
+<p><strong>Solución:</strong></p>
+<ol start="3" type="a">
+<li>Con <span class="math inline">\(A = \{\tfrac{2}{3} \le Y \le 2\}\)</span> y <span class="math inline">\(B = \{Y &gt; 1\}\)</span>, la intersección es <span class="math inline">\(A \cap B = \{1 &lt; Y \le 2\}\)</span>. Con la FDA: <span class="math inline">\(F_Y(2) = 0.5 + 0 = 1/2\)</span> (segundo tramo) y <span class="math inline">\(F_Y(1) = 1/8\)</span> (primer tramo).</li>
+</ol>
+<p><span class="math display">\[P\left(\tfrac{2}{3} \le Y \le 2 \mid Y &gt; 1\right) = \frac{F_Y(2) - F_Y(1)}{1 - F_Y(1)} = \frac{\tfrac{4}{8} - \tfrac{1}{8}}{1 - \tfrac{1}{8}} = \frac{3}{7} = 0.429\]</span></p>
+</section>
+<section id="errores-comunes" class="slide level2">
+<h2>Errores comunes</h2>
+<ul>
+<li><strong>Confundir la densidad con una probabilidad.</strong> <span class="math inline">\(f_Y(y) = 1.5\)</span> es la altura de la curva; la probabilidad es un área.</li>
+<li><strong>Preguntar por un valor exacto en una continua.</strong> <span class="math inline">\(P(Y = 2) = 0\)</span>; la pregunta útil es por un intervalo.</li>
+<li><strong>Olvidar el borde en una discreta.</strong> “Al menos 3” incluye el 3; “más de 3” no.</li>
+<li><strong>Escribir <span class="math inline">\(E(X^2) = [E(X)]^2\)</span>.</strong> Solo es cierto si la variable no varía.</li>
+<li><strong>Sumar desviaciones estándar.</strong> Para variables independientes se suman las varianzas.</li>
+<li><strong>Usar <span class="math inline">\(E(XY) = E(X)E(Y)\)</span> o <span class="math inline">\(\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)\)</span> sin independencia.</strong></li>
+<li><strong>Leer <span class="math inline">\(\mu \pm \sigma\)</span> como un intervalo que contiene “todos” o “casi todos” los valores.</strong></li>
+</ul>
+</section>
+<section id="resumen-de-fórmulas" class="slide level2">
+<h2>Resumen de fórmulas</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Concepto</th>
+<th style="text-align: left;">Variable discreta</th>
+<th style="text-align: left;">Variable continua</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Probabilidad de un valor</td>
+<td style="text-align: left;"><span class="math inline">\(P(X = x) = f_X(x)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(P(Y = y) = 0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Probabilidad de un intervalo</td>
+<td style="text-align: left;">Suma de <span class="math inline">\(f_X(x)\)</span> en el intervalo</td>
+<td style="text-align: left;"><span class="math inline">\(\int_a^b f_Y(y)\, dy\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Condiciones</td>
+<td style="text-align: left;"><span class="math inline">\(f_X \ge 0\)</span>, <span class="math inline">\(\sum f_X(x) = 1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(f_Y \ge 0\)</span>, <span class="math inline">\(\int f_Y(y)\, dy = 1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">FDA</td>
+<td style="text-align: left;"><span class="math inline">\(F_X(x) = \sum_{k \le x} f_X(k)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(F_Y(y) = \int_{-\infty}^{y} f_Y(t)\, dt\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Valor esperado</td>
+<td style="text-align: left;"><span class="math inline">\(E(X) = \sum x\, f_X(x)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(E(Y) = \int y\, f_Y(y)\, dy\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Varianza</td>
+<td style="text-align: left;"><span class="math inline">\(E(X^2) - [E(X)]^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(E(Y^2) - [E(Y)]^2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="nota">Todo el tema, con más ejemplos y ejercicios propuestos, en el <a href="https://ems270900.github.io/Libro_Estad-stica/13-variables_aleatorias.html">capítulo 13</a> del libro <span class="citation" data-cites="wasserman2004all walpole2012probabilidad ang2007probability">(<a href="#/referencias" role="doc-biblioref" onclick="">Ang &amp; Tang, 2007</a>; <a href="#/referencias" role="doc-biblioref" onclick="">Walpole et&nbsp;al., 2012</a>; <a href="#/referencias" role="doc-biblioref" onclick="">Wasserman, 2004</a>)</span>.</span></p>
+</section>
+<section id="referencias" class="slide level2 smaller scrollable">
+<h2>Referencias</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-ang2007probability" class="csl-entry" role="listitem">
+Ang, A. H.-S., &amp; Tang, W. H. (2007). <em>Probability concepts in engineering: Emphasis on applications to civil and environmental engineering</em> (2.ª ed.). John Wiley &amp; Sons.
+</div>
+<div id="ref-walpole2012probabilidad" class="csl-entry" role="listitem">
+Walpole, R. E., Myers, R. H., Myers, S. L., &amp; Ye, K. (2012). <em>Probabilidad y estadística para ingeniería y ciencias</em> (9.ª ed.). Pearson Educación.
+</div>
+<div id="ref-wasserman2004all" class="csl-entry" role="listitem">
+Wasserman, L. (2004). <em>All of statistics: A concise course in statistical inference</em>. Springer. <a href="https://doi.org/10.1007/978-0-387-21736-9">https://doi.org/10.1007/978-0-387-21736-9</a>
+</div>
+</div>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="index_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="index_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true,"numbers":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'fast',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 6.0e-2,
+
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <!--
+      Botones de arriba a la derecha, con el mismo aspecto que los del libro:
+      Aa (tamaño de letra, alto contraste y fuente legible), modo oscuro,
+      casita (índice de clases), libro (capítulo de la clase), pantalla completa
+      y versión para imprimir o guardar en PDF. El capítulo se toma del atributo
+      data-capitulo de la portada (.portada-clase). Los ajustes se guardan en el
+      navegador de quien mira la presentación.
+    -->
+    <style>
+      #barra-clase {
+        position: fixed; top: 0.6rem; right: 1rem; z-index: 40;
+        display: flex; gap: 0.35rem; align-items: center;
+      }
+      #barra-clase a, #barra-clase button {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 2.3rem; height: 2.3rem; padding: 0 0.55rem;
+        background: #fff; color: #212529;
+        border: 1px solid #ced4da; border-radius: 0.45rem;
+        font: 600 0.95rem/1 system-ui, sans-serif; cursor: pointer; text-decoration: none;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      }
+      #barra-clase a:hover, #barra-clase button:hover, #barra-clase button[aria-expanded="true"] { border-color: #1d8a99; color: #1d8a99; }
+      #barra-clase svg { width: 1.05rem; height: 1.05rem; }
+
+      #panel-clase {
+        position: fixed; top: 3.4rem; right: 1rem; z-index: 41; display: none;
+        width: 20rem; background: #fff; color: #212529;
+        border: 1px solid #ced4da; border-radius: 0.6rem;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); padding: 1rem;
+        font: 0.95rem/1.4 system-ui, sans-serif; text-align: left;
+      }
+      #panel-clase.abierto { display: block; }
+      #panel-clase .titulo { font-weight: 700; margin-bottom: 0.5rem; }
+      #panel-clase .fila { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0.6rem 0; }
+      #panel-clase button {
+        min-width: 2.4rem; padding: 0.3rem 0.6rem; border-radius: 0.4rem; cursor: pointer;
+        border: 1px solid #ced4da; background: #fff; color: #212529; font: inherit;
+      }
+      #panel-clase button[aria-pressed="true"] { background: #1d8a99; border-color: #1d8a99; color: #fff; }
+      #panel-clase .restablecer { width: 100%; margin-top: 0.4rem; }
+
+      /* Botón del menú (abajo a la izquierda): visible sobre cualquier fondo */
+      .reveal .slide-menu-button { left: 12px !important; bottom: 10px !important; }
+      .reveal .slide-menu-button > a {
+        display: inline-flex !important; align-items: center; justify-content: center;
+        width: 2.4rem; height: 2.4rem; background: #fff !important; color: #0f5560 !important;
+        border: 1px solid #ced4da; border-radius: 0.45rem; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+        opacity: 1 !important; font-size: 1.1rem;
+      }
+      .reveal .slide-menu-button > a:hover { border-color: #1d8a99; color: #1d8a99 !important; }
+      .reveal .slide-menu-button svg, .reveal .slide-menu-button i { color: #0f5560 !important; fill: #0f5560 !important; }
+
+      /* Fuente legible */
+      html.clase-legible .reveal .slides, html.clase-legible .reveal .slides :is(h1, h2, h3, p, li, td, th, figcaption, caption) {
+        font-family: Verdana, Tahoma, "Segoe UI", sans-serif !important; letter-spacing: 0.01em;
+      }
+
+      /* Alto contraste */
+      html.clase-contraste .reveal .slides section:not(.portada-clase):not(.separador) :is(p, li, td, th, h2, h3, span, figcaption, caption) { color: #000 !important; }
+      html.clase-contraste .reveal .slides a { color: #0033cc !important; text-decoration: underline !important; }
+
+      /* Modo oscuro */
+      html.clase-oscuro .reveal-viewport, html.clase-oscuro body { background: #16191f !important; }
+      html.clase-oscuro .reveal { color: #dee2e6; }
+      html.clase-oscuro .reveal .slides section:not(.portada-clase):not(.separador) :is(p, li, td, figcaption, caption, span, div) { color: #dee2e6; }
+      html.clase-oscuro .reveal h2, html.clase-oscuro .reveal h3, html.clase-oscuro .reveal table th { color: #7fd0da !important; border-color: rgba(127, 208, 218, 0.35) !important; }
+      html.clase-oscuro .reveal a { color: #7fd0da; }
+      html.clase-oscuro .reveal table td { border-color: #3a3f47 !important; }
+      html.clase-oscuro .reveal table tr:hover td { background: #1e3a3f; }
+      html.clase-oscuro .reveal .slides img, html.clase-oscuro .reveal .slides svg:not(#barra-clase svg) { background: #fff; border-radius: 6px; }
+      html.clase-oscuro .reveal .explorador svg text { fill: #333; }
+      html.clase-oscuro .reveal div.callout { background: #1f242c !important; }
+      html.clase-oscuro .reveal .pregunta { background: rgba(127, 208, 218, 0.10); }
+      html.clase-oscuro .reveal pre, html.clase-oscuro .reveal pre code, html.clase-oscuro .reveal div.sourceCode { background: #1f242c !important; color: #dee2e6; }
+      html.clase-oscuro .reveal code { color: #f0b37e; }
+      html.clase-oscuro .reveal .explorador input, html.clase-oscuro .reveal .explorador select { background: #1f242c; color: #dee2e6; border: 1px solid #555; }
+      html.clase-oscuro .reveal .footer, html.clase-oscuro .reveal .slide-number { color: #9aa0a6 !important; }
+      html.clase-oscuro.clase-contraste .reveal .slides section:not(.portada-clase):not(.separador) :is(p, li, td, th, h2, h3, span, figcaption, caption) { color: #fff !important; }
+      html.clase-oscuro.clase-contraste .reveal .slides a { color: #ffd84d !important; }
+
+      @media print { #barra-clase, #panel-clase { display: none !important; } }
+    </style>
+    <script>
+    (function () {
+      var CLAVE = "clases-estadistica-lectura";
+      var ESCALAS = [0.9, 1, 1.12, 1.25, 1.4];
+      var ajustes = { escala: 1, contraste: false, legible: false, oscuro: false };
+      try {
+        var guardado = JSON.parse(localStorage.getItem(CLAVE) || "null");
+        if (guardado) Object.assign(ajustes, guardado);
+      } catch (e) { /* sin almacenamiento: valores de fábrica */ }
+      function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(ajustes)); } catch (e) {} }
+
+      var ICONO_LUNA = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg>';
+      var ICONO_SOL = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg>';
+
+      var barra = document.createElement("div");
+      barra.id = "barra-clase";
+      var portada = document.querySelector(".portada-clase");
+      var cap = portada ? portada.getAttribute("data-capitulo") : null;
+      var html = '<button type="button" id="boton-acceso" aria-expanded="false" aria-controls="panel-clase" title="Tamaño de letra, contraste y fuente" aria-label="Opciones de lectura">Aa</button>';
+      html += '<button type="button" id="boton-oscuro" title="Modo claro u oscuro" aria-label="Cambiar entre modo claro y oscuro"></button>';
+      html += '<a href="#/indice" id="boton-indice" title="Índice de clases del tema" aria-label="Índice de clases del tema">' +
+        '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"/></svg></a>';
+      if (cap) {
+        html += '<a href="' + cap + '" target="_blank" rel="noopener" title="Abrir el capítulo del libro" aria-label="Abrir el capítulo del libro">' +
+          '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/></svg></a>';
+      }
+      html += '<button type="button" id="boton-pantalla" title="Pantalla completa (tecla F)" aria-label="Pantalla completa">' +
+        '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.5 1a.5.5 0 0 0-.5.5v4a.5.5 0 0 1-1 0v-4A1.5 1.5 0 0 1 1.5 0h4a.5.5 0 0 1 0 1zM10 .5a.5.5 0 0 1 .5-.5h4A1.5 1.5 0 0 1 16 1.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 1-.5-.5M.5 10a.5.5 0 0 1 .5.5v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 1 0 1h-4A1.5 1.5 0 0 1 0 14.5v-4a.5.5 0 0 1 .5-.5m15 0a.5.5 0 0 1 .5.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a.5.5 0 0 1 0-1h4a.5.5 0 0 0 .5-.5v-4a.5.5 0 0 1 .5-.5"/></svg></button>';
+      html += '<a href="?print-pdf" target="_blank" title="Versión para imprimir o guardar en PDF" aria-label="Versión para imprimir">' +
+        '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"/><path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1"/></svg></a>';
+      barra.innerHTML = html;
+      document.body.appendChild(barra);
+      // La casita lleva a la diapositiva con el índice de clases del mismo archivo,
+      // así funciona también sin conexión y con el archivo descargado.
+      document.getElementById("boton-indice").addEventListener("click", function (e) {
+        var s = document.getElementById("indice");
+        if (s && window.Reveal) {
+          e.preventDefault();
+          var k = Reveal.getIndices(s);
+          Reveal.slide(k.h, k.v);
+        }
+      });
+
+      var panel = document.createElement("div");
+      panel.id = "panel-clase";
+      panel.setAttribute("role", "dialog");
+      panel.setAttribute("aria-label", "Opciones de lectura");
+      panel.innerHTML = '<div class="titulo">Opciones de lectura</div>' +
+        '<div class="fila"><span>Tamaño del texto</span><span>' +
+          '<button type="button" id="lect-menos" aria-label="Texto más pequeño">A−</button> ' +
+          '<button type="button" id="lect-tamano" title="Tamaño normal">100 %</button> ' +
+          '<button type="button" id="lect-mas" aria-label="Texto más grande">A+</button></span></div>' +
+        '<div class="fila"><span>Alto contraste</span><button type="button" id="lect-contraste" aria-pressed="false">Activar</button></div>' +
+        '<div class="fila"><span>Fuente más legible</span><button type="button" id="lect-legible" aria-pressed="false">Activar</button></div>' +
+        '<button type="button" class="restablecer" id="lect-restablecer">Restablecer</button>';
+      document.body.appendChild(panel);
+
+      function aplicar() {
+        var raiz = document.documentElement;
+        var reveal = document.querySelector(".reveal");
+        if (reveal) reveal.style.setProperty("--r-main-font-size", (32 * ajustes.escala) + "px");
+        if (reveal) reveal.style.fontSize = ajustes.escala === 1 ? "" : (32 * ajustes.escala) + "px";
+        raiz.classList.toggle("clase-contraste", !!ajustes.contraste);
+        raiz.classList.toggle("clase-legible", !!ajustes.legible);
+        raiz.classList.toggle("clase-oscuro", !!ajustes.oscuro);
+        document.getElementById("lect-contraste").setAttribute("aria-pressed", String(!!ajustes.contraste));
+        document.getElementById("lect-contraste").textContent = ajustes.contraste ? "Activo" : "Activar";
+        document.getElementById("lect-legible").setAttribute("aria-pressed", String(!!ajustes.legible));
+        document.getElementById("lect-legible").textContent = ajustes.legible ? "Activo" : "Activar";
+        document.getElementById("lect-tamano").textContent = Math.round(ajustes.escala * 100) + " %";
+        document.getElementById("boton-oscuro").innerHTML = ajustes.oscuro ? ICONO_SOL : ICONO_LUNA;
+      }
+      function cambiarEscala(paso) {
+        var k = ESCALAS.indexOf(ajustes.escala);
+        if (k < 0) k = 1;
+        ajustes.escala = paso === 0 ? 1 : ESCALAS[Math.min(Math.max(k + paso, 0), ESCALAS.length - 1)];
+        aplicar(); guardar();
+        if (window.Reveal && Reveal.layout) Reveal.layout();
+      }
+      document.getElementById("lect-menos").addEventListener("click", function () { cambiarEscala(-1); });
+      document.getElementById("lect-mas").addEventListener("click", function () { cambiarEscala(1); });
+      document.getElementById("lect-tamano").addEventListener("click", function () { cambiarEscala(0); });
+      document.getElementById("lect-contraste").addEventListener("click", function () { ajustes.contraste = !ajustes.contraste; aplicar(); guardar(); });
+      document.getElementById("lect-legible").addEventListener("click", function () { ajustes.legible = !ajustes.legible; aplicar(); guardar(); });
+      document.getElementById("lect-restablecer").addEventListener("click", function () {
+        ajustes = { escala: 1, contraste: false, legible: false, oscuro: ajustes.oscuro }; aplicar(); guardar();
+      });
+      var botonAcceso = document.getElementById("boton-acceso");
+      botonAcceso.addEventListener("click", function () {
+        var abierto = panel.classList.toggle("abierto");
+        botonAcceso.setAttribute("aria-expanded", String(abierto));
+      });
+      document.addEventListener("click", function (e) {
+        if (panel.classList.contains("abierto") && !panel.contains(e.target) && e.target !== botonAcceso) {
+          panel.classList.remove("abierto"); botonAcceso.setAttribute("aria-expanded", "false");
+        }
+      });
+      // Que las teclas del panel no muevan las diapositivas
+      panel.addEventListener("keydown", function (e) { e.stopPropagation(); });
+      document.getElementById("boton-oscuro").addEventListener("click", function () {
+        ajustes.oscuro = !ajustes.oscuro; aplicar(); guardar();
+      });
+      document.getElementById("boton-pantalla").addEventListener("click", function () {
+        var el = document.documentElement;
+        if (!document.fullscreenElement) { if (el.requestFullscreen) el.requestFullscreen(); }
+        else if (document.exitFullscreen) document.exitFullscreen();
+      });
+      aplicar();
+    })();
+    </script>
+    <!--
+      Ampliar imágenes con un clic: muestra la imagen sobre la diapositiva, al
+      tamaño de la ventana. Se cierra con otro clic o con la tecla Esc.
+      No aplica a la portada ni a los logos.
+    -->
+    <style>
+      #zoom-clase {
+        position: fixed; inset: 0; z-index: 60; display: none;
+        background: rgba(0, 0, 0, 0.82); cursor: zoom-out;
+        align-items: center; justify-content: center;
+      }
+      #zoom-clase.abierto { display: flex; }
+      #zoom-clase img {
+        max-width: 94vw; max-height: 92vh; width: auto; height: auto;
+        background: #fff; border-radius: 6px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      }
+      #zoom-clase .cerrar {
+        position: absolute; top: 0.8rem; right: 1.1rem; color: #fff;
+        font: 600 1rem/1 system-ui, sans-serif; opacity: 0.85;
+      }
+    </style>
+    <script>
+    (function () {
+      var capa = document.createElement("div");
+      capa.id = "zoom-clase";
+      capa.setAttribute("role", "dialog");
+      capa.setAttribute("aria-label", "Imagen ampliada");
+      capa.innerHTML = '<span class="cerrar">Esc o clic para cerrar</span><img alt="">';
+      document.body.appendChild(capa);
+      var grande = capa.querySelector("img");
+      function cerrar() { capa.classList.remove("abierto"); grande.removeAttribute("src"); }
+      capa.addEventListener("click", cerrar);
+      document.addEventListener("keydown", function (e) {
+        if (capa.classList.contains("abierto")) { e.stopPropagation(); e.preventDefault(); if (e.key === "Escape" || e.key === " " || e.key === "Enter") cerrar(); }
+      }, true);
+      function marcar() {
+        document.querySelectorAll(".reveal .slides section:not(.portada-clase) img").forEach(function (im) {
+          if (im.closest(".logos") || im.classList.contains("ampliable")) return;
+          im.classList.add("ampliable");
+          im.addEventListener("click", function (e) {
+            e.preventDefault(); e.stopPropagation();
+            grande.src = im.currentSrc || im.src;
+            grande.alt = im.alt || "";
+            capa.classList.add("abierto");
+          });
+        });
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", marcar); else marcar();
+      window.addEventListener("load", marcar);
+    })();
+    </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
+    <script id="quarto-html-after-body" type="application/javascript">
+    window.document.addEventListener("DOMContentLoaded", function (event) {
+      const toggleBodyColorMode = (bsSheetEl) => {
+        const mode = bsSheetEl.getAttribute("data-mode");
+        const bodyEl = window.document.querySelector("body");
+        if (mode === "dark") {
+          bodyEl.classList.add("quarto-dark");
+          bodyEl.classList.remove("quarto-light");
+        } else {
+          bodyEl.classList.add("quarto-light");
+          bodyEl.classList.remove("quarto-dark");
+        }
+      }
+      const toggleBodyColorPrimary = () => {
+        const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+        if (bsSheetEl) {
+          toggleBodyColorMode(bsSheetEl);
+        }
+      }
+      toggleBodyColorPrimary();  
+      const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+      tabsets.forEach(function(tabset) {
+        const tabby = new Tabby('#' + tabset.id);
+      });
+      const isCodeAnnotation = (el) => {
+        for (const clz of el.classList) {
+          if (clz.startsWith('code-annotation-')) {                     
+            return true;
+          }
+        }
+        return false;
+      }
+      const onCopySuccess = function(e) {
+        // button target
+        const button = e.trigger;
+        // don't keep focus
+        button.blur();
+        // flash "checked"
+        button.classList.add('code-copy-button-checked');
+        var currentTitle = button.getAttribute("title");
+        button.setAttribute("title", "Copiado");
+        let tooltip;
+        if (window.bootstrap) {
+          button.setAttribute("data-bs-toggle", "tooltip");
+          button.setAttribute("data-bs-placement", "left");
+          button.setAttribute("data-bs-title", "Copiado");
+          tooltip = new bootstrap.Tooltip(button, 
+            { trigger: "manual", 
+              customClass: "code-copy-button-tooltip",
+              offset: [0, -8]});
+          tooltip.show();    
+        }
+        setTimeout(function() {
+          if (tooltip) {
+            tooltip.hide();
+            button.removeAttribute("data-bs-title");
+            button.removeAttribute("data-bs-toggle");
+            button.removeAttribute("data-bs-placement");
+          }
+          button.setAttribute("title", currentTitle);
+          button.classList.remove('code-copy-button-checked');
+        }, 1000);
+        // clear code selection
+        e.clearSelection();
+      }
+      const getTextToCopy = function(trigger) {
+          const codeEl = trigger.previousElementSibling.cloneNode(true);
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+      }
+      const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+        text: getTextToCopy
+      });
+      clipboard.on('success', onCopySuccess);
+      if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+        const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+          text: getTextToCopy,
+          container: window.document.getElementById('quarto-embedded-source-code-modal')
+        });
+        clipboardModal.on('success', onCopySuccess);
+      }
+        var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+        var mailtoRegex = new RegExp(/^mailto:/);
+          var filterRegex = new RegExp('/' + window.location.host + '/');
+        var isInternal = (href) => {
+            return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+        }
+        // Inspect non-navigation links and adorn them if external
+     	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+        for (var i=0; i<links.length; i++) {
+          const link = links[i];
+          if (!isInternal(link.href)) {
+            // undo the damage that might have been done by quarto-nav.js in the case of
+            // links that we want to consider external
+            if (link.dataset.originalHref !== undefined) {
+              link.href = link.dataset.originalHref;
+            }
+              // target, if specified
+              link.setAttribute("target", "_blank");
+              if (link.getAttribute("rel") === null) {
+                link.setAttribute("rel", "noopener");
+              }
+          }
+        }
+      function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+        const config = {
+          allowHTML: true,
+          maxWidth: 500,
+          delay: 100,
+          arrow: false,
+          appendTo: function(el) {
+              return el.closest('section.slide') || el.parentElement;
+          },
+          interactive: true,
+          interactiveBorder: 10,
+          theme: 'light-border',
+          placement: 'bottom-start',
+        };
+        if (contentFn) {
+          config.content = contentFn;
+        }
+        if (onTriggerFn) {
+          config.onTrigger = onTriggerFn;
+        }
+        if (onUntriggerFn) {
+          config.onUntrigger = onUntriggerFn;
+        }
+          config['offset'] = [0,0];
+          config['maxWidth'] = 700;
+        window.tippy(el, config); 
+      }
+      const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+      for (var i=0; i<noterefs.length; i++) {
+        const ref = noterefs[i];
+        tippyHover(ref, function() {
+          // use id or data attribute instead here
+          let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+          try { href = new URL(href).hash; } catch {}
+          const id = href.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note) {
+            return note.innerHTML;
+          } else {
+            return "";
+          }
+        });
+      }
+      const findCites = (el) => {
+        const parentEl = el.parentElement;
+        if (parentEl) {
+          const cites = parentEl.dataset.cites;
+          if (cites) {
+            return {
+              el,
+              cites: cites.split(' ')
+            };
+          } else {
+            return findCites(el.parentElement)
+          }
+        } else {
+          return undefined;
+        }
+      };
+      var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+      for (var i=0; i<bibliorefs.length; i++) {
+        const ref = bibliorefs[i];
+        const citeInfo = findCites(ref);
+        if (citeInfo) {
+          tippyHover(citeInfo.el, function() {
+            var popup = window.document.createElement('div');
+            citeInfo.cites.forEach(function(cite) {
+              var citeDiv = window.document.createElement('div');
+              citeDiv.classList.add('hanging-indent');
+              citeDiv.classList.add('csl-entry');
+              var biblioDiv = window.document.getElementById('ref-' + cite);
+              if (biblioDiv) {
+                citeDiv.innerHTML = biblioDiv.innerHTML;
+              }
+              popup.appendChild(citeDiv);
+            });
+            return popup.innerHTML;
+          });
+        }
+      }
+    });
+    </script>
+    
+
+</body></html>

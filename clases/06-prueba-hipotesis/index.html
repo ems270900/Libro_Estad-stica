@@ -1,0 +1,3261 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.6.42">
+
+  <title>Tema 6. Prueba de hipótesis</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-9bb2db00d83e67e15c0be69460674273.css">
+  <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+
+<section id="section" class="slide level2 portada-clase" data-background-gradient="linear-gradient(120deg, #062a30 0%, #0f5560 60%, #2b8a96 100%)" data-capitulo="https://ems270900.github.io/Libro_Estad-stica/20-pruebas_fundamentos.html">
+<h2></h2>
+<style>
+/* Estilos propios de los interactivos del tema 6 */
+.reveal .explorador svg .curva { fill: none; stroke: #1b7f8c; stroke-width: 2.5; }
+.reveal .explorador svg .area { fill: #E69F00; opacity: 0.75; }
+.reveal .explorador svg .eje { stroke: #555; stroke-width: 1; }
+.reveal .explorador svg .guia { stroke: #a26800; stroke-width: 2; stroke-dasharray: 6 4; }
+.reveal .explorador svg .texto { font-size: 15px; fill: #333; }
+.reveal .explorador svg .cubre { stroke: #1b7f8c; fill: #1b7f8c; stroke-width: 2.5; }
+.reveal .explorador svg .falla { stroke: #c0392b; fill: #c0392b; stroke-width: 3; }
+.reveal .explorador .resultado { margin: 0.2em 0; font-size: 1.15em; }
+.reveal .explorador button { font-size: 1em; font-family: inherit; padding: 0.15em 0.7em; border: 1px solid #0f5560; border-radius: 6px; background: #fff; color: #0f5560; cursor: pointer; }
+.reveal .explorador button:hover { background: #0f5560; color: #fff; }
+.reveal .paso { color: #0f5560; font-weight: 700; }
+/* Diapositivas con mucho contenido: letra un poco menor que en el tema común */
+.reveal .slides section:not(.portada-clase):not(.separador) > *:not(h2) { font-size: 0.86em; }
+.reveal .slides section.s6-denso:not(.portada-clase):not(.separador) > *:not(h2) { font-size: 0.76em; }
+.reveal .slides section .columns > .column > * { font-size: 1em; }
+.reveal code { hyphens: none; -webkit-hyphens: none; }
+</style>
+<p><span class="tema">Tema 6</span></p>
+<p><span class="titulo-portada">Prueba de hipótesis</span></p>
+<p>Presentación de clase basada en el libro <em>Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil</em></p>
+<p><span class="autor">Ing. Edwin Matarrita Segura</span><br> <span class="afiliacion">Escuela de Ingeniería Civil, Universidad de Costa Rica</span></p>
+<div class="logos">
+<p><img data-src="../assets/img/logoeic.png" height="80"> <img data-src="../assets/img/logoucr.png" height="80"></p>
+</div>
+</section>
+<section id="indice" class="slide level2">
+<h2>Clases del tema</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Clase</th>
+<th style="text-align: left;">Contenido</th>
+<th style="text-align: center;">Capítulos del libro</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">6.1</td>
+<td style="text-align: left;"><a href="#//clase1">Estimación puntual</a></td>
+<td style="text-align: center;"><a href="https://ems270900.github.io/Libro_Estad-stica/18-estimacion_puntual.html">18</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6.2</td>
+<td style="text-align: left;"><a href="#//clase2">Intervalos de confianza</a></td>
+<td style="text-align: center;"><a href="https://ems270900.github.io/Libro_Estad-stica/19-intervalos.html">19</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">6.3</td>
+<td style="text-align: left;"><a href="#//clase3">La lógica de una prueba de hipótesis</a></td>
+<td style="text-align: center;"><a href="https://ems270900.github.io/Libro_Estad-stica/20-pruebas_fundamentos.html">20</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6.4</td>
+<td style="text-align: left;"><a href="#//clase4">Pruebas para una población</a></td>
+<td style="text-align: center;"><a href="https://ems270900.github.io/Libro_Estad-stica/21-pruebas_una_poblacion.html">21</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">6.5</td>
+<td style="text-align: left;"><a href="#//clase5">Pruebas para dos poblaciones</a></td>
+<td style="text-align: center;"><a href="https://ems270900.github.io/Libro_Estad-stica/22-pruebas_dos_poblaciones.html">22</a></td>
+</tr>
+</tbody>
+</table>
+<p><span class="nota">Las distribuciones <span class="math inline">\(t\)</span> y <span class="math inline">\(\chi^2\)</span> y el teorema del límite central, en los que se apoya este tema, están en el <a href="https://ems270900.github.io/Libro_Estad-stica/17-distribuciones_muestrales.html">capítulo 17</a>.</span></p>
+</section>
+<section>
+<section id="clase1" class="title-slide slide level1 separador center" data-background-color="#0f5560">
+<h1>6.1 Estimación puntual</h1>
+<p>Capítulo 18 del libro</p>
+</section>
+<section id="por-qué-se-estima" class="slide level2">
+<h2>Por qué se estima</h2>
+<div class="pregunta">
+<p>Una fábrica produce miles de varillas de acero por semana. ¿Cómo se conoce el esfuerzo de fluencia medio de toda la producción si solo se ensayan diez?</p>
+</div>
+<ul>
+<li>Ensayar todo es imposible, caro o destructivo: un ensayo de tracción rompe la varilla.</li>
+<li>Se toma una muestra aleatoria y con ella se calcula un número que aproxima al valor de la población.</li>
+<li>Ese número cambia de una muestra a otra. La pregunta de este tema es cuánto puede cambiar y qué se puede concluir a pesar de eso.</li>
+</ul>
+<div class="idea">
+<p>Un parámetro (<span class="math inline">\(\mu\)</span>, <span class="math inline">\(\sigma\)</span>, <span class="math inline">\(p\)</span>) describe a la población: es fijo y desconocido. Un estimador (<span class="math inline">\(\bar{x}\)</span>, <span class="math inline">\(s\)</span>, <span class="math inline">\(\hat{p}\)</span>) se calcula con la muestra: se conoce, pero varía de muestra en muestra.</p>
+</div>
+</section>
+<section id="parámetros-y-estimadores" class="slide level2">
+<h2>Parámetros y estimadores</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 27%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Parámetro</th>
+<th style="text-align: left;">Qué mide</th>
+<th style="text-align: center;">Estimador puntual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\mu\)</span></td>
+<td style="text-align: left;">Media de una población</td>
+<td style="text-align: center;"><span class="math inline">\(\bar{x}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\sigma^2\)</span></td>
+<td style="text-align: left;">Varianza de una población</td>
+<td style="text-align: center;"><span class="math inline">\(s^2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\sigma\)</span></td>
+<td style="text-align: left;">Desviación estándar de una población</td>
+<td style="text-align: center;"><span class="math inline">\(s\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(p\)</span></td>
+<td style="text-align: left;">Proporción de una población</td>
+<td style="text-align: center;"><span class="math inline">\(\hat{p} = x/n\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\mu_1 - \mu_2\)</span></td>
+<td style="text-align: left;">Diferencia de medias de dos poblaciones</td>
+<td style="text-align: center;"><span class="math inline">\(\bar{x}_1 - \bar{x}_2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(p_1 - p_2\)</span></td>
+<td style="text-align: left;">Diferencia de proporciones de dos poblaciones</td>
+<td style="text-align: center;"><span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>La estimación puntual es un solo número. Casi nunca coincide exactamente con el parámetro: la diferencia es el error de estimación.</li>
+<li>Un buen estimador no tiene sesgo (en promedio acierta) y tiene poca varianza (las estimaciones se agrupan cerca del parámetro). Por eso <span class="math inline">\(s^2\)</span> divide entre <span class="math inline">\(n - 1\)</span> y no entre <span class="math inline">\(n\)</span>.</li>
+</ul>
+<p><span class="nota">Detalle en la <a href="https://ems270900.github.io/Libro_Estad-stica/18-estimacion_puntual.html#sec-est-conceptos">sección 18.2</a> y en la <a href="https://ems270900.github.io/Libro_Estad-stica/18-estimacion_puntual.html#sec-est-propiedades">sección 18.3</a>.</span></p>
+</section>
+<section id="error-estándar-cuánto-varía-la-estimación" class="slide level2">
+<h2>Error estándar: cuánto varía la estimación</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-2-1.svg" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Tres histogramas de medias muestrales centrados en 300 MPa; el de n igual a 5 es ancho y el de n igual a 80 es muy angosto."></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:48%;">
+<p>El error estándar es la desviación estándar del estimador, no de los datos:</p>
+<p><span class="math display">\[
+\mathrm{EE}(\bar{x}) = \frac{\sigma}{\sqrt{n}} \approx \frac{s}{\sqrt{n}}
+\]</span></p>
+<ul>
+<li>Para cuadruplicar la precisión hay que multiplicar <span class="math inline">\(n\)</span> por 16.</li>
+<li>Varillas: <span class="math inline">\(n = 10\)</span>, <span class="math inline">\(\bar{x} = 296.35\)</span> MPa y <span class="math inline">\(s = 3.344\)</span> MPa, así que <span class="math inline">\(\mathrm{EE} = 3.344/\sqrt{10} = 1.057\)</span> MPa.</li>
+</ul>
+<p><span class="nota">Simulación con <span class="math inline">\(\mu = 300\)</span> MPa y <span class="math inline">\(\sigma = 3.3\)</span> MPa; 4000 muestras por panel.</span></p>
+</div></div>
+</section></section>
+<section>
+<section id="clase2" class="title-slide slide level1 separador center" data-background-color="#0f5560">
+<h1>6.2 Intervalos de confianza</h1>
+<p>Capítulo 19 del libro</p>
+</section>
+<section id="la-forma-de-un-intervalo" class="slide level2">
+<h2>La forma de un intervalo</h2>
+<div class="pregunta">
+<p>Si la muestra de varillas dio 296.35 MPa, ¿entre qué valores puede estar la media de toda la producción?</p>
+</div>
+<p><span class="math display">\[
+\text{estimación puntual} \;\pm\; \underbrace{(\text{valor crítico}) \times (\text{error estándar})}_{\text{margen de error } E}
+\]</span></p>
+
+<img data-src="index_files/figure-revealjs/unnamed-chunk-3-1.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:88.0%" alt="Barra horizontal de 293.96 a 298.74 MPa con un punto en 296.35 y una línea discontinua en 300 MPa, fuera de la barra."><p>El nivel de confianza se escribe <span class="math inline">\(100(1-\alpha)\)</span> %. Para 95 %, <span class="math inline">\(\alpha = 0.05\)</span> y cada cola recibe <span class="math inline">\(\alpha/2 = 0.025\)</span>.</p>
+</section>
+<section id="qué-significa-el-95" class="slide level2">
+<h2>Qué significa el 95 %</h2>
+<div class="explorador">
+<div class="explorador-controles">
+<label>Nivel de confianza (%):
+<output id="s6-ic-conf-v">
+95
+</output>
+<input type="range" id="s6-ic-conf" min="50" max="99" step="1" value="95"></label> <label>Tamaño de cada muestra <em>n</em>:
+<output id="s6-ic-n-v">
+10
+</output>
+<p><input type="range" id="s6-ic-n" min="2" max="100" step="1" value="10"> <button type="button" id="s6-ic-boton">Otras 50 muestras</button></p>
+</label></div>
+<p class="resultado" id="s6-ic-texto">
+</p>
+<svg id="s6-ic-svg" style="max-height:330px" viewbox="0 0 900 360" role="img" aria-label="Cincuenta intervalos de confianza alrededor de la media verdadera">
+</svg>
+</div>
+<p><span class="nota">Cada línea es un intervalo hecho con otra muestra de una población con <span class="math inline">\(\mu = 300\)</span> MPa y <span class="math inline">\(\sigma = 3.3\)</span> MPa. En rojo, los que no contienen a <span class="math inline">\(\mu\)</span>.</span></p>
+<script>
+(function () {
+  var conf = document.getElementById("s6-ic-conf"), nn = document.getElementById("s6-ic-n");
+  var svg = document.getElementById("s6-ic-svg"), texto = document.getElementById("s6-ic-texto");
+  var W = 900, H = 360, m = 40, mu = 300, sigma = 3.3, B = 50, z = [];
+  function qnorm(p) {
+    var a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.3577518672690, -30.66479806614716, 2.506628277459239],
+        b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572],
+        c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783],
+        d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416], q, r;
+    if (p < 0.02425) { q = Math.sqrt(-2 * Math.log(p));
+      return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+    if (p > 1 - 0.02425) return -qnorm(1 - p);
+    q = p - 0.5; r = q * q;
+    return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+  }
+  function rnorm() { var u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  function muestrear() { z = []; for (var i = 0; i < B; i++) { var f = []; for (var j = 0; j < 100; j++) f.push(rnorm()); z.push(f); } }
+  var sx = function (x) { return m + (x - 293) / 14 * (W - 2 * m); };
+  var sy = function (i) { return 10 + i * (H - m - 16) / B; };
+  function dibujar() {
+    var cf = parseInt(conf.value, 10) / 100, n = parseInt(nn.value, 10);
+    document.getElementById("s6-ic-conf-v").textContent = Math.round(cf * 100);
+    document.getElementById("s6-ic-n-v").textContent = n;
+    var zc = qnorm(1 - (1 - cf) / 2), E = zc * sigma / Math.sqrt(n), fallas = 0, g = "";
+    for (var i = 0; i < B; i++) {
+      var s = 0; for (var j = 0; j < n; j++) s += mu + sigma * z[i][j];
+      var xb = s / n, li = xb - E, ls = xb + E, ok = (li <= mu && ls >= mu);
+      if (!ok) fallas++;
+      var cl = ok ? "cubre" : "falla";
+      g += '<line class="' + cl + '" x1="' + sx(Math.max(li, 293)).toFixed(1) + '" x2="' + sx(Math.min(ls, 307)).toFixed(1) +
+           '" y1="' + sy(i).toFixed(1) + '" y2="' + sy(i).toFixed(1) + '"/><circle class="' + cl + '" r="3" cx="' +
+           sx(xb).toFixed(1) + '" cy="' + sy(i).toFixed(1) + '"/>';
+    }
+    var ejes = '<line class="eje" x1="' + m + '" x2="' + (W - m) + '" y1="' + (H - m) + '" y2="' + (H - m) + '"/>';
+    for (var k = 294; k <= 306; k += 2) ejes += '<text class="texto" x="' + sx(k) + '" y="' + (H - m + 20) + '" text-anchor="middle">' + k + '</text>';
+    svg.innerHTML = ejes + '<text class="texto" x="' + (W / 2) + '" y="' + (H - 2) + '" text-anchor="middle">Esfuerzo de fluencia (MPa)</text>' +
+      '<line class="guia" x1="' + sx(mu) + '" x2="' + sx(mu) + '" y1="2" y2="' + (H - m) + '"/>' + g;
+    texto.innerHTML = "Margen de error <i>E</i> = " + zc.toFixed(3) + " × 3.3/√" + n + " = " + E.toFixed(2) +
+      " MPa. Contienen a <i>μ</i> = 300 MPa: <b>" + (B - fallas) + " de " + B + "</b> intervalos.";
+  }
+  conf.addEventListener("input", dibujar); nn.addEventListener("input", dibujar);
+  document.getElementById("s6-ic-boton").addEventListener("click", function () { muestrear(); dibujar(); });
+  muestrear(); dibujar();
+})();
+</script>
+</section>
+<section id="cómo-se-interpreta-un-intervalo" class="slide level2">
+<h2>Cómo se interpreta un intervalo</h2>
+<div class="pregunta">
+<p>Si el intervalo del 95 % va de 293.96 a 298.74 MPa, ¿hay 95 % de probabilidad de que <span class="math inline">\(\mu\)</span> esté ahí?</p>
+</div>
+<ul>
+<li>En sentido estricto, no. <span class="math inline">\(\mu\)</span> es un número fijo: está dentro o no. Lo aleatorio es el intervalo.</li>
+<li>El 95 % describe el método: de muchos intervalos hechos igual, cerca del 95 % contendría a <span class="math inline">\(\mu\)</span> <span class="citation" data-cites="neyman1937outline">(<a href="#/referencias" role="doc-biblioref" onclick="">Neyman, 1937</a>)</span>.</li>
+<li>Al subir la confianza el intervalo se alarga; al subir <span class="math inline">\(n\)</span> se acorta sin perder confianza.</li>
+</ul>
+<div class="idea">
+<p>Redacción recomendada: “Con 95 % de confianza, el esfuerzo de fluencia medio está entre 293.96 y 298.74 MPa”. Siempre con el parámetro, las unidades y el nivel de confianza.</p>
+</div>
+</section>
+<section id="valores-críticos" class="slide level2">
+<h2>Valores críticos</h2>
+<p>En el libro, <span class="math inline">\(z_a\)</span> es el valor de la normal estándar que deja un área <span class="math inline">\(a\)</span> a su derecha: <span class="math inline">\(z_{0.025} = 1.960\)</span> porque <span class="math inline">\(P(Z &gt; 1.960) = 0.025\)</span>. Lo mismo vale para <span class="math inline">\(t_{a,\,\nu}\)</span> y <span class="math inline">\(\chi^2_{a,\,\nu}\)</span>, con <span class="math inline">\(\nu\)</span> grados de libertad.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Nivel de confianza</th>
+<th style="text-align: center;"><span class="math inline">\(\alpha\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\alpha/2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(z_{\alpha/2}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">90 %</td>
+<td style="text-align: center;">0.10</td>
+<td style="text-align: center;">0.050</td>
+<td style="text-align: center;">1.645</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">95 %</td>
+<td style="text-align: center;">0.05</td>
+<td style="text-align: center;">0.025</td>
+<td style="text-align: center;">1.960</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">99 %</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.005</td>
+<td style="text-align: center;">2.576</td>
+</tr>
+</tbody>
+</table>
+<div title="Cuidado">
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Cuidado</strong></p>
+</div>
+<div class="callout-content">
+<p>Algunas tablas y programas usan la convención contraria (el área a la izquierda) y escriben <span class="math inline">\(z_{0.975}\)</span> para el mismo 1.960: antes de usar una tabla se revisa qué área indica su encabezado.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="media-con-sigma-conocida" class="slide level2">
+<h2>Media con <span class="math inline">\(\sigma\)</span> conocida</h2>
+<p>Si la población es normal o <span class="math inline">\(n\)</span> es grande, y <span class="math inline">\(\sigma\)</span> se conoce por un historial largo:</p>
+<p><span class="math display">\[
+\bar{x} - z_{\alpha/2}\,\frac{\sigma}{\sqrt{n}} \;\le\; \mu \;\le\; \bar{x} + z_{\alpha/2}\,\frac{\sigma}{\sqrt{n}}
+\]</span></p>
+<p><strong>Ejemplo: DBO media del efluente de una planta de tratamiento.</strong> Por su historial, la DBO₅ del efluente tiene <span class="math inline">\(\sigma = 3.0\)</span> mg/L. En un trimestre, 36 muestras hipotéticas dieron <span class="math inline">\(\bar{x} = 32.4\)</span> mg/L. Intervalo del 95 % para la DBO₅ media.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Paso</th>
+<th style="text-align: left;">Cálculo</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Valor crítico <span class="math inline">\(z_{0.025}\)</span></td>
+<td style="text-align: right;">1.960</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Error estándar <span class="math inline">\(3.0/\sqrt{36}\)</span></td>
+<td style="text-align: right;">0.500 mg/L</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Margen de error <span class="math inline">\(1.960 \times 0.500\)</span></td>
+<td style="text-align: right;">0.980 mg/L</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Límites <span class="math inline">\(32.4 \pm 0.98\)</span></td>
+<td style="text-align: right;">31.42 a 33.38 mg/L</td>
+</tr>
+</tbody>
+</table>
+<p>Con 95 % de confianza, la DBO₅ media del efluente en el trimestre está entre 31.42 y 33.38 mg/L.</p>
+</section>
+<section id="media-con-sigma-desconocida" class="slide level2">
+<h2>Media con <span class="math inline">\(\sigma\)</span> desconocida</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>Lo usual es no conocer <span class="math inline">\(\sigma\)</span>. Se reemplaza por <span class="math inline">\(s\)</span> y el valor crítico sale de la <span class="math inline">\(t\)</span> de Student con <span class="math inline">\(n - 1\)</span> grados de libertad <span class="citation" data-cites="student1908probable">(<a href="#/referencias" role="doc-biblioref" onclick="">Student, 1908</a>)</span>:</p>
+<p><span class="math display">\[
+\bar{x} \pm t_{\alpha/2,\,n-1}\,\frac{s}{\sqrt{n}}
+\]</span></p>
+<ul>
+<li>La <span class="math inline">\(t\)</span> tiene colas más pesadas: con 9 grados de libertad, <span class="math inline">\(t_{0.025,\,9} = 2.262\)</span> contra 1.960 de la normal.</li>
+<li>Con 30 grados de libertad la diferencia ya es pequeña (2.042).</li>
+<li>Supone población aproximadamente normal, sin atípicos fuertes. Con más de 30 o 40 datos ese supuesto pierde peso.</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-4-1.svg" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Tres curvas en forma de campana; las t con 3 y 9 grados de libertad son más bajas en el centro y más altas en las colas que la normal."></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="ejemplo-esfuerzo-de-fluencia-de-varillas" class="slide level2">
+<h2>Ejemplo: esfuerzo de fluencia de varillas</h2>
+<p>Diez varillas hipotéticas: 291.4, 296.8, 296.7, 294.3, 291.1, 301.2, 298.5, 299.9, 298.0 y 295.6 MPa. Intervalo del 95 % para el esfuerzo de fluencia medio.</p>
+<p><strong>Solución:</strong></p>
+<ol type="1">
+<li><span class="math inline">\(n = 10\)</span>, <span class="math inline">\(\bar{x} = 2963.5/10 = 296.35\)</span> MPa, <span class="math inline">\(s = 3.344\)</span> MPa.</li>
+<li><span class="math inline">\(t_{0.025,\,9} = 2.262\)</span>.</li>
+<li><span class="math inline">\(\mathrm{EE} = 3.344/\sqrt{10} = 1.057\)</span> MPa.</li>
+<li><span class="math inline">\(E = 2.262 \times 1.057 = 2.392\)</span> MPa.</li>
+<li>Límites: 293.96 y 298.74 MPa.</li>
+</ol>
+<p>El objetivo de 300 MPa queda fuera del intervalo, por encima.</p>
+</section>
+<section id="intervalo-para-una-proporción" class="slide level2">
+<h2>Intervalo para una proporción</h2>
+<p><span class="math display">\[
+\hat{p} \pm z_{\alpha/2}\sqrt{\frac{\hat{p}\,(1-\hat{p})}{n}} \qquad \text{si } n\hat{p} \ge 5 \text{ y } n(1-\hat{p}) \ge 5
+\]</span></p>
+<p><strong>Ejemplo: vehículos que exceden el límite de velocidad.</strong> En una zona escolar con límite de 25 km/h se midió con radar la velocidad de 85 vehículos escogidos al azar; 10 iban por encima del límite. Datos hipotéticos. Intervalo del 95 % para la proporción que excede el límite.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Paso</th>
+<th style="text-align: left;">Cálculo</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><span class="math inline">\(\hat{p} = 10/85\)</span>; condiciones: 10 y 75 son al menos 5</td>
+<td style="text-align: right;">0.1176</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Error estándar <span class="math inline">\(\sqrt{0.1176 \times 0.8824/85}\)</span></td>
+<td style="text-align: right;">0.0349</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Margen <span class="math inline">\(1.960 \times 0.0349\)</span></td>
+<td style="text-align: right;">0.0685</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Límites <span class="math inline">\(0.1176 \pm 0.0685\)</span></td>
+<td style="text-align: right;">0.049 a 0.186</td>
+</tr>
+</tbody>
+</table>
+<p>Con 95 % de confianza, entre 4.9 % y 18.6 % de los vehículos excede el límite. Con pocos datos o <span class="math inline">\(\hat{p}\)</span> cerca de 0 o 1 conviene el intervalo de Wilson <span class="citation" data-cites="agresti1998approximate">(<a href="#/referencias" role="doc-biblioref" onclick="">Agresti &amp; Coull, 1998</a>)</span>.</p>
+<p><span class="nota">Por qué falla el intervalo de Wald con muestras pequeñas: <a href="https://ems270900.github.io/Libro_Estad-stica/19-intervalos.html#sec-ic-proporcion">sección 19.3</a>.</span></p>
+</section>
+<section id="intervalo-para-la-varianza" class="slide level2">
+<h2>Intervalo para la varianza</h2>
+<p>Para una población normal, con la distribución <span class="math inline">\(\chi^2\)</span> y <span class="math inline">\(n - 1\)</span> grados de libertad:</p>
+<p><span class="math display">\[
+\frac{(n-1)\,s^2}{\chi^2_{\alpha/2,\,n-1}} \;\le\; \sigma^2 \;\le\; \frac{(n-1)\,s^2}{\chi^2_{1-\alpha/2,\,n-1}}
+\]</span></p>
+<p><strong>Ejemplo: uniformidad del grado de compactación de una base.</strong> En la base granular de una carretera se hicieron 25 ensayos de densidad de campo, expresados como porcentaje del Proctor modificado; <span class="math inline">\(s^2 = 1.457\)</span> %². Datos hipotéticos. Intervalos del 95 % para <span class="math inline">\(\sigma^2\)</span> y <span class="math inline">\(\sigma\)</span>.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Paso</th>
+<th style="text-align: left;">Cálculo</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><span class="math inline">\(\nu = 24\)</span>; <span class="math inline">\((n-1)s^2 = 24 \times 1.457\)</span></td>
+<td style="text-align: right;">34.96 %²</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Valores críticos <span class="math inline">\(\chi^2_{0.025,\,24}\)</span> y <span class="math inline">\(\chi^2_{0.975,\,24}\)</span></td>
+<td style="text-align: right;">39.364 y 12.401</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Límites para <span class="math inline">\(\sigma^2\)</span>: <span class="math inline">\(34.96/39.364\)</span> y <span class="math inline">\(34.96/12.401\)</span></td>
+<td style="text-align: right;">0.888 a 2.819 %²</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Límites para <span class="math inline">\(\sigma\)</span>: raíz de cada límite</td>
+<td style="text-align: right;">0.942 a 1.679 %</td>
+</tr>
+</tbody>
+</table>
+<p><span class="nota">El intervalo no es simétrico alrededor de <span class="math inline">\(s^2\)</span>, porque la <span class="math inline">\(\chi^2\)</span> es asimétrica. Es muy sensible a la falta de normalidad.</span></p>
+</section>
+<section id="cuántos-datos-hacen-falta" class="slide level2">
+<h2>Cuántos datos hacen falta</h2>
+<p>Se fija el margen de error <span class="math inline">\(E\)</span> que se acepta y se despeja <span class="math inline">\(n\)</span>. El resultado se redondea siempre hacia arriba.</p>
+<p><span class="math display">\[
+n = \left(\frac{z_{\alpha/2}\,\sigma}{E}\right)^2 \qquad\qquad n = \frac{z_{\alpha/2}^2\;p^*\,(1-p^*)}{E^2}
+\]</span></p>
+<p><strong>Ejemplo: cuántos medidores de agua leer.</strong> Un acueducto quiere actualizar su dotación de diseño con 95 % de confianza.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Qué se estima</th>
+<th style="text-align: left;">Datos</th>
+<th style="text-align: left;">Cálculo</th>
+<th style="text-align: right;"><span class="math inline">\(n\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Consumo medio mensual por vivienda</td>
+<td style="text-align: left;"><span class="math inline">\(\sigma \approx 2.4\)</span> m³, <span class="math inline">\(E = 1\)</span> m³</td>
+<td style="text-align: left;"><span class="math inline">\((1.960 \times 2.4/1)^2 = 22.13\)</span></td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Proporción de viviendas con fugas, sin información previa</td>
+<td style="text-align: left;"><span class="math inline">\(p^* = 0.5\)</span>, <span class="math inline">\(E = 0.05\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.960^2 \times 0.25/0.05^2 = 384.2\)</span></td>
+<td style="text-align: right;">385</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">La misma, si se sabe que ronda 8 %</td>
+<td style="text-align: left;"><span class="math inline">\(p^* = 0.08\)</span>, <span class="math inline">\(E = 0.05\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.960^2 \times 0.0736/0.05^2 = 113.1\)</span></td>
+<td style="text-align: right;">114</td>
+</tr>
+</tbody>
+</table>
+<p><span class="nota">Sin información previa se usa <span class="math inline">\(p^* = 0.5\)</span>, que da el <span class="math inline">\(n\)</span> más grande posible. Detalle en la <a href="https://ems270900.github.io/Libro_Estad-stica/19-intervalos.html#sec-ic-tamano">sección 19.9</a>.</span></p>
+</section>
+<section id="qué-cambia-el-ancho-y-errores-frecuentes" class="slide level2">
+<h2>Qué cambia el ancho y errores frecuentes</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>Un intervalo es más ancho cuando:</p>
+<ul>
+<li>se pide más confianza;</li>
+<li>los datos varían más;</li>
+<li>la muestra es más pequeña.</li>
+</ul>
+<p>De los tres, solo <span class="math inline">\(n\)</span> se controla al diseñar el muestreo. Un intervalo angosto indica precisión, pero no corrige sesgos: una muestra mal escogida da un intervalo angosto y lejos del valor verdadero.</p>
+</div><div class="column" style="width:55%;">
+<p>Errores frecuentes:</p>
+<ol type="1">
+<li>Usar <span class="math inline">\(z\)</span> cuando <span class="math inline">\(\sigma\)</span> es desconocida y la muestra es pequeña.</li>
+<li>Confundir la desviación estándar con el error estándar.</li>
+<li>Usar <span class="math inline">\(\alpha\)</span> en vez de <span class="math inline">\(\alpha/2\)</span> en un intervalo bilateral.</li>
+<li>Redondear el tamaño de muestra hacia abajo.</li>
+<li>Omitir las unidades o el parámetro que se estima.</li>
+<li>Creer que el 95 % de los datos cae dentro del intervalo de la media.</li>
+</ol>
+</div></div>
+</section>
+<section id="qué-fórmula-usar" class="slide level2">
+<h2>Qué fórmula usar</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parámetro</th>
+<th style="text-align: left;">Información</th>
+<th style="text-align: left;">Distribución</th>
+<th style="text-align: left;">Valor crítico</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Media <span class="math inline">\(\mu\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sigma\)</span> conocida</td>
+<td style="text-align: left;">Normal</td>
+<td style="text-align: left;"><span class="math inline">\(z_{\alpha/2}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Media <span class="math inline">\(\mu\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sigma\)</span> desconocida</td>
+<td style="text-align: left;"><span class="math inline">\(t\)</span> con <span class="math inline">\(n-1\)</span> g. l.</td>
+<td style="text-align: left;"><span class="math inline">\(t_{\alpha/2,\,n-1}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Proporción <span class="math inline">\(p\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\hat{p} \ge 5\)</span> y <span class="math inline">\(n(1-\hat{p}) \ge 5\)</span></td>
+<td style="text-align: left;">Normal</td>
+<td style="text-align: left;"><span class="math inline">\(z_{\alpha/2}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Varianza <span class="math inline">\(\sigma^2\)</span></td>
+<td style="text-align: left;">Población normal</td>
+<td style="text-align: left;"><span class="math inline">\(\chi^2\)</span> con <span class="math inline">\(n-1\)</span> g. l.</td>
+<td style="text-align: left;"><span class="math inline">\(\chi^2_{\alpha/2,\,n-1}\)</span> y <span class="math inline">\(\chi^2_{1-\alpha/2,\,n-1}\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="idea">
+<p>Antes de escoger la fórmula se responden dos preguntas: qué parámetro se estima (media, proporción o varianza) y qué se sabe de la población (<span class="math inline">\(\sigma\)</span>, normalidad, tamaño de la muestra).</p>
+</div>
+<p><span class="nota">Intervalos unilaterales, de predicción y de tolerancia: <a href="https://ems270900.github.io/Libro_Estad-stica/19-intervalos.html#sec-ic-unilaterales">secciones 19.6 y 19.7</a>.</span></p>
+</section></section>
+<section>
+<section id="clase3" class="title-slide slide level1 separador center" data-background-color="#0f5560">
+<h1>6.3 La lógica de una prueba de hipótesis</h1>
+<p>Capítulo 20 del libro</p>
+</section>
+<section id="un-control-de-calidad" class="slide level2">
+<h2>Un control de calidad</h2>
+<div class="pregunta">
+<p>El objetivo de la fábrica es un esfuerzo de fluencia medio de 300 MPa. El último control dio 296.35 MPa. ¿Bajó la calidad, o la diferencia es la variación normal entre muestras?</p>
+</div>
+<div class="columns">
+<div class="column" style="width:56%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-5-1.svg" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Histograma en forma de campana centrado en 300 MPa; la línea de 296.35 MPa queda en el extremo izquierdo, donde casi no hay barras."></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:44%;">
+<ul>
+<li>Se supone que el proveedor tiene razón: <span class="math inline">\(\mu = 300\)</span> MPa.</li>
+<li>Se simulan 10 000 controles de diez varillas con esa media.</li>
+<li>Solo 7 quedaron a 3.65 MPa o más de 300 (barras naranjas, casi invisibles).</li>
+</ul>
+<p>O se tuvo muchísima mala suerte, o la media ya no es 300 MPa. La prueba escoge lo segundo cuando lo primero es suficientemente improbable.</p>
+</div></div>
+</section>
+<section id="hipótesis-nula-y-alternativa" class="slide level2">
+<h2>Hipótesis nula y alternativa</h2>
+<ul>
+<li>La hipótesis nula, <span class="math inline">\(H_0\)</span>, es la afirmación de partida: no hay cambio, el producto cumple. Se mantiene salvo evidencia fuerte en contra y siempre lleva la igualdad.</li>
+<li>La hipótesis alternativa, <span class="math inline">\(H_1\)</span>, es lo que se quiere demostrar. Solo se acepta si los datos llevan a rechazar <span class="math inline">\(H_0\)</span>.</li>
+</ul>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Se quiere demostrar que el parámetro…</th>
+<th style="text-align: center;"><span class="math inline">\(H_0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(H_1\)</span></th>
+<th style="text-align: left;">Tipo de prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">es distinto del valor de referencia</td>
+<td style="text-align: center;"><span class="math inline">\(\mu = \mu_0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mu \neq \mu_0\)</span></td>
+<td style="text-align: left;">Bilateral (dos colas)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">es mayor que el valor de referencia</td>
+<td style="text-align: center;"><span class="math inline">\(\mu \le \mu_0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mu &gt; \mu_0\)</span></td>
+<td style="text-align: left;">Unilateral derecha</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">es menor que el valor de referencia</td>
+<td style="text-align: center;"><span class="math inline">\(\mu \ge \mu_0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mu &lt; \mu_0\)</span></td>
+<td style="text-align: left;">Unilateral izquierda</td>
+</tr>
+</tbody>
+</table>
+<p>Varillas: <span class="math inline">\(H_0: \mu = 300\)</span> MPa y <span class="math inline">\(H_1: \mu \neq 300\)</span> MPa, porque importa un desvío hacia cualquier lado.</p>
+<div class="idea">
+<p>La forma de <span class="math inline">\(H_1\)</span> se decide con la pregunta de ingeniería, antes de ver los datos. Escogerla después, para que el resultado salga significativo, invalida la prueba.</p>
+</div>
+</section>
+<section id="cinco-preguntas-para-plantear-las-hipótesis" class="slide level2 s6-denso">
+<h2>Cinco preguntas para plantear las hipótesis</h2>
+<div class="columns">
+<div class="column" style="width:46%;">
+<ol type="1">
+<li>¿De qué parámetro se habla? <span class="math inline">\(\mu\)</span>, <span class="math inline">\(p\)</span>, <span class="math inline">\(\sigma^2\)</span> o una diferencia.</li>
+<li>¿Cuál es el valor de referencia? La norma, la especificación, el valor nominal.</li>
+<li>¿Qué se quiere demostrar? Eso va en <span class="math inline">\(H_1\)</span>.</li>
+<li>¿En qué dirección? Un lado: <span class="math inline">\(&gt;\)</span> o <span class="math inline">\(&lt;\)</span>. Los dos: <span class="math inline">\(\neq\)</span>.</li>
+<li>¿Qué queda para <span class="math inline">\(H_0\)</span>? El complemento, con <span class="math inline">\(=\)</span>, <span class="math inline">\(\le\)</span> o <span class="math inline">\(\ge\)</span>.</li>
+</ol>
+</div><div class="column tabla-compacta" style="width:54%;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Frase del enunciado</th>
+<th style="text-align: center;">Símbolo</th>
+<th style="text-align: left;">Dónde va</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">“difiere de”, “cambió”, “se apartó de”</td>
+<td style="text-align: center;"><span class="math inline">\(\neq\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(H_1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">“supera”, “aumentó”, “más de”</td>
+<td style="text-align: center;"><span class="math inline">\(&gt;\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(H_1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">“no alcanza”, “disminuyó”, “menos de”</td>
+<td style="text-align: center;"><span class="math inline">\(&lt;\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(H_1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">“al menos”, “como mínimo”</td>
+<td style="text-align: center;"><span class="math inline">\(\ge\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(H_0\)</span> (<span class="math inline">\(H_1\)</span> lleva <span class="math inline">\(&lt;\)</span>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">“como máximo”, “no supera”, “a lo sumo”</td>
+<td style="text-align: center;"><span class="math inline">\(\le\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(H_0\)</span> (<span class="math inline">\(H_1\)</span> lleva <span class="math inline">\(&gt;\)</span>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">“es igual a”, “valor nominal de”</td>
+<td style="text-align: center;"><span class="math inline">\(=\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(H_0\)</span> (<span class="math inline">\(H_1\)</span> lleva <span class="math inline">\(\neq\)</span>)</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div title="Cuidado">
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Cuidado</strong></p>
+</div>
+<div class="callout-content">
+<p>Las hipótesis hablan de parámetros, nunca de estadísticos: <span class="math inline">\(H_0: \bar{x} = 50\)</span> no tiene sentido, porque <span class="math inline">\(\bar{x}\)</span> ya se conoce. Y lo que se quiere demostrar nunca va en <span class="math inline">\(H_0\)</span>, porque solo <span class="math inline">\(H_0\)</span> se puede rechazar.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="planteamientos-en-distintas-ramas" class="slide level2">
+<h2>Planteamientos en distintas ramas</h2>
+<div class="tabla-compacta">
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Enunciado</th>
+<th style="text-align: center;"><span class="math inline">\(H_0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(H_1\)</span></th>
+<th style="text-align: center;">Colas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">La norma exige que la DBO media del efluente no supere 50 mg/L; se sospecha que la planta incumple.</td>
+<td style="text-align: center;"><span class="math inline">\(\mu \le 50\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mu &gt; 50\)</span></td>
+<td style="text-align: center;">Derecha</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">El diseño supone una densidad seca media de 1.85 g/cm³ en el relleno; ¿el relleno colocado se aparta de ese valor?</td>
+<td style="text-align: center;"><span class="math inline">\(\mu = 1.85\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mu \neq 1.85\)</span></td>
+<td style="text-align: center;">Dos</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Se quiere demostrar que menos del 5 % de los pilotes tiene defectos, para aceptar el lote.</td>
+<td style="text-align: center;"><span class="math inline">\(p \ge 0.05\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(p &lt; 0.05\)</span></td>
+<td style="text-align: center;">Izquierda</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">El diseño del pavimento supuso 12 % de vehículos pesados; ¿el porcentaje real es mayor?</td>
+<td style="text-align: center;"><span class="math inline">\(p \le 0.12\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(p &gt; 0.12\)</span></td>
+<td style="text-align: center;">Derecha</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">¿Cambió el tiempo medio de ciclo de las vagonetas al reorganizar el frente de trabajo?</td>
+<td style="text-align: center;"><span class="math inline">\(\mu_1 - \mu_2 = 0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mu_1 - \mu_2 \neq 0\)</span></td>
+<td style="text-align: center;">Dos</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">La desviación estándar del espesor de la carpeta no debe pasar de 2 mm; ¿la supera?</td>
+<td style="text-align: center;"><span class="math inline">\(\sigma^2 \le 4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\sigma^2 &gt; 4\)</span></td>
+<td style="text-align: center;">Derecha</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pregunta">
+<p>Un contratista asegura que el grado de compactación medio del relleno es al menos 95 % del Proctor y la inspección sospecha que es menor. ¿Cómo quedan <span class="math inline">\(H_0\)</span> y <span class="math inline">\(H_1\)</span>?</p>
+</div>
+<p><span class="nota">Respuesta: <span class="math inline">\(H_0: \mu \ge 95\)</span> % y <span class="math inline">\(H_1: \mu &lt; 95\)</span> %. Más práctica en la <a href="https://ems270900.github.io/Libro_Estad-stica/20-pruebas_fundamentos.html#sec-ph-plantear">sección 20.3</a>.</span></p>
+</section>
+<section id="el-estadístico-de-prueba" class="slide level2">
+<h2>El estadístico de prueba</h2>
+<div class="pregunta">
+<p>¿Cómo se mide si 296.35 MPa está “lejos” o “cerca” de 300 MPa?</p>
+</div>
+<p>No basta con la diferencia de 3.65 MPa: en un proceso muy variable sería poco, y en uno muy preciso, muchísimo. Se mide en errores estándar:</p>
+<p><span class="math display">\[
+\text{estadístico} = \frac{\text{estimación} - \text{valor de } H_0}{\text{error estándar de la estimación}}
+\qquad\qquad
+t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}}
+\]</span></p>
+<ul>
+<li>Si <span class="math inline">\(H_0\)</span> es cierta, el estadístico tiene una distribución conocida: <span class="math inline">\(N(0, 1)\)</span>, <span class="math inline">\(t\)</span> con <span class="math inline">\(n - 1\)</span> grados de libertad o <span class="math inline">\(\chi^2\)</span>. Eso es lo que lo hace útil: se sabe qué valores son comunes y cuáles son raros.</li>
+<li>Un estadístico cerca de 0 dice que los datos concuerdan con <span class="math inline">\(H_0\)</span>; uno lejos de 0, que no concuerdan.</li>
+<li>Varillas: <span class="math inline">\(t = -3.65/1.057 = -3.452\)</span>. La media quedó a casi tres errores estándar y medio por debajo de 300 MPa.</li>
+</ul>
+</section>
+<section id="zona-de-rechazo-y-zona-de-no-rechazo" class="slide level2 s6-denso">
+<h2>Zona de rechazo y zona de no rechazo</h2>
+<div class="columns">
+<div class="column" style="width:58%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-6-1.svg" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Curva normal estándar con las dos colas sombreadas en naranja más allá de menos 1.96 y 1.96, rotuladas como rechazo, y el centro sombreado claro rotulado como no se rechaza H0."></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:42%;">
+<ul>
+<li>La curva es la distribución del estadístico si <span class="math inline">\(H_0\)</span> fuera cierta.</li>
+<li>La zona de rechazo (ámbar), también llamada región crítica, reúne los valores tan raros bajo <span class="math inline">\(H_0\)</span> que llevan a rechazarla. Su área es <span class="math inline">\(\alpha\)</span>.</li>
+<li>La zona de no rechazo (centro) reúne los valores esperables si <span class="math inline">\(H_0\)</span> es cierta. Su área es <span class="math inline">\(1 - \alpha\)</span>.</li>
+<li>Los valores críticos son la frontera: aquí <span class="math inline">\(\pm z_{0.025} = \pm 1.960\)</span>.</li>
+</ul>
+</div></div>
+<div class="idea">
+<p>Si el estadístico observado cae dentro de la zona de rechazo, se rechaza <span class="math inline">\(H_0\)</span>. Si cae en la zona de no rechazo, no se rechaza. No hay término medio.</p>
+</div>
+</section>
+<section id="los-tres-tipos-de-prueba" class="slide level2">
+<h2>Los tres tipos de prueba</h2>
+
+<img data-src="index_files/figure-revealjs/unnamed-chunk-7-1.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%" alt="Tres curvas normales con alfa igual a 0.05: cola izquierda sombreada bajo menos 1.645, dos colas sombreadas más allá de más y menos 1.96, y cola derecha sombreada sobre 1.645."><div class="tabla-compacta">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: center;"><span class="math inline">\(H_0\)</span> y <span class="math inline">\(H_1\)</span></th>
+<th style="text-align: left;">Dónde está <span class="math inline">\(\alpha\)</span></th>
+<th style="text-align: center;">Valor crítico (<span class="math inline">\(z\)</span>, <span class="math inline">\(\alpha = 0.05\)</span>)</th>
+<th style="text-align: center;">Se rechaza <span class="math inline">\(H_0\)</span> si</th>
+<th style="text-align: center;">Valor <span class="math inline">\(p\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Unilateral izquierda</td>
+<td style="text-align: center;"><span class="math inline">\(\mu \ge \mu_0\)</span> frente a <span class="math inline">\(\mu &lt; \mu_0\)</span></td>
+<td style="text-align: left;">Toda en la cola izquierda</td>
+<td style="text-align: center;"><span class="math inline">\(-z_{0.05} = -1.645\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(z &lt; -1.645\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P(Z \le z)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bilateral</td>
+<td style="text-align: center;"><span class="math inline">\(\mu = \mu_0\)</span> frente a <span class="math inline">\(\mu \neq \mu_0\)</span></td>
+<td style="text-align: left;">Mitad en cada cola</td>
+<td style="text-align: center;"><span class="math inline">\(\pm z_{0.025} = \pm 1.960\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\lvert z \rvert &gt; 1.960\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2\,P(Z \ge \lvert z \rvert)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unilateral derecha</td>
+<td style="text-align: center;"><span class="math inline">\(\mu \le \mu_0\)</span> frente a <span class="math inline">\(\mu &gt; \mu_0\)</span></td>
+<td style="text-align: left;">Toda en la cola derecha</td>
+<td style="text-align: center;"><span class="math inline">\(z_{0.05} = 1.645\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(z &gt; 1.645\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P(Z \ge z)\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="nota">La zona de rechazo siempre está del lado al que apunta <span class="math inline">\(H_1\)</span>: el signo <span class="math inline">\(&lt;\)</span> apunta a la izquierda, el <span class="math inline">\(&gt;\)</span> a la derecha y el <span class="math inline">\(\neq\)</span> a los dos lados.</span></p>
+</section>
+<section id="el-nivel-de-significancia-mueve-la-frontera" class="slide level2">
+<h2>El nivel de significancia mueve la frontera</h2>
+
+<img data-src="index_files/figure-revealjs/unnamed-chunk-8-1.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%" alt="Tres curvas normales bilaterales: con alfa 0.10 las colas empiezan en más y menos 1.645, con 0.05 en 1.96 y con 0.01 en 2.576; las colas se hacen más pequeñas."><ul>
+<li>Un <span class="math inline">\(\alpha\)</span> más pequeño aleja los valores críticos y achica la zona de rechazo: cuesta más rechazar <span class="math inline">\(H_0\)</span>.</li>
+<li>Se reducen las falsas alarmas (error tipo I), pero aumenta el riesgo de no detectar un cambio real (error tipo II).</li>
+<li>Un mismo estadístico puede rechazar con <span class="math inline">\(\alpha = 0.10\)</span> y no con <span class="math inline">\(\alpha = 0.01\)</span>. Por eso <span class="math inline">\(\alpha\)</span> se fija antes de ver los datos, nunca después.</li>
+</ul>
+</section>
+<section id="la-frontera-depende-de-la-distribución-del-estadístico" class="slide level2">
+<h2>La frontera depende de la distribución del estadístico</h2>
+
+<img data-src="index_files/figure-revealjs/unnamed-chunk-9-1.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%" alt="Tres curvas: normal bilateral con valores críticos más y menos 1.96, t con 9 grados de libertad con más y menos 2.262, y chi-cuadrado con 11 grados de libertad, asimétrica, con la cola derecha sombreada desde 19.675."><ul>
+<li>Con el mismo <span class="math inline">\(\alpha = 0.05\)</span> bilateral, la frontera es 1.960 con la normal y 2.262 con la <span class="math inline">\(t\)</span> de 9 g. l.: la <span class="math inline">\(t\)</span> pide más evidencia porque <span class="math inline">\(s\)</span> también varía.</li>
+<li>La <span class="math inline">\(\chi^2\)</span> no es simétrica ni toma valores negativos. Sus dos valores críticos no son uno el negativo del otro y se buscan por separado.</li>
+<li>Por eso el paso 3 del procedimiento (escoger el estadístico) va antes de buscar el valor crítico.</li>
+</ul>
+</section>
+<section id="los-dos-errores-posibles" class="slide level2">
+<h2>Los dos errores posibles</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Decisión</th>
+<th style="text-align: center;"><span class="math inline">\(H_0\)</span> es cierta</th>
+<th style="text-align: center;"><span class="math inline">\(H_0\)</span> es falsa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">No rechazar <span class="math inline">\(H_0\)</span></td>
+<td style="text-align: center;">Decisión correcta</td>
+<td style="text-align: center;">Error tipo II (probabilidad <span class="math inline">\(\beta\)</span>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rechazar <span class="math inline">\(H_0\)</span></td>
+<td style="text-align: center;">Error tipo I (probabilidad <span class="math inline">\(\alpha\)</span>)</td>
+<td style="text-align: center;">Decisión correcta (potencia <span class="math inline">\(1 - \beta\)</span>)</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\alpha = P(\text{rechazar } H_0 \mid H_0 \text{ es cierta}) \qquad\quad 1 - \beta = P(\text{rechazar } H_0 \mid H_0 \text{ es falsa})
+\]</span></p>
+<ul>
+<li><span class="math inline">\(\alpha\)</span> se fija de antemano (0.05, a veces 0.01 o 0.10). <span class="math inline">\(\beta\)</span> no se fija: depende del efecto real, de la variabilidad y de <span class="math inline">\(n\)</span>.</li>
+<li>Como en un juicio: condenar a un inocente es el error tipo I; absolver a un culpable, el tipo II.</li>
+</ul>
+<div title="Cuidado">
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Cuidado</strong></p>
+</div>
+<div class="callout-content">
+<p>“No se rechaza <span class="math inline">\(H_0\)</span>” no es lo mismo que “<span class="math inline">\(H_0\)</span> es cierta”. La muestra pudo ser muy pequeña para detectar el cambio. Por eso se escribe “no se rechaza <span class="math inline">\(H_0\)</span>” y nunca “se acepta <span class="math inline">\(H_0\)</span>”.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="cuál-error-es-más-grave" class="slide level2">
+<h2>Cuál error es más grave</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Situación</th>
+<th style="text-align: left;"><span class="math inline">\(H_0\)</span></th>
+<th style="text-align: left;">Error tipo I</th>
+<th style="text-align: left;">Error tipo II</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Control de varillas</td>
+<td style="text-align: left;">La media es 300 MPa</td>
+<td style="text-align: left;">Detener la producción sin necesidad</td>
+<td style="text-align: left;">Entregar varillas débiles</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Agua potable</td>
+<td style="text-align: left;">El arsénico cumple la norma</td>
+<td style="text-align: left;">Cerrar un pozo bueno</td>
+<td style="text-align: left;">Servir agua contaminada</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Monitoreo de una presa</td>
+<td style="text-align: left;">Las filtraciones no aumentaron</td>
+<td style="text-align: left;">Vaciar el embalse por una falsa alarma</td>
+<td style="text-align: left;">No advertir una filtración creciente</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Recepción de una carpeta asfáltica</td>
+<td style="text-align: left;">El espesor medio cumple</td>
+<td style="text-align: left;">Rechazar un trabajo bien hecho</td>
+<td style="text-align: left;">Aceptar una carpeta delgada</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Método constructivo nuevo</td>
+<td style="text-align: left;">No es más rápido</td>
+<td style="text-align: left;">Invertir en un método que no ahorra tiempo</td>
+<td style="text-align: left;">Descartar un método que sí lo ahorra</td>
+</tr>
+</tbody>
+</table>
+<div class="idea">
+<p>Si el error tipo II puede costar vidas (agua potable, presa), conviene más potencia: más datos o un <span class="math inline">\(\alpha\)</span> mayor, como 0.10. Si el tipo I es caro (invertir sin beneficio), se prefiere un <span class="math inline">\(\alpha\)</span> pequeño, como 0.01.</p>
+</div>
+</section>
+<section id="el-valor-p" class="slide level2">
+<h2>El valor <em>p</em></h2>
+<p>Es la probabilidad de obtener, si <span class="math inline">\(H_0\)</span> fuera cierta, un estadístico tan extremo o más que el observado, en la dirección de <span class="math inline">\(H_1\)</span> <span class="citation" data-cites="wasserstein2016asa">(<a href="#/referencias" role="doc-biblioref" onclick="">Wasserstein &amp; Lazar, 2016</a>)</span>.</p>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p><span class="math display">\[
+p = \begin{cases}
+2\,P(T \ge |t_{\text{obs}}|) &amp; \text{si } H_1: \mu \neq \mu_0 \\
+P(T \ge t_{\text{obs}}) &amp; \text{si } H_1: \mu &gt; \mu_0 \\
+P(T \le t_{\text{obs}}) &amp; \text{si } H_1: \mu &lt; \mu_0
+\end{cases}
+\]</span></p>
+<p>Regla: si <span class="math inline">\(p \le \alpha\)</span>, se rechaza <span class="math inline">\(H_0\)</span>. Da la misma decisión que el valor crítico, y además dice qué tan lejos se estuvo del límite.</p>
+</div><div class="column" style="width:48%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Valor <span class="math inline">\(p\)</span></th>
+<th style="text-align: left;">Evidencia contra <span class="math inline">\(H_0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">menor que 0.01</td>
+<td style="text-align: left;">Muy fuerte</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">entre 0.01 y 0.05</td>
+<td style="text-align: left;">Fuerte</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">entre 0.05 y 0.10</td>
+<td style="text-align: left;">Débil</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">mayor que 0.10</td>
+<td style="text-align: left;">Poca o ninguna</td>
+</tr>
+</tbody>
+</table>
+<p><span class="nota">Escala orientativa de <span class="citation" data-cites="wasserman2004all">Wasserman (<a href="#/referencias" role="doc-biblioref" onclick="">2004</a>)</span>.</span></p>
+</div></div>
+<div title="Cuidado">
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Cuidado</strong></p>
+</div>
+<div class="callout-content">
+<p>El valor <span class="math inline">\(p\)</span> no es la probabilidad de que <span class="math inline">\(H_0\)</span> sea cierta ni la de que el resultado se deba al azar. Tampoco mide el tamaño del efecto. Un valor <span class="math inline">\(p\)</span> grande no es evidencia a favor de <span class="math inline">\(H_0\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="dos-caminos-para-decidir" class="slide level2 s6-denso nostretch">
+<h2>Dos caminos para decidir</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-10-1.svg" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Dos curvas t con 9 grados de libertad. A la izquierda, las colas de alfa más allá de más y menos 2.262 y el estadístico menos 3.452 dentro de la cola izquierda. A la derecha, las áreas más allá de más y menos 3.452, muy pequeñas, que suman el valor p de 0.0073."></p>
+</figure>
+</div>
+</div>
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Camino</th>
+<th style="text-align: left;">Qué se compara</th>
+<th style="text-align: left;">Varillas</th>
+<th style="text-align: left;">Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1. Valor crítico</td>
+<td style="text-align: left;">El estadístico con la frontera de la zona de rechazo</td>
+<td style="text-align: left;"><span class="math inline">\(\lvert -3.452 \rvert &gt; 2.262\)</span></td>
+<td style="text-align: left;">Se rechaza <span class="math inline">\(H_0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. Valor <span class="math inline">\(p\)</span></td>
+<td style="text-align: left;">El área más allá del estadístico con el área <span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.0073 &lt; 0.05\)</span></td>
+<td style="text-align: left;">Se rechaza <span class="math inline">\(H_0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="nota">Los dos caminos siempre coinciden: si el estadístico está más allá del valor crítico, el área que deja es menor que <span class="math inline">\(\alpha\)</span>.</span></p>
+</section>
+<section id="explorador-zona-de-rechazo-y-valor-p" class="slide level2">
+<h2>Explorador: zona de rechazo y valor <em>p</em></h2>
+<div class="explorador">
+<div class="explorador-controles">
+<label>Estadístico: <select id="s6-x-dist"><option value="z">z (normal)</option><option value="t" selected="">t de Student</option></select></label> <label><em>ν</em>:
+<output id="s6-x-v-v">
+9
+</output>
+<input type="range" id="s6-x-v" min="1" max="60" step="1" value="9" style="width:9em"></label> <label><em>H</em><sub>1</sub>: <select id="s6-x-alt"><option value="dos" selected="">bilateral (≠)</option><option value="menor">izquierda (&lt;)</option><option value="mayor">derecha (&gt;)</option></select></label> <label><em>α</em>: <select id="s6-x-a"><option>0.10</option><option selected="">0.05</option><option>0.01</option></select></label> <label>Observado:
+<output id="s6-x-t-v">
+-1.80
+</output>
+<p><input type="range" id="s6-x-t" min="-4.5" max="4.5" step="0.05" value="-1.8" style="width:13em"></p>
+</label></div>
+<p class="resultado" id="s6-x-texto">
+</p>
+<svg id="s6-x-svg" style="max-height:300px" viewbox="0 0 900 300" role="img" aria-label="Distribución del estadístico con la zona de rechazo en ámbar y el área del valor p en petróleo">
+</svg>
+</div>
+<p><span class="nota">Ámbar: zona de rechazo, de área <span class="math inline">\(\alpha\)</span>. Petróleo: área del valor <span class="math inline">\(p\)</span>. Mueva el estadístico observado hasta que cruce el valor crítico y vea qué pasa con el valor <span class="math inline">\(p\)</span>.</span></p>
+<script>
+(function () {
+  var el = function (id) { return document.getElementById(id); };
+  var cd = el("s6-x-dist"), cv = el("s6-x-v"), ca = el("s6-x-alt"), cal = el("s6-x-a"), ct = el("s6-x-t");
+  var svg = el("s6-x-svg"), texto = el("s6-x-texto");
+  var W = 900, H = 300, m = 40, xmin = -5, xmax = 5;
+  function lgamma(x) {
+    var g = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+    var y = x, tmp = x + 5.5; tmp -= (x + 0.5) * Math.log(tmp); var ser = 1.000000000190015;
+    for (var j = 0; j < 6; j++) ser += g[j] / ++y;
+    return -tmp + Math.log(2.5066282746310005 * ser / x);
+  }
+  function betacf(a, b, x) {
+    var qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap;
+    if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d; var h = d;
+    for (var k = 1; k <= 200; k++) {
+      var k2 = 2 * k, aa = k * (b - k) * x / ((qam + k2) * (a + k2));
+      d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; h *= d * c;
+      aa = -(a + k) * (qab + k) * x / ((a + k2) * (qap + k2));
+      d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d;
+      var del = d * c; h *= del; if (Math.abs(del - 1) < 3e-14) break;
+    }
+    return h;
+  }
+  function ibeta(a, b, x) {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    var bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b;
+  }
+  function pnorm(x) {
+    var t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989422804014327 * Math.exp(-x * x / 2);
+    var p = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    return x > 0 ? 1 - p : p;
+  }
+  function cdf(x, dist, v) {
+    if (dist === "z") return pnorm(x);
+    var cola = 0.5 * ibeta(v / 2, 0.5, v / (v + x * x)); return x >= 0 ? 1 - cola : cola;
+  }
+  function pdf(x, dist, v) {
+    if (dist === "z") return 0.3989422804014327 * Math.exp(-x * x / 2);
+    return Math.exp(lgamma((v + 1) / 2) - lgamma(v / 2) - 0.5 * Math.log(v * Math.PI) - (v + 1) / 2 * Math.log(1 + x * x / v));
+  }
+  function cuantil(p, dist, v) { // bisección sobre la FDA
+    var a = -60, b = 60;
+    for (var i = 0; i < 100; i++) { var c = (a + b) / 2; if (cdf(c, dist, v) < p) a = c; else b = c; }
+    return (a + b) / 2;
+  }
+  var sx = function (x) { return m + (x - xmin) / (xmax - xmin) * (W - 2 * m); };
+  var sy = function (y) { return H - m - y / 0.42 * (H - 2 * m - 10); };
+  function area(a, b, dist, v, clase) {
+    a = Math.max(a, xmin); b = Math.min(b, xmax); if (b <= a) return "";
+    var d = "M" + sx(a).toFixed(1) + "," + sy(0).toFixed(1);
+    for (var x = a; x <= b + 1e-9; x += 0.02) d += "L" + sx(x).toFixed(1) + "," + sy(pdf(x, dist, v)).toFixed(1);
+    return '<path style="' + clase + '" d="' + d + "L" + sx(b).toFixed(1) + "," + sy(0).toFixed(1) + 'Z"/>';
+  }
+  function dibujar() {
+    var dist = cd.value, v = parseInt(cv.value, 10), alt = ca.value, a = parseFloat(cal.value), t = parseFloat(ct.value);
+    el("s6-x-v-v").textContent = dist === "z" ? "—" : v; cv.disabled = (dist === "z");
+    el("s6-x-t-v").textContent = t.toFixed(2);
+    var naranja = "fill:#E69F00;opacity:0.55", petro = "fill:#0f5560;opacity:0.75", rech, p, sp, crit, lineas = "", rechaza;
+    if (alt === "dos") {
+      var c = cuantil(1 - a / 2, dist, v); crit = [-c, c];
+      rech = area(xmin, -c, dist, v, naranja) + area(c, xmax, dist, v, naranja);
+      p = 2 * (1 - cdf(Math.abs(t), dist, v)); sp = area(xmin, -Math.abs(t), dist, v, petro) + area(Math.abs(t), xmax, dist, v, petro);
+      rechaza = Math.abs(t) > c;
+    } else if (alt === "menor") {
+      var c1 = cuantil(a, dist, v); crit = [c1];
+      rech = area(xmin, c1, dist, v, naranja); p = cdf(t, dist, v); sp = area(xmin, t, dist, v, petro); rechaza = t < c1;
+    } else {
+      var c2 = cuantil(1 - a, dist, v); crit = [c2];
+      rech = area(c2, xmax, dist, v, naranja); p = 1 - cdf(t, dist, v); sp = area(t, xmax, dist, v, petro); rechaza = t > c2;
+    }
+    var dc = ""; for (var x = xmin; x <= xmax + 1e-9; x += 0.02) dc += (dc ? "L" : "M") + sx(x).toFixed(1) + "," + sy(pdf(x, dist, v)).toFixed(1);
+    var ejes = '<line class="eje" x1="' + m + '" x2="' + (W - m) + '" y1="' + (H - m) + '" y2="' + (H - m) + '"/>';
+    for (var k = -4; k <= 4; k += 2) ejes += '<text class="texto" x="' + sx(k) + '" y="' + (H - m + 22) + '" text-anchor="middle">' + k + '</text>';
+    crit.forEach(function (c) {
+      lineas += '<line style="stroke:#0f5560;stroke-width:1.5" x1="' + sx(c) + '" x2="' + sx(c) + '" y1="' + sy(0.40) + '" y2="' + (H - m) + '"/>' +
+        '<text class="texto" style="fill:#0f5560;font-weight:700" x="' + sx(c) + '" y="' + (sy(0.40) - 6) + '" text-anchor="middle">' + c.toFixed(3) + '</text>';
+    });
+    svg.innerHTML = rech + sp + ejes + '<path class="curva" d="' + dc + '"/>' + lineas +
+      '<line class="guia" x1="' + sx(t) + '" x2="' + sx(t) + '" y1="34" y2="' + (H - m) + '"/>' +
+      '<text class="texto" style="fill:#a26800;font-weight:700" x="' + sx(t) + '" y="26" text-anchor="middle">observado ' + t.toFixed(2) + '</text>';
+    var ptxt = p < 0.0001 ? "< 0.0001" : p.toFixed(4);
+    texto.innerHTML = (rechaza ? "El estadístico cae <b>dentro</b> de la zona de rechazo y <i>p</i> = " + ptxt + " ≤ " + a.toFixed(2) + ": <b>se rechaza <i>H</i><sub>0</sub></b>."
+      : "El estadístico cae <b>fuera</b> de la zona de rechazo y <i>p</i> = " + ptxt + " > " + a.toFixed(2) + ": <b>no se rechaza <i>H</i><sub>0</sub></b>.");
+  }
+  [cd, ca, cal].forEach(function (e) { e.addEventListener("change", dibujar); });
+  [cv, ct].forEach(function (e) { e.addEventListener("input", dibujar); });
+  dibujar();
+})();
+</script>
+</section>
+<section id="qué-dice-y-qué-no-dice-un-valor-p" class="slide level2">
+<h2>Qué dice y qué no dice un valor <em>p</em></h2>
+<p>Con el control de las varillas se obtiene <span class="math inline">\(p = 0.0073\)</span>. ¿Cuáles lecturas son correctas?</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Lectura</th>
+<th style="text-align: center;">¿Correcta?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Si la media fuera 300 MPa, un control tan alejado como este o más saldría en menos del 1 % de los controles.</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Los datos son poco compatibles con una media de 300 MPa y con los supuestos de la prueba.</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hay 0.73 % de probabilidad de que la media sea 300 MPa.</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hay 99.27 % de probabilidad de que la producción haya cambiado.</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">La caída de la media es grande.</td>
+<td style="text-align: center;">No: eso lo dice la estimación</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Si se repitiera el control, se rechazaría <span class="math inline">\(H_0\)</span> con 99.27 % de probabilidad.</td>
+<td style="text-align: center;">No: eso depende de la potencia</td>
+</tr>
+</tbody>
+</table>
+<div class="idea">
+<p>El valor <span class="math inline">\(p\)</span> es <span class="math inline">\(P(\text{datos tan extremos} \mid H_0)\)</span>, no <span class="math inline">\(P(H_0 \mid \text{datos})\)</span>. Las lecturas incorrectas dan vuelta a la probabilidad condicional.</p>
+</div>
+</section>
+<section id="procedimiento-en-seis-pasos" class="slide level2">
+<h2>Procedimiento en seis pasos</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<svg class="dg" id="dg1" viewbox="0 0 657.7 331.0" width="100%" style="max-width:658px" role="img" aria-label="Pasos de una prueba de hipótesis" xmlns="http://www.w3.org/2000/svg"><title>Pasos de una prueba de hipótesis</title><style>
+.dg{display:block;margin:0 auto;height:auto;font-family:Roboto,'Segoe UI',system-ui,-apple-system,sans-serif}
+.dg text{dominant-baseline:central}
+.dg .c0{fill:#0f5560;stroke:#0f5560}
+.dg .c1{fill:#e4f0f1;stroke:#0f5560}
+.dg .c2{fill:#ffffff;stroke:#a9cdd1}
+.dg .c3{fill:#fbf3e3;stroke:#d9b56a}
+.dg .t0{fill:#ffffff;font-weight:600}
+.dg .t1{fill:#1d2327;font-weight:600}
+.dg .t2{fill:#58626c}
+.dg .te{fill:#8a5a00;font-style:italic}
+.dg .tv{fill:#8a5a00;font-weight:600}
+.dg .tm{fill:#1d2327;font-style:italic;font-family:'STIX Two Text','Cambria Math','Times New Roman',serif}
+.dg .enc{fill:#58626c;font-weight:600;letter-spacing:.08em}
+.dg .ln{fill:none;stroke:#7d8a94;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dg .fl{fill:#7d8a94}
+.dg .gr{fill:none;stroke:#a26800;stroke-width:1.5;stroke-dasharray:7 5}
+.dg .num{fill:#a26800}
+.dg .tn{fill:#ffffff;font-weight:700}
+.dg .nd{fill:#0f5560}
+.dg .pi{fill:#ffffff;stroke:#e3c98f}
+.dg .vs{fill:#f6f8f9;stroke:#3b3f45;stroke-width:1.4}
+.dg .vz{fill:#4a9ea8}
+.dg .vz2{fill:#cfe3e6}
+.dg .vc{fill:none;stroke:#1d2327;stroke-width:1.6}
+.dg .vd{fill:none;stroke:#1d2327;stroke-width:1.6;stroke-dasharray:6 5}
+.dg .bar{fill:#0f5560}
+.dg .tb{fill:#ffffff;font-weight:600}
+body.quarto-dark .dg .c0{fill:#7fd0da;stroke:#7fd0da}
+body.quarto-dark .dg .c1{fill:#173a40;stroke:#7fd0da}
+body.quarto-dark .dg .c2{fill:#1f2429;stroke:#3f7178}
+body.quarto-dark .dg .c3{fill:#2b2414;stroke:#8f6a1c}
+body.quarto-dark .dg .t0{fill:#062a30}
+body.quarto-dark .dg .t1{fill:#e8eaed}
+body.quarto-dark .dg .t2{fill:#aab2bb}
+body.quarto-dark .dg .te,body.quarto-dark .dg .tv{fill:#ffc357}
+body.quarto-dark .dg .tm{fill:#e8eaed}
+body.quarto-dark .dg .enc{fill:#aab2bb}
+body.quarto-dark .dg .ln{stroke:#8d98a3}
+body.quarto-dark .dg .fl{fill:#8d98a3}
+body.quarto-dark .dg .gr{stroke:#ffc357}
+body.quarto-dark .dg .num{fill:#ffc357}
+body.quarto-dark .dg .tn{fill:#1d1606}
+body.quarto-dark .dg .nd{fill:#7fd0da}
+body.quarto-dark .dg .pi{fill:#24211a;stroke:#806020}
+body.quarto-dark .dg .vs{fill:#1f2429;stroke:#aab2bb}
+body.quarto-dark .dg .vz{fill:#4f8f97}
+body.quarto-dark .dg .vz2{fill:#2c4a4f}
+body.quarto-dark .dg .vc,body.quarto-dark .dg .vd{stroke:#e8eaed}
+body.quarto-dark .dg .bar{fill:#2b8a96}
+
+.dg .c4{fill:#a26800;stroke:#a26800}
+.dg .pt{fill:#a3abb4}
+.dg .ptsel{fill:#0f5560}
+.dg .anillo{fill:none;stroke:#b8c0c8;stroke-width:1.4}
+.dg .cruz{stroke:#3b3f45;stroke-width:2}
+.dg .lnA{fill:none;stroke:#a26800;stroke-width:2.2}
+.dg .flA{fill:#a26800}
+.dg .seg{fill:none;stroke:#0f5560;stroke-width:3;stroke-linecap:round}
+.dg .segA{fill:none;stroke:#e09a1a;stroke-width:9;stroke-linecap:round;stroke-opacity:.75}
+.dg .v1{fill:#0f5560;fill-opacity:.16;stroke:#0f5560;stroke-width:1.8}
+.dg .v2{fill:#a26800;fill-opacity:.16;stroke:#a26800;stroke-width:1.8}
+.dg .v3{fill:#b5533c;fill-opacity:.14;stroke:#b5533c;stroke-width:1.8}
+body.quarto-dark .dg .c4{fill:#ffc357;stroke:#ffc357}
+body.quarto-dark .dg .pt{fill:#5d6670}
+body.quarto-dark .dg .ptsel{fill:#7fd0da}
+body.quarto-dark .dg .anillo{stroke:#4b545e}
+body.quarto-dark .dg .cruz{stroke:#e8eaed}
+body.quarto-dark .dg .lnA{stroke:#ffc357}
+body.quarto-dark .dg .flA{fill:#ffc357}
+body.quarto-dark .dg .seg{stroke:#7fd0da}
+body.quarto-dark .dg .segA{stroke:#ffc357}
+body.quarto-dark .dg .v1{fill:#7fd0da;stroke:#7fd0da;fill-opacity:.16}
+body.quarto-dark .dg .v2{fill:#ffc357;stroke:#ffc357;fill-opacity:.14}
+body.quarto-dark .dg .v3{fill:#f0a596;stroke:#f0a596;fill-opacity:.14}
+
+.dg .vy{fill:none;stroke:#0f5560;stroke-width:3;stroke-linecap:round}
+.dg .vh{fill:none;stroke:#a26800;stroke-width:3;stroke-linecap:round}
+.dg .ve{fill:none;stroke:#b5533c;stroke-width:2.4;stroke-dasharray:8 6}
+.dg .ang{fill:none;stroke:#b5533c;stroke-width:1.6}
+.dg .flY{fill:#0f5560}
+.dg .tY{fill:#0f5560;font-weight:600}
+.dg .tH{fill:#8a5a00;font-weight:600}
+.dg .tE{fill:#b5533c;font-weight:600}
+body.quarto-dark .dg .vy{stroke:#7fd0da}
+body.quarto-dark .dg .vh{stroke:#ffc357}
+body.quarto-dark .dg .ve,body.quarto-dark .dg .ang{stroke:#f0a596}
+body.quarto-dark .dg .flY{fill:#7fd0da}
+body.quarto-dark .dg .tY{fill:#7fd0da}
+body.quarto-dark .dg .tH{fill:#ffc357}
+body.quarto-dark .dg .tE{fill:#f0a596}
+</style><defs><marker id="dgf1" viewbox="0 0 10 10" refx="8.5" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path class="fl" d="M0,0.8L9.5,5L0,9.2Z"></path></marker><marker id="dga1" viewbox="0 0 10 10" refx="8.5" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path class="flA" d="M0,0.8L9.5,5L0,9.2Z"></path></marker><filter id="dgs1" x="-10%" y="-20%" width="120%" height="150%"><fedropshadow dx="0" dy="2" stddeviation="2.5" flood-color="#062a30" flood-opacity="0.16"></fedropshadow></filter></defs><path class="ln" d="M202.9,83.8H233.9" marker-end="url(#dgf1)"></path><path class="ln" d="M422.8,83.8H453.8" marker-end="url(#dgf1)"></path><path class="ln" d="M548.8,153.5V168.5Q548.8,180.5 536.8,180.5H121.0Q109.0,180.5 109.0,192.5V199.5" marker-end="url(#dgf1)"></path><path class="ln" d="M202.9,243.2H233.9" marker-end="url(#dgf1)"></path><path class="ln" d="M422.8,243.2H453.8" marker-end="url(#dgf1)"></path><rect x="18.0" y="44.0" width="181.9" height="79.5" rx="10" class="c1" stroke-width="1.5" filter="url(#dgs1)"></rect><text x="109.0" y="63.5" class="t1" font-size="15" text-anchor="middle">Plantear</text><text x="109.0" y="83.8" class="t1" font-size="15" text-anchor="middle">H₀ y H₁</text><text x="109.0" y="104.0" class="t2" font-size="13.5" text-anchor="middle">con la pregunta</text><circle class="num" cx="20.0" cy="46.0" r="12"></circle><text x="20.0" y="46.0" class="tn" font-size="13" text-anchor="middle">1</text><text x="109.0" y="143.5" class="t2" font-size="14" text-anchor="middle"></text><rect x="237.9" y="44.0" width="181.9" height="79.5" rx="10" class="c1" stroke-width="1.5" filter="url(#dgs1)"></rect><text x="328.9" y="63.5" class="t1" font-size="15" text-anchor="middle">Fijar α</text><text x="328.9" y="83.8" class="t2" font-size="13.5" text-anchor="middle">antes de</text><text x="328.9" y="104.0" class="t2" font-size="13.5" text-anchor="middle">ver los datos</text><circle class="num" cx="239.9" cy="46.0" r="12"></circle><text x="239.9" y="46.0" class="tn" font-size="13" text-anchor="middle">2</text><text x="328.9" y="143.5" class="t2" font-size="14" text-anchor="middle"></text><rect x="457.8" y="44.0" width="181.9" height="79.5" rx="10" class="c1" stroke-width="1.5" filter="url(#dgs1)"></rect><text x="548.8" y="63.5" class="t1" font-size="15" text-anchor="middle">Escoger el</text><text x="548.8" y="83.8" class="t1" font-size="15" text-anchor="middle">estadístico</text><text x="548.8" y="104.0" class="t2" font-size="13.5" text-anchor="middle">y revisar supuestos</text><circle class="num" cx="459.8" cy="46.0" r="12"></circle><text x="459.8" y="46.0" class="tn" font-size="13" text-anchor="middle">3</text><text x="548.8" y="143.5" class="t2" font-size="14" text-anchor="middle"></text><rect x="18.0" y="203.5" width="181.9" height="79.5" rx="10" class="c1" stroke-width="1.5" filter="url(#dgs1)"></rect><text x="109.0" y="223.0" class="t1" font-size="15" text-anchor="middle">Calcular</text><text x="109.0" y="243.2" class="t1" font-size="15" text-anchor="middle">el estadístico</text><text x="109.0" y="263.5" class="t2" font-size="13.5" text-anchor="middle">con los datos</text><circle class="num" cx="20.0" cy="205.5" r="12"></circle><text x="20.0" y="205.5" class="tn" font-size="13" text-anchor="middle">4</text><text x="109.0" y="303.0" class="t2" font-size="14" text-anchor="middle"></text><rect x="237.9" y="203.5" width="181.9" height="79.5" rx="10" class="c1" stroke-width="1.5" filter="url(#dgs1)"></rect><text x="328.9" y="223.0" class="t1" font-size="15" text-anchor="middle">Decidir</text><text x="328.9" y="243.2" class="t2" font-size="13.5" text-anchor="middle">valor crítico o</text><text x="328.9" y="263.5" class="t2" font-size="13.5" text-anchor="middle">valor p frente a α</text><circle class="num" cx="239.9" cy="205.5" r="12"></circle><text x="239.9" y="205.5" class="tn" font-size="13" text-anchor="middle">5</text><text x="328.9" y="303.0" class="t2" font-size="14" text-anchor="middle">rechazar o no</text><rect x="457.8" y="203.5" width="181.9" height="79.5" rx="10" class="c1" stroke-width="1.5" filter="url(#dgs1)"></rect><text x="548.8" y="223.0" class="t1" font-size="15" text-anchor="middle">Concluir</text><text x="548.8" y="243.2" class="t2" font-size="13.5" text-anchor="middle">en el lenguaje</text><text x="548.8" y="263.5" class="t2" font-size="13.5" text-anchor="middle">del problema</text><circle class="num" cx="459.8" cy="205.5" r="12"></circle><text x="459.8" y="205.5" class="tn" font-size="13" text-anchor="middle">6</text><text x="548.8" y="303.0" class="t2" font-size="14" text-anchor="middle">con unidades e IC</text></svg>
+</div>
+</div>
+<div title="Dentro o fuera de la zona de rechazo">
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Dentro o fuera de la zona de rechazo</strong></p>
+</div>
+<div class="callout-content">
+<p>Si el estadístico cae dentro de la zona de rechazo, se rechaza <span class="math inline">\(H_0\)</span>. Si cae fuera, en la zona de no rechazo, no se rechaza. En una prueba de cola izquierda con valor crítico <span class="math inline">\(-1.645\)</span>, un <span class="math inline">\(z = -2.67\)</span> cae dentro y un <span class="math inline">\(z = -1.07\)</span> cae fuera.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="qué-se-escribe-en-cada-paso" class="slide level2">
+<h2>Qué se escribe en cada paso</h2>
+<div class="tabla-compacta">
+<table class="caption-top">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Paso</th>
+<th style="text-align: left;">Qué se escribe</th>
+<th style="text-align: left;">Errores que se evitan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1. Hipótesis</td>
+<td style="text-align: left;"><span class="math inline">\(H_0\)</span> y <span class="math inline">\(H_1\)</span> con el parámetro (<span class="math inline">\(\mu\)</span>, <span class="math inline">\(p\)</span>, <span class="math inline">\(\sigma^2\)</span>), el valor de referencia y el tipo de prueba</td>
+<td style="text-align: left;">Hipótesis con <span class="math inline">\(\bar{x}\)</span>; lo que se quiere demostrar en <span class="math inline">\(H_0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2. Nivel <span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: left;">El valor y por qué (cuál error es más grave)</td>
+<td style="text-align: left;">Escoger <span class="math inline">\(\alpha\)</span> después de ver el resultado</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3. Estadístico</td>
+<td style="text-align: left;">La fórmula, su distribución bajo <span class="math inline">\(H_0\)</span> y los supuestos revisados</td>
+<td style="text-align: left;">Usar <span class="math inline">\(z\)</span> con <span class="math inline">\(s\)</span> en muestras pequeñas; olvidar la normalidad</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4. Cálculo</td>
+<td style="text-align: left;">Los estadísticos de la muestra, el error estándar y el estadístico, con unidades</td>
+<td style="text-align: left;">Dividir entre <span class="math inline">\(s\)</span> en vez de <span class="math inline">\(s/\sqrt{n}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5. Decisión</td>
+<td style="text-align: left;">Valor crítico (con su notación, como <span class="math inline">\(t_{0.025,\,9}\)</span>), si el estadístico cae dentro o fuera de la zona de rechazo, y el valor <span class="math inline">\(p\)</span></td>
+<td style="text-align: left;">Confundir <span class="math inline">\(\alpha\)</span> con <span class="math inline">\(\alpha/2\)</span>; decir “dentro” cuando cae fuera</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6. Conclusión</td>
+<td style="text-align: left;">“Se rechaza” o “no se rechaza <span class="math inline">\(H_0\)</span>”, traducido al problema, con la estimación del efecto</td>
+<td style="text-align: left;">“Se acepta <span class="math inline">\(H_0\)</span>”; “se comprobó que cumple”</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="idea">
+<p>Un buen dibujo evita la mayoría de los errores del paso 5: se traza la curva, se sombrea la zona de rechazo del lado al que apunta <span class="math inline">\(H_1\)</span> y se marca el estadístico observado.</p>
+</div>
+</section>
+<section id="ejemplo-control-de-las-varillas" class="slide level2">
+<h2>Ejemplo: control de las varillas</h2>
+<p>Diez varillas, <span class="math inline">\(\bar{x} = 296.35\)</span> MPa y <span class="math inline">\(s = 3.344\)</span> MPa. Con <span class="math inline">\(\alpha = 0.05\)</span>, ¿se apartó el esfuerzo de fluencia medio del objetivo de 300 MPa?</p>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p><strong>Solución:</strong></p>
+<ol type="1">
+<li><span class="math inline">\(H_0: \mu = 300\)</span> MPa y <span class="math inline">\(H_1: \mu \neq 300\)</span> MPa. Bilateral.</li>
+<li><span class="math inline">\(\alpha = 0.05\)</span>.</li>
+<li><span class="math inline">\(\sigma\)</span> desconocida y <span class="math inline">\(n = 10\)</span>: prueba <span class="math inline">\(t\)</span> con <span class="math inline">\(\nu = 9\)</span>.</li>
+<li><span class="math inline">\(s/\sqrt{n} = 1.057\)</span> MPa y <span class="math inline">\(t = (296.35 - 300)/1.057 = -3.452\)</span>.</li>
+<li><span class="math inline">\(t_{0.025,\,9} = 2.262\)</span>. Como <span class="math inline">\(|t| = 3.452 &gt; 2.262\)</span>, el estadístico cae dentro de la zona de rechazo. <span class="math inline">\(p = 0.0073\)</span>.</li>
+<li>Se rechaza <span class="math inline">\(H_0\)</span>.</li>
+</ol>
+</div><div class="column" style="width:48%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-12-1.svg" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Curva t con las dos colas sombreadas más allá de más y menos 2.262 y una línea discontinua en menos 3.45, dentro de la cola izquierda."></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<div class="idea">
+<p>Con 5 % de significancia, hay evidencia de que el esfuerzo de fluencia medio es distinto de 300 MPa (<span class="math inline">\(t = -3.45\)</span>, <span class="math inline">\(p = 0.007\)</span>); está entre 1.3 y 6.0 MPa por debajo del objetivo.</p>
+</div>
+</section>
+<section id="cómo-redactar-la-conclusión" class="slide level2">
+<h2>Cómo redactar la conclusión</h2>
+<p>Tres partes: la decisión, lo que significa en el problema y el tamaño del efecto.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Mal escrita</th>
+<th style="text-align: left;">Bien escrita</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">“Se acepta <span class="math inline">\(H_0\)</span>.”</td>
+<td style="text-align: left;">“Con 5 % de significancia, no hay evidencia suficiente para afirmar que [<span class="math inline">\(H_1\)</span> en palabras del problema] (<span class="math inline">\(p\)</span> = …).”</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">“Se rechaza <span class="math inline">\(H_0\)</span>.”</td>
+<td style="text-align: left;">“Con 5 % de significancia, hay evidencia de que el esfuerzo medio es distinto de 300 MPa (<span class="math inline">\(t = -3.45\)</span>, <span class="math inline">\(p = 0.007\)</span>); está entre 1.3 y 6.0 MPa por debajo del objetivo.”</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">“El efluente cumple.”</td>
+<td style="text-align: left;">“Con 10 muestras no hay evidencia de que más del 20 % supere el límite (<span class="math inline">\(p = 0.12\)</span>), pero tampoco se demuestra que cumpla.”</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">“<span class="math inline">\(p = 0.000\)</span>.”</td>
+<td style="text-align: left;">“<span class="math inline">\(p &lt; 0.001\)</span>.” Un valor <span class="math inline">\(p\)</span> nunca es exactamente cero.</td>
+</tr>
+</tbody>
+</table>
+<div title="Cuidado">
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Cuidado</strong></p>
+</div>
+<div class="callout-content">
+<p>“No se rechaza <span class="math inline">\(H_0\)</span>” no autoriza a escribir “se comprobó que cumple”. La ausencia de evidencia no es evidencia de ausencia. Si se necesita demostrar el cumplimiento, esa afirmación va en <span class="math inline">\(H_1\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="relación-con-los-intervalos-de-confianza" class="slide level2">
+<h2>Relación con los intervalos de confianza</h2>
+<p>Una prueba bilateral con nivel <span class="math inline">\(\alpha\)</span> y un intervalo del <span class="math inline">\(100(1-\alpha)\)</span> % usan el mismo estadístico y los mismos valores críticos, así que siempre llegan a la misma conclusión <span class="citation" data-cites="montgomery2014applied">(<a href="#/referencias" role="doc-biblioref" onclick="">Montgomery &amp; Runger, 2014</a>)</span>:</p>
+<ul>
+<li>si <span class="math inline">\(\mu_0\)</span> queda fuera del intervalo, se rechaza <span class="math inline">\(H_0: \mu = \mu_0\)</span>;</li>
+<li>si <span class="math inline">\(\mu_0\)</span> queda dentro, no se rechaza.</li>
+</ul>
+<p>Varillas: el intervalo del 95 % es <span class="math inline">\([293.96,\ 298.74]\)</span> MPa y no contiene a 300. Se rechaza <span class="math inline">\(H_0\)</span> con <span class="math inline">\(\alpha = 0.05\)</span>, igual que con la prueba.</p>
+<div class="idea">
+<p>El intervalo da más información que el “sí o no” de la prueba: dice qué valores de <span class="math inline">\(\mu\)</span> son compatibles con los datos. Por eso un informe completo reporta los dos.</p>
+</div>
+<p><span class="nota">Para una prueba unilateral, la equivalencia es con un intervalo unilateral.</span></p>
+</section>
+<section id="significancia-estadística-no-es-importancia-práctica" class="slide level2">
+<h2>Significancia estadística no es importancia práctica</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<ul>
+<li>“Estadísticamente significativo” solo quiere decir poco compatible con <span class="math inline">\(H_0\)</span>.</li>
+<li>Con miles de datos, una diferencia sin importancia práctica sale significativa; con cinco datos, una diferencia que importa puede no salir.</li>
+<li>El estadístico mezcla el efecto y el tamaño de muestra: <span class="math inline">\(t = d\sqrt{n}\)</span>, con <span class="math inline">\(d = (\bar{x} - \mu_0)/s\)</span>.</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<p>Un informe completo incluye:</p>
+<ol type="1">
+<li>La decisión con su valor <span class="math inline">\(p\)</span>.</li>
+<li>La estimación del efecto en unidades del problema, con su intervalo.</li>
+<li>Una opinión de ingeniería sobre si ese efecto importa.</li>
+</ol>
+<p>Varillas: 3.65 MPa por debajo del objetivo; <span class="math inline">\(d = -1.09\)</span>, un efecto grande.</p>
+</div></div>
+<p><span class="nota">Tamaño del efecto y potencia: <a href="https://ems270900.github.io/Libro_Estad-stica/20-pruebas_fundamentos.html#sec-ph-potencia">secciones 20.11 a 20.13</a> del libro, con <span class="citation" data-cites="cohen1988statistical">Cohen (<a href="#/referencias" role="doc-biblioref" onclick="">1988</a>)</span>.</span></p>
+</section></section>
+<section>
+<section id="clase4" class="title-slide slide level1 separador center" data-background-color="#0f5560">
+<h1>6.4 Pruebas para una población</h1>
+<p>Capítulo 21 del libro</p>
+</section>
+<section id="qué-prueba-usar" class="slide level2">
+<h2>Qué prueba usar</h2>
+<div style="font-size: 0.8em;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parámetro</th>
+<th style="text-align: left;">Palabras del enunciado</th>
+<th style="text-align: left;">Condición</th>
+<th style="text-align: left;">Prueba</th>
+<th style="text-align: left;">Ejemplo de esta clase</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Media <span class="math inline">\(\mu\)</span></td>
+<td style="text-align: left;">“en promedio”, “valor medio”</td>
+<td style="text-align: left;"><span class="math inline">\(\sigma\)</span> conocida por un historial largo</td>
+<td style="text-align: left;"><span class="math inline">\(z\)</span></td>
+<td style="text-align: left;">Peso de sacos de cemento</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Media <span class="math inline">\(\mu\)</span></td>
+<td style="text-align: left;">Las mismas, con <span class="math inline">\(s\)</span> de la muestra</td>
+<td style="text-align: left;"><span class="math inline">\(\sigma\)</span> desconocida; normal o <span class="math inline">\(n\)</span> grande</td>
+<td style="text-align: left;"><span class="math inline">\(t\)</span> con <span class="math inline">\(n-1\)</span> g. l.</td>
+<td style="text-align: left;">Espesor de carpeta; vertedero; ruido</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Proporción <span class="math inline">\(p\)</span></td>
+<td style="text-align: left;">“porcentaje”, “cuántos de”, “defectuosos”</td>
+<td style="text-align: left;"><span class="math inline">\(np_0 \ge 5\)</span> y <span class="math inline">\(n(1-p_0) \ge 5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(z\)</span> para la proporción</td>
+<td style="text-align: left;">Ensayos de compactación</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Proporción <span class="math inline">\(p\)</span></td>
+<td style="text-align: left;">Las mismas, con pocos datos</td>
+<td style="text-align: left;">Alguna cuenta menor que 5</td>
+<td style="text-align: left;">Binomial exacta</td>
+<td style="text-align: left;">Coliformes en un efluente</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Varianza <span class="math inline">\(\sigma^2\)</span></td>
+<td style="text-align: left;">“variabilidad”, “uniformidad”</td>
+<td style="text-align: left;">Población normal</td>
+<td style="text-align: left;"><span class="math inline">\(\chi^2\)</span> con <span class="math inline">\(n-1\)</span> g. l.</td>
+<td style="text-align: left;">Uniformidad del espesor</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div title="Cuidado">
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Cuidado</strong></p>
+</div>
+<div class="callout-content">
+<p>La prueba <span class="math inline">\(z\)</span> es solo para cuando <span class="math inline">\(\sigma\)</span> se conoce de verdad. Usarla con <span class="math inline">\(s\)</span> en una muestra de 10 cambia el valor crítico de 2.262 a 1.960 y produce cerca de 8 % de falsas alarmas en lugar de 5 %.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="estadístico-distribución-y-zona-de-rechazo-de-cada-prueba" class="slide level2">
+<h2>Estadístico, distribución y zona de rechazo de cada prueba</h2>
+<div class="tabla-compacta">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Prueba</th>
+<th style="text-align: center;">Estadístico</th>
+<th style="text-align: center;">Distribución si <span class="math inline">\(H_0\)</span> es cierta</th>
+<th style="text-align: center;">Rechazo con <span class="math inline">\(H_1: \theta &lt; \theta_0\)</span></th>
+<th style="text-align: center;">Rechazo con <span class="math inline">\(H_1: \theta \neq \theta_0\)</span></th>
+<th style="text-align: center;">Rechazo con <span class="math inline">\(H_1: \theta &gt; \theta_0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Media, <span class="math inline">\(\sigma\)</span> conocida</td>
+<td style="text-align: center;"><span class="math inline">\(z = \dfrac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(N(0, 1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(z &lt; -z_{\alpha}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\lvert z \rvert &gt; z_{\alpha/2}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(z &gt; z_{\alpha}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Media, <span class="math inline">\(\sigma\)</span> desconocida</td>
+<td style="text-align: center;"><span class="math inline">\(t = \dfrac{\bar{x} - \mu_0}{s/\sqrt{n}}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(t\)</span> con <span class="math inline">\(n - 1\)</span> g. l.</td>
+<td style="text-align: center;"><span class="math inline">\(t &lt; -t_{\alpha,\,n-1}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\lvert t \rvert &gt; t_{\alpha/2,\,n-1}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(t &gt; t_{\alpha,\,n-1}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Proporción, <span class="math inline">\(n\)</span> grande</td>
+<td style="text-align: center;"><span class="math inline">\(z = \dfrac{\hat{p} - p_0}{\sqrt{p_0(1-p_0)/n}}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(N(0, 1)\)</span> aprox.</td>
+<td style="text-align: center;"><span class="math inline">\(z &lt; -z_{\alpha}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\lvert z \rvert &gt; z_{\alpha/2}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(z &gt; z_{\alpha}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Proporción, <span class="math inline">\(n\)</span> pequeño</td>
+<td style="text-align: center;"><span class="math inline">\(X\)</span>, número de éxitos</td>
+<td style="text-align: center;">Binomial<span class="math inline">\((n,\ p_0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P(X \le x) \le \alpha\)</span></td>
+<td style="text-align: center;">doble de la cola menor <span class="math inline">\(\le \alpha\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P(X \ge x) \le \alpha\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Varianza</td>
+<td style="text-align: center;"><span class="math inline">\(\chi^2 = \dfrac{(n-1)s^2}{\sigma_0^2}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\chi^2\)</span> con <span class="math inline">\(n - 1\)</span> g. l.</td>
+<td style="text-align: center;"><span class="math inline">\(\chi^2 &lt; \chi^2_{1-\alpha,\,n-1}\)</span></td>
+<td style="text-align: center;">fuera de <span class="math inline">\([\chi^2_{1-\alpha/2},\ \chi^2_{\alpha/2}]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\chi^2 &gt; \chi^2_{\alpha,\,n-1}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="nota"><span class="math inline">\(\theta\)</span> representa al parámetro de cada fila (<span class="math inline">\(\mu\)</span>, <span class="math inline">\(p\)</span> o <span class="math inline">\(\sigma^2\)</span>). Todos los valores críticos usan la convención del libro: el subíndice es el área a la derecha.</span></p>
+</section>
+<section id="prueba-z-para-una-media" class="slide level2 s6-denso">
+<h2>Prueba <span class="math inline">\(z\)</span> para una media</h2>
+<p><span class="math display">\[
+z = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}} \sim N(0, 1) \text{ si } H_0 \text{ es cierta}
+\]</span></p>
+<p><strong>Ejemplo: peso de los sacos de cemento.</strong> Un proveedor declara sacos de 50 kg; por los registros de la empacadora, <span class="math inline">\(\sigma = 0.8\)</span> kg. Una inspección pesó 40 sacos y obtuvo <span class="math inline">\(\bar{x} = 49.75\)</span> kg. Con <span class="math inline">\(\alpha = 0.05\)</span>, ¿pesan en promedio menos de 50 kg?</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ol type="1">
+<li>Hipótesis: <span class="math inline">\(H_0: \mu \ge 50\)</span> kg y <span class="math inline">\(H_1: \mu &lt; 50\)</span> kg. Cola izquierda: se quiere demostrar que el proveedor entrega menos.</li>
+<li>Nivel: <span class="math inline">\(\alpha = 0.05\)</span>.</li>
+<li>Estadístico: <span class="math inline">\(\sigma\)</span> conocida, prueba <span class="math inline">\(z\)</span>.</li>
+<li>Cálculo: el error estándar es <span class="math inline">\(0.8/\sqrt{40} = 0.1265\)</span> kg, así que <span class="math inline">\(z = (49.75 - 50)/0.1265 = -1.976\)</span>.</li>
+<li>Decisión: <span class="math inline">\(-z_{0.05} = -1.645\)</span>. Como <span class="math inline">\(-1.976 &lt; -1.645\)</span>, cae dentro de la zona de rechazo. <span class="math inline">\(p = P(Z \le -1.976) = 0.024\)</span>.</li>
+</ol>
+</div><div class="column" style="width:50%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-13-1.svg" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Curva normal estándar con la cola izquierda sombreada bajo menos 1.645 y el estadístico observado menos 1.976 dentro de la cola."></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<div class="idea">
+<p>6. Conclusión: con 5 % de significancia, hay evidencia de que el peso medio de los sacos es menor que 50 kg. La diferencia es de 0.25 kg por saco, un tercio de desviación estándar.</p>
+</div>
+</section>
+<section id="el-z-de-un-dato-y-el-z-de-una-prueba" class="slide level2">
+<h2>El <span class="math inline">\(z\)</span> de un dato y el <span class="math inline">\(z\)</span> de una prueba</h2>
+<div class="pregunta">
+<p>Si <span class="math inline">\(z = -1.98\)</span>, ¿los sacos pesan casi dos desviaciones estándar menos de lo debido?</p>
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Puntaje <span class="math inline">\(z\)</span> de un dato</th>
+<th style="text-align: center;">Estadístico <span class="math inline">\(z\)</span> de la prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Fórmula</td>
+<td style="text-align: center;"><span class="math inline">\((x - \mu)/\sigma\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((\bar{x} - \mu_0)/(\sigma/\sqrt{n})\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mide</td>
+<td style="text-align: center;">A cuántas desviaciones estándar está un saco</td>
+<td style="text-align: center;">A cuántos errores estándar está la media de 40 sacos</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Saco o media de 49.75 kg</td>
+<td style="text-align: center;"><span class="math inline">\(-0.25/0.8 = -0.31\)</span>: un saco normal</td>
+<td style="text-align: center;"><span class="math inline">\(-0.25/0.1265 = -1.98\)</span>: una media rara</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>No: la media está a 1.98 errores estándar de 50 kg, que son solo 0.25 kg.</li>
+<li>El estadístico mide qué tan clara es la evidencia de una diferencia, no qué tan grande es la diferencia.</li>
+</ul>
+<p><span class="nota">Detalle en la <a href="https://ems270900.github.io/Libro_Estad-stica/21-pruebas_una_poblacion.html#sec-una-z-dato-prueba">sección 21.4.1</a>.</span></p>
+</section>
+<section id="prueba-t-para-una-media" class="slide level2">
+<h2>Prueba <span class="math inline">\(t\)</span> para una media</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>Es el caso más común:</p>
+<p><span class="math display">\[
+t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}} \quad \text{con } n - 1 \text{ g. l.}
+\]</span></p>
+<p><strong>Ejemplo: espesor de la carpeta asfáltica.</strong> El espesor de diseño es de 50 mm. Doce núcleos hipotéticos dieron 48.9, 47.9, 44.9, 50.5, 47.4, 50.7, 50.5, 47.9, 53.9, 47.8, 46.4 y 43.9 mm. Con <span class="math inline">\(\alpha = 0.05\)</span>, ¿el espesor medio colocado es menor que el de diseño?</p>
+<p>Antes de la prueba se revisa la normalidad con un gráfico cuantil-cuantil (Q-Q): los puntos siguen la recta, sin atípicos.</p>
+</div><div class="column" style="width:45%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-14-1.svg" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Doce puntos alineados cerca de una recta diagonal, sin valores alejados."></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="ejemplo-espesor-de-la-carpeta-asfáltica" class="slide level2 s6-denso">
+<h2>Ejemplo: espesor de la carpeta asfáltica</h2>
+<p><strong>Solución:</strong></p>
+<ol type="1">
+<li><span class="math inline">\(H_0: \mu \ge 50\)</span> mm y <span class="math inline">\(H_1: \mu &lt; 50\)</span> mm. Se quiere demostrar que el contratista colocó menos espesor.</li>
+<li><span class="math inline">\(\alpha = 0.05\)</span>; <span class="math inline">\(t\)</span> con <span class="math inline">\(\nu = 11\)</span>.</li>
+<li><span class="math inline">\(\bar{x} = 580.7/12 = 48.39\)</span> mm, <span class="math inline">\(s = 2.746\)</span> mm, <span class="math inline">\(\mathrm{EE} = 0.793\)</span> mm.</li>
+<li><span class="math inline">\(t = (48.39 - 50)/0.793 = -2.029\)</span>.</li>
+<li><span class="math inline">\(-t_{0.05,\,11} = -1.796\)</span>. Como <span class="math inline">\(-2.029 &lt; -1.796\)</span>, cae dentro de la zona de rechazo. <span class="math inline">\(p = 0.034\)</span>.</li>
+<li>Se rechaza <span class="math inline">\(H_0\)</span>.</li>
+</ol>
+<div class="idea">
+<p>Con 5 % de significancia, hay evidencia de que el espesor medio de la carpeta es menor que 50 mm (<span class="math inline">\(t = -2.03\)</span>, <span class="math inline">\(p = 0.034\)</span>).</p>
+</div>
+</section>
+<section id="carpeta-asfáltica-la-decisión-en-la-gráfica" class="slide level2">
+<h2>Carpeta asfáltica: la decisión en la gráfica</h2>
+<div class="columns">
+<div class="column" style="width:58%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-15-1.svg" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Curva t con 11 grados de libertad, cola izquierda sombreada bajo menos 1.796 y el estadístico menos 2.029 dentro de la cola."></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:42%;">
+<ul>
+<li><span class="math inline">\(H_1: \mu &lt; 50\)</span> apunta a la izquierda: toda el área <span class="math inline">\(\alpha = 0.05\)</span> va en la cola izquierda.</li>
+<li>Frontera: <span class="math inline">\(-t_{0.05,\,11} = -1.796\)</span>.</li>
+<li>El estadístico, <span class="math inline">\(-2.029\)</span>, está a la izquierda de la frontera: dentro de la zona de rechazo.</li>
+<li>El área a la izquierda de <span class="math inline">\(-2.029\)</span> es el valor <span class="math inline">\(p = 0.034\)</span>, menor que 0.05.</li>
+</ul>
+<p>Si el estadístico hubiera sido <span class="math inline">\(-1.5\)</span>, habría caído en la zona de no rechazo y la conclusión sería “no hay evidencia suficiente de que el espesor medio sea menor que 50 mm”.</p>
+</div></div>
+</section>
+<section id="una-prueba-bilateral-coeficiente-de-un-vertedero" class="slide level2 s6-denso">
+<h2>Una prueba bilateral: coeficiente de un vertedero</h2>
+<p><strong>Ejemplo.</strong> La hoja técnica hipotética de un vertedero rectangular de pared delgada indica <span class="math inline">\(C_d = 0.62\)</span>. En diez corridas de laboratorio, con el caudal medido en un tanque volumétrico, se obtuvo: 0.608, 0.631, 0.615, 0.598, 0.624, 0.611, 0.603, 0.619, 0.596 y 0.612. Con <span class="math inline">\(\alpha = 0.05\)</span>, ¿difiere el coeficiente medio de 0.62?</p>
+<div class="columns">
+<div class="column" style="width:52%;">
+<ol type="1">
+<li><span class="math inline">\(H_0: \mu = 0.62\)</span> y <span class="math inline">\(H_1: \mu \neq 0.62\)</span>. Bilateral: un error hacia cualquier lado sesga los caudales.</li>
+<li><span class="math inline">\(\alpha = 0.05\)</span>, dividido en dos colas de 0.025.</li>
+<li><span class="math inline">\(\sigma\)</span> desconocida: <span class="math inline">\(t\)</span> con 9 g. l.</li>
+<li>Con <span class="math inline">\(\bar{x} = 0.6117\)</span> y <span class="math inline">\(s = 0.01112\)</span>, el error estándar es 0.003515, así que <span class="math inline">\(t = (0.6117 - 0.62)/0.003515 = -2.361\)</span>.</li>
+<li><span class="math inline">\(\lvert t \rvert = 2.361 &gt; t_{0.025,\,9} = 2.262\)</span>: dentro de la zona de rechazo (cola izquierda). <span class="math inline">\(p = 2 \times 0.0213 = 0.043\)</span>.</li>
+</ol>
+</div><div class="column" style="width:48%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-16-1.svg" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Curva t con 9 grados de libertad, ambas colas sombreadas más allá de más y menos 2.262 y el estadístico menos 2.361 justo dentro de la cola izquierda."></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<div class="idea">
+<p>6. Con 5 % de significancia, el coeficiente medio de la instalación difiere de 0.62. El intervalo del 95 %, <span class="math inline">\([0.6037,\ 0.6197]\)</span>, no contiene a 0.62: conviene calibrar el vertedero con el coeficiente medido.</p>
+</div>
+</section>
+<section id="una-cola-o-dos-ruido-de-una-obra" class="slide level2">
+<h2>Una cola o dos: ruido de una obra</h2>
+<p><strong>Ejemplo.</strong> El permiso de una obra urbana fija un ruido medio máximo hipotético de 65 dB(A). Doce mediciones al azar dieron 65.7, 64.3, 67.0, 65.4, 67.6, 63.2, 66.3, 66.7, 64.9, 66.4, 64.0 y 67.3 dB(A). Con <span class="math inline">\(\alpha = 0.05\)</span>, ¿supera el ruido medio el límite?</p>
+<div class="columns">
+<div class="column" style="width:55%;">
+<ol type="1">
+<li>A la autoridad solo le interesa si se supera: <span class="math inline">\(H_0: \mu \le 65\)</span> y <span class="math inline">\(H_1: \mu &gt; 65\)</span> dB(A).</li>
+<li><span class="math inline">\(\bar{x} = 65.73\)</span> dB(A), <span class="math inline">\(s = 1.399\)</span> dB(A), <span class="math inline">\(\mathrm{EE} = 0.404\)</span> dB(A).</li>
+<li><span class="math inline">\(t = (65.73 - 65)/0.404 = 1.816\)</span>, con 11 g. l.</li>
+<li><span class="math inline">\(t_{0.05,\,11} = 1.796\)</span>. Como <span class="math inline">\(1.816 &gt; 1.796\)</span>, se rechaza <span class="math inline">\(H_0\)</span>. <span class="math inline">\(p = 0.048\)</span>.</li>
+</ol>
+</div><div class="column" style="width:45%;">
+<p>Si la prueba hubiera sido bilateral:</p>
+<ul>
+<li><span class="math inline">\(t_{0.025,\,11} = 2.201\)</span> y <span class="math inline">\(1.816 &lt; 2.201\)</span>: no se rechazaría.</li>
+<li>El valor <span class="math inline">\(p\)</span> sería el doble, 0.097.</li>
+</ul>
+<p>La forma se escoge por la pregunta, antes de medir. Nunca se cambia de bilateral a unilateral después de ver que el resultado no alcanzó.</p>
+</div></div>
+<div class="idea">
+<p>Hay evidencia, justa, de que el ruido medio supera 65 dB(A) (<span class="math inline">\(p = 0.048\)</span>). Lo razonable es exigir mitigación y repetir las mediciones, no multar con una sola campaña de 12 datos.</p>
+</div>
+</section>
+<section id="ruido-de-una-obra-una-cola-o-dos-en-la-gráfica" class="slide level2">
+<h2>Ruido de una obra: una cola o dos en la gráfica</h2>
+
+<img data-src="index_files/figure-revealjs/unnamed-chunk-17-1.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%" alt="Dos curvas t con 11 grados de libertad. A la izquierda, cola derecha sombreada desde 1.796 y el estadístico 1.816 justo dentro. A la derecha, dos colas desde más y menos 2.201 y el mismo estadístico 1.816 fuera de ellas."><ul>
+<li>El mismo <span class="math inline">\(t = 1.816\)</span> cae dentro de la zona de rechazo de la prueba unilateral y fuera de la bilateral, porque en la bilateral el <span class="math inline">\(\alpha\)</span> se reparte y la frontera se aleja de 1.796 a 2.201.</li>
+<li>La unilateral rechaza con más facilidad solo si el efecto va en la dirección prevista. Se justifica cuando un resultado en la dirección contraria no cambiaría ninguna decisión: un ruido de 60 dB(A) no tiene consecuencia para el permiso.</li>
+</ul>
+</section>
+<section id="proporción-con-muestra-grande" class="slide level2 s6-denso">
+<h2>Proporción con muestra grande</h2>
+<p><span class="math display">\[
+z = \frac{\hat{p} - p_0}{\sqrt{p_0\,(1-p_0)/n}} \qquad \text{si } np_0 \ge 5 \text{ y } n(1-p_0) \ge 5
+\]</span></p>
+<p>El error estándar se calcula con <span class="math inline">\(p_0\)</span>, porque se supone que <span class="math inline">\(H_0\)</span> es cierta; en el intervalo de confianza se usa <span class="math inline">\(\hat{p}\)</span>.</p>
+<p><strong>Ejemplo: ensayos de compactación bajo la especificación.</strong> En un relleno se acepta que hasta el 10 % de los ensayos de densidad de campo quede bajo el 95 % del Proctor modificado. En el último mes, 30 de 200 ensayos hipotéticos quedaron bajo ese límite. Con <span class="math inline">\(\alpha = 0.05\)</span>, ¿supera el 10 % la proporción de ensayos bajos?</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Paso</th>
+<th style="text-align: left;">Cálculo</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><span class="math inline">\(H_0: p \le 0.10\)</span> y <span class="math inline">\(H_1: p &gt; 0.10\)</span>; condiciones: <span class="math inline">\(20 \ge 5\)</span> y <span class="math inline">\(180 \ge 5\)</span></td>
+<td style="text-align: right;">Cola derecha</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><span class="math inline">\(\hat{p} = 30/200\)</span>; error estándar <span class="math inline">\(\sqrt{0.10 \times 0.90/200}\)</span></td>
+<td style="text-align: right;">0.15; 0.02121</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><span class="math inline">\(z = (0.15 - 0.10)/0.02121\)</span></td>
+<td style="text-align: right;">2.357</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><span class="math inline">\(2.357 &gt; z_{0.05} = 1.645\)</span>: dentro de la zona de rechazo</td>
+<td style="text-align: right;"><span class="math inline">\(p = 0.009\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Con 5 % de significancia, hay evidencia de que más del 10 % de los ensayos queda bajo la especificación.</p>
+</section>
+<section id="compactación-la-decisión-en-la-gráfica" class="slide level2">
+<h2>Compactación: la decisión en la gráfica</h2>
+<div class="columns">
+<div class="column" style="width:58%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-18-1.svg" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Curva normal estándar con la cola derecha sombreada desde 1.645 y el estadístico 2.357 bien dentro de la cola."></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:42%;">
+<ul>
+<li><span class="math inline">\(H_1: p &gt; 0.10\)</span> apunta a la derecha.</li>
+<li>Frontera: <span class="math inline">\(z_{0.05} = 1.645\)</span>.</li>
+<li>El estadístico, 2.357, cae dentro de la zona de rechazo; el área a su derecha es <span class="math inline">\(p = 0.009\)</span>.</li>
+<li>La proporción observada, 15 %, está a 2.36 errores estándar del 10 % aceptado.</li>
+</ul>
+</div></div>
+</section>
+<section id="proporción-con-muestra-pequeña-binomial-exacta" class="slide level2">
+<h2>Proporción con muestra pequeña: binomial exacta</h2>
+<p><strong>Ejemplo: muestras de un efluente sobre el límite de coliformes.</strong> El operador de una planta de tratamiento afirma que no más del 20 % de las muestras de su efluente supera el límite de coliformes fecales. La entidad fiscalizadora tomó 10 muestras al azar y 4 lo superaron. Datos hipotéticos. Con <span class="math inline">\(\alpha = 0.05\)</span>, ¿supera el 20 % la proporción?</p>
+<div class="columns">
+<div class="column" style="width:55%;">
+<ol type="1">
+<li><span class="math inline">\(H_0: p \le 0.20\)</span> y <span class="math inline">\(H_1: p &gt; 0.20\)</span>.</li>
+<li><span class="math inline">\(np_0 = 2 &lt; 5\)</span>: la aproximación normal no sirve. Si <span class="math inline">\(H_0\)</span> es cierta, <span class="math inline">\(X \sim \text{Bin}(10,\ 0.20)\)</span>.</li>
+<li><span class="math inline">\(p = P(X \ge 4) = 1 - P(X \le 3) = 1 - 0.8791 = 0.121\)</span>.</li>
+<li>Como <span class="math inline">\(0.121 &gt; 0.05\)</span>, no se rechaza <span class="math inline">\(H_0\)</span>.</li>
+</ol>
+</div><div class="column tabla-compacta" style="width:45%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(k\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P(X = k)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.1074</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.2684</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0.3020</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0.2013</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0.0881</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0.0264</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">6 a 10</td>
+<td style="text-align: center;">0.0064</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="idea">
+<p>Con 10 muestras no hay evidencia suficiente de que más del 20 % supere el límite. Eso no demuestra que el operador tenga razón: con tan pocas muestras la prueba tiene poca potencia.</p>
+</div>
+</section>
+<section id="coliformes-la-decisión-con-la-binomial" class="slide level2">
+<h2>Coliformes: la decisión con la binomial</h2>
+<div class="columns">
+<div class="column" style="width:58%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-19-1.svg" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Diagrama de barras de la binomial con n igual a 10 y p igual a 0.20; las barras de 4 a 10 están en petróleo y suman 0.121; la barra de 5 en adelante sería la zona de rechazo."></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:42%;">
+<ul>
+<li>Con datos de conteo no hay curva: el valor <span class="math inline">\(p\)</span> es la suma de las barras desde lo observado hacia donde apunta <span class="math inline">\(H_1\)</span>.</li>
+<li><span class="math inline">\(P(X \ge 4) = 0.121 &gt; 0.05\)</span>: no se rechaza <span class="math inline">\(H_0\)</span>.</li>
+<li><span class="math inline">\(P(X \ge 5) = 0.033\)</span>: con 5 o más muestras sobre el límite sí se rechazaría. Esa es la zona de rechazo, y 4 queda fuera de ella.</li>
+<li>Con datos discretos el <span class="math inline">\(\alpha\)</span> real (0.033) no coincide con el nominal (0.05).</li>
+</ul>
+</div></div>
+</section>
+<section id="prueba-para-una-varianza" class="slide level2">
+<h2>Prueba para una varianza</h2>
+<p><span class="math display">\[
+\chi^2 = \frac{(n-1)\,s^2}{\sigma_0^2} \quad \text{con } n - 1 \text{ g. l., población normal}
+\]</span></p>
+<p>Si la varianza real es mayor que <span class="math inline">\(\sigma_0^2\)</span>, el estadístico tiende a salir grande; si es menor, pequeño. Con <span class="math inline">\(\chi^2_{a,\,\nu}\)</span> el valor que deja un área <span class="math inline">\(a\)</span> a la derecha:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(H_1\)</span></th>
+<th style="text-align: center;">Se rechaza <span class="math inline">\(H_0\)</span> si</th>
+<th style="text-align: center;">Ejemplo con 9 g. l. y <span class="math inline">\(\alpha = 0.05\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\sigma^2 &gt; \sigma_0^2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\chi^2 &gt; \chi^2_{\alpha,\,n-1}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\chi^2 &gt; \chi^2_{0.05,\,9} = 16.919\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\sigma^2 &lt; \sigma_0^2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\chi^2 &lt; \chi^2_{1-\alpha,\,n-1}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\chi^2 &lt; \chi^2_{0.95,\,9} = 3.325\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\sigma^2 \neq \sigma_0^2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\chi^2 &gt; \chi^2_{\alpha/2,\,n-1}\)</span> o <span class="math inline">\(\chi^2 &lt; \chi^2_{1-\alpha/2,\,n-1}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\chi^2 &gt; 19.023\)</span> o <span class="math inline">\(\chi^2 &lt; 2.700\)</span></td>
+</tr>
+</tbody>
+</table>
+<div title="Cuidado">
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Cuidado</strong></p>
+</div>
+<div class="callout-content">
+<p>Algunas tablas y presentaciones escriben <span class="math inline">\(\chi^2_{0.05;\,9} = 3.325\)</span> con la convención de área a la izquierda. Con la convención del libro, ese valor es <span class="math inline">\(\chi^2_{0.95,\,9}\)</span>. Lo seguro es dibujar la curva y ver de qué lado queda el área <span class="math inline">\(\alpha\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="varianza-dos-ejemplos-en-la-gráfica" class="slide level2 s6-denso">
+<h2>Varianza: dos ejemplos en la gráfica</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Uniformidad del espesor de la carpeta.</strong> La desviación estándar no debe pasar de 2 mm. Con los 12 núcleos, <span class="math inline">\(s = 2.746\)</span> mm.</p>
+<ul>
+<li><span class="math inline">\(H_0: \sigma^2 \le 4\)</span> mm², <span class="math inline">\(H_1: \sigma^2 &gt; 4\)</span> mm².</li>
+<li><span class="math inline">\(\chi^2 = 11 \times 7.543/4 = 20.74 &gt; \chi^2_{0.05,\,11} = 19.675\)</span>.</li>
+<li>Dentro de la zona de rechazo; <span class="math inline">\(p = 0.036\)</span>. Se rechaza <span class="math inline">\(H_0\)</span>.</li>
+</ul>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-20-1.svg" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Curva chi-cuadrado con 11 grados de libertad, cola derecha sombreada desde 19.675 y el estadístico 20.74 dentro de la cola."></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p><strong>Variabilidad del peso de sacos de cemento.</strong> ¿Disminuyó la varianza por debajo de 2.25 kg²? Diez sacos hipotéticos dieron <span class="math inline">\(s = 1.7\)</span> kg.</p>
+<ul>
+<li><span class="math inline">\(H_0: \sigma^2 \ge 2.25\)</span> kg², <span class="math inline">\(H_1: \sigma^2 &lt; 2.25\)</span> kg².</li>
+<li><span class="math inline">\(\chi^2 = 9 \times 2.89/2.25 = 11.56\)</span>, y <span class="math inline">\(\chi^2_{0.95,\,9} = 3.325\)</span>.</li>
+<li><span class="math inline">\(11.56 &gt; 3.325\)</span>: fuera de la zona de rechazo; <span class="math inline">\(p = 0.76\)</span>. No se rechaza <span class="math inline">\(H_0\)</span>.</li>
+</ul>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-21-1.svg" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Curva chi-cuadrado con 9 grados de libertad, cola izquierda sombreada bajo 3.325 y el estadístico 11.56 lejos, en la zona de no rechazo."></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="errores-comunes-en-estas-pruebas" class="slide level2">
+<h2>Errores comunes en estas pruebas</h2>
+<ol type="1">
+<li>Calcular el error estándar de la proporción con <span class="math inline">\(\hat{p}\)</span> en la prueba. En la prueba va <span class="math inline">\(p_0\)</span>; <span class="math inline">\(\hat{p}\)</span> va en el intervalo.</li>
+<li>Usar la aproximación normal con <span class="math inline">\(np_0 &lt; 5\)</span>. Se usa la binomial exacta.</li>
+<li>Escribir las hipótesis con estadísticos (<span class="math inline">\(H_0: \bar{x} = 50\)</span>). Van con parámetros (<span class="math inline">\(H_0: \mu = 50\)</span>).</li>
+<li>Hacer la prueba de la varianza sin revisar la normalidad.</li>
+<li>Concluir sobre elementos individuales a partir de la media. Que el espesor medio cumpla no dice que cada punto del tramo cumpla.</li>
+</ol>
+<p><span class="nota">Si los datos no son normales: transformación logarítmica o prueba de Wilcoxon, <a href="https://ems270900.github.io/Libro_Estad-stica/21-pruebas_una_poblacion.html#sec-una-no-normal">sección 21.10</a>.</span></p>
+</section></section>
+<section>
+<section id="clase5" class="title-slide slide level1 separador center" data-background-color="#0f5560">
+<h1>6.5 Pruebas para dos poblaciones</h1>
+<p>Capítulo 22 del libro</p>
+</section>
+<section id="muestras-independientes-o-pareadas" class="slide level2">
+<h2>Muestras independientes o pareadas</h2>
+<div class="pregunta">
+<p>Para comparar dos métodos de aforo, ¿es lo mismo aforar diez secciones con un método y otras diez con el otro, que aforar las mismas diez con los dos?</p>
+</div>
+<ul>
+<li>Muestras independientes: los elementos de un grupo no tienen nada que ver con los del otro (dos plantas, dos laboratorios, dos lotes).</li>
+<li>Muestras pareadas: cada dato de un grupo tiene su pareja en el otro (el mismo tramo antes y después, la misma sección con dos métodos). Se analizan las diferencias <span class="math inline">\(d_i\)</span>.</li>
+<li>Parear quita la variación entre elementos y por eso da más precisión con los mismos datos.</li>
+</ul>
+<div class="idea">
+<p>El diseño decide la prueba, no los números. Analizar como independientes datos pareados desperdicia información y puede esconder un efecto real.</p>
+</div>
+</section>
+<section id="dos-medias-con-varianzas-conocidas" class="slide level2">
+<h2>Dos medias con varianzas conocidas</h2>
+<p><span class="math display">\[
+z = \frac{(\bar{x}_1 - \bar{x}_2) - \Delta_0}{\sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}}
+\]</span></p>
+<p>Las varianzas se suman aunque las medias se resten: las dos medias aportan incertidumbre. <span class="math inline">\(\Delta_0\)</span> es casi siempre 0.</p>
+<p><strong>Ejemplo: DBO del efluente de dos plantas de tratamiento.</strong> Por su historial, la planta A tiene <span class="math inline">\(\sigma_1 = 4\)</span> mg/L y la planta B, <span class="math inline">\(\sigma_2 = 5\)</span> mg/L. Treinta muestras de A dieron <span class="math inline">\(\bar{x}_1 = 28.0\)</span> mg/L y 35 de B, <span class="math inline">\(\bar{x}_2 = 25.8\)</span> mg/L. Datos hipotéticos. Con <span class="math inline">\(\alpha = 0.05\)</span>, ¿tiene la planta A una DBO₅ media mayor?</p>
+<div class="idea">
+<p>Se llama grupo 1 a la planta A, para que <span class="math inline">\(H_1\)</span> quede con <span class="math inline">\(&gt;\)</span> y la zona de rechazo a la derecha. Si se invierte el orden, todo cambia de signo y la conclusión es la misma.</p>
+</div>
+</section>
+<section id="dbo-de-dos-plantas-solución-paso-a-paso" class="slide level2">
+<h2>DBO de dos plantas: solución paso a paso</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<ol type="1">
+<li><span class="math inline">\(H_0: \mu_1 - \mu_2 \le 0\)</span> y <span class="math inline">\(H_1: \mu_1 - \mu_2 &gt; 0\)</span>.</li>
+<li><span class="math inline">\(\alpha = 0.05\)</span>; prueba <span class="math inline">\(z\)</span> porque <span class="math inline">\(\sigma_1\)</span> y <span class="math inline">\(\sigma_2\)</span> se conocen.</li>
+<li><span class="math inline">\(\sqrt{4^2/30 + 5^2/35} = \sqrt{0.5333 + 0.7143} = 1.117\)</span> mg/L.</li>
+<li><span class="math inline">\(z = (28.0 - 25.8)/1.117 = 1.970\)</span>.</li>
+<li><span class="math inline">\(1.970 &gt; z_{0.05} = 1.645\)</span>: dentro de la zona de rechazo. <span class="math inline">\(p = 0.024\)</span>.</li>
+</ol>
+</div><div class="column" style="width:48%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-22-1.svg" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Curva normal estándar con la cola derecha sombreada desde 1.645 y el estadístico 1.970 dentro de la cola."></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<div class="idea">
+<p>6. Con 5 % de significancia, hay evidencia de que la planta A tiene una DBO₅ media mayor, en unos 2.2 mg/L.</p>
+</div>
+</section>
+<section id="ejemplo-bilateral-aditivo-en-mezclas-asfálticas" class="slide level2 s6-denso">
+<h2>Ejemplo bilateral: aditivo en mezclas asfálticas</h2>
+<p><strong>Ejemplo.</strong> Dos laboratorios miden la concentración de un aditivo químico en mezclas asfálticas. Laboratorio 1: <span class="math inline">\(\bar{x}_1 = 7.1\)</span>, <span class="math inline">\(\sigma_1 = 0.4\)</span>, <span class="math inline">\(n_1 = 25\)</span>. Laboratorio 2: <span class="math inline">\(\bar{x}_2 = 6.9\)</span>, <span class="math inline">\(\sigma_2 = 0.3\)</span>, <span class="math inline">\(n_2 = 20\)</span>. Con <span class="math inline">\(\alpha = 0.05\)</span>, ¿difieren las concentraciones medias?</p>
+<div class="columns">
+<div class="column" style="width:52%;">
+<ol type="1">
+<li><span class="math inline">\(H_0: \mu_1 = \mu_2\)</span> y <span class="math inline">\(H_1: \mu_1 \neq \mu_2\)</span>.</li>
+<li><span class="math inline">\(\alpha = 0.05\)</span>, repartido en dos colas.</li>
+<li><span class="math inline">\(\sqrt{0.4^2/25 + 0.3^2/20} = \sqrt{0.0064 + 0.0045} = 0.1044\)</span>.</li>
+<li><span class="math inline">\(z = (7.1 - 6.9)/0.1044 = 1.916\)</span>.</li>
+<li><span class="math inline">\(\lvert z \rvert = 1.916 &lt; z_{0.025} = 1.960\)</span>: el estadístico cae fuera de la zona de rechazo, muy cerca de la frontera. <span class="math inline">\(p = 0.055\)</span>.</li>
+</ol>
+</div><div class="column" style="width:48%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-23-1.svg" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Curva normal estándar con las dos colas sombreadas más allá de más y menos 1.96 y el estadístico 1.916 justo antes de la cola derecha."></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<div class="idea">
+<p>6. Con 5 % de significancia, no hay evidencia suficiente para afirmar que las concentraciones medias de los dos laboratorios sean distintas (<span class="math inline">\(p = 0.055\)</span>). Con un valor <span class="math inline">\(p\)</span> tan cerca del límite, convendría repetir con más muestras antes de dar el asunto por cerrado.</p>
+</div>
+</section>
+<section id="dos-medias-con-varianzas-desconocidas-welch" class="slide level2">
+<h2>Dos medias con varianzas desconocidas: Welch</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="math display">\[
+t = \frac{(\bar{x}_1 - \bar{x}_2) - \Delta_0}{\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}}
+\]</span></p>
+<p><span class="math display">\[
+\nu = \frac{\left(\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}\right)^2}{\dfrac{(s_1^2/n_1)^2}{n_1 - 1} + \dfrac{(s_2^2/n_2)^2}{n_2 - 1}}
+\]</span></p>
+</div><div class="column" style="width:50%;">
+<ul>
+<li>No supone varianzas iguales <span class="citation" data-cites="welch1947generalization">(<a href="#/referencias" role="doc-biblioref" onclick="">Welch, 1947</a>)</span>. Es la que usan por omisión muchos programas de cómputo.</li>
+<li>Los grados de libertad, de Satterthwaite <span class="citation" data-cites="satterthwaite1946approximate">(<a href="#/referencias" role="doc-biblioref" onclick="">1946</a>)</span>, casi nunca son enteros: con tablas se redondean hacia abajo; los programas usan el valor con decimales.</li>
+<li>Si las varianzas son iguales, Welch pierde muy poca potencia frente a la prueba con varianza combinada; si no lo son, la combinada puede engañar.</li>
+</ul>
+</div></div>
+<p><span class="nota">Prueba con varianza combinada <span class="math inline">\(s_p^2\)</span> y prueba <span class="math inline">\(F\)</span> para el cociente de varianzas: <a href="https://ems270900.github.io/Libro_Estad-stica/22-pruebas_dos_poblaciones.html#sec-dos-t">secciones 22.3 y 22.4</a>.</span></p>
+</section>
+<section id="ejemplo-dos-métodos-para-medir-la-resistencia-del-acero" class="slide level2">
+<h2>Ejemplo: dos métodos para medir la resistencia del acero</h2>
+<p>En un laboratorio se comparan dos métodos para medir la resistencia de probetas de acero. Método A: <span class="math inline">\(n_1 = 15\)</span>, <span class="math inline">\(\bar{x}_1 = 510\)</span> MPa, <span class="math inline">\(s_1 = 12\)</span> MPa. Método B: <span class="math inline">\(n_2 = 12\)</span>, <span class="math inline">\(\bar{x}_2 = 500\)</span> MPa, <span class="math inline">\(s_2 = 15\)</span> MPa. Con <span class="math inline">\(\alpha = 0.05\)</span>, ¿dan los métodos resultados medios distintos?</p>
+<ol type="1">
+<li><span class="math inline">\(H_0: \mu_1 = \mu_2\)</span> y <span class="math inline">\(H_1: \mu_1 \neq \mu_2\)</span>.</li>
+<li><span class="math inline">\(s_1^2/n_1 = 144/15 = 9.6\)</span> y <span class="math inline">\(s_2^2/n_2 = 225/12 = 18.75\)</span>.</li>
+<li><span class="math inline">\(t = 10/\sqrt{28.35} = 10/5.324 = 1.878\)</span>.</li>
+<li><span class="math inline">\(\nu = 28.35^2/(9.6^2/14 + 18.75^2/11) = 803.7/38.54 = 20.85\)</span>. Con tablas, <span class="math inline">\(\nu = 20\)</span>.</li>
+<li><span class="math inline">\(|t| = 1.878 &lt; t_{0.025,\,20} = 2.086\)</span>: fuera de la zona de rechazo. <span class="math inline">\(p = 0.074\)</span>.</li>
+</ol>
+<div class="idea">
+<p>Con 5 % de significancia, no hay evidencia suficiente para afirmar que los dos métodos den resistencias medias distintas.</p>
+</div>
+</section>
+<section id="métodos-de-ensayo-del-acero-la-decisión-en-la-gráfica" class="slide level2">
+<h2>Métodos de ensayo del acero: la decisión en la gráfica</h2>
+<div class="columns">
+<div class="column" style="width:58%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-24-1.svg" class="quarto-figure quarto-figure-center" style="width:100.0%" alt="Curva t con 20 grados de libertad, dos colas sombreadas más allá de más y menos 2.086 y el estadístico 1.878 en la zona de no rechazo."></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:42%;">
+<ul>
+<li>Frontera bilateral con 20 g. l.: <span class="math inline">\(\pm t_{0.025,\,20} = \pm 2.086\)</span>.</li>
+<li>El estadístico, 1.878, queda en la zona de no rechazo.</li>
+<li>Con <span class="math inline">\(\nu = 20.85\)</span> sin redondear, el valor <span class="math inline">\(p\)</span> es 0.074; la decisión no cambia.</li>
+<li>Redondear <span class="math inline">\(\nu\)</span> hacia abajo es la opción conservadora: da un valor crítico un poco mayor.</li>
+</ul>
+</div></div>
+</section>
+<section id="otras-comparaciones-del-libro" class="slide level2">
+<h2>Otras comparaciones del libro</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Muestras pareadas.</strong> IRI de diez tramos hipotéticos antes y después de un mantenimiento, con <span class="math inline">\(d_i = \text{antes} - \text{después}\)</span>:</p>
+<ul>
+<li><span class="math inline">\(\bar{d} = 0.434\)</span> m/km, <span class="math inline">\(s_d = 0.302\)</span> m/km.</li>
+<li><span class="math inline">\(t = 0.434/(0.302/\sqrt{10}) = 4.545\)</span>, con 9 g. l.; <span class="math inline">\(p = 0.0007\)</span>.</li>
+</ul>
+<p><span class="nota">Ver la <a href="https://ems270900.github.io/Libro_Estad-stica/22-pruebas_dos_poblaciones.html#sec-dos-pareadas">sección 22.5</a>.</span></p>
+</div><div class="column" style="width:50%;">
+<p><strong>Dos proporciones.</strong> Trabajadores sin el equipo de protección completo en dos obras hipotéticas: 21 de 150 y 9 de 160.</p>
+<ul>
+<li><span class="math inline">\(\hat{p}_1 = 0.140\)</span>, <span class="math inline">\(\hat{p}_2 = 0.056\)</span>, combinada <span class="math inline">\(\hat{p} = 30/310 = 0.097\)</span>.</li>
+<li><span class="math inline">\(z = 2.492\)</span>; <span class="math inline">\(p = 0.013\)</span> (bilateral).</li>
+</ul>
+<p><span class="nota">Ver la <a href="https://ems270900.github.io/Libro_Estad-stica/22-pruebas_dos_poblaciones.html#sec-dos-proporciones">sección 22.6</a>.</span></p>
+</div></div>
+</section>
+<section id="guía-para-escoger-la-prueba" class="slide level2">
+<h2>Guía para escoger la prueba</h2>
+<div style="font-size: 0.9em;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tipo de dato</th>
+<th style="text-align: left;">Pregunta</th>
+<th style="text-align: left;">Prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Medición continua</td>
+<td style="text-align: left;">Una media frente a un valor (<span class="math inline">\(\sigma\)</span> conocida)</td>
+<td style="text-align: left;"><span class="math inline">\(z\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Medición continua</td>
+<td style="text-align: left;">Una media frente a un valor (<span class="math inline">\(\sigma\)</span> desconocida)</td>
+<td style="text-align: left;"><span class="math inline">\(t\)</span> con <span class="math inline">\(n - 1\)</span> g. l.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Medición continua</td>
+<td style="text-align: left;">Dos medias, muestras independientes</td>
+<td style="text-align: left;">Welch</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Medición continua</td>
+<td style="text-align: left;">Dos medias, muestras pareadas</td>
+<td style="text-align: left;"><span class="math inline">\(t\)</span> de las diferencias</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Medición continua</td>
+<td style="text-align: left;">Una varianza / dos varianzas</td>
+<td style="text-align: left;"><span class="math inline">\(\chi^2\)</span> / <span class="math inline">\(F\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Conteo de sí o no</td>
+<td style="text-align: left;">Una proporción</td>
+<td style="text-align: left;"><span class="math inline">\(z\)</span> o binomial exacta</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Conteo de sí o no</td>
+<td style="text-align: left;">Dos proporciones</td>
+<td style="text-align: left;"><span class="math inline">\(z\)</span> (o <span class="math inline">\(\chi^2\)</span> con 1 g. l.)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Conteos en categorías</td>
+<td style="text-align: left;">Bondad de ajuste o independencia</td>
+<td style="text-align: left;"><span class="math inline">\(\chi^2\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="nota">Árbol de decisión completo en la <a href="https://ems270900.github.io/Libro_Estad-stica/20-pruebas_fundamentos.html#sec-ph-guia">sección 20.14</a>; las pruebas <span class="math inline">\(\chi^2\)</span> están en el <a href="https://ems270900.github.io/Libro_Estad-stica/23-pruebas_chi_cuadrado.html">capítulo 23</a>.</span></p>
+</section>
+<section id="práctica-intervalos-para-una-media" class="slide level2">
+<h2>Práctica: intervalos para una media</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Ejercicio 1.</strong> La vida útil de las luminarias LED de un sistema de alumbrado público tiene, por el registro del fabricante, <span class="math inline">\(\sigma = 8\)</span> meses. Una muestra hipotética de 64 luminarias dio una vida media de 120 meses. Construya un intervalo del 95 % para la vida media.</p>
+<p><strong>Ejercicio 2.</strong> Dieciséis aforos hipotéticos de un río en época seca dieron <span class="math inline">\(\bar{x} = 24.5\)</span> m³/s y <span class="math inline">\(s = 4.0\)</span> m³/s. Construya un intervalo del 95 % para el caudal medio. Suponga normalidad.</p>
+</div><div class="column" style="width:50%;">
+<p><strong>Solución 1.</strong> <span class="math inline">\(\mathrm{EE} = 8/\sqrt{64} = 1\)</span> mes y <span class="math inline">\(E = 1.960 \times 1 = 1.96\)</span> meses. El intervalo es de 118.04 a 121.96 meses.</p>
+<p><strong>Solución 2.</strong> <span class="math inline">\(t_{0.025,\,15} = 2.131\)</span>, <span class="math inline">\(\mathrm{EE} = 4.0/\sqrt{16} = 1.0\)</span> m³/s y <span class="math inline">\(E = 2.131\)</span> m³/s. El intervalo es de 22.37 a 26.63 m³/s.</p>
+<p>Con 95 % de confianza, el caudal medio en época seca está entre 22.37 y 26.63 m³/s.</p>
+</div></div>
+</section>
+<section id="práctica-plantear-y-decidir" class="slide level2">
+<h2>Práctica: plantear y decidir</h2>
+<div class="pregunta">
+<p>Una norma de agua potable fija un máximo de 0.3 mg/L de hierro. Ocho muestras de un pozo dieron 0.28, 0.33, 0.31, 0.35, 0.29, 0.34, 0.32 y 0.36 mg/L. Con <span class="math inline">\(\alpha = 0.05\)</span>, ¿supera la concentración media el máximo?</p>
+</div>
+<ol type="1">
+<li>Escriba <span class="math inline">\(H_0\)</span> y <span class="math inline">\(H_1\)</span> y diga si la prueba es de una o dos colas.</li>
+<li>Escoja el estadístico y diga qué supuesto hay que revisar.</li>
+<li>Calcule el estadístico y el valor <span class="math inline">\(p\)</span> a mano.</li>
+<li>Redacte la conclusión con la plantilla de la clase 6.3.</li>
+</ol>
+<p><span class="nota">Ejercicio 2 de la <a href="https://ems270900.github.io/Libro_Estad-stica/21-pruebas_una_poblacion.html">sección 21.12</a> del libro. Más ejercicios al final de los capítulos 18 a 22.</span></p>
+</section>
+<section id="referencias" class="slide level2 smaller scrollable">
+<h2>Referencias</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-agresti1998approximate" class="csl-entry" role="listitem">
+Agresti, A., &amp; Coull, B. A. (1998). Approximate is Better than "Exact" for Interval Estimation of Binomial Proportions. <em>The American Statistician</em>, <em>52</em>(2), 119-126. <a href="https://doi.org/10.1080/00031305.1998.10480550">https://doi.org/10.1080/00031305.1998.10480550</a>
+</div>
+<div id="ref-cohen1988statistical" class="csl-entry" role="listitem">
+Cohen, J. (1988). <em>Statistical power analysis for the behavioral sciences</em> (2.ª ed.). Lawrence Erlbaum Associates.
+</div>
+<div id="ref-montgomery2014applied" class="csl-entry" role="listitem">
+Montgomery, D. C., &amp; Runger, G. C. (2014). <em>Applied Statistics and Probability for Engineers</em> (6.ª ed.). Wiley.
+</div>
+<div id="ref-neyman1937outline" class="csl-entry" role="listitem">
+Neyman, J. (1937). Outline of a Theory of Statistical Estimation Based on the Classical Theory of Probability. <em>Philosophical Transactions of the Royal Society of London. Series A</em>, <em>236</em>(767), 333-380. <a href="https://doi.org/10.1098/rsta.1937.0005">https://doi.org/10.1098/rsta.1937.0005</a>
+</div>
+<div id="ref-satterthwaite1946approximate" class="csl-entry" role="listitem">
+Satterthwaite, F. E. (1946). An Approximate Distribution of Estimates of Variance Components. <em>Biometrics Bulletin</em>, <em>2</em>(6), 110-114. <a href="https://doi.org/10.2307/3002019">https://doi.org/10.2307/3002019</a>
+</div>
+<div id="ref-student1908probable" class="csl-entry" role="listitem">
+Student. (1908). The Probable Error of a Mean. <em>Biometrika</em>, <em>6</em>(1), 1-25. <a href="https://doi.org/10.1093/biomet/6.1.1">https://doi.org/10.1093/biomet/6.1.1</a>
+</div>
+<div id="ref-wasserman2004all" class="csl-entry" role="listitem">
+Wasserman, L. (2004). <em>All of statistics: A concise course in statistical inference</em>. Springer. <a href="https://doi.org/10.1007/978-0-387-21736-9">https://doi.org/10.1007/978-0-387-21736-9</a>
+</div>
+<div id="ref-wasserstein2016asa" class="csl-entry" role="listitem">
+Wasserstein, R. L., &amp; Lazar, N. A. (2016). The <span>ASA</span> Statement on p-Values: Context, Process, and Purpose. <em>The American Statistician</em>, <em>70</em>(2), 129-133. <a href="https://doi.org/10.1080/00031305.2016.1154108">https://doi.org/10.1080/00031305.2016.1154108</a>
+</div>
+<div id="ref-welch1947generalization" class="csl-entry" role="listitem">
+Welch, B. L. (1947). The Generalization of <span>«Student’s»</span> Problem when Several Different Population Variances are Involved. <em>Biometrika</em>, <em>34</em>(1–2), 28-35. <a href="https://doi.org/10.1093/biomet/34.1-2.28">https://doi.org/10.1093/biomet/34.1-2.28</a>
+</div>
+</div>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="index_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="index_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true,"numbers":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'fast',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 6.0e-2,
+
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <!--
+      Botones de arriba a la derecha, con el mismo aspecto que los del libro:
+      Aa (tamaño de letra, alto contraste y fuente legible), modo oscuro,
+      casita (índice de clases), libro (capítulo de la clase), pantalla completa
+      y versión para imprimir o guardar en PDF. El capítulo se toma del atributo
+      data-capitulo de la portada (.portada-clase). Los ajustes se guardan en el
+      navegador de quien mira la presentación.
+    -->
+    <style>
+      #barra-clase {
+        position: fixed; top: 0.6rem; right: 1rem; z-index: 40;
+        display: flex; gap: 0.35rem; align-items: center;
+      }
+      #barra-clase a, #barra-clase button {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 2.3rem; height: 2.3rem; padding: 0 0.55rem;
+        background: #fff; color: #212529;
+        border: 1px solid #ced4da; border-radius: 0.45rem;
+        font: 600 0.95rem/1 system-ui, sans-serif; cursor: pointer; text-decoration: none;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      }
+      #barra-clase a:hover, #barra-clase button:hover, #barra-clase button[aria-expanded="true"] { border-color: #1d8a99; color: #1d8a99; }
+      #barra-clase svg { width: 1.05rem; height: 1.05rem; }
+
+      #panel-clase {
+        position: fixed; top: 3.4rem; right: 1rem; z-index: 41; display: none;
+        width: 20rem; background: #fff; color: #212529;
+        border: 1px solid #ced4da; border-radius: 0.6rem;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); padding: 1rem;
+        font: 0.95rem/1.4 system-ui, sans-serif; text-align: left;
+      }
+      #panel-clase.abierto { display: block; }
+      #panel-clase .titulo { font-weight: 700; margin-bottom: 0.5rem; }
+      #panel-clase .fila { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0.6rem 0; }
+      #panel-clase button {
+        min-width: 2.4rem; padding: 0.3rem 0.6rem; border-radius: 0.4rem; cursor: pointer;
+        border: 1px solid #ced4da; background: #fff; color: #212529; font: inherit;
+      }
+      #panel-clase button[aria-pressed="true"] { background: #1d8a99; border-color: #1d8a99; color: #fff; }
+      #panel-clase .restablecer { width: 100%; margin-top: 0.4rem; }
+
+      /* Botón del menú (abajo a la izquierda): visible sobre cualquier fondo */
+      .reveal .slide-menu-button { left: 12px !important; bottom: 10px !important; }
+      .reveal .slide-menu-button > a {
+        display: inline-flex !important; align-items: center; justify-content: center;
+        width: 2.4rem; height: 2.4rem; background: #fff !important; color: #0f5560 !important;
+        border: 1px solid #ced4da; border-radius: 0.45rem; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+        opacity: 1 !important; font-size: 1.1rem;
+      }
+      .reveal .slide-menu-button > a:hover { border-color: #1d8a99; color: #1d8a99 !important; }
+      .reveal .slide-menu-button svg, .reveal .slide-menu-button i { color: #0f5560 !important; fill: #0f5560 !important; }
+
+      /* Fuente legible */
+      html.clase-legible .reveal .slides, html.clase-legible .reveal .slides :is(h1, h2, h3, p, li, td, th, figcaption, caption) {
+        font-family: Verdana, Tahoma, "Segoe UI", sans-serif !important; letter-spacing: 0.01em;
+      }
+
+      /* Alto contraste */
+      html.clase-contraste .reveal .slides section:not(.portada-clase):not(.separador) :is(p, li, td, th, h2, h3, span, figcaption, caption) { color: #000 !important; }
+      html.clase-contraste .reveal .slides a { color: #0033cc !important; text-decoration: underline !important; }
+
+      /* Modo oscuro */
+      html.clase-oscuro .reveal-viewport, html.clase-oscuro body { background: #16191f !important; }
+      html.clase-oscuro .reveal { color: #dee2e6; }
+      html.clase-oscuro .reveal .slides section:not(.portada-clase):not(.separador) :is(p, li, td, figcaption, caption, span, div) { color: #dee2e6; }
+      html.clase-oscuro .reveal h2, html.clase-oscuro .reveal h3, html.clase-oscuro .reveal table th { color: #7fd0da !important; border-color: rgba(127, 208, 218, 0.35) !important; }
+      html.clase-oscuro .reveal a { color: #7fd0da; }
+      html.clase-oscuro .reveal table td { border-color: #3a3f47 !important; }
+      html.clase-oscuro .reveal table tr:hover td { background: #1e3a3f; }
+      html.clase-oscuro .reveal .slides img, html.clase-oscuro .reveal .slides svg:not(#barra-clase svg) { background: #fff; border-radius: 6px; }
+      html.clase-oscuro .reveal .explorador svg text { fill: #333; }
+      html.clase-oscuro .reveal div.callout { background: #1f242c !important; }
+      html.clase-oscuro .reveal .pregunta { background: rgba(127, 208, 218, 0.10); }
+      html.clase-oscuro .reveal pre, html.clase-oscuro .reveal pre code, html.clase-oscuro .reveal div.sourceCode { background: #1f242c !important; color: #dee2e6; }
+      html.clase-oscuro .reveal code { color: #f0b37e; }
+      html.clase-oscuro .reveal .explorador input, html.clase-oscuro .reveal .explorador select { background: #1f242c; color: #dee2e6; border: 1px solid #555; }
+      html.clase-oscuro .reveal .footer, html.clase-oscuro .reveal .slide-number { color: #9aa0a6 !important; }
+      html.clase-oscuro.clase-contraste .reveal .slides section:not(.portada-clase):not(.separador) :is(p, li, td, th, h2, h3, span, figcaption, caption) { color: #fff !important; }
+      html.clase-oscuro.clase-contraste .reveal .slides a { color: #ffd84d !important; }
+
+      @media print { #barra-clase, #panel-clase { display: none !important; } }
+    </style>
+    <script>
+    (function () {
+      var CLAVE = "clases-estadistica-lectura";
+      var ESCALAS = [0.9, 1, 1.12, 1.25, 1.4];
+      var ajustes = { escala: 1, contraste: false, legible: false, oscuro: false };
+      try {
+        var guardado = JSON.parse(localStorage.getItem(CLAVE) || "null");
+        if (guardado) Object.assign(ajustes, guardado);
+      } catch (e) { /* sin almacenamiento: valores de fábrica */ }
+      function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(ajustes)); } catch (e) {} }
+
+      var ICONO_LUNA = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg>';
+      var ICONO_SOL = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg>';
+
+      var barra = document.createElement("div");
+      barra.id = "barra-clase";
+      var portada = document.querySelector(".portada-clase");
+      var cap = portada ? portada.getAttribute("data-capitulo") : null;
+      var html = '<button type="button" id="boton-acceso" aria-expanded="false" aria-controls="panel-clase" title="Tamaño de letra, contraste y fuente" aria-label="Opciones de lectura">Aa</button>';
+      html += '<button type="button" id="boton-oscuro" title="Modo claro u oscuro" aria-label="Cambiar entre modo claro y oscuro"></button>';
+      html += '<a href="#/indice" id="boton-indice" title="Índice de clases del tema" aria-label="Índice de clases del tema">' +
+        '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"/></svg></a>';
+      if (cap) {
+        html += '<a href="' + cap + '" target="_blank" rel="noopener" title="Abrir el capítulo del libro" aria-label="Abrir el capítulo del libro">' +
+          '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/></svg></a>';
+      }
+      html += '<button type="button" id="boton-pantalla" title="Pantalla completa (tecla F)" aria-label="Pantalla completa">' +
+        '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.5 1a.5.5 0 0 0-.5.5v4a.5.5 0 0 1-1 0v-4A1.5 1.5 0 0 1 1.5 0h4a.5.5 0 0 1 0 1zM10 .5a.5.5 0 0 1 .5-.5h4A1.5 1.5 0 0 1 16 1.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 1-.5-.5M.5 10a.5.5 0 0 1 .5.5v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 1 0 1h-4A1.5 1.5 0 0 1 0 14.5v-4a.5.5 0 0 1 .5-.5m15 0a.5.5 0 0 1 .5.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a.5.5 0 0 1 0-1h4a.5.5 0 0 0 .5-.5v-4a.5.5 0 0 1 .5-.5"/></svg></button>';
+      html += '<a href="?print-pdf" target="_blank" title="Versión para imprimir o guardar en PDF" aria-label="Versión para imprimir">' +
+        '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"/><path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1"/></svg></a>';
+      barra.innerHTML = html;
+      document.body.appendChild(barra);
+      // La casita lleva a la diapositiva con el índice de clases del mismo archivo,
+      // así funciona también sin conexión y con el archivo descargado.
+      document.getElementById("boton-indice").addEventListener("click", function (e) {
+        var s = document.getElementById("indice");
+        if (s && window.Reveal) {
+          e.preventDefault();
+          var k = Reveal.getIndices(s);
+          Reveal.slide(k.h, k.v);
+        }
+      });
+
+      var panel = document.createElement("div");
+      panel.id = "panel-clase";
+      panel.setAttribute("role", "dialog");
+      panel.setAttribute("aria-label", "Opciones de lectura");
+      panel.innerHTML = '<div class="titulo">Opciones de lectura</div>' +
+        '<div class="fila"><span>Tamaño del texto</span><span>' +
+          '<button type="button" id="lect-menos" aria-label="Texto más pequeño">A−</button> ' +
+          '<button type="button" id="lect-tamano" title="Tamaño normal">100 %</button> ' +
+          '<button type="button" id="lect-mas" aria-label="Texto más grande">A+</button></span></div>' +
+        '<div class="fila"><span>Alto contraste</span><button type="button" id="lect-contraste" aria-pressed="false">Activar</button></div>' +
+        '<div class="fila"><span>Fuente más legible</span><button type="button" id="lect-legible" aria-pressed="false">Activar</button></div>' +
+        '<button type="button" class="restablecer" id="lect-restablecer">Restablecer</button>';
+      document.body.appendChild(panel);
+
+      function aplicar() {
+        var raiz = document.documentElement;
+        var reveal = document.querySelector(".reveal");
+        if (reveal) reveal.style.setProperty("--r-main-font-size", (32 * ajustes.escala) + "px");
+        if (reveal) reveal.style.fontSize = ajustes.escala === 1 ? "" : (32 * ajustes.escala) + "px";
+        raiz.classList.toggle("clase-contraste", !!ajustes.contraste);
+        raiz.classList.toggle("clase-legible", !!ajustes.legible);
+        raiz.classList.toggle("clase-oscuro", !!ajustes.oscuro);
+        document.getElementById("lect-contraste").setAttribute("aria-pressed", String(!!ajustes.contraste));
+        document.getElementById("lect-contraste").textContent = ajustes.contraste ? "Activo" : "Activar";
+        document.getElementById("lect-legible").setAttribute("aria-pressed", String(!!ajustes.legible));
+        document.getElementById("lect-legible").textContent = ajustes.legible ? "Activo" : "Activar";
+        document.getElementById("lect-tamano").textContent = Math.round(ajustes.escala * 100) + " %";
+        document.getElementById("boton-oscuro").innerHTML = ajustes.oscuro ? ICONO_SOL : ICONO_LUNA;
+      }
+      function cambiarEscala(paso) {
+        var k = ESCALAS.indexOf(ajustes.escala);
+        if (k < 0) k = 1;
+        ajustes.escala = paso === 0 ? 1 : ESCALAS[Math.min(Math.max(k + paso, 0), ESCALAS.length - 1)];
+        aplicar(); guardar();
+        if (window.Reveal && Reveal.layout) Reveal.layout();
+      }
+      document.getElementById("lect-menos").addEventListener("click", function () { cambiarEscala(-1); });
+      document.getElementById("lect-mas").addEventListener("click", function () { cambiarEscala(1); });
+      document.getElementById("lect-tamano").addEventListener("click", function () { cambiarEscala(0); });
+      document.getElementById("lect-contraste").addEventListener("click", function () { ajustes.contraste = !ajustes.contraste; aplicar(); guardar(); });
+      document.getElementById("lect-legible").addEventListener("click", function () { ajustes.legible = !ajustes.legible; aplicar(); guardar(); });
+      document.getElementById("lect-restablecer").addEventListener("click", function () {
+        ajustes = { escala: 1, contraste: false, legible: false, oscuro: ajustes.oscuro }; aplicar(); guardar();
+      });
+      var botonAcceso = document.getElementById("boton-acceso");
+      botonAcceso.addEventListener("click", function () {
+        var abierto = panel.classList.toggle("abierto");
+        botonAcceso.setAttribute("aria-expanded", String(abierto));
+      });
+      document.addEventListener("click", function (e) {
+        if (panel.classList.contains("abierto") && !panel.contains(e.target) && e.target !== botonAcceso) {
+          panel.classList.remove("abierto"); botonAcceso.setAttribute("aria-expanded", "false");
+        }
+      });
+      // Que las teclas del panel no muevan las diapositivas
+      panel.addEventListener("keydown", function (e) { e.stopPropagation(); });
+      document.getElementById("boton-oscuro").addEventListener("click", function () {
+        ajustes.oscuro = !ajustes.oscuro; aplicar(); guardar();
+      });
+      document.getElementById("boton-pantalla").addEventListener("click", function () {
+        var el = document.documentElement;
+        if (!document.fullscreenElement) { if (el.requestFullscreen) el.requestFullscreen(); }
+        else if (document.exitFullscreen) document.exitFullscreen();
+      });
+      aplicar();
+    })();
+    </script>
+    <!--
+      Ampliar imágenes con un clic: muestra la imagen sobre la diapositiva, al
+      tamaño de la ventana. Se cierra con otro clic o con la tecla Esc.
+      No aplica a la portada ni a los logos.
+    -->
+    <style>
+      #zoom-clase {
+        position: fixed; inset: 0; z-index: 60; display: none;
+        background: rgba(0, 0, 0, 0.82); cursor: zoom-out;
+        align-items: center; justify-content: center;
+      }
+      #zoom-clase.abierto { display: flex; }
+      #zoom-clase img {
+        max-width: 94vw; max-height: 92vh; width: auto; height: auto;
+        background: #fff; border-radius: 6px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      }
+      #zoom-clase .cerrar {
+        position: absolute; top: 0.8rem; right: 1.1rem; color: #fff;
+        font: 600 1rem/1 system-ui, sans-serif; opacity: 0.85;
+      }
+    </style>
+    <script>
+    (function () {
+      var capa = document.createElement("div");
+      capa.id = "zoom-clase";
+      capa.setAttribute("role", "dialog");
+      capa.setAttribute("aria-label", "Imagen ampliada");
+      capa.innerHTML = '<span class="cerrar">Esc o clic para cerrar</span><img alt="">';
+      document.body.appendChild(capa);
+      var grande = capa.querySelector("img");
+      function cerrar() { capa.classList.remove("abierto"); grande.removeAttribute("src"); }
+      capa.addEventListener("click", cerrar);
+      document.addEventListener("keydown", function (e) {
+        if (capa.classList.contains("abierto")) { e.stopPropagation(); e.preventDefault(); if (e.key === "Escape" || e.key === " " || e.key === "Enter") cerrar(); }
+      }, true);
+      function marcar() {
+        document.querySelectorAll(".reveal .slides section:not(.portada-clase) img").forEach(function (im) {
+          if (im.closest(".logos") || im.classList.contains("ampliable")) return;
+          im.classList.add("ampliable");
+          im.addEventListener("click", function (e) {
+            e.preventDefault(); e.stopPropagation();
+            grande.src = im.currentSrc || im.src;
+            grande.alt = im.alt || "";
+            capa.classList.add("abierto");
+          });
+        });
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", marcar); else marcar();
+      window.addEventListener("load", marcar);
+    })();
+    </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
+    <script id="quarto-html-after-body" type="application/javascript">
+    window.document.addEventListener("DOMContentLoaded", function (event) {
+      const toggleBodyColorMode = (bsSheetEl) => {
+        const mode = bsSheetEl.getAttribute("data-mode");
+        const bodyEl = window.document.querySelector("body");
+        if (mode === "dark") {
+          bodyEl.classList.add("quarto-dark");
+          bodyEl.classList.remove("quarto-light");
+        } else {
+          bodyEl.classList.add("quarto-light");
+          bodyEl.classList.remove("quarto-dark");
+        }
+      }
+      const toggleBodyColorPrimary = () => {
+        const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+        if (bsSheetEl) {
+          toggleBodyColorMode(bsSheetEl);
+        }
+      }
+      toggleBodyColorPrimary();  
+      const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+      tabsets.forEach(function(tabset) {
+        const tabby = new Tabby('#' + tabset.id);
+      });
+      const isCodeAnnotation = (el) => {
+        for (const clz of el.classList) {
+          if (clz.startsWith('code-annotation-')) {                     
+            return true;
+          }
+        }
+        return false;
+      }
+      const onCopySuccess = function(e) {
+        // button target
+        const button = e.trigger;
+        // don't keep focus
+        button.blur();
+        // flash "checked"
+        button.classList.add('code-copy-button-checked');
+        var currentTitle = button.getAttribute("title");
+        button.setAttribute("title", "Copiado");
+        let tooltip;
+        if (window.bootstrap) {
+          button.setAttribute("data-bs-toggle", "tooltip");
+          button.setAttribute("data-bs-placement", "left");
+          button.setAttribute("data-bs-title", "Copiado");
+          tooltip = new bootstrap.Tooltip(button, 
+            { trigger: "manual", 
+              customClass: "code-copy-button-tooltip",
+              offset: [0, -8]});
+          tooltip.show();    
+        }
+        setTimeout(function() {
+          if (tooltip) {
+            tooltip.hide();
+            button.removeAttribute("data-bs-title");
+            button.removeAttribute("data-bs-toggle");
+            button.removeAttribute("data-bs-placement");
+          }
+          button.setAttribute("title", currentTitle);
+          button.classList.remove('code-copy-button-checked');
+        }, 1000);
+        // clear code selection
+        e.clearSelection();
+      }
+      const getTextToCopy = function(trigger) {
+          const codeEl = trigger.previousElementSibling.cloneNode(true);
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+      }
+      const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+        text: getTextToCopy
+      });
+      clipboard.on('success', onCopySuccess);
+      if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+        const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+          text: getTextToCopy,
+          container: window.document.getElementById('quarto-embedded-source-code-modal')
+        });
+        clipboardModal.on('success', onCopySuccess);
+      }
+        var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+        var mailtoRegex = new RegExp(/^mailto:/);
+          var filterRegex = new RegExp('/' + window.location.host + '/');
+        var isInternal = (href) => {
+            return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+        }
+        // Inspect non-navigation links and adorn them if external
+     	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+        for (var i=0; i<links.length; i++) {
+          const link = links[i];
+          if (!isInternal(link.href)) {
+            // undo the damage that might have been done by quarto-nav.js in the case of
+            // links that we want to consider external
+            if (link.dataset.originalHref !== undefined) {
+              link.href = link.dataset.originalHref;
+            }
+              // target, if specified
+              link.setAttribute("target", "_blank");
+              if (link.getAttribute("rel") === null) {
+                link.setAttribute("rel", "noopener");
+              }
+          }
+        }
+      function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+        const config = {
+          allowHTML: true,
+          maxWidth: 500,
+          delay: 100,
+          arrow: false,
+          appendTo: function(el) {
+              return el.closest('section.slide') || el.parentElement;
+          },
+          interactive: true,
+          interactiveBorder: 10,
+          theme: 'light-border',
+          placement: 'bottom-start',
+        };
+        if (contentFn) {
+          config.content = contentFn;
+        }
+        if (onTriggerFn) {
+          config.onTrigger = onTriggerFn;
+        }
+        if (onUntriggerFn) {
+          config.onUntrigger = onUntriggerFn;
+        }
+          config['offset'] = [0,0];
+          config['maxWidth'] = 700;
+        window.tippy(el, config); 
+      }
+      const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+      for (var i=0; i<noterefs.length; i++) {
+        const ref = noterefs[i];
+        tippyHover(ref, function() {
+          // use id or data attribute instead here
+          let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+          try { href = new URL(href).hash; } catch {}
+          const id = href.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note) {
+            return note.innerHTML;
+          } else {
+            return "";
+          }
+        });
+      }
+      const findCites = (el) => {
+        const parentEl = el.parentElement;
+        if (parentEl) {
+          const cites = parentEl.dataset.cites;
+          if (cites) {
+            return {
+              el,
+              cites: cites.split(' ')
+            };
+          } else {
+            return findCites(el.parentElement)
+          }
+        } else {
+          return undefined;
+        }
+      };
+      var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+      for (var i=0; i<bibliorefs.length; i++) {
+        const ref = bibliorefs[i];
+        const citeInfo = findCites(ref);
+        if (citeInfo) {
+          tippyHover(citeInfo.el, function() {
+            var popup = window.document.createElement('div');
+            citeInfo.cites.forEach(function(cite) {
+              var citeDiv = window.document.createElement('div');
+              citeDiv.classList.add('hanging-indent');
+              citeDiv.classList.add('csl-entry');
+              var biblioDiv = window.document.getElementById('ref-' + cite);
+              if (biblioDiv) {
+                citeDiv.innerHTML = biblioDiv.innerHTML;
+              }
+              popup.appendChild(citeDiv);
+            });
+            return popup.innerHTML;
+          });
+        }
+      }
+    });
+    </script>
+    
+
+</body></html>

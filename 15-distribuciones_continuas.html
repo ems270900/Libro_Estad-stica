@@ -1,0 +1,2613 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>15&nbsp; Distribuciones continuas – Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./16-distribucion_normal.html" rel="next">
+<link href="./14-distribuciones_discretas.html" rel="prev">
+<link href="./assets/img/favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-01681a44d3a2f6fd3915b4d56b0994bb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-47c0c178f2f3c07e1e60377bb3981796.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<link href="site_libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="site_libs/datatables-binding-0.31/datatables.js"></script>
+<script src="site_libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
+<link href="site_libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="site_libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="site_libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script>
+<link href="site_libs/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet">
+<script src="site_libs/crosstalk-1.2.1/js/crosstalk.min.js"></script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./13-variables_aleatorias.html">Variables aleatorias y distribuciones</a></li><li class="breadcrumb-item"><a href="./15-distribuciones_continuas.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Distribuciones continuas</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/ems270900/Libro_Estad-stica" title="Ejecutar el código" class="quarto-navigation-tool px-1" aria-label="Ejecutar el código"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alternar modo lector">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+    <div id="quarto-search" class="quarto-navigation-tool px-1" title="Buscar"></div>
+</div>
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./welcome.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introducción</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Primeros pasos con R y RStudio</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-r_rstudio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Instalación y primer recorrido por RStudio</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-objetos_operadores.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">R como calculadora: objetos, tipos de datos y operadores</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-datos_dataframes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Datos en R: data frames y manipulación</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-graficos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Gráficos en R</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-rmarkdown.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Documentos reproducibles con R Markdown</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-programacion_simulacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Programación y simulación en R</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Estadística descriptiva</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-estadistica_ingenieria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">La estadística en la ingeniería civil</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-presentacion_datos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Presentación de datos: cuadros y gráficos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-medidas_descriptivas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Medidas de tendencia central, posición y variabilidad</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Probabilidad</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-experimentos_eventos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Experimentos, eventos y axiomas de la probabilidad</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-tecnicas_conteo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Técnicas de conteo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-probabilidad_condicional.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Probabilidad condicional, independencia y teorema de Bayes</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Variables aleatorias y distribuciones</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-variables_aleatorias.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Variables aleatorias</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-distribuciones_discretas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Distribuciones discretas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-distribuciones_continuas.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Distribuciones continuas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-distribucion_normal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">La distribución normal y sus aproximaciones</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-distribuciones_muestrales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Muestreo, distribuciones muestrales y teorema del límite central</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Inferencia estadística</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./18-estimacion_puntual.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Estimación puntual</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-intervalos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Intervalos de confianza, de predicción y de tolerancia</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-pruebas_fundamentos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Pruebas de hipótesis: fundamentos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-pruebas_una_poblacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Pruebas para una población</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-pruebas_dos_poblaciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Pruebas para dos poblaciones</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./23-pruebas_chi_cuadrado.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Pruebas chi-cuadrado</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Correlación y regresión</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-correlacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Asociación y correlación</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./25-regresion_simple.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Regresión lineal simple</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-regresion_multiple.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Regresión lineal múltiple</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./27-diagnostico_regresion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Supuestos, diagnóstico y medidas remediales</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Diseño de experimentos</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./28-anova_un_factor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Principios del diseño experimental y ANOVA de un factor</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./29-comparaciones_bloques.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Comparaciones múltiples y diseño en bloques</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./30-factoriales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Diseños factoriales</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./epilogo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Palabras finales</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./99-Referencias.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencias</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apéndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./A-tablas_estadisticas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Tablas estadísticas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-funciones_r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Funciones de R usadas en el libro</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./C-glosario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glosario español-inglés</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#sec-cont-parametros" id="toc-sec-cont-parametros" class="nav-link active" data-scroll-target="#sec-cont-parametros"><span class="header-section-number">15.1</span> Parámetros de una distribución continua</a></li>
+  <li><a href="#sec-cont-uniforme" id="toc-sec-cont-uniforme" class="nav-link" data-scroll-target="#sec-cont-uniforme"><span class="header-section-number">15.2</span> Distribución uniforme continua</a></li>
+  <li><a href="#sec-cont-exponencial" id="toc-sec-cont-exponencial" class="nav-link" data-scroll-target="#sec-cont-exponencial"><span class="header-section-number">15.3</span> Distribución exponencial</a>
+  <ul class="collapse">
+  <li><a href="#falta-de-memoria" id="toc-falta-de-memoria" class="nav-link" data-scroll-target="#falta-de-memoria"><span class="header-section-number">15.3.1</span> Falta de memoria</a></li>
+  </ul></li>
+  <li><a href="#sec-cont-gamma" id="toc-sec-cont-gamma" class="nav-link" data-scroll-target="#sec-cont-gamma"><span class="header-section-number">15.4</span> Distribución gamma</a></li>
+  <li><a href="#sec-cont-beta" id="toc-sec-cont-beta" class="nav-link" data-scroll-target="#sec-cont-beta"><span class="header-section-number">15.5</span> Distribución beta</a></li>
+  <li><a href="#sec-cont-lognormal" id="toc-sec-cont-lognormal" class="nav-link" data-scroll-target="#sec-cont-lognormal"><span class="header-section-number">15.6</span> Distribución log-normal</a></li>
+  <li><a href="#sec-cont-weibull" id="toc-sec-cont-weibull" class="nav-link" data-scroll-target="#sec-cont-weibull"><span class="header-section-number">15.7</span> Distribución de Weibull</a></li>
+  <li><a href="#sec-cont-gumbel" id="toc-sec-cont-gumbel" class="nav-link" data-scroll-target="#sec-cont-gumbel"><span class="header-section-number">15.8</span> Distribución de valores extremos de Gumbel</a></li>
+  <li><a href="#sec-cont-interactivo" id="toc-sec-cont-interactivo" class="nav-link" data-scroll-target="#sec-cont-interactivo"><span class="header-section-number">15.9</span> Explorar las distribuciones continuas</a>
+  <ul class="collapse">
+  <li><a href="#el-proceso-de-poisson" id="toc-el-proceso-de-poisson" class="nav-link" data-scroll-target="#el-proceso-de-poisson"><span class="header-section-number">15.9.1</span> El proceso de Poisson</a></li>
+  </ul></li>
+  <li><a href="#sec-cont-elegir" id="toc-sec-cont-elegir" class="nav-link" data-scroll-target="#sec-cont-elegir"><span class="header-section-number">15.10</span> Cómo elegir la distribución</a></li>
+  <li><a href="#sec-cont-errores" id="toc-sec-cont-errores" class="nav-link" data-scroll-target="#sec-cont-errores"><span class="header-section-number">15.11</span> Errores comunes con las distribuciones continuas</a></li>
+  <li><a href="#ejercicios-propuestos" id="toc-ejercicios-propuestos" class="nav-link" data-scroll-target="#ejercicios-propuestos"><span class="header-section-number">15.12</span> Ejercicios propuestos</a></li>
+  <li><a href="#lecturas-recomendadas" id="toc-lecturas-recomendadas" class="nav-link" data-scroll-target="#lecturas-recomendadas"><span class="header-section-number">15.13</span> Lecturas recomendadas</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./13-variables_aleatorias.html">Variables aleatorias y distribuciones</a></li><li class="breadcrumb-item"><a href="./15-distribuciones_continuas.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Distribuciones continuas</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Distribuciones continuas</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>El tiempo hasta la próxima tormenta intensa, la vida útil de una bomba, el porcentaje de finos de un material de préstamo o el caudal máximo de un río en un año son variables continuas. Para cada una se puede escribir una densidad a la medida, como en el capítulo 13, pero casi nunca hace falta: unas pocas familias de densidades con nombre cubren la gran mayoría de los casos de ingeniería. Este capítulo presenta seis de ellas (uniforme, exponencial, gamma, beta, log-normal y Weibull), explica de qué situación física sale cada una y muestra cómo calcular probabilidades a mano y con R. La distribución normal, la más usada de todas, tiene su propio capítulo, el 16.</p>
+<p>Trabajar con una distribución continua sigue casi siempre los mismos cuatro pasos, y conviene tenerlos presentes en cada sección:</p>
+<ol type="1">
+<li><strong>Elegir la familia</strong> a partir de la física del problema: ¿la variable es un tiempo de espera, una proporción, un valor máximo, el producto de muchos factores?</li>
+<li><strong>Estimar los parámetros</strong> con los datos, casi siempre igualando la media (y a veces la varianza) del modelo con las de la muestra. El capítulo 18 presenta métodos más finos.</li>
+<li><strong>Comprobar el ajuste</strong> comparando el histograma con la densidad, o las proporciones observadas con las del modelo.</li>
+<li><strong>Calcular</strong> probabilidades y cuantiles con la FDA, a mano o con las funciones <code>p</code> y <code>q</code> de R.</li>
+</ol>
+<p>Cada distribución del capítulo se presenta con la misma estructura: de qué situación física sale, sus fórmulas, cuándo usarla, cuándo no y un ejemplo resuelto.</p>
+<section id="sec-cont-parametros" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="sec-cont-parametros"><span class="header-section-number">15.1</span> Parámetros de una distribución continua</h2>
+<p>Igual que en las distribuciones discretas (capítulo 14), cada familia continua tiene una fórmula y unos parámetros. Los parámetros de las densidades suelen cumplir uno de tres papeles:</p>
+<ul>
+<li><strong>Localización.</strong> Mueve la curva a la izquierda o a la derecha sin cambiar su forma, como la media de la normal.</li>
+<li><strong>Escala.</strong> Estira o comprime la curva a lo largo del eje horizontal. Si los datos pasan de horas a días, cambia la escala.</li>
+<li><strong>Forma.</strong> Cambia el aspecto de la curva: más o menos asimétrica, con un pico o sin él.</li>
+</ul>
+<p>La <a href="#fig-cont-papeles" class="quarto-xref">Figura&nbsp;<span>15.1</span></a> muestra el efecto de cada tipo de parámetro. Distinguirlos ayuda a leer cualquier distribución nueva: los parámetros de localización y escala tienen las unidades de la variable (MPa, horas, m³/s), mientras que los de forma no tienen unidades.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-cont-papeles" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tres paneles: en el primero la misma curva desplazada a la derecha; en el segundo una curva estirada y más baja; en el tercero curvas gamma que pasan de decrecientes a casi simétricas" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cont-papeles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="15-distribuciones_continuas_files/figure-html/fig-cont-papeles-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;15.1: Efecto de los parámetros de localización, escala y forma."><img src="15-distribuciones_continuas_files/figure-html/fig-cont-papeles-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Tres paneles: en el primero la misma curva desplazada a la derecha; en el segundo una curva estirada y más baja; en el tercero curvas gamma que pasan de decrecientes a casi simétricas"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cont-papeles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;15.1: Efecto de los parámetros de localización, escala y forma.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>En R, cada distribución continua tiene las mismas cuatro funciones que las discretas (<code>d</code>, <code>p</code>, <code>q</code> y <code>r</code>), con una diferencia de significado en la primera: <code>d</code> ya no da una probabilidad, sino la altura de la densidad <span class="math inline">\(f_X(x)\)</span>. Las raíces de este capítulo son <code>unif</code>, <code>exp</code>, <code>gamma</code>, <code>beta</code>, <code>lnorm</code> y <code>weibull</code>. Las probabilidades se calculan siempre con <code>p</code> (la FDA) y los valores que dejan cierta probabilidad a su izquierda, con <code>q</code> (el cuantil).</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Cuidado">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Cuidado
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un mismo modelo se puede escribir con parámetros distintos. La exponencial, por ejemplo, se escribe con la tasa <span class="math inline">\(\lambda\)</span> o con la media <span class="math inline">\(1/\lambda\)</span>; la gamma, con escala o con tasa. R usa la tasa en <code>pexp(x, rate = ...)</code> y acepta las dos formas en <code>pgamma()</code> (<code>rate</code> o <code>scale</code>). Antes de copiar una fórmula de otro libro o de usar una función, conviene revisar qué significa cada parámetro, y escribir siempre el nombre del argumento en R.</p>
+</div>
+</div>
+</section>
+<section id="sec-cont-uniforme" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="sec-cont-uniforme"><span class="header-section-number">15.2</span> Distribución uniforme continua</h2>
+<p>La uniforme continua describe una variable que puede caer en cualquier punto de un intervalo <span class="math inline">\([a, b]\)</span> con la misma probabilidad. Su densidad es una línea horizontal, de altura constante para que el área total sea 1:</p>
+<p><span id="eq-cont-uniforme"><span class="math display">\[
+f_X(x) = \frac{1}{b - a}, \qquad a \le x \le b
+\tag{15.1}\]</span></span></p>
+<p>y su FDA crece en línea recta desde 0 en <span class="math inline">\(a\)</span> hasta 1 en <span class="math inline">\(b\)</span>:</p>
+<p><span id="eq-cont-uniforme-fda"><span class="math display">\[
+F_X(x) = \frac{x - a}{b - a}, \qquad a \le x \le b
+\tag{15.2}\]</span></span></p>
+<p>donde <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span> son los extremos del intervalo, en las unidades de la variable. Su media está en el centro del intervalo y su varianza depende solo del ancho <span class="citation" data-cites="illowsky2018introductory">(Illowsky y Dean 2018, cap. 5)</span>:</p>
+<p><span id="eq-cont-uniforme-momentos"><span class="math display">\[
+E(X) = \frac{a + b}{2}, \qquad \operatorname{Var}(X) = \frac{(b - a)^2}{12}
+\tag{15.3}\]</span></span></p>
+<p>Por ejemplo, si un bus pasa cada 15 minutos exactos y una persona llega a la parada sin conocer el horario, su tiempo de espera es <span class="math inline">\(X \sim \text{U}(0, 15)\)</span>. La probabilidad de esperar más de 10 minutos es <span class="math inline">\(1 - F_X(10) = 1 - 10/15 = 1/3\)</span>; la espera media es 7.5 minutos y la desviación estándar es <span class="math inline">\(15/\sqrt{12} = 4.33\)</span> minutos. En R: <code>punif(10, min = 0, max = 15, lower.tail = FALSE)</code>. La uniforme sirve también como modelo cuando solo se conocen los límites de una variable y no hay razón para preferir ningún valor dentro de ellos, y es la base de la simulación: <code>runif()</code> genera los números al azar con los que R construye todas las demás distribuciones.</p>
+<p>La uniforme conviene cuando el mecanismo físico hace igualmente probable cualquier punto del intervalo: el instante de llegada a una parada sin horario, la posición de un defecto a lo largo de una barra, el error de redondeo de una lectura. No conviene como modelo por defecto “porque no se sabe nada”: casi siempre se sabe algo, por ejemplo, que los valores centrales son más frecuentes que los extremos. En ese caso una distribución triangular o una beta describen mejor lo que se sabe.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Para profundizar">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Para profundizar
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Cómo convierte R números uniformes en cualquier distribución.</strong> Si <span class="math inline">\(U\)</span> es uniforme en <span class="math inline">\([0, 1]\)</span> y <span class="math inline">\(F\)</span> es una FDA continua y creciente, entonces <span class="math inline">\(X = F^{-1}(U)\)</span> tiene FDA <span class="math inline">\(F\)</span>. Es el método de la transformación inversa. Para la exponencial, <span class="math inline">\(F(t) = 1 - e^{-\lambda t}\)</span> se despeja como <span class="math inline">\(t = -\ln(1 - u)/\lambda\)</span>, así que <code>-log(1 - runif(1000)) / lambda</code> produce 1000 tiempos exponenciales, igual que <code>rexp(1000, lambda)</code>. Con este método se simularon los tiempos de reparación de la <a href="13-variables_aleatorias.html#fig-va-histograma-densidad" class="quarto-xref">Figura&nbsp;<span>13.4</span></a> del capítulo 13.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-cont-exponencial" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="sec-cont-exponencial"><span class="header-section-number">15.3</span> Distribución exponencial</h2>
+<div class="pregunta">
+<p>Si las tormentas intensas llegan en promedio cada 45 horas, ¿qué tan probable es que la próxima llegue en los próximos tres días?</p>
+</div>
+<p>En el capítulo 14 la distribución de Poisson contó cuántos eventos ocurren en un intervalo cuando los eventos llegan al azar a una tasa constante <span class="math inline">\(\lambda\)</span>. La exponencial mira el mismo proceso desde otro lado: mide el tiempo que pasa entre un evento y el siguiente. Si en un tiempo <span class="math inline">\(t\)</span> no ocurre ningún evento, el tiempo de espera <span class="math inline">\(T\)</span> es mayor que <span class="math inline">\(t\)</span>. Con la Poisson, la probabilidad de cero eventos en un intervalo de largo <span class="math inline">\(t\)</span> es <span class="math inline">\(e^{-\lambda t}\)</span>, así que <span class="math inline">\(P(T &gt; t) = e^{-\lambda t}\)</span>. De ahí salen la FDA y, derivando, la densidad:</p>
+<p><span id="eq-cont-exponencial"><span class="math display">\[
+F_T(t) = 1 - e^{-\lambda t}, \qquad f_T(t) = \lambda\, e^{-\lambda t}, \qquad t \ge 0
+\tag{15.4}\]</span></span></p>
+<p>donde <span class="math inline">\(\lambda\)</span> es la tasa de ocurrencia (eventos por unidad de tiempo) y <span class="math inline">\(t\)</span> es el tiempo de espera. La media y la varianza son <span class="citation" data-cites="illowsky2018introductory">(Illowsky y Dean 2018, cap. 5)</span></p>
+<p><span id="eq-cont-exponencial-momentos"><span class="math display">\[
+E(T) = \frac{1}{\lambda}, \qquad \operatorname{Var}(T) = \frac{1}{\lambda^2}
+\tag{15.5}\]</span></span></p>
+<p>La <a href="#fig-cont-proceso-poisson" class="quarto-xref">Figura&nbsp;<span>15.2</span></a> muestra las dos caras del mismo proceso. Arriba, una línea de tiempo con eventos que llegan al azar: los conteos por intervalo siguen una Poisson y los huecos entre eventos siguen una exponencial. Abajo, el histograma de esos huecos con la densidad exponencial encima. Los huecos cortos son los más frecuentes y los muy largos son raros, aunque los eventos lleguen “al azar”: esa es la forma típica de la exponencial, y explica por qué las llegadas aleatorias parecen formar grupos.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-cont-proceso-poisson" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Arriba, una línea de tiempo de 200 horas con marcas irregulares de eventos; abajo, histograma decreciente de los tiempos entre eventos con una curva exponencial encima" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cont-proceso-poisson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="15-distribuciones_continuas_files/figure-html/fig-cont-proceso-poisson-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;15.2: Proceso de Poisson y tiempos entre eventos."><img src="15-distribuciones_continuas_files/figure-html/fig-cont-proceso-poisson-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Arriba, una línea de tiempo de 200 horas con marcas irregulares de eventos; abajo, histograma decreciente de los tiempos entre eventos con una curva exponencial encima"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cont-proceso-poisson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;15.2: Proceso de Poisson y tiempos entre eventos.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La media es el tiempo promedio entre eventos y la desviación estándar es igual a la media. Una tasa de <span class="math inline">\(\lambda = 1/45\)</span> tormentas por hora equivale a un tiempo medio de 45 horas entre tormentas. De la FDA salen dos fórmulas que se usan mucho:</p>
+<p><span id="eq-cont-exponencial-colas"><span class="math display">\[
+P(T &gt; t) = e^{-\lambda t}, \qquad P(t_1 &lt; T \le t_2) = e^{-\lambda t_1} - e^{-\lambda t_2}
+\tag{15.6}\]</span></span></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Ejemplo: tiempo entre tormentas intensas">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Ejemplo: tiempo entre tormentas intensas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Planteamiento.</strong> En una cuenca, el tiempo entre tormentas de alta intensidad se modela con una distribución exponencial con media de 45 horas (dato hipotético). Se programa una reparación en el vertedor de una presa.</p>
+<ol type="a">
+<li>Calcule la probabilidad de que la próxima tormenta llegue en los próximos tres días.</li>
+<li>Calcule la probabilidad de que tarde más de cinco días.</li>
+<li>Calcule la media y la desviación estándar del tiempo de espera.</li>
+</ol>
+<p><strong>Solución:</strong></p>
+<ol type="1">
+<li>La tasa es <span class="math inline">\(\lambda = 1/45 = 0.0222\)</span> tormentas por hora. Las unidades deben coincidir: tres días son 72 h y cinco días son 120 h.</li>
+<li><ol type="a">
+<li>Con la <a href="#eq-cont-exponencial" class="quarto-xref">Ecuación&nbsp;<span>15.4</span></a>: <span class="math inline">\(P(T \le 72) = 1 - e^{-72/45} = 1 - e^{-1.6} = 1 - 0.2019 = 0.798\)</span>.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Con la <a href="#eq-cont-exponencial-colas" class="quarto-xref">Ecuación&nbsp;<span>15.6</span></a>: <span class="math inline">\(P(T &gt; 120) = e^{-120/45} = e^{-2.667} = 0.0695\)</span>.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Con la <a href="#eq-cont-exponencial-momentos" class="quarto-xref">Ecuación&nbsp;<span>15.5</span></a>: <span class="math inline">\(E(T) = 45\)</span> h y <span class="math inline">\(\sigma = 45\)</span> h.</li>
+</ol></li>
+</ol>
+<p><strong>Pseudocódigo</strong></p>
+<ol type="1">
+<li>Definir la tasa en las mismas unidades que los tiempos.</li>
+<li>Calcular las probabilidades con la fórmula de la FDA.</li>
+<li>Repetir con <code>pexp()</code>.</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>lambda <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">45</span>   <span class="co"># tormentas por hora</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) Fórmulas a mano</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>lambda <span class="sc">*</span> <span class="dv">72</span>)    <span class="co"># P(T &lt;= 72 h)</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.7981035</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="sc">-</span>lambda <span class="sc">*</span> <span class="dv">120</span>)       <span class="co"># P(T &gt; 120 h)</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.06948345</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3) Con R</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pexp</span>(<span class="dv">72</span>, <span class="at">rate =</span> lambda)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.7981035</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pexp</span>(<span class="dv">120</span>, <span class="at">rate =</span> lambda, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.06948345</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">media =</span> <span class="dv">1</span> <span class="sc">/</span> lambda, <span class="at">desv =</span> <span class="dv">1</span> <span class="sc">/</span> lambda)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>media  desv 
+   45    45 </code></pre>
+</div>
+</div>
+<p><strong>Interpretación.</strong> Si la reparación tarda tres días, hay un 80 % de probabilidad de que una tormenta intensa llegue antes de terminar. Solo en el 7 % de los casos hay cinco días seguidos sin tormenta, así que la obra debe planificarse para trabajar con el embalse expuesto o en otra época del año.</p>
+</div>
+</div>
+<section id="falta-de-memoria" class="level3" data-number="15.3.1">
+<h3 data-number="15.3.1" class="anchored" data-anchor-id="falta-de-memoria"><span class="header-section-number">15.3.1</span> Falta de memoria</h3>
+<p>La exponencial tiene una propiedad que la distingue de todas las demás distribuciones continuas: no tiene memoria. Si ya pasaron <span class="math inline">\(s\)</span> horas sin tormenta, la probabilidad de esperar <span class="math inline">\(t\)</span> horas más es la misma que al principio:</p>
+<p><span id="eq-cont-sin-memoria"><span class="math display">\[
+P(T &gt; s + t \mid T &gt; s) = P(T &gt; t)
+\tag{15.7}\]</span></span></p>
+<p>La demostración es corta: <span class="math inline">\(P(T &gt; s + t \mid T &gt; s) = e^{-\lambda(s + t)}/e^{-\lambda s} = e^{-\lambda t}\)</span>. En términos físicos, el proceso no “se cansa” ni “acumula”: el tiempo que ya pasó no dice nada sobre el que falta.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Cuidado">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Cuidado
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La falta de memoria es razonable para eventos que llegan al azar (tormentas, llegadas de vehículos, fallas por causas externas como un rayo), pero no para elementos que se desgastan. Una bomba con diez años de uso no tiene la misma probabilidad de durar un año más que una nueva. Para la vida útil de elementos que envejecen se usa la distribución de Weibull (<a href="#sec-cont-weibull" class="quarto-xref"><span>Sección 15.7</span></a>).</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Ejemplo: días entre fallas de las bombas de una estación">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Ejemplo: días entre fallas de las bombas de una estación
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Planteamiento.</strong> En una estación de bombeo de agua potable se registraron los días transcurridos entre 40 fallas consecutivas de las bombas (datos hipotéticos). Ajuste una distribución exponencial y úsela para estimar la probabilidad de que pase menos de una semana entre dos fallas, la mediana del tiempo entre fallas y el tiempo antes del cual ocurre el 10 % de las fallas.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="datos-ejemplo">
+<a href="data:text/csv;base64,ImZhbGxhIiwiZGlhcyIKMSwxMC4yCjIsOTcuMwozLDEyLjcKNCw4LjgKNSwzMy4xCjYsMTM3LjcKNywxNC42CjgsMC45CjksMjAuNwoxMCwxNS41CjExLDQuOQoxMiwzMC40CjEzLDI5LjMKMTQsNTYuMgoxNSwxNTguMgoxNiwxMDkuMQoxNyw0My42CjE4LDM4LjcKMTksMTE0LjQKMjAsMTUuOQoyMSwzNi41CjIyLDUzLjQKMjMsNDYuMQoyNCwzNC40CjI1LDIyNy41CjI2LDE2LjcKMjcsMjEuNAoyOCwyNi45CjI5LDguNgozMCwxMi44CjMxLDI3LjYKMzIsMzEuOAozMywzOS40CjM0LDQ5CjM1LDE3LjQKMzYsMjcuNAozNyw1MC44CjM4LDMzLjMKMzksMjMuNgo0MCw2NS42Cg==" download="dias_entre_fallas_bombas_hipotetico.csv" class="boton-datos">⬇ Descargar <code>dias_entre_fallas_bombas_hipotetico.csv</code></a>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-53d0a6813c2e33e1e895" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-53d0a6813c2e33e1e895">{"x":{"filter":"none","vertical":false,"data":[[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40],[10.2,97.3,12.7,8.800000000000001,33.1,137.7,14.6,0.9,20.7,15.5,4.9,30.4,29.3,56.2,158.2,109.1,43.6,38.7,114.4,15.9,36.5,53.4,46.1,34.4,227.5,16.7,21.4,26.9,8.6,12.8,27.6,31.8,39.4,49,17.4,27.4,50.8,33.3,23.6,65.59999999999999]],"container":"<table class=\"compact stripe hover\">\n  <thead>\n    <tr>\n      <th>Falla<\/th>\n      <th>Días desde la falla anterior<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":6,"lengthChange":false,"searching":false,"ordering":false,"autoWidth":false,"dom":"tip","language":{"info":"Filas _START_ a _END_ de _TOTAL_","infoEmpty":"Sin filas","paginate":{"previous":"Anterior","next":"Siguiente","first":"Primera","last":"Última"}},"columnDefs":[{"className":"dt-right","targets":[0,1]},{"name":"falla","targets":0},{"name":"dias","targets":1}],"order":[],"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+<p><strong>Solución:</strong></p>
+<ol type="1">
+<li>La media de la exponencial es <span class="math inline">\(1/\lambda\)</span>, así que la tasa se estima con el inverso del promedio: <span class="math inline">\(\bar{x} = 1802.4/40 = 45.06\)</span> días y <span class="math inline">\(\hat{\lambda} = 1/45.06 = 0.0222\)</span> fallas por día.</li>
+<li>Verificación rápida: la desviación estándar de los datos es 46.5 días, parecida a la media, como predice la <a href="#eq-cont-exponencial-momentos" class="quarto-xref">Ecuación&nbsp;<span>15.5</span></a>.</li>
+<li>Menos de una semana: <span class="math inline">\(P(T &lt; 7) = 1 - e^{-7/45.06} = 1 - e^{-0.1553} = 1 - 0.8562 = 0.144\)</span>.</li>
+<li>Mediana: es el valor <span class="math inline">\(m\)</span> con <span class="math inline">\(F(m) = 0.5\)</span>. Se despeja de <span class="math inline">\(1 - e^{-\lambda m} = 0.5\)</span>: <span class="math inline">\(m = \ln 2/\lambda = 0.6931 \times 45.06 = 31.2\)</span> días.</li>
+<li>Cuantil del 10 %: de <span class="math inline">\(1 - e^{-\lambda t} = 0.10\)</span> se despeja <span class="math inline">\(t = -\ln(0.90)/\lambda = 0.1054 \times 45.06 = 4.75\)</span> días.</li>
+</ol>
+<p><strong>Pseudocódigo</strong></p>
+<ol type="1">
+<li>Leer los datos y estimar <span class="math inline">\(\lambda\)</span> con el inverso de la media.</li>
+<li>Comparar la media con la desviación estándar.</li>
+<li>Calcular la probabilidad con la FDA y los cuantiles despejando de la FDA.</li>
+<li>Repetir con <code>pexp()</code> y <code>qexp()</code>, y comparar con las proporciones observadas.</li>
+<li>Dibujar el histograma con la densidad ajustada encima.</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) Datos y estimación de lambda</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>bombas <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"datos/dias_entre_fallas_bombas_hipotetico.csv"</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>t_dias <span class="ot">&lt;-</span> bombas<span class="sc">$</span>dias</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>lambda <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">mean</span>(t_dias)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) En la exponencial, media y desviación estándar son parecidas</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">media =</span> <span class="fu">mean</span>(t_dias), <span class="at">desv =</span> <span class="fu">sd</span>(t_dias), <span class="at">lambda =</span> lambda)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      media        desv      lambda 
+45.06000000 46.53207220  0.02219263 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3) A mano: probabilidad y cuantiles despejados de la FDA</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>lambda <span class="sc">*</span> <span class="dv">7</span>)        <span class="co"># P(T &lt; 7)</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.1438832</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> lambda             <span class="co"># mediana</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 31.23321</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="sc">-</span><span class="fu">log</span>(<span class="fl">0.90</span>) <span class="sc">/</span> lambda         <span class="co"># cuantil del 10 %</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4.747545</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4) Con R y con los datos</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pexp</span>(<span class="dv">7</span>, <span class="at">rate =</span> lambda)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.1438832</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">qexp</span>(<span class="fu">c</span>(<span class="fl">0.10</span>, <span class="fl">0.50</span>), <span class="at">rate =</span> lambda)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  4.747545 31.233212</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(t_dias <span class="sc">&lt;</span> <span class="dv">7</span>)            <span class="co"># proporción observada</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.05</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span>(t_dias)              <span class="co"># mediana observada</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 31.1</code></pre>
+</div>
+</div>
+<p>La <a href="#fig-cont-bombas" class="quarto-xref">Figura&nbsp;<span>15.3</span></a> compara el histograma de los datos con la densidad ajustada. El histograma se dibuja en escala de densidad (<code>after_stat(density)</code>) para que su área total sea 1 y se pueda comparar con la curva.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-cont-bombas" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Histograma muy asimétrico a la derecha, con la mayoría de los valores por debajo de 60 días y una curva exponencial decreciente encima" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cont-bombas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="15-distribuciones_continuas_files/figure-html/fig-cont-bombas-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;15.3: Días entre fallas y densidad exponencial."><img src="15-distribuciones_continuas_files/figure-html/fig-cont-bombas-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Histograma muy asimétrico a la derecha, con la mayoría de los valores por debajo de 60 días y una curva exponencial decreciente encima"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cont-bombas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;15.3: Días entre fallas y densidad exponencial.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación.</strong> El modelo predice que el 14 % de los intervalos entre fallas dura menos de una semana; en los datos, solo 2 de 40 (5 %) lo cumplen. La mediana observada (31.1 días) coincide con la del modelo (31.2 días). Con 40 datos, una diferencia como la de la cola izquierda puede deberse al azar; en el capítulo 23 se verá cómo decidirlo con una prueba de bondad de ajuste. Para mantenimiento, el dato útil es que la mitad de las veces la siguiente falla llega antes de un mes.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-cont-gamma" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="sec-cont-gamma"><span class="header-section-number">15.4</span> Distribución gamma</h2>
+<p>La exponencial mide la espera hasta el primer evento de un proceso de Poisson. La gamma mide la espera hasta el evento número <span class="math inline">\(\alpha\)</span>. Es el equivalente continuo de la binomial negativa del capítulo 14. Con parámetro de forma <span class="math inline">\(\alpha &gt; 0\)</span> y parámetro de escala <span class="math inline">\(\theta &gt; 0\)</span>, su densidad es <span class="citation" data-cites="wasserman2004all">(Wasserman 2004, cap. 2)</span></p>
+<p><span id="eq-cont-gamma"><span class="math display">\[
+f_X(x) = \frac{1}{\Gamma(\alpha)\, \theta^{\alpha}}\, x^{\alpha - 1}\, e^{-x/\theta}, \qquad x &gt; 0
+\tag{15.8}\]</span></span></p>
+<p>donde <span class="math inline">\(\Gamma(\alpha)\)</span> es la función gamma, que generaliza el factorial: para enteros, <span class="math inline">\(\Gamma(n) = (n - 1)!\)</span>, y en general se calcula con R (<code>gamma()</code>). Su media y su varianza son</p>
+<p><span id="eq-cont-gamma-momentos"><span class="math display">\[
+E(X) = \alpha\, \theta, \qquad \operatorname{Var}(X) = \alpha\, \theta^2
+\tag{15.9}\]</span></span></p>
+<p>Con <span class="math inline">\(\alpha = 1\)</span> la gamma es una exponencial con media <span class="math inline">\(\theta\)</span>. Cuando <span class="math inline">\(\alpha\)</span> es entero, la gamma es la suma de <span class="math inline">\(\alpha\)</span> exponenciales independientes con media <span class="math inline">\(\theta\)</span> y se le llama también distribución de Erlang. Con <span class="math inline">\(\alpha\)</span> no entero sigue siendo útil como modelo flexible para variables positivas y asimétricas: lluvias diarias, tiempos de viaje, volúmenes de escorrentía. La <a href="#fig-cont-gamma-formas" class="quarto-xref">Figura&nbsp;<span>15.4</span></a> muestra cómo el parámetro de forma pasa de una curva decreciente, como la exponencial, a una casi simétrica.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-cont-gamma-formas" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tres curvas: con alfa igual a 1 es decreciente, con 2 tiene un pico cerca de 1 y con 5 tiene un pico cerca de 4 y es casi simétrica" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cont-gamma-formas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="15-distribuciones_continuas_files/figure-html/fig-cont-gamma-formas-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;15.4: Densidad gamma para tres valores de α."><img src="15-distribuciones_continuas_files/figure-html/fig-cont-gamma-formas-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Tres curvas: con alfa igual a 1 es decreciente, con 2 tiene un pico cerca de 1 y con 5 tiene un pico cerca de 4 y es casi simétrica"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cont-gamma-formas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;15.4: Densidad gamma para tres valores de α.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Cuando <span class="math inline">\(\alpha\)</span> es entero, la FDA de la gamma se calcula a mano con la Poisson. Esperar más de <span class="math inline">\(x\)</span> hasta el evento número <span class="math inline">\(\alpha\)</span> equivale a que en el intervalo <span class="math inline">\([0, x]\)</span> ocurran menos de <span class="math inline">\(\alpha\)</span> eventos:</p>
+<p><span id="eq-cont-gamma-poisson"><span class="math display">\[
+P(X \le x) = 1 - \sum_{k=0}^{\alpha - 1} \frac{(x/\theta)^k\, e^{-x/\theta}}{k!}
+\tag{15.10}\]</span></span></p>
+<p>Siguiendo con las tormentas del ejemplo anterior (<span class="math inline">\(\theta = 45\)</span> h), la probabilidad de que lleguen tres tormentas en las próximas 72 h es, con <span class="math inline">\(x/\theta = 1.6\)</span>:</p>
+<p><span class="math display">\[
+P(X \le 72) = 1 - e^{-1.6}\left(1 + 1.6 + \frac{1.6^2}{2}\right) = 1 - 0.2019 \times 3.88 = 0.217
+\]</span></p>
+<p>En R: <code>pgamma(72, shape = 3, scale = 45)</code>, que da el mismo valor.</p>
+<p>¿Cuándo usar la gamma? Cuando la variable es un tiempo hasta que se acumulan varios eventos (la llegada del tercer camión, la tercera falla de un equipo) o, en general, una variable positiva con asimetría moderada a la derecha. En hidrología se usa mucho para la lluvia de los días lluviosos y para volúmenes de escorrentía <span class="citation" data-cites="chow1988applied">(Chow, Maidment, y Mays 1988)</span>. Su pariente cercano, la distribución de Pearson tipo III, es una gamma con un parámetro de localización adicional; aplicada a los logaritmos de los caudales da la log-Pearson tipo III, muy usada en el análisis de frecuencia de crecientes. No conviene cuando la cola derecha es muy larga, porque la gamma la subestima; ahí suele ajustar mejor la log-normal.</p>
+</section>
+<section id="sec-cont-beta" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="sec-cont-beta"><span class="header-section-number">15.5</span> Distribución beta</h2>
+<p>Las distribuciones anteriores sirven para variables positivas sin límite superior. Para proporciones y porcentajes, que están entre 0 y 1, se usa la beta. Con dos parámetros de forma <span class="math inline">\(\alpha &gt; 0\)</span> y <span class="math inline">\(\beta &gt; 0\)</span>, su densidad es <span class="citation" data-cites="wasserman2004all">(Wasserman 2004, cap. 2)</span></p>
+<p><span id="eq-cont-beta"><span class="math display">\[
+f_X(x) = \frac{\Gamma(\alpha + \beta)}{\Gamma(\alpha)\,\Gamma(\beta)}\, x^{\alpha - 1}\, (1 - x)^{\beta - 1}, \qquad 0 &lt; x &lt; 1
+\tag{15.11}\]</span></span></p>
+<p>con media y varianza</p>
+<p><span id="eq-cont-beta-momentos"><span class="math display">\[
+E(X) = \frac{\alpha}{\alpha + \beta}, \qquad \operatorname{Var}(X) = \frac{\alpha\,\beta}{(\alpha + \beta)^2\,(\alpha + \beta + 1)}
+\tag{15.12}\]</span></span></p>
+<p>Con <span class="math inline">\(\alpha = \beta = 1\)</span> es la uniforme en <span class="math inline">\([0, 1]\)</span>. Si <span class="math inline">\(\alpha = \beta\)</span>, es simétrica alrededor de 0.5. Si <span class="math inline">\(\alpha &lt; \beta\)</span>, se carga hacia 0, y si <span class="math inline">\(\alpha &gt; \beta\)</span>, hacia 1. Cuanto mayor es <span class="math inline">\(\alpha + \beta\)</span>, más concentrada queda la curva alrededor de su media. Se usa para fracciones como el porcentaje de finos de un material, la proporción de vacíos de una mezcla asfáltica o el grado de avance de una actividad. La <a href="#fig-cont-beta-formas" class="quarto-xref">Figura&nbsp;<span>15.5</span></a> muestra la variedad de formas que se obtienen con solo dos parámetros.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-cont-beta-formas" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Cuatro curvas entre 0 y 1: una plana, una simétrica con pico en 0.5, una cargada hacia 0 y una en forma de U" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cont-beta-formas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="15-distribuciones_continuas_files/figure-html/fig-cont-beta-formas-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;15.5: Densidad beta para cuatro combinaciones de parámetros."><img src="15-distribuciones_continuas_files/figure-html/fig-cont-beta-formas-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Cuatro curvas entre 0 y 1: una plana, una simétrica con pico en 0.5, una cargada hacia 0 y una en forma de U"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cont-beta-formas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;15.5: Densidad beta para cuatro combinaciones de parámetros.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Por ejemplo, si la fracción de un material de préstamo que pasa la malla N.º 200 se modela con una beta con <span class="math inline">\(\alpha = 2\)</span> y <span class="math inline">\(\beta = 18\)</span> (valores hipotéticos), su media es <span class="math inline">\(2/20 = 0.10\)</span> (10 % de finos) y su desviación estándar es <span class="math inline">\(\sqrt{36/(400 \cdot 21)} = 0.065\)</span>. La probabilidad de que un banco tenga más de 15 % de finos es <code>pbeta(0.15, 2, 18, lower.tail = FALSE)</code> = 0.198. Esa integral se puede hacer a mano porque <span class="math inline">\(\alpha\)</span> y <span class="math inline">\(\beta\)</span> son enteros, pero es larga: para la beta, R es el camino práctico.</p>
+</section>
+<section id="sec-cont-lognormal" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="sec-cont-lognormal"><span class="header-section-number">15.6</span> Distribución log-normal</h2>
+<p>Muchas variables de ingeniería son positivas y tienen una cola larga a la derecha: caudales máximos, conductividad hidráulica de suelos, tamaños de partículas, tiempos de reparación. Si al tomar el logaritmo natural de los datos la asimetría desaparece y el histograma queda con forma de campana, la variable es log-normal. Formalmente, <span class="math inline">\(X\)</span> es log-normal si <span class="math inline">\(Y = \ln X\)</span> sigue una distribución normal con media <span class="math inline">\(\mu\)</span> y desviación estándar <span class="math inline">\(\sigma\)</span> (capítulo 16). Su densidad es <span class="citation" data-cites="wasserman2004all">(Wasserman 2004, cap. 2)</span></p>
+<p><span id="eq-cont-lognormal"><span class="math display">\[
+f_X(x) = \frac{1}{x\, \sigma \sqrt{2\pi}} \exp\left[-\frac{(\ln x - \mu)^2}{2\sigma^2}\right], \qquad x &gt; 0
+\tag{15.13}\]</span></span></p>
+<p>donde <span class="math inline">\(\mu\)</span> y <span class="math inline">\(\sigma\)</span> son la media y la desviación estándar de <span class="math inline">\(\ln X\)</span>, no de <span class="math inline">\(X\)</span>. La media y la varianza de <span class="math inline">\(X\)</span> son</p>
+<p><span id="eq-cont-lognormal-momentos"><span class="math display">\[
+E(X) = e^{\mu + \sigma^2/2}, \qquad \operatorname{Var}(X) = \left(e^{\sigma^2} - 1\right) e^{2\mu + \sigma^2}
+\tag{15.14}\]</span></span></p>
+<p>y la mediana es <span class="math inline">\(e^{\mu}\)</span>, menor que la media por la cola derecha.</p>
+<p>¿De dónde sale la log-normal? De variables que resultan de multiplicar muchos factores independientes. La permeabilidad de un suelo depende del producto de efectos de tamaño de grano, compacidad y estructura; el caudal máximo, del producto de lluvia, área, pendiente y estado de humedad. Al tomar logaritmos, el producto se vuelve una suma, y una suma de muchos efectos pequeños tiende a la normal (capítulo 17). La <a href="#fig-cont-lognormal-log" class="quarto-xref">Figura&nbsp;<span>15.6</span></a> muestra el efecto: los datos originales tienen una cola larga a la derecha y sus logaritmos tienen forma de campana.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-cont-lognormal-log" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A la izquierda, histograma muy asimétrico a la derecha; a la derecha, histograma simétrico en forma de campana de los logaritmos" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cont-lognormal-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="15-distribuciones_continuas_files/figure-html/fig-cont-lognormal-log-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;15.6: Datos log-normales y sus logaritmos."><img src="15-distribuciones_continuas_files/figure-html/fig-cont-lognormal-log-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="A la izquierda, histograma muy asimétrico a la derecha; a la derecha, histograma simétrico en forma de campana de los logaritmos"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cont-lognormal-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;15.6: Datos log-normales y sus logaritmos.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>En ingeniería es común conocer la media <span class="math inline">\(m\)</span> y el coeficiente de variación <span class="math inline">\(\text{CV}\)</span> de la variable original, y no los parámetros del logaritmo. Despejando de la <a href="#eq-cont-lognormal-momentos" class="quarto-xref">Ecuación&nbsp;<span>15.14</span></a> se obtienen <span class="citation" data-cites="ang2007probability">(Ang y Tang 2007)</span></p>
+<p><span id="eq-cont-lognormal-cv"><span class="math display">\[
+\sigma^2 = \ln\left(1 + \text{CV}^2\right), \qquad \mu = \ln m - \frac{\sigma^2}{2}
+\tag{15.15}\]</span></span></p>
+<p>Por ejemplo, si la conductividad hidráulica de un acuífero tiene media <span class="math inline">\(5 \times 10^{-5}\)</span> m/s y CV de 1.2, entonces <span class="math inline">\(\sigma^2 = \ln(2.44) = 0.892\)</span>, <span class="math inline">\(\sigma = 0.944\)</span> y <span class="math inline">\(\mu = \ln(5 \times 10^{-5}) - 0.446 = -9.904 - 0.446 = -10.350\)</span>.</p>
+<p>Para calcular probabilidades no hace falta integrar la <a href="#eq-cont-lognormal" class="quarto-xref">Ecuación&nbsp;<span>15.13</span></a>: basta con pasar a logaritmos y usar la normal estándar del capítulo 16. Si el caudal máximo anual de un río, en m³/s, es log-normal con <span class="math inline">\(\mu = 4\)</span> y <span class="math inline">\(\sigma = 0.5\)</span> (valores hipotéticos, en escala de <span class="math inline">\(\ln\)</span>), la probabilidad de que supere 100 m³/s en un año es</p>
+<p><span class="math display">\[
+P(X &gt; 100) = P\left(Z &gt; \frac{\ln 100 - 4}{0.5}\right) = P(Z &gt; 1.21) = 0.113
+\]</span></p>
+<p>donde <span class="math inline">\(Z\)</span> es la normal estándar y el último valor sale de la tabla <span class="math inline">\(Z\)</span> del apéndice A o de <code>pnorm()</code>. Directamente en R: <code>plnorm(100, meanlog = 4, sdlog = 0.5, lower.tail = FALSE)</code>. La mediana del caudal es <span class="math inline">\(e^4 = 54.6\)</span> m³/s y la media es <span class="math inline">\(e^{4.125} = 61.9\)</span> m³/s.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Cuidado">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Cuidado
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En <code>dlnorm()</code>, <code>plnorm()</code> y <code>qlnorm()</code>, los argumentos <code>meanlog</code> y <code>sdlog</code> son la media y la desviación estándar del logaritmo de los datos. Si se pasan la media y la desviación estándar de los datos originales, el resultado está mal y no aparece ningún aviso.</p>
+</div>
+</div>
+</section>
+<section id="sec-cont-weibull" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="sec-cont-weibull"><span class="header-section-number">15.7</span> Distribución de Weibull</h2>
+<p>La distribución de Weibull es el modelo más usado para la vida útil de componentes que envejecen y para la resistencia de materiales frágiles. Con parámetro de forma <span class="math inline">\(\alpha &gt; 0\)</span> y parámetro de escala <span class="math inline">\(\beta &gt; 0\)</span>, su FDA y su densidad son</p>
+<p><span id="eq-cont-weibull"><span class="math display">\[
+F_X(x) = 1 - e^{-(x/\beta)^{\alpha}}, \qquad
+f_X(x) = \frac{\alpha}{\beta}\left(\frac{x}{\beta}\right)^{\alpha - 1} e^{-(x/\beta)^{\alpha}}, \qquad x \ge 0
+\tag{15.16}\]</span></span></p>
+<p>donde <span class="math inline">\(\alpha\)</span> controla la forma y <span class="math inline">\(\beta\)</span>, en las unidades de <span class="math inline">\(x\)</span>, es la vida característica: el valor antes del cual falla el 63.2 % de los elementos, porque <span class="math inline">\(F(\beta) = 1 - e^{-1} = 0.632\)</span>. La media y la varianza usan la función gamma:</p>
+<p><span id="eq-cont-weibull-momentos"><span class="math display">\[
+E(X) = \beta\, \Gamma\left(1 + \frac{1}{\alpha}\right), \qquad
+\operatorname{Var}(X) = \beta^2 \left[\Gamma\left(1 + \frac{2}{\alpha}\right) - \Gamma^2\left(1 + \frac{1}{\alpha}\right)\right]
+\tag{15.17}\]</span></span></p>
+<p>El parámetro de forma tiene una lectura física, que es la razón de su uso en confiabilidad:</p>
+<ul>
+<li><strong><span class="math inline">\(\alpha &lt; 1\)</span>.</strong> La tasa de fallas baja con el tiempo: fallas tempranas por defectos de fabricación o de instalación.</li>
+<li><strong><span class="math inline">\(\alpha = 1\)</span>.</strong> La tasa de fallas es constante y la Weibull es una exponencial con media <span class="math inline">\(\beta\)</span>. Las fallas no dependen de la edad.</li>
+<li><strong><span class="math inline">\(\alpha &gt; 1\)</span>.</strong> La tasa de fallas sube con el tiempo: desgaste, fatiga, corrosión.</li>
+</ul>
+<p>La tasa de fallas de esa lista tiene una definición precisa. La función de riesgo (o tasa de falla) <span class="math inline">\(h(x)\)</span> es la probabilidad, por unidad de tiempo, de que un elemento falle justo después de <span class="math inline">\(x\)</span>, sabiendo que llegó vivo hasta <span class="math inline">\(x\)</span>:</p>
+<p><span id="eq-cont-riesgo"><span class="math display">\[
+h(x) = \frac{f_X(x)}{1 - F_X(x)}
+\tag{15.18}\]</span></span></p>
+<p>donde <span class="math inline">\(f_X\)</span> es la densidad y <span class="math inline">\(1 - F_X(x)\)</span> es la probabilidad de sobrevivir hasta <span class="math inline">\(x\)</span>, llamada también función de confiabilidad. Para la exponencial, <span class="math inline">\(h(x) = \lambda e^{-\lambda x}/e^{-\lambda x} = \lambda\)</span>, constante: es otra forma de decir que no tiene memoria. Para la Weibull,</p>
+<p><span id="eq-cont-weibull-riesgo"><span class="math display">\[
+h(x) = \frac{\alpha}{\beta}\left(\frac{x}{\beta}\right)^{\alpha - 1}
+\tag{15.19}\]</span></span></p>
+<p>que baja con <span class="math inline">\(x\)</span> si <span class="math inline">\(\alpha &lt; 1\)</span>, es constante si <span class="math inline">\(\alpha = 1\)</span> y sube si <span class="math inline">\(\alpha &gt; 1\)</span>. Waloddi Weibull propuso esta distribución para la resistencia de materiales y la fatiga, y mostró que se ajustaba a datos muy distintos, desde la resistencia del acero hasta el tamaño de partículas de ceniza <span class="citation" data-cites="weibull1951statistical">(Weibull 1951)</span>.</p>
+<p>La vida de muchos equipos (bombas, compuertas, sistemas eléctricos de un edificio) recorre las tres etapas a lo largo del tiempo, y su tasa de falla dibuja la llamada curva de la bañera de la <a href="#fig-cont-banera" class="quarto-xref">Figura&nbsp;<span>15.7</span></a>: fallas tempranas que bajan durante el rodaje, un periodo largo de fallas aleatorias con tasa casi constante y un aumento final por desgaste. Cada tramo se describe con una Weibull de distinta forma.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-cont-banera" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Curva de tasa de falla que baja al inicio, se mantiene plana y sube al final, con tres zonas rotuladas: fallas tempranas, fallas aleatorias y desgaste" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cont-banera-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="15-distribuciones_continuas_files/figure-html/fig-cont-banera-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figura&nbsp;15.7: Tasa de falla en forma de bañera."><img src="15-distribuciones_continuas_files/figure-html/fig-cont-banera-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Curva de tasa de falla que baja al inicio, se mantiene plana y sube al final, con tres zonas rotuladas: fallas tempranas, fallas aleatorias y desgaste"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cont-banera-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;15.7: Tasa de falla en forma de bañera.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Ejemplo: vida útil de un componente de una obra">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Ejemplo: vida útil de un componente de una obra
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Planteamiento.</strong> La vida útil <span class="math inline">\(X\)</span> (años) de un tipo de apoyo de neopreno se modela con una distribución de Weibull con <span class="math inline">\(\alpha = 2\)</span> y <span class="math inline">\(\beta = 10\)</span> años (valores hipotéticos). Calcule la vida media, la desviación estándar y la probabilidad de que un apoyo dure más de 12 años.</p>
+<p><strong>Solución:</strong></p>
+<ol type="1">
+<li>Con la <a href="#eq-cont-weibull-momentos" class="quarto-xref">Ecuación&nbsp;<span>15.17</span></a>: <span class="math inline">\(E(X) = 10\, \Gamma(1.5)\)</span>. Se sabe que <span class="math inline">\(\Gamma(1.5) = \sqrt{\pi}/2 = 0.8862\)</span>, así que <span class="math inline">\(E(X) = 8.86\)</span> años.</li>
+<li>Varianza: <span class="math inline">\(\Gamma(1 + 2/2) = \Gamma(2) = 1! = 1\)</span>, y <span class="math inline">\(\operatorname{Var}(X) = 100\,(1 - 0.8862^2) = 100\,(1 - 0.7854) = 21.46\)</span> años². La desviación estándar es <span class="math inline">\(\sqrt{21.46} = 4.63\)</span> años.</li>
+<li>Con la <a href="#eq-cont-weibull" class="quarto-xref">Ecuación&nbsp;<span>15.16</span></a>: <span class="math inline">\(P(X &gt; 12) = e^{-(12/10)^2} = e^{-1.44} = 0.237\)</span>.</li>
+</ol>
+<p><strong>Pseudocódigo</strong></p>
+<ol type="1">
+<li>Definir <span class="math inline">\(\alpha\)</span> y <span class="math inline">\(\beta\)</span>.</li>
+<li>Calcular la media y la varianza con <code>gamma()</code>.</li>
+<li>Calcular <span class="math inline">\(P(X &gt; 12)\)</span> con la fórmula y con <code>pweibull()</code>.</li>
+<li>Comprobar la media con una simulación.</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>alfa <span class="ot">&lt;-</span> <span class="dv">2</span>      <span class="co"># forma</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>beta <span class="ot">&lt;-</span> <span class="dv">10</span>     <span class="co"># escala (años)</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) Media, varianza y desviación estándar</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>media <span class="ot">&lt;-</span> beta <span class="sc">*</span> <span class="fu">gamma</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> alfa)</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>varianza <span class="ot">&lt;-</span> beta<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> (<span class="fu">gamma</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">/</span> alfa) <span class="sc">-</span> <span class="fu">gamma</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> alfa)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">media =</span> media, <span class="at">varianza =</span> varianza, <span class="at">desv =</span> <span class="fu">sqrt</span>(varianza))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    media  varianza      desv 
+ 8.862269 21.460184  4.632514 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3) P(X &gt; 12): fórmula y función de R</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="sc">-</span>(<span class="dv">12</span> <span class="sc">/</span> beta)<span class="sc">^</span>alfa)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.2369278</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pweibull</span>(<span class="dv">12</span>, <span class="at">shape =</span> alfa, <span class="at">scale =</span> beta, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.2369278</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4) Simulación de 100 000 apoyos</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">15</span>)</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>vidas <span class="ot">&lt;-</span> <span class="fu">rweibull</span>(<span class="dv">100000</span>, <span class="at">shape =</span> alfa, <span class="at">scale =</span> beta)</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">media_sim =</span> <span class="fu">mean</span>(vidas), <span class="at">desv_sim =</span> <span class="fu">sd</span>(vidas))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>media_sim  desv_sim 
+ 8.840105  4.635373 </code></pre>
+</div>
+</div>
+<p><strong>Interpretación.</strong> Un apoyo dura en promedio casi 9 años y uno de cada cuatro pasa de 12 años. Como <span class="math inline">\(\alpha = 2 &gt; 1\)</span>, el riesgo de falla crece con la edad, de modo que conviene reemplazarlos por programa y no esperar a que fallen.</p>
+</div>
+</div>
+</section>
+<section id="sec-cont-gumbel" class="level2" data-number="15.8">
+<h2 data-number="15.8" class="anchored" data-anchor-id="sec-cont-gumbel"><span class="header-section-number">15.8</span> Distribución de valores extremos de Gumbel</h2>
+<div class="pregunta">
+<p>Si en 53 años de registro el mayor caudal fue de 1496 m³/s, ¿con qué caudal se diseña un puente para la creciente de 100 años?</p>
+</div>
+<p>Muchas decisiones de diseño no dependen del valor típico de una variable, sino de su máximo: el caudal máximo del año, la lluvia máxima en 24 horas, la velocidad máxima del viento, la carga máxima sobre un puente durante su vida útil. El máximo de muchas observaciones tiene su propia distribución, y la teoría de valores extremos muestra que, con muestras grandes, solo puede tener unas pocas formas. La más usada en ingeniería es la distribución de valores extremos tipo I, o distribución de Gumbel, en honor a Emil Gumbel, que la sistematizó para el análisis de crecientes <span class="citation" data-cites="gumbel1958statistics">(Gumbel 1958)</span>. Su FDA es</p>
+<p><span id="eq-cont-gumbel"><span class="math display">\[
+F_X(x) = \exp\left[-\exp\left(-\frac{x - u}{\alpha}\right)\right], \qquad -\infty &lt; x &lt; \infty
+\tag{15.20}\]</span></span></p>
+<p>donde <span class="math inline">\(u\)</span> es el parámetro de localización (la moda, en las unidades de <span class="math inline">\(x\)</span>) y <span class="math inline">\(\alpha &gt; 0\)</span> es el parámetro de escala. Su media y su desviación estándar son <span class="citation" data-cites="chow1988applied">(Chow, Maidment, y Mays 1988)</span></p>
+<p><span id="eq-cont-gumbel-momentos"><span class="math display">\[
+E(X) = u + 0.5772\,\alpha, \qquad \sigma = \frac{\pi\,\alpha}{\sqrt{6}}
+\tag{15.21}\]</span></span></p>
+<p>donde 0.5772 es la constante de Euler. La Gumbel es asimétrica a la derecha, con un coeficiente de asimetría fijo de 1.14, y su cola derecha es más larga que la de la normal: los máximos muy altos son raros, pero menos raros de lo que diría una campana.</p>
+<p>Lo práctico de la Gumbel es que su FDA se despeja a mano. El valor con periodo de retorno <span class="math inline">\(T\)</span> (capítulo 14) es el que tiene probabilidad <span class="math inline">\(1/T\)</span> de excederse en un año, es decir, <span class="math inline">\(F(x_T) = 1 - 1/T\)</span>. Despejando de la <a href="#eq-cont-gumbel" class="quarto-xref">Ecuación&nbsp;<span>15.20</span></a>:</p>
+<p><span id="eq-cont-gumbel-cuantil"><span class="math display">\[
+x_T = u - \alpha \ln\left[-\ln\left(1 - \frac{1}{T}\right)\right]
+\tag{15.22}\]</span></span></p>
+<p>Los parámetros se estiman con el método de momentos: se igualan la media y la desviación estándar del modelo con las de los datos y se despeja, <span class="math inline">\(\hat{\alpha} = \sqrt{6}\, s/\pi\)</span> y <span class="math inline">\(\hat{u} = \bar{x} - 0.5772\,\hat{\alpha}\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Ejemplo: creciente de diseño con caudales máximos anuales">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Ejemplo: creciente de diseño con caudales máximos anuales
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Planteamiento.</strong> Con los 53 caudales máximos anuales (1966–2018) del capítulo 8 (datos reales anonimizados), ajuste una distribución de Gumbel por el método de momentos y calcule:</p>
+<ol type="a">
+<li>los caudales de 10, 50 y 100 años de periodo de retorno;</li>
+<li>la probabilidad de que el caudal máximo de un año pase de 1000 m³/s, y compárela con la proporción observada.</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="datos-ejemplo">
+<a href="data:text/csv;base64,YW5pbyxjYXVkYWxfbTNzCjE5NjYsMzEyCjE5NjcsNTkwCjE5NjgsMjQ4CjE5NjksNjcwCjE5NzAsMzY1CjE5NzEsNzcwCjE5NzIsNDY1CjE5NzMsNTQ1CjE5NzQsMzE1CjE5NzUsMTE1CjE5NzYsMjMyCjE5NzcsMjYwCjE5NzgsNjU1CjE5NzksNjc1CjE5ODAsNDU1CjE5ODEsMTAyMAoxOTgyLDcwMAoxOTgzLDU3MAoxOTg0LDg1MwoxOTg1LDM5NQoxOTg2LDkyNgoxOTg3LDk5CjE5ODgsNjgwCjE5ODksMTIxCjE5OTAsOTc2CjE5OTEsNzE2CjE5OTIsOTIxCjE5OTMsMTkxCjE5OTQsMTg3CjE5OTUsMzc3CjE5OTYsMTI4CjE5OTcsNTgyCjE5OTgsNzQ0CjE5OTksNzEwCjIwMDAsNTIwCjIwMDEsNjcyCjIwMDIsNjQ1CjIwMDMsNjU1CjIwMDQsOTE1CjIwMDUsNTEyCjIwMDYsMjU1CjIwMDcsMTEyNgoyMDA4LDEzNTkKMjAwOSwxMzk0CjIwMTAsNjAwCjIwMTEsOTUwCjIwMTIsNzMxCjIwMTMsNzAwCjIwMTQsMTQwNwoyMDE1LDEyODQKMjAxNiwxNjUKMjAxNywxNDk2CjIwMTgsODA5Cg==" download="caudal_maximo_anual.csv" class="boton-datos">⬇ Descargar <code>caudal_maximo_anual.csv</code></a>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-2cc50dbff886d5e6d62d" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-2cc50dbff886d5e6d62d">{"x":{"filter":"none","vertical":false,"data":[[1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018],[312,590,248,670,365,770,465,545,315,115,232,260,655,675,455,1020,700,570,853,395,926,99,680,121,976,716,921,191,187,377,128,582,744,710,520,672,645,655,915,512,255,1126,1359,1394,600,950,731,700,1407,1284,165,1496,809]],"container":"<table class=\"compact stripe hover\">\n  <thead>\n    <tr>\n      <th>Año<\/th>\n      <th>Caudal máximo (m³/s)<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":6,"lengthChange":false,"searching":false,"ordering":false,"autoWidth":false,"dom":"tip","language":{"info":"Filas _START_ a _END_ de _TOTAL_","infoEmpty":"Sin filas","paginate":{"previous":"Anterior","next":"Siguiente","first":"Primera","last":"Última"}},"columnDefs":[{"className":"dt-right","targets":[0,1]},{"name":"anio","targets":0},{"name":"caudal_m3s","targets":1}],"order":[],"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+<p><strong>Solución:</strong></p>
+<ol type="1">
+<li>Estadísticos de la muestra: <span class="math inline">\(\bar{x} = 637.04\)</span> m³/s y <span class="math inline">\(s = 357.87\)</span> m³/s.</li>
+<li>Parámetros: <span class="math inline">\(\hat{\alpha} = \sqrt{6} \times 357.87/\pi = 2.4495 \times 357.87/3.1416 = 279.03\)</span> m³/s y <span class="math inline">\(\hat{u} = 637.04 - 0.5772 \times 279.03 = 475.98\)</span> m³/s.</li>
+<li><ol type="a">
+<li>Para <span class="math inline">\(T = 100\)</span>: <span class="math inline">\(-\ln(1 - 0.01) = 0.01005\)</span> y <span class="math inline">\(-\ln(0.01005) = 4.600\)</span>, así que <span class="math inline">\(x_{100} = 475.98 + 279.03 \times 4.600 = 1759.6\)</span> m³/s. Igual, <span class="math inline">\(x_{10} = 475.98 + 279.03 \times 2.250 = 1103.9\)</span> m³/s y <span class="math inline">\(x_{50} = 475.98 + 279.03 \times 3.902 = 1564.7\)</span> m³/s.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li><span class="math inline">\(z = (1000 - 475.98)/279.03 = 1.878\)</span>, <span class="math inline">\(e^{-1.878} = 0.1529\)</span> y <span class="math inline">\(F(1000) = e^{-0.1529} = 0.8582\)</span>. La probabilidad de excedencia es <span class="math inline">\(1 - 0.8582 = 0.142\)</span>. En los datos, 7 de 53 años pasaron de 1000 m³/s, es decir, 0.132.</li>
+</ol></li>
+</ol>
+<p><strong>Pseudocódigo</strong></p>
+<ol type="1">
+<li>Leer los caudales y calcular la media y la desviación estándar.</li>
+<li>Estimar <span class="math inline">\(\alpha\)</span> y <span class="math inline">\(u\)</span> por momentos.</li>
+<li>Escribir la FDA y la función de cuantiles de la Gumbel como funciones de R.</li>
+<li>Calcular los caudales de diseño y la probabilidad de excedencia, y comparar con los datos.</li>
+<li>Comprobar el modelo con una simulación de 100 000 años por el método de la transformación inversa.</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) Datos</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>caudal <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"datos/caudal_maximo_anual.csv"</span>)<span class="sc">$</span>caudal_m3s</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>media <span class="ot">&lt;-</span> <span class="fu">mean</span>(caudal); desv <span class="ot">&lt;-</span> <span class="fu">sd</span>(caudal)</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) Parámetros por el método de momentos</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>alfa <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">6</span>) <span class="sc">*</span> desv <span class="sc">/</span> pi</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>u <span class="ot">&lt;-</span> media <span class="sc">-</span> <span class="fl">0.5772</span> <span class="sc">*</span> alfa</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">media =</span> media, <span class="at">desv =</span> desv, <span class="at">alfa =</span> alfa, <span class="at">u =</span> u)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   media     desv     alfa        u 
+637.0377 357.8736 279.0329 475.9799 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3) FDA y cuantil de la Gumbel (R base no las trae)</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>pgumbel <span class="ot">&lt;-</span> <span class="cf">function</span>(x, u, alfa) <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">exp</span>(<span class="sc">-</span>(x <span class="sc">-</span> u) <span class="sc">/</span> alfa))</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>qgumbel <span class="ot">&lt;-</span> <span class="cf">function</span>(p, u, alfa) u <span class="sc">-</span> alfa <span class="sc">*</span> <span class="fu">log</span>(<span class="sc">-</span><span class="fu">log</span>(p))</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 4) Caudales de diseño y probabilidad de excedencia</span></span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>T_ret <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">100</span>)</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(T_ret, <span class="at">caudal =</span> <span class="fu">qgumbel</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> T_ret, u, alfa))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["T_ret"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["caudal"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"10","2":"1103.907"},{"1":"50","2":"1564.749"},{"1":"100","2":"1759.573"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">modelo =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pgumbel</span>(<span class="dv">1000</span>, u, alfa), <span class="at">datos =</span> <span class="fu">mean</span>(caudal <span class="sc">&gt;</span> <span class="dv">1000</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   modelo     datos 
+0.1417824 0.1320755 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5) Simulación: si U es uniforme, qgumbel(U) es Gumbel</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1517</span>)</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="fu">qgumbel</span>(<span class="fu">runif</span>(<span class="dv">100000</span>), u, alfa)</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">media_sim =</span> <span class="fu">mean</span>(sim), <span class="at">desv_sim =</span> <span class="fu">sd</span>(sim), <span class="at">q100_sim =</span> <span class="fu">unname</span>(<span class="fu">quantile</span>(sim, <span class="fl">0.99</span>)))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>media_sim  desv_sim  q100_sim 
+ 636.6037  359.0941 1765.9438 </code></pre>
+</div>
+</div>
+<p>Paquetes como <code>evd</code> o <code>extRemes</code> traen funciones listas para la Gumbel y otras distribuciones de extremos, con métodos de estimación más finos; aquí basta con dos líneas de R base. La <a href="#fig-cont-gumbel" class="quarto-xref">Figura&nbsp;<span>15.8</span></a> compara los datos con el modelo en el gráfico usual de hidrología. Cada caudal observado se ubica con su periodo de retorno empírico, calculado con la posición de graficación de Weibull: si el caudal ocupa el lugar <span class="math inline">\(m\)</span> al ordenar los <span class="math inline">\(n\)</span> datos de mayor a menor, su periodo de retorno empírico es <span class="math inline">\((n + 1)/m\)</span> <span class="citation" data-cites="chow1988applied">(Chow, Maidment, y Mays 1988)</span>. En el eje horizontal se usa la variable reducida <span class="math inline">\(y = -\ln[-\ln(1 - 1/T)]\)</span>, que convierte la FDA de Gumbel en una recta.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-cont-gumbel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Puntos de los 53 caudales ordenados contra la variable reducida, alineados cerca de una recta que sube hasta 1760 metros cúbicos por segundo en el periodo de retorno de 100 años" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cont-gumbel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="15-distribuciones_continuas_files/figure-html/fig-cont-gumbel-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figura&nbsp;15.8: Caudales máximos anuales y recta de Gumbel ajustada."><img src="15-distribuciones_continuas_files/figure-html/fig-cont-gumbel-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Puntos de los 53 caudales ordenados contra la variable reducida, alineados cerca de una recta que sube hasta 1760 metros cúbicos por segundo en el periodo de retorno de 100 años"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cont-gumbel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;15.8: Caudales máximos anuales y recta de Gumbel ajustada.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación.</strong> Desde unos 400 m³/s hacia arriba, que es la zona que interesa para diseño, los puntos siguen de cerca la recta; los caudales más bajos quedan algo por debajo de ella, lo que indica que la Gumbel describe peor los años secos. Para la creciente de diseño es un modelo razonable: la probabilidad de superar 1000 m³/s en un año (14 %) coincide con la frecuencia observada (13 %). La creciente de 100 años estimada, 1760 m³/s, es mayor que el máximo registrado (1496 m³/s). Eso es lo esperable: con 53 años de registro, el caudal de 100 años probablemente todavía no se ha presentado, y el modelo es la única forma de estimarlo.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Cuidado">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Cuidado
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un caudal de 100 años calculado con 53 datos es una extrapolación, y su incertidumbre es grande. Con otro periodo de registro, o con otra distribución de extremos (log-normal, log-Pearson tipo III, valores extremos generalizada), el resultado puede cambiar varios cientos de metros cúbicos por segundo. Esos resultados no se promedian. Se elige el modelo con criterio físico, pruebas de ajuste y, cuando existe, la norma del país, y se informa el intervalo de confianza del cuantil, que se ve en el capítulo 19.</p>
+</div>
+</div>
+</section>
+<section id="sec-cont-interactivo" class="level2" data-number="15.9">
+<h2 data-number="15.9" class="anchored" data-anchor-id="sec-cont-interactivo"><span class="header-section-number">15.9</span> Explorar las distribuciones continuas</h2>
+<p>En la <a href="#fig-cont-interactivo" class="quarto-xref">Figura&nbsp;<span>15.9</span></a> se elige una distribución, se mueven sus parámetros y se escoge un valor <span class="math inline">\(x_0\)</span>. El área sombreada es <span class="math inline">\(P(X \le x_0)\)</span>, que se calcula por integración numérica de la densidad. Conviene probar la Weibull con forma 1 y compararla con la exponencial, o la gamma con forma creciente para ver cómo se vuelve casi simétrica.</p>
+<div id="fig-cont-interactivo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cont-interactivo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="interactivo" id="int-continuas">
+  <div class="controles">
+    <label><span>Distribución:</span>
+      <select>
+        <option value="exp">Exponencial</option>
+        <option value="gamma">Gamma</option>
+        <option value="weibull">Weibull</option>
+        <option value="lnorm">Log-normal</option>
+        <option value="beta">Beta</option>
+        <option value="unif">Uniforme</option>
+      </select></label>
+    <label><span class="et1"></span> <output class="o1"></output>
+      <input class="r1" type="range"></label>
+    <label class="fila2"><span class="et2"></span> <output class="o2"></output>
+      <input class="r2" type="range"></label>
+    <label><span>Valor <i>x</i><sub>0</sub>:</span> <output class="ox"></output>
+      <input class="rx" type="range" min="0" max="1000" step="1" value="300"></label>
+  </div>
+  <svg viewbox="0 0 640 280" role="img" aria-label="Densidad de la distribución elegida con el área a la izquierda de x0 sombreada"></svg>
+  <p class="resultado"></p>
+</div>
+<script>
+(function () {
+  var raiz = document.getElementById("int-continuas");
+  var sel = raiz.querySelector("select");
+  var r1 = raiz.querySelector(".r1"), r2 = raiz.querySelector(".r2"), rx = raiz.querySelector(".rx");
+  var o1 = raiz.querySelector(".o1"), o2 = raiz.querySelector(".o2"), ox = raiz.querySelector(".ox");
+  var et1 = raiz.querySelector(".et1"), et2 = raiz.querySelector(".et2"), fila2 = raiz.querySelector(".fila2");
+  var svg = raiz.querySelector("svg"), res = raiz.querySelector(".resultado");
+  var w = 640, h = 280, mi = 48, md = 16, ms = 14, mb = 36;
+  function lgamma(z) {
+    var c = [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059,
+             12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgamma(1 - z);
+    z -= 1; var a = 0.99999999999980993, t = z + 7.5;
+    for (var i = 0; i < 8; i++) a += c[i] / (z + i + 1);
+    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(a);
+  }
+  function G(z) { return Math.exp(lgamma(z)); }
+  var conf = {
+    exp: { e1: "Media 1/<i>λ</i>:", a: [1, 100, 1, 45], e2: null,
+      rango: function (m) { return [0, 6 * m]; },
+      f: function (x, m) { return x < 0 ? 0 : Math.exp(-x / m) / m; },
+      mv: function (m) { return [m, m * m]; } },
+    gamma: { e1: "Forma <i>α</i>:", a: [0.5, 10, 0.1, 3], e2: "Escala <i>θ</i>:", b: [0.5, 50, 0.5, 10],
+      rango: function (a, t) { return [0, a * t + 6 * Math.sqrt(a) * t]; },
+      f: function (x, a, t) { return x <= 0 ? 0 : Math.exp((a - 1) * Math.log(x) - x / t - lgamma(a) - a * Math.log(t)); },
+      mv: function (a, t) { return [a * t, a * t * t]; } },
+    weibull: { e1: "Forma <i>α</i>:", a: [0.5, 5, 0.1, 2], e2: "Escala <i>β</i>:", b: [1, 50, 0.5, 10],
+      rango: function (a, b) { return [0, b * Math.pow(-Math.log(0.001), 1 / a)]; },
+      f: function (x, a, b) { return x <= 0 ? 0 : (a / b) * Math.pow(x / b, a - 1) * Math.exp(-Math.pow(x / b, a)); },
+      mv: function (a, b) { var g1 = G(1 + 1 / a), g2 = G(1 + 2 / a); return [b * g1, b * b * (g2 - g1 * g1)]; } },
+    lnorm: { e1: "<i>μ</i> de ln <i>X</i>:", a: [0, 5, 0.1, 4], e2: "<i>σ</i> de ln <i>X</i>:", b: [0.1, 1.2, 0.05, 0.5],
+      rango: function (m, s) { return [0, Math.exp(m + 3.2 * s)]; },
+      f: function (x, m, s) { return x <= 0 ? 0 : Math.exp(-Math.pow(Math.log(x) - m, 2) / (2 * s * s)) / (x * s * Math.sqrt(2 * Math.PI)); },
+      mv: function (m, s) { return [Math.exp(m + s * s / 2), (Math.exp(s * s) - 1) * Math.exp(2 * m + s * s)]; } },
+    beta: { e1: "Forma <i>α</i>:", a: [0.5, 20, 0.5, 2], e2: "Forma <i>β</i>:", b: [0.5, 20, 0.5, 18],
+      rango: function () { return [0, 1]; },
+      f: function (x, a, b) { return (x <= 0 || x >= 1) ? 0 : Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + (a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x)); },
+      mv: function (a, b) { return [a / (a + b), a * b / ((a + b) * (a + b) * (a + b + 1))]; } },
+    unif: { e1: "Mínimo <i>a</i>:", a: [0, 20, 0.5, 0], e2: "Ancho <i>b</i> − <i>a</i>:", b: [1, 30, 0.5, 15],
+      rango: function (a, d) { return [a - 0.15 * d, a + 1.15 * d]; },
+      f: function (x, a, d) { return (x >= a && x <= a + d) ? 1 / d : 0; },
+      mv: function (a, d) { return [a + d / 2, d * d / 12]; } }
+  };
+  function fijar(r, v) { r.min = v[0]; r.max = v[1]; r.step = v[2]; r.value = v[3]; }
+  function dec(r) { var s = parseFloat(r.step); return s >= 1 ? 0 : (s >= 0.1 ? 1 : 2); }
+  function cambiarDist() {
+    var c = conf[sel.value];
+    et1.innerHTML = c.e1; fijar(r1, c.a);
+    if (c.e2) { fila2.style.display = ""; et2.innerHTML = c.e2; fijar(r2, c.b); } else { fila2.style.display = "none"; }
+    rx.value = 300; dibujar();
+  }
+  function lindo(v) { var p = Math.pow(10, Math.floor(Math.log10(v))), n = v / p; return (n < 1.5 ? 1 : n < 3.5 ? 2 : n < 7.5 ? 5 : 10) * p; }
+  function dibujar() {
+    var c = conf[sel.value], a = parseFloat(r1.value), b = parseFloat(r2.value);
+    o1.textContent = a.toFixed(dec(r1)); o2.textContent = b.toFixed(dec(r2));
+    var rg = c.rango(a, b), x0 = rg[0], x1 = rg[1];
+    var xs = x0 + (x1 - x0) * parseInt(rx.value, 10) / 1000; ox.textContent = xs.toPrecision(3);
+    var n = 600, dx = (x1 - x0) / n, ys = [], ymax = 0;
+    for (var i = 0; i <= n; i++) { var y = c.f(x0 + i * dx, a, b); if (!isFinite(y)) y = 0; ys.push(y); }
+    var orden = ys.slice().sort(function (u, v) { return u - v; }); ymax = Math.max(orden[Math.floor(0.985 * n)], 1e-12);
+    var acum = 0, desde = Math.max(x0, sel.value === "unif" ? x0 : 0), m = 4000, hh = (xs - desde) / m;
+    if (xs > desde) { for (var k = 0; k <= m; k++) { var fk = c.f(desde + k * hh, a, b); if (!isFinite(fk)) fk = 0; acum += (k === 0 || k === m ? 1 : (k % 2 ? 4 : 2)) * fk; } acum *= hh / 3; }
+    acum = Math.min(Math.max(acum, 0), 1);
+    var sx = function (x) { return mi + (x - x0) / (x1 - x0) * (w - mi - md); };
+    var sy = function (y) { return h - mb - Math.min(y, ymax * 1.08) / (ymax * 1.1) * (h - mb - ms); };
+    var d = "", area = "M" + sx(x0).toFixed(1) + "," + sy(0).toFixed(1);
+    for (var j = 0; j <= n; j++) {
+      var xj = x0 + j * dx, p = sx(xj).toFixed(1) + "," + sy(ys[j]).toFixed(1);
+      d += (j ? "L" : "M") + p;
+      if (xj <= xs) area += "L" + p;
+    }
+    area += "L" + sx(Math.min(xs, x1)).toFixed(1) + "," + sy(0).toFixed(1) + "Z";
+    var s = '<path class="area" d="' + area + '"/><path class="curva" d="' + d + '"/>' +
+      '<line class="eje" x1="' + mi + '" x2="' + (w - md) + '" y1="' + sy(0) + '" y2="' + sy(0) + '"/>' +
+      '<line class="guia" x1="' + sx(xs) + '" x2="' + sx(xs) + '" y1="' + ms + '" y2="' + sy(0) + '"/>';
+    var paso = lindo((x1 - x0) / 7);
+    for (var t = Math.ceil(x0 / paso) * paso; t <= x1 + 1e-9; t += paso) {
+      s += '<line class="eje" x1="' + sx(t) + '" x2="' + sx(t) + '" y1="' + sy(0) + '" y2="' + (sy(0) + 5) + '"/>' +
+           '<text class="eje-texto" x="' + sx(t) + '" y="' + (sy(0) + 18) + '" text-anchor="middle">' + parseFloat(t.toPrecision(6)) + '</text>';
+    }
+    s += '<text class="eje-texto" x="' + (w / 2) + '" y="' + (h - 4) + '" text-anchor="middle">x</text>';
+    svg.innerHTML = s;
+    var mv = c.mv(a, b);
+    res.innerHTML = "<i>P</i>(<i>X</i> ≤ " + xs.toPrecision(3) + ") = " + acum.toFixed(4) + " &nbsp;·&nbsp; <i>P</i>(<i>X</i> &gt; " + xs.toPrecision(3) + ") = " +
+      (1 - acum).toFixed(4) + " &nbsp;·&nbsp; <i>E</i>(<i>X</i>) = " + mv[0].toPrecision(4) + " &nbsp;·&nbsp; <i>σ</i> = " + Math.sqrt(mv[1]).toPrecision(4);
+  }
+  sel.addEventListener("change", cambiarDist);
+  [r1, r2, rx].forEach(function (r) { r.addEventListener("input", dibujar); });
+  cambiarDist();
+})();
+</script>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cont-interactivo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;15.9: Distribuciones continuas.
+</figcaption>
+</figure>
+</div>
+<section id="el-proceso-de-poisson" class="level3" data-number="15.9.1">
+<h3 data-number="15.9.1" class="anchored" data-anchor-id="el-proceso-de-poisson"><span class="header-section-number">15.9.1</span> El proceso de Poisson</h3>
+<p>La <a href="#fig-cont-int-poisson" class="quarto-xref">Figura&nbsp;<span>15.10</span></a> simula un proceso de Poisson con la tasa <span class="math inline">\(\lambda\)</span> que se elija. Arriba se ven los eventos de las primeras 24 horas y cuántos cayeron en cada bloque de 4 horas (conteos de Poisson con media <span class="math inline">\(4\lambda\)</span>). Abajo, el histograma de 2000 tiempos entre eventos con la densidad exponencial encima. Conviene apretar el botón varias veces con la misma tasa para ver cuánto cambian los conteos de un bloque a otro, aunque la tasa sea constante.</p>
+<div id="fig-cont-int-poisson" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cont-int-poisson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="interactivo" id="int-proceso-poisson">
+  <div class="controles">
+    <label><span>Tasa <i>λ</i> (eventos por hora):</span> <output class="ol"></output>
+      <input class="rl" type="range" min="0.1" max="3" step="0.1" value="0.8"></label>
+  </div>
+  <button type="button">Simular otra vez</button>
+  <svg class="linea" viewbox="0 0 640 110" role="img" aria-label="Línea de tiempo de 24 horas con los eventos simulados"></svg>
+  <svg class="hist" viewbox="0 0 640 220" role="img" aria-label="Histograma de los tiempos entre eventos con la densidad exponencial"></svg>
+  <p class="resultado"></p>
+</div>
+<script>
+(function () {
+  var raiz = document.getElementById("int-proceso-poisson");
+  var rl = raiz.querySelector(".rl"), ol = raiz.querySelector(".ol"), boton = raiz.querySelector("button");
+  var svg1 = raiz.querySelector("svg.linea"), svg2 = raiz.querySelector("svg.hist"), res = raiz.querySelector(".resultado");
+  var w = 640, mi = 40, md = 16;
+  function expo(l) { return -Math.log(1 - Math.random()) / l; }
+  function dibujar() {
+    var l = +rl.value; ol.textContent = l.toFixed(1);
+    // Línea de tiempo de 24 h
+    var t = 0, ev = [];
+    while (true) { t += expo(l); if (t > 24) break; ev.push(t); }
+    var sx = function (v) { return mi + v / 24 * (w - mi - md); };
+    var s = '<line class="eje" x1="' + mi + '" x2="' + (w - md) + '" y1="70" y2="70"/>';
+    for (var b = 0; b <= 6; b++) {
+      s += '<line class="guia" x1="' + sx(4 * b) + '" x2="' + sx(4 * b) + '" y1="18" y2="74"/>' +
+           '<text class="eje-texto" x="' + sx(4 * b) + '" y="90" text-anchor="middle">' + (4 * b) + ' h</text>';
+    }
+    var cuentas = [0, 0, 0, 0, 0, 0];
+    ev.forEach(function (e) {
+      s += '<line class="curva" x1="' + sx(e).toFixed(1) + '" x2="' + sx(e).toFixed(1) + '" y1="34" y2="70"/>';
+      cuentas[Math.min(5, Math.floor(e / 4))]++;
+    });
+    for (var c = 0; c < 6; c++) s += '<text class="eje-texto" x="' + sx(4 * c + 2) + '" y="14" text-anchor="middle">' + cuentas[c] + '</text>';
+    svg1.innerHTML = s;
+    // Histograma de 2000 tiempos entre eventos
+    var M = 2000, huecos = [], suma = 0, largos = 0;
+    for (var i = 0; i < M; i++) { var g = expo(l); huecos.push(g); suma += g; if (g > 1 / l) largos++; }
+    var xmax = 5 / l, nb = 30, anc = xmax / nb, hist = new Array(nb).fill(0);
+    huecos.forEach(function (g) { if (g < xmax) hist[Math.floor(g / anc)]++; });
+    var dens = hist.map(function (v) { return v / (M * anc); }), ymax = Math.max(l, Math.max.apply(null, dens)) * 1.1;
+    var h2 = 220, mb = 34, ms = 10;
+    var sx2 = function (v) { return mi + v / xmax * (w - mi - md); };
+    var sy2 = function (v) { return h2 - mb - v / ymax * (h2 - mb - ms); };
+    var s2 = '';
+    for (var k = 0; k < nb; k++) s2 += '<rect class="barra-p4" x="' + sx2(k * anc).toFixed(1) + '" y="' + sy2(dens[k]).toFixed(1) + '" width="' + (sx2(anc) - sx2(0)).toFixed(1) + '" height="' + (sy2(0) - sy2(dens[k])).toFixed(1) + '"/>';
+    var d = '';
+    for (var j = 0; j <= 200; j++) { var x = xmax * j / 200; d += (j ? 'L' : 'M') + sx2(x).toFixed(1) + ',' + sy2(l * Math.exp(-l * x)).toFixed(1); }
+    s2 += '<path class="curva-2" d="' + d + '"/><line class="eje" x1="' + mi + '" x2="' + (w - md) + '" y1="' + sy2(0) + '" y2="' + sy2(0) + '"/>';
+    for (var q = 0; q <= 5; q++) s2 += '<text class="eje-texto" x="' + sx2(q / l).toFixed(1) + '" y="' + (sy2(0) + 16) + '" text-anchor="middle">' + (q / l).toPrecision(3) + '</text>';
+    s2 += '<text class="eje-texto" x="' + (w / 2) + '" y="' + (h2 - 2) + '" text-anchor="middle">Tiempo entre eventos (h)</text>';
+    svg2.innerHTML = s2;
+    res.innerHTML = "Eventos en 24 h: " + ev.length + " (esperados: " + (24 * l).toFixed(1) + ") &nbsp;·&nbsp; tiempo medio entre eventos: " + (suma / M).toFixed(2) +
+      " h (1/<i>λ</i> = " + (1 / l).toFixed(2) + " h) &nbsp;·&nbsp; huecos mayores que 1/<i>λ</i>: " + (largos / M).toFixed(3) + " (teoría: <i>e</i><sup>−1</sup> = 0.368)";
+  }
+  rl.addEventListener("input", dibujar);
+  boton.addEventListener("click", dibujar);
+  dibujar();
+})();
+</script>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cont-int-poisson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;15.10: Proceso de Poisson y tiempos entre eventos.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-cont-elegir" class="level2" data-number="15.10">
+<h2 data-number="15.10" class="anchored" data-anchor-id="sec-cont-elegir"><span class="header-section-number">15.10</span> Cómo elegir la distribución</h2>
+<p>La elección de una distribución continua combina dos cosas: lo que se sabe de la física del problema y lo que muestran los datos. La guía completa para elegir entre todas las distribuciones de la Parte IV, con un diagrama de decisión y un cuestionario para practicar, está al final del capítulo 16 (<a href="16-distribucion_normal.html#sec-guia-distribuciones" class="quarto-xref"><span>Sección 16.13</span></a>). El <a href="#tbl-cont-resumen" class="quarto-xref">Cuadro&nbsp;<span>15.1</span></a> resume las distribuciones del capítulo con el tipo de variable para el que suelen servir.</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-cont-resumen" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cont-resumen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Cuadro&nbsp;15.1: Resumen de las distribuciones continuas.
+</figcaption>
+<div aria-describedby="tbl-cont-resumen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-hover table-condensed do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Distribución</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Valores</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Uso típico</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Media</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">FDA en R</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Uniforme</td>
+<td style="text-align: left;">[<em>a</em>, <em>b</em>]</td>
+<td style="text-align: left;">Solo se conocen los límites; simulación</td>
+<td style="text-align: left;">(<em>a</em> + <em>b</em>)/2</td>
+<td style="text-align: left;"><code>punif(x, a, b)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Exponencial</td>
+<td style="text-align: left;"><em>x</em> ≥ 0</td>
+<td style="text-align: left;">Tiempo entre eventos al azar (proceso de Poisson)</td>
+<td style="text-align: left;">1/<em>λ</em></td>
+<td style="text-align: left;"><code>pexp(x, rate)</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gamma</td>
+<td style="text-align: left;"><em>x</em> &gt; 0</td>
+<td style="text-align: left;">Tiempo hasta el evento número <em>α</em>; variables positivas asimétricas</td>
+<td style="text-align: left;"><em>αθ</em></td>
+<td style="text-align: left;"><code>pgamma(x, shape, scale = )</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Beta</td>
+<td style="text-align: left;">0 &lt; <em>x</em> &lt; 1</td>
+<td style="text-align: left;">Proporciones y porcentajes</td>
+<td style="text-align: left;"><em>α</em>/(<em>α</em> + <em>β</em>)</td>
+<td style="text-align: left;"><code>pbeta(x, a, b)</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Log-normal</td>
+<td style="text-align: left;"><em>x</em> &gt; 0</td>
+<td style="text-align: left;">Variables positivas con cola larga (caudales, permeabilidad)</td>
+<td style="text-align: left;"><em>e</em><sup><em>μ</em> + <em>σ</em><sup>2</sup>/2</sup></td>
+<td style="text-align: left;"><code>plnorm(x, meanlog, sdlog)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Weibull</td>
+<td style="text-align: left;"><em>x</em> ≥ 0</td>
+<td style="text-align: left;">Vida útil y resistencia de materiales frágiles</td>
+<td style="text-align: left;"><em>β</em> Γ(1 + 1/<em>α</em>)</td>
+<td style="text-align: left;"><code>pweibull(x, shape, scale)</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gumbel</td>
+<td style="text-align: left;">Todos los reales</td>
+<td style="text-align: left;">Máximos anuales (caudales, lluvias, viento)</td>
+<td style="text-align: left;"><em>u</em> + 0.5772 <em>α</em></td>
+<td style="text-align: left;"><code>exp(-exp(-(x - u)/alfa))</code></td>
+</tr>
+</tbody>
+</table>
+
+
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="En la práctica">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+En la práctica
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un primer filtro es el rango de la variable. Si puede ser negativa, ninguna de las distribuciones de este capítulo sirve, salvo la uniforme, y suele usarse la normal. Si está acotada entre 0 y 1, la beta. Si es positiva, se mira la asimetría del histograma y el origen físico: tiempos entre eventos al azar sugieren exponencial; desgaste, Weibull; productos de muchos factores, log-normal. Después se comprueba el ajuste con gráficos como el de la <a href="#fig-cont-bombas" class="quarto-xref">Figura&nbsp;<span>15.3</span></a> y, en el capítulo 23, con pruebas formales.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Cuidado">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Cuidado
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Si varias distribuciones se ajustan razonablemente bien a los mismos datos, sus resultados en las colas (por ejemplo, el caudal de 100 años) pueden ser muy distintos. Esos resultados no se promedian: cada modelo tiene sus supuestos. Se elige uno con criterio físico y con pruebas de ajuste, y se informa cuál se usó.</p>
+</div>
+</div>
+</section>
+<section id="sec-cont-errores" class="level2" data-number="15.11">
+<h2 data-number="15.11" class="anchored" data-anchor-id="sec-cont-errores"><span class="header-section-number">15.11</span> Errores comunes con las distribuciones continuas</h2>
+<ul>
+<li><strong>Mezclar las unidades de la tasa y del tiempo.</strong> Una tasa por hora con un tiempo en días da probabilidades absurdas sin ningún aviso.</li>
+<li><strong>Confundir tasa con media.</strong> En la exponencial, <code>pexp(x, rate = 45)</code> no es lo mismo que una media de 45; con media 45 se escribe <code>rate = 1/45</code>.</li>
+<li><strong>Pasar la media y la desviación estándar de los datos a <code>plnorm()</code>.</strong> Sus argumentos son los del logaritmo; si solo se conocen la media y el CV, se usa la <a href="#eq-cont-lognormal-cv" class="quarto-xref">Ecuación&nbsp;<span>15.15</span></a>.</li>
+<li><strong>Usar la exponencial para elementos que envejecen.</strong> Si la tasa de falla crece con la edad, corresponde una Weibull con <span class="math inline">\(\alpha &gt; 1\)</span>.</li>
+<li><strong>Usar la normal para un máximo anual.</strong> Los máximos tienen cola derecha larga; la normal subestima los caudales de periodo de retorno alto.</li>
+<li><strong>Tomar como exacto un cuantil extrapolado.</strong> El caudal de 100 años calculado con 30 o 50 datos tiene una incertidumbre grande.</li>
+<li><strong>Promediar los resultados de varias distribuciones.</strong> Cada una tiene sus supuestos; se elige una y se justifica.</li>
+</ul>
+</section>
+<section id="ejercicios-propuestos" class="level2" data-number="15.12">
+<h2 data-number="15.12" class="anchored" data-anchor-id="ejercicios-propuestos"><span class="header-section-number">15.12</span> Ejercicios propuestos</h2>
+<ol type="1">
+<li>Un ensayo de laboratorio tarda entre 20 y 35 minutos, y cualquier duración en ese intervalo es igualmente probable. Calcule la probabilidad de que tarde más de 30 minutos, la media y la desviación estándar. Compruebe con <code>punif()</code> y con una simulación con <code>runif()</code>.</li>
+<li>Las llegadas de vehículos a una caseta de peaje siguen un proceso de Poisson con 4 vehículos por minuto. Calcule la probabilidad de que pasen más de 30 segundos sin que llegue ninguno, y el tiempo medio entre llegadas en segundos.</li>
+<li>Con el modelo del ejercicio 2, ya pasaron 20 segundos sin vehículos. ¿Cuál es la probabilidad de que pasen al menos 30 segundos más? Explique el resultado con la <a href="#eq-cont-sin-memoria" class="quarto-xref">Ecuación&nbsp;<span>15.7</span></a>.</li>
+<li>Con los datos de los días entre fallas de las bombas, calcule la proporción observada de intervalos de más de 90 días y compárela con la que da el modelo exponencial. Dibuje la FDA empírica (<code>ecdf()</code>) y la FDA exponencial en un mismo gráfico.</li>
+<li>El tiempo hasta que se acumulan 4 llegadas de camiones a una planta sigue una gamma con <span class="math inline">\(\alpha = 4\)</span> y <span class="math inline">\(\theta = 3.4\)</span> min. Calcule a mano, con la <a href="#eq-cont-gamma-poisson" class="quarto-xref">Ecuación&nbsp;<span>15.10</span></a>, la probabilidad de que las 4 llegadas ocurran en menos de 10 minutos, y compruebe con <code>pgamma()</code>.</li>
+<li>El contenido de vacíos de una mezcla asfáltica, como fracción, se modela con una beta con <span class="math inline">\(\alpha = 8\)</span> y <span class="math inline">\(\beta = 92\)</span> (hipotético). Calcule su media, su desviación estándar y la probabilidad de que quede fuera del intervalo de 3 % a 5 %.</li>
+<li>La conductividad hidráulica de un suelo es log-normal con <span class="math inline">\(\mu = -11\)</span> y <span class="math inline">\(\sigma = 0.8\)</span> (<span class="math inline">\(\ln\)</span> de m/s). Calcule la mediana, la media y la probabilidad de que supere <span class="math inline">\(10^{-4}\)</span> m/s.</li>
+<li>Los cables de un sistema de anclajes tienen una vida útil Weibull con <span class="math inline">\(\alpha = 3\)</span> y <span class="math inline">\(\beta = 40\)</span> años. Calcule la vida media, la probabilidad de que un cable falle antes de 20 años y la edad a la que ha fallado el 10 % de los cables (<code>qweibull()</code>).</li>
+<li>Use la <a href="#fig-cont-interactivo" class="quarto-xref">Figura&nbsp;<span>15.9</span></a> con la Weibull y <span class="math inline">\(\beta = 10\)</span>: describa cómo cambia la forma de la densidad al pasar <span class="math inline">\(\alpha\)</span> de 0.8 a 1 y a 3, y relacione cada caso con el tipo de falla que representa.</li>
+<li>La concentración de un contaminante en las muestras de un río tiene media 12 mg/L y coeficiente de variación de 0.6, y se modela como log-normal. Calcule los parámetros <span class="math inline">\(\mu\)</span> y <span class="math inline">\(\sigma\)</span> con la <a href="#eq-cont-lognormal-cv" class="quarto-xref">Ecuación&nbsp;<span>15.15</span></a> y la probabilidad de que una muestra supere el límite de 25 mg/L.</li>
+<li>Con los 53 caudales máximos anuales, ajuste una distribución log-normal (estime <span class="math inline">\(\mu\)</span> y <span class="math inline">\(\sigma\)</span> con la media y la desviación estándar de <code>log(caudal)</code>) y calcule el caudal de 100 años con <code>qlnorm(0.99, ...)</code>. Compárelo con el de la Gumbel del ejemplo y explique por qué no se deben promediar.</li>
+<li>Las bombas de una estación tienen vida Weibull con <span class="math inline">\(\alpha = 0.7\)</span> y <span class="math inline">\(\beta = 8\)</span> años. Calcule la tasa de falla a los 0.5, 2 y 8 años con la <a href="#eq-cont-weibull-riesgo" class="quarto-xref">Ecuación&nbsp;<span>15.19</span></a>. ¿Conviene un programa de reemplazo preventivo por edad? Justifique.</li>
+<li>Use la <a href="#fig-cont-int-poisson" class="quarto-xref">Figura&nbsp;<span>15.10</span></a> con <span class="math inline">\(\lambda = 0.5\)</span> eventos por hora. Anote los seis conteos por bloque de 4 horas en cinco simulaciones y calcule su media y su varianza. ¿Se parecen, como predice la Poisson?</li>
+</ol>
+</section>
+<section id="lecturas-recomendadas" class="level2" data-number="15.13">
+<h2 data-number="15.13" class="anchored" data-anchor-id="lecturas-recomendadas"><span class="header-section-number">15.13</span> Lecturas recomendadas</h2>
+<ul>
+<li><span class="citation" data-cites="illowsky2018introductory">Illowsky y Dean (2018)</span>, capítulo 5: uniforme y exponencial con muchos ejemplos resueltos, incluida la falta de memoria.</li>
+<li><span class="citation" data-cites="walpole2012probabilidad">Walpole et&nbsp;al. (2012)</span>, capítulo 6: distribuciones continuas, incluidas la gamma, la log-normal y la Weibull, con aplicaciones de confiabilidad.</li>
+<li><span class="citation" data-cites="montgomery2014applied">Montgomery y Runger (2014)</span>, capítulo 4: distribuciones continuas desde la ingeniería.</li>
+<li><span class="citation" data-cites="ang2007probability">Ang y Tang (2007)</span>: log-normal, gamma y distribuciones de extremos aplicadas a cargas, resistencias y crecientes.</li>
+<li><span class="citation" data-cites="chow1988applied">Chow, Maidment, y Mays (1988)</span> y <span class="citation" data-cites="gumbel1958statistics">Gumbel (1958)</span>: análisis de frecuencia de crecientes y teoría de valores extremos.</li>
+<li><span class="citation" data-cites="ayala2026estadistica">Ayala Gallego (2026)</span>: distribuciones continuas en español, con código de R.</li>
+<li><span class="citation" data-cites="wasserman2004all">Wasserman (2004)</span>, capítulo 2: densidades de la gamma, la beta y otras distribuciones, con la notación formal.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<!--
+  Herramientas de lectura del libro: búsqueda en todo el texto (funciona sin
+  internet) y ajustes de accesibilidad (tamaño de letra, alto contraste y
+  fuente más legible). Los ajustes se guardan en el navegador del lector.
+  Lo insertan _quarto.yml (libro web) y herramientas/publicar.R (un solo archivo).
+  En el libro web, Quarto ya trae su propia búsqueda, así que aquí no se agrega.
+-->
+<style>
+  #barra-lectura {
+    position: fixed; top: 0.6rem; right: 1rem; z-index: 1060;
+    display: flex; gap: 0.35rem; align-items: center;
+  }
+  #barra-lectura > button, #barra-lectura > a.boton-barra, #barra-lectura > .quarto-color-scheme-toggle,
+  #barra-lectura #quarto-search .aa-DetachedSearchButton {
+    position: static; display: inline-flex; align-items: center; justify-content: center;
+    min-width: 2.3rem; height: 2.3rem; padding: 0 0.55rem;
+    background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #212529);
+    border: 1px solid var(--bs-border-color, #ced4da); border-radius: 0.45rem;
+    font: 600 0.95rem/1 system-ui, sans-serif; cursor: pointer; text-decoration: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  }
+  #barra-lectura > a.boton-barra:hover, #barra-lectura > .quarto-color-scheme-toggle:hover,
+  #barra-lectura #quarto-search .aa-DetachedSearchButton:hover,
+  #barra-lectura > button:hover, #barra-lectura > button[aria-expanded="true"] {
+    border-color: var(--acento-2); color: var(--acento-2);
+  }
+  #barra-lectura > button:focus-visible, .panel-lectura button:focus-visible,
+  .panel-lectura input:focus-visible { outline: 3px solid var(--acento-2); outline-offset: 2px; }
+  #barra-lectura svg { width: 1.05rem; height: 1.05rem; }
+  #barra-lectura > a.boton-barra:focus-visible { outline: 3px solid var(--acento-2); outline-offset: 2px; }
+  /* Búsqueda de Quarto (libro web) con la misma forma que los demás botones */
+  #barra-lectura #quarto-search { position: static; margin: 0; padding: 0; }
+  #barra-lectura #quarto-search .aa-DetachedSearchButton { margin: 0; }
+  /* Libro web: el índice del capítulo, a la derecha, empieza debajo de la barra */
+  #quarto-margin-sidebar { padding-top: 2.6rem; }
+  #barra-lectura #quarto-search .aa-Autocomplete, #barra-lectura #quarto-search .aa-DetachedSearchButton { width: auto; }
+  #barra-lectura #quarto-search .aa-DetachedSearchButtonIcon { width: auto; color: inherit; cursor: pointer; }
+  #barra-lectura #quarto-search .aa-DetachedSearchButtonPlaceholder,
+  #barra-lectura #quarto-search .aa-DetachedSearchButtonQuery { display: none; }
+  #barra-lectura #quarto-search .aa-DetachedSearchButtonIcon svg { color: currentColor; }
+  /* Icono propio del interruptor de modo oscuro (luna en modo claro, sol en
+     modo oscuro), dibujado con el color del texto para que se vea en ambos */
+  #barra-lectura > .quarto-color-scheme-toggle .bi::before {
+    content: ""; display: inline-block; width: 1.05rem; height: 1.05rem;
+    background: currentColor; -webkit-mask: var(--icono-modo) center / contain no-repeat; mask: var(--icono-modo) center / contain no-repeat;
+  }
+  #barra-lectura > .quarto-color-scheme-toggle {
+    --icono-modo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278'/%3E%3C/svg%3E");
+  }
+  #barra-lectura > .quarto-color-scheme-toggle.alternate {
+    --icono-modo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708'/%3E%3C/svg%3E");
+  }
+
+  .panel-lectura {
+    position: fixed; top: 3.4rem; right: 1rem; z-index: 1060; display: none;
+    width: min(24rem, calc(100vw - 2rem)); max-height: calc(100vh - 5rem); overflow: auto;
+    background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #212529);
+    border: 1px solid var(--bs-border-color, #ced4da); border-radius: 0.6rem;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); padding: 1rem;
+    font-family: system-ui, sans-serif; font-size: 0.95rem;
+  }
+  .panel-lectura.abierto { display: block; }
+  .panel-lectura h2 { font-size: 1rem; margin: 0 0 0.75rem; font-weight: 700; border: 0; padding: 0; }
+  .panel-lectura .fila { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0.6rem 0; }
+  .panel-lectura .grupo { display: inline-flex; gap: 0.3rem; }
+  .panel-lectura .grupo button, .panel-lectura .restablecer {
+    min-width: 2.4rem; padding: 0.3rem 0.6rem; border-radius: 0.4rem; cursor: pointer;
+    border: 1px solid var(--bs-border-color, #ced4da);
+    background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #212529); font: inherit;
+  }
+  .panel-lectura button[aria-pressed="true"] { background: var(--acento-2); border-color: var(--acento-2); color: #fff; }
+  body.quarto-dark .panel-lectura button[aria-pressed="true"] { color: #111; }
+  .panel-lectura .restablecer { width: 100%; margin-top: 0.6rem; }
+  .panel-lectura .nota { color: var(--bs-secondary-color, #6c757d); font-size: 0.85rem; margin: 0.6rem 0 0; }
+
+  #caja-busqueda {
+    width: 100%; padding: 0.5rem 0.65rem; font: inherit; border-radius: 0.4rem;
+    border: 1px solid var(--bs-border-color, #ced4da);
+    background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #212529);
+  }
+  #resultados-busqueda { list-style: none; margin: 0.6rem 0 0; padding: 0; }
+  #resultados-busqueda li { border-top: 1px solid var(--bs-border-color, #e9ecef); }
+  #resultados-busqueda a { display: block; padding: 0.5rem 0.2rem; text-decoration: none; color: inherit; }
+  #resultados-busqueda a:hover, #resultados-busqueda a:focus { background: color-mix(in srgb, var(--acento-2) 8%, transparent); }
+  #resultados-busqueda .lugar { display: block; font-size: 0.8rem; color: var(--acento-2); font-weight: 600; }
+  #resultados-busqueda mark { padding: 0; background: #ffe58a; color: #000; }
+  .resaltado-busqueda { outline: 3px solid #f0ad4e; outline-offset: 3px; transition: outline-color 1s; }
+
+  /* Fuente más legible: sin serifa, más espacio entre letras y líneas */
+  body.lectura-legible #quarto-document-content :is(p, li, td, th, dd, dt, figcaption, blockquote, .callout-body-container),
+  body.lectura-legible #TOC {
+    font-family: Verdana, Tahoma, "Segoe UI", sans-serif !important;
+    letter-spacing: 0.02em; word-spacing: 0.08em; line-height: 1.75;
+  }
+  body.lectura-legible #quarto-document-content :is(h1, h2, h3, h4) {
+    font-family: Verdana, Tahoma, "Segoe UI", sans-serif !important;
+  }
+
+  /* Alto contraste: texto negro sobre blanco (o blanco sobre negro en modo oscuro) */
+  body.lectura-contraste.quarto-light { --bs-body-color: #000; --bs-body-bg: #fff; background: #fff !important; color: #000 !important; }
+  body.lectura-contraste.quarto-light #quarto-document-content *:not(mark):not(code):not(pre) { color: #000 !important; }
+  body.lectura-contraste.quarto-light #quarto-document-content a { color: #0033cc !important; text-decoration: underline !important; }
+  body.lectura-contraste.quarto-dark { --bs-body-color: #fff; --bs-body-bg: #000; background: #000 !important; color: #fff !important; }
+  body.lectura-contraste.quarto-dark #quarto-document-content *:not(mark):not(code):not(pre) { color: #fff !important; }
+  body.lectura-contraste.quarto-dark #quarto-document-content a { color: #ffd84d !important; text-decoration: underline !important; }
+  body.lectura-contraste #quarto-document-content :is(.callout, table, th, td) { border-color: currentColor !important; }
+
+  @media (max-width: 767.98px) {
+    #barra-lectura { top: 0.4rem; right: 0.5rem; }
+    .panel-lectura { right: 0.5rem; top: 3.1rem; }
+  }
+  @media print { #barra-lectura, .panel-lectura { display: none !important; } }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var CLAVE = "libro-estadistica-lectura";
+  var ESCALAS = [0.9, 1, 1.12, 1.25, 1.4];
+  var ajustes = { escala: 1, contraste: false, legible: false };
+  try {
+    var guardado = JSON.parse(localStorage.getItem(CLAVE) || "null");
+    if (guardado) Object.assign(ajustes, guardado);
+  } catch (e) { /* sin almacenamiento: se usan los valores de fábrica */ }
+
+  function guardar() {
+    try { localStorage.setItem(CLAVE, JSON.stringify(ajustes)); } catch (e) {}
+  }
+  function aplicar() {
+    document.documentElement.style.fontSize = ajustes.escala === 1 ? "" : (ajustes.escala * 100) + "%";
+    document.body.classList.toggle("lectura-contraste", !!ajustes.contraste);
+    document.body.classList.toggle("lectura-legible", !!ajustes.legible);
+    var b;
+    if ((b = document.getElementById("lect-contraste"))) b.setAttribute("aria-pressed", String(!!ajustes.contraste));
+    if ((b = document.getElementById("lect-legible"))) b.setAttribute("aria-pressed", String(!!ajustes.legible));
+    if ((b = document.getElementById("lect-tamano"))) b.textContent = Math.round(ajustes.escala * 100) + " %";
+  }
+  aplicar();
+
+  var main = document.getElementById("quarto-document-content") || document.querySelector("main");
+  var hayBusquedaQuarto = !!document.getElementById("quarto-search");
+
+  // --- Barra de botones, arriba a la derecha, junto al modo oscuro ---
+  var barra = document.createElement("div");
+  barra.id = "barra-lectura";
+  var iconoLupa = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.74 10.34a6.5 6.5 0 1 0-1.4 1.4l3.85 3.85a1 1 0 0 0 1.4-1.4zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></svg>';
+  var iconoCasa = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h3a.5.5 0 0 0 .5-.5V11h2v3.5a.5.5 0 0 0 .5.5h3a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5H10v-3.5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5V14H3.5a.5.5 0 0 1-.5-.5V7.207l5-5z"/></svg>';
+  // Botón de inicio: en el libro web abre index.html; en el HTML de un solo
+  // archivo (sin barra lateral de Quarto) vuelve a la primera página, la portada.
+  // Se decide al hacer clic, porque la barra lateral puede cargarse después.
+  var html = '<a id="boton-inicio" class="boton-barra" href="./index.html"' +
+    ' aria-label="Ir a la portada" title="Ir a la portada">' + iconoCasa + '</a>';
+  // Presentaciones de clase (publicadas junto al libro en /clases/)
+  var iconoPizarra = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a.5.5 0 0 1 .473.337L9.046 2H14a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1.85l1.323 3.837a.5.5 0 1 1-.946.326L11.092 11H8.5v3a.5.5 0 0 1-1 0v-3H4.908l-1.435 4.163a.5.5 0 1 1-.946-.326L3.85 11H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h4.954L7.527.337A.5.5 0 0 1 8 0M2 3v7h12V3z"/></svg>';
+  html += '<a id="boton-clases" class="boton-barra" href="https://ems270900.github.io/Libro_Estad-stica/clases/"' +
+    ' aria-label="Presentaciones de clase" title="Presentaciones de clase">' + iconoPizarra + '</a>';
+  if (!hayBusquedaQuarto) {
+    html += '<button type="button" id="boton-busqueda" aria-label="Buscar en el libro" aria-expanded="false" aria-controls="panel-busqueda" title="Buscar en el libro (Ctrl+K)">' + iconoLupa + '</button>';
+  }
+  html += '<button type="button" id="boton-acceso" aria-label="Opciones de lectura: tamaño de letra, contraste y fuente" aria-expanded="false" aria-controls="panel-acceso" title="Tamaño de letra, contraste y fuente">Aa</button>';
+  barra.innerHTML = html;
+  document.body.appendChild(barra);
+  document.getElementById("boton-inicio").addEventListener("click", function (e) {
+    // Libro web: el enlace normal a index.html
+    if (document.querySelector("#quarto-sidebar .sidebar-menu-container")) return;
+    // HTML de un solo archivo: volver a la primera página, la portada
+    e.preventDefault();
+    // Sin destino en la dirección, assets/js/paginas.html muestra la portada
+    history.pushState(null, "", location.pathname + location.search);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    window.scrollTo(0, 0);
+  });
+  // Libro web: la búsqueda de Quarto (botón con lupa) pasa a la misma barra
+  var busquedaQuarto = document.getElementById("quarto-search");
+  if (busquedaQuarto) {
+    busquedaQuarto.classList.remove("px-1", "quarto-navigation-tool");
+    barra.insertBefore(busquedaQuarto, document.getElementById("boton-acceso"));
+  }
+
+  // El interruptor de modo oscuro de Quarto pasa a la misma barra, que está
+  // fija arriba a la derecha y se ve en todos los capítulos. En el libro de un
+  // solo archivo Quarto crea el interruptor después de este código, así que se
+  // intenta de nuevo cuando la página termina de cargar.
+  function moverInterruptor() {
+    var interruptor = document.querySelector("body > .quarto-color-scheme-toggle.top-right") ||
+      document.querySelector("#quarto-sidebar .sidebar-tools-main .quarto-color-scheme-toggle");
+    if (!interruptor) return;
+    interruptor.classList.remove("top-right", "quarto-navigation-tool", "px-1");
+    interruptor.setAttribute("aria-label", "Cambiar entre modo claro y oscuro");
+    interruptor.title = "Modo claro u oscuro";
+    barra.appendChild(interruptor);
+    // Quarto no recuerda el modo cuando el libro se abre como archivo local;
+    // se guarda aquí para que se mantenga al volver a abrirlo
+    interruptor.addEventListener("click", function () {
+      setTimeout(function () {
+        try { localStorage.setItem("libro-modo-oscuro", document.body.classList.contains("quarto-dark") ? "1" : "0"); } catch (e) {}
+      }, 0);
+    });
+    var oscuro = null;
+    try { oscuro = localStorage.getItem("libro-modo-oscuro"); } catch (e) {}
+    if (oscuro === "1" && !document.body.classList.contains("quarto-dark") && window.quartoToggleColorScheme) {
+      window.quartoToggleColorScheme();
+    }
+  }
+  moverInterruptor();
+  document.addEventListener("DOMContentLoaded", moverInterruptor);
+  window.addEventListener("load", moverInterruptor);
+
+  // --- Panel de accesibilidad ---
+  var panelAcceso = document.createElement("div");
+  panelAcceso.className = "panel-lectura";
+  panelAcceso.id = "panel-acceso";
+  panelAcceso.setAttribute("role", "dialog");
+  panelAcceso.setAttribute("aria-label", "Opciones de lectura");
+  panelAcceso.innerHTML =
+    '<h2>Opciones de lectura</h2>' +
+    '<div class="fila"><span>Tamaño de letra</span><span class="grupo">' +
+      '<button type="button" id="lect-menos" aria-label="Letra más pequeña">A&minus;</button>' +
+      '<button type="button" id="lect-tamano" aria-label="Volver al tamaño normal" title="Tamaño normal">100 %</button>' +
+      '<button type="button" id="lect-mas" aria-label="Letra más grande">A+</button></span></div>' +
+    '<div class="fila"><span>Alto contraste</span><span class="grupo">' +
+      '<button type="button" id="lect-contraste" aria-pressed="false">Activar</button></span></div>' +
+    '<div class="fila"><span>Fuente más legible</span><span class="grupo">' +
+      '<button type="button" id="lect-legible" aria-pressed="false">Activar</button></span></div>' +
+    '<button type="button" class="restablecer" id="lect-restablecer">Restablecer</button>' +
+    '<p class="nota">Los ajustes se guardan en este navegador. El modo oscuro está en el botón de al lado.</p>';
+  document.body.appendChild(panelAcceso);
+
+  function cambiarEscala(paso) {
+    var i = ESCALAS.indexOf(ajustes.escala);
+    if (i < 0) i = 1;
+    i = paso === 0 ? 1 : Math.min(ESCALAS.length - 1, Math.max(0, i + paso));
+    ajustes.escala = ESCALAS[i];
+    aplicar(); guardar();
+  }
+  document.getElementById("lect-menos").addEventListener("click", function () { cambiarEscala(-1); });
+  document.getElementById("lect-mas").addEventListener("click", function () { cambiarEscala(1); });
+  document.getElementById("lect-tamano").addEventListener("click", function () { cambiarEscala(0); });
+  document.getElementById("lect-contraste").addEventListener("click", function () {
+    ajustes.contraste = !ajustes.contraste; aplicar(); guardar();
+  });
+  document.getElementById("lect-legible").addEventListener("click", function () {
+    ajustes.legible = !ajustes.legible; aplicar(); guardar();
+  });
+  document.getElementById("lect-restablecer").addEventListener("click", function () {
+    ajustes = { escala: 1, contraste: false, legible: false }; aplicar(); guardar();
+  });
+  aplicar();
+
+  // --- Panel de búsqueda (solo en el libro de un archivo) ---
+  var panelBusqueda = null;
+  if (!hayBusquedaQuarto && main) {
+    panelBusqueda = document.createElement("div");
+    panelBusqueda.className = "panel-lectura";
+    panelBusqueda.id = "panel-busqueda";
+    panelBusqueda.setAttribute("role", "dialog");
+    panelBusqueda.setAttribute("aria-label", "Buscar en el libro");
+    panelBusqueda.innerHTML =
+      '<h2>Buscar en el libro</h2>' +
+      '<input type="search" id="caja-busqueda" placeholder="Por ejemplo: Thiessen, curva masa…" autocomplete="off" aria-describedby="estado-busqueda">' +
+      '<p class="nota" id="estado-busqueda" aria-live="polite">Escriba al menos 3 letras. No distingue tildes ni mayúsculas.</p>' +
+      '<ul id="resultados-busqueda"></ul>';
+    document.body.appendChild(panelBusqueda);
+  }
+
+  function normalizar(t) {
+    return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  }
+
+  // Índice: cada párrafo, elemento de lista, celda o leyenda, con su capítulo y sección
+  var indice = null;
+  function construirIndice() {
+    indice = [];
+    var nodos = main.querySelectorAll("p, li, td, th, figcaption, h1, h2, h3, h4, .callout-title-container");
+    Array.prototype.forEach.call(nodos, function (el) {
+      if (el.closest(".nav-capitulos, #TOC, .panel-lectura, pre, .sourceCode, script, style")) return;
+      if (el.tagName === "LI" && el.querySelector("p")) return;   // ya se indexan sus párrafos
+      var texto = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (texto.length < 3) return;
+      var sec = el.closest("section[id]");
+      var cap = el.closest("section.level1");
+      var h1 = cap ? cap.querySelector("h1") : null;
+      var hs = sec && sec !== cap ? sec.querySelector(":scope > h2, :scope > h3, :scope > h4") : null;
+      indice.push({
+        el: el, texto: texto, norm: normalizar(texto),
+        destino: (sec || cap || {}).id || "",
+        capitulo: h1 ? h1.textContent.replace(/\s+/g, " ").trim() : "",
+        seccion: hs ? hs.textContent.replace(/\s+/g, " ").trim() : ""
+      });
+    });
+  }
+
+  function escaparHtml(t) {
+    return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+  function fragmento(item, palabras) {
+    var pos = item.norm.indexOf(palabras[0]);
+    var ini = Math.max(0, pos - 60), fin = Math.min(item.texto.length, pos + 140);
+    var trozo = item.texto.slice(ini, fin), trozoNorm = item.norm.slice(ini, fin);
+    // Resalta cada palabra buscada (las posiciones coinciden porque normalizar no cambia la longitud
+    // de los caracteres comunes del español)
+    var marcas = [];
+    palabras.forEach(function (w) {
+      var k = trozoNorm.indexOf(w);
+      while (k >= 0) { marcas.push([k, k + w.length]); k = trozoNorm.indexOf(w, k + w.length); }
+    });
+    marcas.sort(function (a, b) { return a[0] - b[0]; });
+    var salida = "", ultimo = 0;
+    marcas.forEach(function (m) {
+      if (m[0] < ultimo) return;
+      salida += escaparHtml(trozo.slice(ultimo, m[0])) + "<mark>" + escaparHtml(trozo.slice(m[0], m[1])) + "</mark>";
+      ultimo = m[1];
+    });
+    salida += escaparHtml(trozo.slice(ultimo));
+    return (ini > 0 ? "… " : "") + salida + (fin < item.texto.length ? " …" : "");
+  }
+
+  var temporizador = null;
+  function buscar() {
+    var caja = document.getElementById("caja-busqueda");
+    var estado = document.getElementById("estado-busqueda");
+    var lista = document.getElementById("resultados-busqueda");
+    var consulta = normalizar(caja.value.trim());
+    lista.innerHTML = "";
+    if (consulta.length < 3) {
+      estado.textContent = "Escriba al menos 3 letras. No distingue tildes ni mayúsculas.";
+      return;
+    }
+    if (!indice) construirIndice();
+    var palabras = consulta.split(/\s+/).filter(Boolean);
+    var hallados = indice.filter(function (it) {
+      return palabras.every(function (w) { return it.norm.indexOf(w) >= 0; });
+    });
+    var MAX = 60;
+    estado.textContent = hallados.length === 0 ? "Sin resultados." :
+      (hallados.length > MAX ? "Se muestran " + MAX + " de " + hallados.length + " resultados." :
+       hallados.length + (hallados.length === 1 ? " resultado." : " resultados."));
+    hallados.slice(0, MAX).forEach(function (it) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + it.destino;
+      var lugar = it.capitulo + (it.seccion && it.seccion !== it.capitulo ? " › " + it.seccion : "");
+      a.innerHTML = '<span class="lugar">' + escaparHtml(lugar) + "</span>" + fragmento(it, palabras);
+      a.addEventListener("click", function () {
+        cerrarPaneles();
+        // La navegación por capítulos abre la página; después se lleva al párrafo exacto
+        setTimeout(function () {
+          it.el.scrollIntoView({ block: "center" });
+          it.el.classList.add("resaltado-busqueda");
+          setTimeout(function () { it.el.classList.remove("resaltado-busqueda"); }, 2500);
+        }, 60);
+      });
+      li.appendChild(a);
+      lista.appendChild(li);
+    });
+  }
+
+  // --- Abrir y cerrar paneles ---
+  function cerrarPaneles() {
+    [panelAcceso, panelBusqueda].forEach(function (p) { if (p) p.classList.remove("abierto"); });
+    Array.prototype.forEach.call(barra.querySelectorAll("button[aria-expanded]"), function (b) {
+      b.setAttribute("aria-expanded", "false");
+    });
+  }
+  function alternar(panel, boton, foco) {
+    var abrir = !panel.classList.contains("abierto");
+    cerrarPaneles();
+    if (abrir) {
+      panel.classList.add("abierto");
+      boton.setAttribute("aria-expanded", "true");
+      if (foco) foco.focus();
+    }
+  }
+  document.getElementById("boton-acceso").addEventListener("click", function () {
+    alternar(panelAcceso, this, document.getElementById("lect-mas"));
+  });
+  if (panelBusqueda) {
+    var caja = document.getElementById("caja-busqueda");
+    document.getElementById("boton-busqueda").addEventListener("click", function () {
+      alternar(panelBusqueda, this, caja);
+    });
+    caja.addEventListener("input", function () {
+      clearTimeout(temporizador);
+      temporizador = setTimeout(buscar, 200);
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") cerrarPaneles();
+    if (panelBusqueda && (e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
+      e.preventDefault();
+      alternar(panelBusqueda, document.getElementById("boton-busqueda"), document.getElementById("caja-busqueda"));
+    }
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".panel-lectura, #barra-lectura")) cerrarPaneles();
+  });
+});
+</script>
+
+<!--
+  Notas al pie de los cuadros hechos con kableExtra: Quarto parte la celda que
+  ocupa todo el ancho en una celda por columna, y la nota queda apretada en la
+  primera columna. Aquí se vuelve a unir en una sola celda de todo el ancho.
+-->
+<style>
+  tfoot td.nota-cuadro { text-align: left !important; padding: 0.4rem 0.5rem !important;
+    font-size: 0.9em; white-space: normal; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("tfoot tr").forEach(function (fila) {
+    var celdas = Array.prototype.slice.call(fila.cells);
+    if (celdas.length < 2 || celdas[0].textContent.trim() === "") return;
+    var vacias = celdas.slice(1).every(function (c) { return c.textContent.trim() === ""; });
+    if (!vacias) return;
+    celdas[0].colSpan = celdas.length;
+    celdas[0].classList.add("nota-cuadro");
+    celdas.slice(1).forEach(function (c) { c.remove(); });
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/ems270900\.github\.io\/Libro_Estad-stica\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+          // target, if specified
+          link.setAttribute("target", "_blank");
+          if (link.getAttribute("rel") === null) {
+            link.setAttribute("rel", "noopener");
+          }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./14-distribuciones_discretas.html" class="pagination-link" aria-label="Distribuciones discretas">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Distribuciones discretas</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./16-distribucion_normal.html" class="pagination-link" aria-label="La distribución normal y sus aproximaciones">
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">La distribución normal y sus aproximaciones</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Ing. Edwin Matarrita Segura. Texto bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>; código R bajo licencia <a href="https://github.com/ems270900/Libro_Estad-stica/blob/main/LICENSE-CODE">MIT</a>.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Este libro fue construido con <a href="https://quarto.org/">Quarto</a> y <a href="https://posit.co/download/rstudio-desktop/">RStudio</a>.</p>
+</div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
