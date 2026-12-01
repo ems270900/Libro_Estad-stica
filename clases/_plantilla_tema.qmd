@@ -1,5 +1,5 @@
 ---
-# Plantilla de un tema. Copiar a clases/semana-0N/index.qmd y reemplazar lo
+# Plantilla de un tema. Copiar a clases/NN-tema/index.qmd (carpeta con el número y el nombre del tema) y reemplazar lo
 # que está entre < >. Quarto no renderiza este archivo (empieza con "_").
 # Se usa pagetitle (no title) para que Quarto no agregue su propia diapositiva
 # de título: la portada es la primera diapositiva de abajo.
