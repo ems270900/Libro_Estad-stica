@@ -463,25 +463,149 @@ El @tbl-rmd-markdown-mas reúne otros elementos que aparecen en informes y tarea
 
 : Más elementos de Markdown. {#tbl-rmd-markdown-mas}
 
-Las pestañas (`{.tabset}`) son muy útiles para mostrar resultados alternativos sin alargar el documento, como el mismo gráfico hecho con R base y con ggplot2. Todas las secciones de nivel 3 que siguen al título marcado se convierten en pestañas, hasta el siguiente título de nivel 2:
+Las pestañas (`{.tabset}`) se explican con un ejemplo completo en la @sec-rmd-pestanas.
+
+### Pestañas {#sec-rmd-pestanas}
+
+Un informe suele mostrar varias vistas de los mismos datos: un cuadro con los números, un gráfico con la forma de la distribución y un resumen con los estadísticos. Una debajo de otra alargan el documento y obligan a desplazarse para compararlas. Las pestañas las ponen en el mismo lugar, una encima de otra, como las fichas de un fichero: arriba se ve una fila de nombres y, al hacer clic en uno, aparece su contenido y se ocultan los demás.
+
+::: {.pregunta}
+¿Cómo se convierte una sección de un informe en pestañas sin escribir nada de HTML?
+:::
+
+Basta con marcar un título. Al agregar `{.tabset}` al final de un título de nivel 2, cada título de nivel 3 que viene después se convierte en una pestaña: el texto del título pasa a ser el nombre de la pestaña y todo lo que está debajo de él (texto, código, cuadros, gráficos) pasa a ser su contenido. Las pestañas terminan donde empieza el siguiente título de nivel 2 [@xie2020rmarkdowncookbook].
+
+Las pestañas convienen cuando las vistas son alternativas o complementarias y quien lee va a mirar una a la vez: el cuadro, el histograma y el resumen de una misma variable; el mismo gráfico hecho con R base y con ggplot2; los resultados de cada mes o de cada estación de medición. No convienen cuando quien lee necesita ver dos cosas al mismo tiempo para compararlas, porque solo una queda a la vista, ni cuando el documento se va a imprimir o a entregar en Word o PDF, porque esos formatos no tienen pestañas.
+
+#### Un ejemplo completo
+
+El ejemplo usa el conjunto `airquality`, que viene con R: mediciones diarias de ozono, temperatura y viento en Nueva York, de mayo a setiembre de 1973 [@rcoreteam2025r]. El ozono está en partes por mil millones (ppb). El archivo completo es el siguiente; se puede copiar en un documento nuevo de R Markdown, reemplazando todo su contenido, y compilarlo con Knit.
 
 ````markdown
-## Gráfico de la resistencia {.tabset}
+---
+title: "Ozono en Nueva York, 1973"
+output: html_document
+---
 
-### R base
-
-```{{r}}
-boxplot(resistencia_mpa ~ proyecto, data = e28)
+```{{r preparacion, include = FALSE}}
+ozono <- airquality[!is.na(airquality$Ozone), ]
+ozono$mes <- factor(ozono$Month, levels = 5:9,
+                    labels = c("Mayo", "Junio", "Julio", "Agosto", "Setiembre"))
 ```
 
-### ggplot2
+## Ozono por mes {.tabset}
+
+### Cuadro
 
 ```{{r}}
-ggplot(e28, aes(proyecto, resistencia_mpa)) + geom_boxplot()
+resumen <- aggregate(Ozone ~ mes, data = ozono, FUN = mean)
+knitr::kable(resumen, digits = 1,
+             col.names = c("Mes", "Ozono medio (ppb)"))
 ```
 
-## Conclusiones
+### Histograma
+
+```{{r}}
+hist(ozono$Ozone, breaks = 15, col = "#1C6BA0", main = "",
+     xlab = "Ozono (ppb)", ylab = "Número de días")
+```
+
+### Resumen
+
+```{{r}}
+summary(ozono$Ozone)
+```
+
+## {-}
+
+El ozono medio de julio y agosto es más del doble que el de mayo y junio.
 ````
+
+Paso a paso, el archivo hace esto:
+
+1. El encabezado pide `output: html_document`. Las pestañas funcionan en ese formato; en Word o PDF no existen.
+2. El bloque `preparacion` quita los días sin dato de ozono (quedan 116 de 153) y crea la columna `mes` con los nombres de los meses. Lleva `include = FALSE` para que corra sin aparecer en el documento.
+3. El título `## Ozono por mes {.tabset}` es el que agrupa. Su texto se ve normal en el documento; el `{.tabset}` no se ve, solo avisa que lo que sigue va en pestañas.
+4. Los tres títulos `###` (Cuadro, Histograma y Resumen) son las pestañas. Cada una tiene su propio bloque de código.
+5. El título vacío `## {-}` cierra las pestañas. No muestra nada, pero es de nivel 2, así que el párrafo final queda fuera de ellas y siempre a la vista. El `{-}` evita que se numere si el documento usa `number_sections`.
+
+La @fig-rmd-pestanas muestra el documento compilado. Al abrirlo se ve la primera pestaña (a); con la variante de la @sec-rmd-pestanas-variantes, las pestañas toman forma de botones (b).
+
+::: {#fig-rmd-pestanas}
+
+![Pestañas comunes.](assets/img/cap05/pestanas_tabset.png){#fig-rmd-pestanas-tabset width="75%" fig-alt="Documento HTML con el título Ozono por mes y tres pestañas, Cuadro, Histograma y Resumen; la pestaña Cuadro está abierta y muestra el código y un cuadro con el ozono medio de mayo a setiembre"}
+
+![Pestañas con `.tabset-pills`.](assets/img/cap05/pestanas_pills.png){#fig-rmd-pestanas-pills width="75%" fig-alt="El mismo documento con las pestañas en forma de botones; el botón Resumen está resaltado en azul y debajo se ve la salida de summary"}
+
+Documento con pestañas compilado.
+
+:::
+
+Las mismas tres pestañas funcionan a continuación, con los resultados reales del código. Haga clic en cada nombre para cambiar de vista.
+
+```{r}
+#| echo: false
+ozono <- airquality[!is.na(airquality$Ozone), ]
+ozono$mes <- factor(ozono$Month, levels = 5:9,
+                    labels = c("Mayo", "Junio", "Julio", "Agosto", "Setiembre"))
+```
+
+::: {.panel-tabset}
+
+## Cuadro
+
+```{r}
+resumen <- aggregate(Ozone ~ mes, data = ozono, FUN = mean)
+knitr::kable(resumen, digits = 1,
+             col.names = c("Mes", "Ozono medio (ppb)"))
+```
+
+## Histograma
+
+```{r}
+#| fig-alt: "Histograma del ozono diario, con la mayoría de los días por debajo de 60 ppb y una cola larga hasta 168 ppb"
+hist(ozono$Ozone, breaks = 15, col = "#1C6BA0", main = "",
+     xlab = "Ozono (ppb)", ylab = "Número de días")
+```
+
+## Resumen
+
+```{r}
+summary(ozono$Ozone)
+```
+
+:::
+
+El ozono medio de julio y agosto es más del doble que el de mayo y junio.
+
+#### Variantes {#sec-rmd-pestanas-variantes}
+
+El aspecto de las pestañas cambia con otras dos marcas, que se escriben en el mismo título, separadas por espacios [@xie2018rmarkdown]:
+
+| Lo que se escribe | Lo que hace |
+|:--|:--|
+| `## Ozono por mes {.tabset}` | Pestañas comunes, como fichas de un fichero |
+| `## Ozono por mes {.tabset .tabset-pills}` | Pestañas en forma de botones; la activa se pinta de azul |
+| `## Ozono por mes {.tabset .tabset-fade}` | El contenido aparece y desaparece con un desvanecimiento suave al cambiar de pestaña |
+| `## Ozono por mes {.tabset .tabset-fade .tabset-pills}` | Las dos cosas a la vez |
+| `### Histograma {.active}` | Esa pestaña se muestra al abrir el documento, en lugar de la primera |
+
+: Variantes de las pestañas. {#tbl-rmd-pestanas}
+
+La variante con botones se distingue mejor cuando hay muchas pestañas o cuando sus nombres son cortos, como los meses. El desvanecimiento es solo estético. La marca `{.active}` sirve cuando la vista más importante no es la primera, por ejemplo si el histograma es lo que se quiere mostrar de entrada pero el cuadro debe quedar a mano.
+
+El grupo de pestañas tampoco tiene que empezar en un título de nivel 2. Lo que cuenta es la diferencia de un nivel: con `# Resultados {.tabset}`, las pestañas son los títulos `##`; con `### Resultados {.tabset}`, son los `####`.
+
+::: {.callout-warning title="Cuidado"}
+Estos son los errores más comunes con las pestañas:
+
+- **Saltarse un nivel.** Debajo de `## Ozono por mes {.tabset}`, los títulos de las pestañas deben ser `###`. Si se escriben `####`, no aparece ninguna pestaña: el documento muestra los títulos uno debajo de otro, como si no hubiera `{.tabset}`.
+- **No cerrar el grupo.** Todo lo que está después de la última pestaña, hasta el siguiente título de nivel 2, queda dentro de ella. Si el texto final de una sección aparece solo al hacer clic en la última pestaña, falta el título vacío `## {-}` (o un título nuevo de nivel 2).
+- **Compilar a Word o PDF.** Con `word_document` o `pdf_document` no hay pestañas: cada `###` sale como un título normal y su contenido debajo. El `{.tabset}` no da error; simplemente no hace nada.
+- **Olvidar el espacio o la línea en blanco.** `##Ozono por mes {.tabset}` (sin espacio después de `##`) o un título pegado al párrafo anterior no se reconocen como títulos, y las pestañas no aparecen.
+- **Escribir mal la marca.** Debe llevar llaves y punto: `{.tabset}`. Con `{tabset}`, `(.tabset)` o `{.tabsets}` no pasa nada.
+- **Pestañas numeradas.** Si el encabezado tiene `number_sections: true`, los nombres de las pestañas también se numeran ("1.1 Cuadro"). Para evitarlo, se agrega `{-}` a cada título de pestaña: `### Cuadro {-}`.
+:::
 
 ### Pruebe Markdown
 
@@ -890,7 +1014,7 @@ Un data frame impreso en la consola tiene un aspecto poco presentable. La funci�
 - `caption`: título del cuadro.
 - `format.args`: formato de los números, por ejemplo `list(big.mark = " ")` para separar los miles con un espacio.
 
-Los ejemplos de esta sección usan el conjunto `airquality`, que viene con R: mediciones diarias de ozono, temperatura y viento en Nueva York, de mayo a setiembre de 1973 [@rcoreteam2025r]. Primero se calcula un resumen por mes y se pasan la temperatura a grados Celsius y el viento a kilómetros por hora:
+Los ejemplos de esta sección vuelven a usar el conjunto `airquality` de la @sec-rmd-pestanas, con las mediciones diarias de ozono, temperatura y viento en Nueva York. Primero se calcula un resumen por mes y se pasan la temperatura a grados Celsius y el viento a kilómetros por hora:
 
 ```{r}
 library(dplyr)
@@ -1283,6 +1407,7 @@ Quarto es el sucesor de R Markdown, desarrollado por la misma empresa que hace R
 - Se crea con File > New File > Quarto Document y se compila con el botón Render en lugar de Knit.
 - En el encabezado, el formato se escribe `format: html` en lugar de `output: html_document`.
 - Las opciones de un bloque se escriben, de preferencia, dentro del bloque, en líneas que empiezan con `#|`, por ejemplo `#| echo: false`.
+- Las pestañas se escriben con un bloque `::: {.panel-tabset}` que se cierra con `:::`, en lugar de `{.tabset}` en un título.
 - Las figuras, los cuadros y las ecuaciones se pueden numerar y citar en el texto, como en este libro ("la @fig-rmd-knit"), sin paquetes adicionales.
 
 ````markdown
