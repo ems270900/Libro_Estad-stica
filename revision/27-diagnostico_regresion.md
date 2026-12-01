@@ -32,3 +32,8 @@ Fecha: 2026-11-25. Estado: borrador.
 - A pedido del autor, Box-Cox pasa de un párrafo a una subsección completa (`#sec-diag-boxcox`): intuición, familia (`@eq-diag-boxcox`), cuadro de valores de λ con la dispersión que corrigen (λ = 1 − α si σ ∝ μ^α), versión normalizada con la media geométrica, perfil de verosimilitud e intervalo del 95 % (máximo − 1.92), redondeo, vuelta a la escala original, cuándo no usarla y variantes (dos parámetros, Yeo-Johnson con `car::powerTransform()`).
 - Ejemplo de caudales ampliado: cálculo a mano de ℓ(0.5), cuadro y figura del perfil, código a mano y con `MASS::boxcox()`. Cifras verificadas con R: ẏ = 3.753, λ̂ = 0.24, IC −0.03 a 0.49; con √Q, Breusch-Pagan p = 0.016.
 - Referencia nueva: `yeo2000new` (Biometrika, DOI verificado).
+
+## Cambios (2026-12-01): complementos de la presentación del tema 7
+
+- `#tbl-diag-transformaciones`: la lectura del modelo $\ln y = \beta_0 + \beta_1 x$ incluye el cambio exacto $100(e^{\beta_1} - 1)$ % y la aproximación $100\beta_1$ %, con un párrafo que la deriva y un ejemplo ($\beta_1 = 0.05$ da 5.1 %; con $\beta_1 = 0.5$, 65 % contra 50 %).
+- `#tbl-diag-remedios`: se agregan errores estándar robustos (embudo), modelos con errores correlacionados y la ubicación o el grupo como predictor (dependencia), y centrar $x$ antes de crear $x^2$ o interacciones y medir donde los predictores varíen por separado (multicolinealidad). Párrafo nuevo que explica las tres, con `car::hccm()` citado en @fox2019companion, cap. 5.

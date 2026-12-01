@@ -712,3 +712,51 @@ dg_flujograma <- function(pasos, titulo = "Diagrama de flujo", tam = 15) {
   }
   .dg_svg(ancho, alto, c(lin, cajas, pas), titulo)
 }
+
+# ---------------------------------------------------------------- regresión como proyección
+# Esquema del capítulo 26: el plano de lo que el modelo puede producir (columnas de X),
+# el vector observado y, su proyección perpendicular ŷ = Xb y el residuo e = y − ŷ.
+dg_css <- paste0(dg_css, "
+.dg .vy{fill:none;stroke:#0f5560;stroke-width:3;stroke-linecap:round}
+.dg .vh{fill:none;stroke:#a26800;stroke-width:3;stroke-linecap:round}
+.dg .ve{fill:none;stroke:#b5533c;stroke-width:2.4;stroke-dasharray:8 6}
+.dg .ang{fill:none;stroke:#b5533c;stroke-width:1.6}
+.dg .flY{fill:#0f5560}
+.dg .tY{fill:#0f5560;font-weight:600}
+.dg .tH{fill:#8a5a00;font-weight:600}
+.dg .tE{fill:#b5533c;font-weight:600}
+body.quarto-dark .dg .vy{stroke:#7fd0da}
+body.quarto-dark .dg .vh{stroke:#ffc357}
+body.quarto-dark .dg .ve,body.quarto-dark .dg .ang{stroke:#f0a596}
+body.quarto-dark .dg .flY{fill:#7fd0da}
+body.quarto-dark .dg .tY{fill:#7fd0da}
+body.quarto-dark .dg .tH{fill:#ffc357}
+body.quarto-dark .dg .tE{fill:#f0a596}
+")
+dg_proyeccion <- function(titulo = "La regresión como una proyección", tam = 16) {
+  ancho <- 620; alto <- 430
+  o <- c(120, 330); h <- c(420, 278); yv <- c(420, 70)
+  punta <- function(desde, hasta, clase, largo = 16, medio = 7) {   # cabeza de flecha dibujada a mano
+    d <- (hasta - desde) / sqrt(sum((hasta - desde)^2)); n <- c(-d[2], d[1]); base <- hasta - largo * d
+    p <- rbind(hasta, base + medio * n, base - medio * n)
+    paste0('<path class="', clase, '" d="M', .dg_f(p[1, 1]), ",", .dg_f(p[1, 2]), "L", .dg_f(p[2, 1]), ",", .dg_f(p[2, 2]),
+           "L", .dg_f(p[3, 1]), ",", .dg_f(p[3, 2]), 'Z"/>')
+  }
+  corto <- function(desde, hasta, k = 12) hasta - k * (hasta - desde) / sqrt(sum((hasta - desde)^2))
+  u <- (o - h) / sqrt(sum((o - h)^2))            # dirección de ŷ hacia el origen
+  a <- h + 18 * u; b <- h + c(0, -18); cc <- a + c(0, -18)
+  hh <- corto(o, h); yy <- corto(o, yv)
+  s <- c(
+    '<path class="c1" stroke-width="1.5" d="M40,375L410,375L580,235L210,235Z"/>',
+    .dg_texto(300, 405, "Plano: todos los valores que el modelo puede producir (Xb)", "t2", tam - 2),
+    paste0('<path class="vh" d="M', o[1], ",", o[2], "L", .dg_f(hh[1]), ",", .dg_f(hh[2]), '"/>'), punta(o, h, "flA"),
+    paste0('<path class="vy" d="M', o[1], ",", o[2], "L", .dg_f(yy[1]), ",", .dg_f(yy[2]), '"/>'), punta(o, yv, "flY"),
+    paste0('<path class="ve" d="M', h[1], ",", h[2] - 2, "V", yv[2] + 16, '"/>'),
+    paste0('<path class="ang" d="M', .dg_f(a[1]), ",", .dg_f(a[2]), "L", .dg_f(cc[1]), ",", .dg_f(cc[2]), "L", .dg_f(b[1]), ",", .dg_f(b[2]), '"/>'),
+    paste0('<circle class="nd" cx="', o[1], '" cy="', o[2], '" r="4.5"/>'),
+    .dg_texto(o[1] - 10, o[2] + 2, "0", "t2", tam - 1, "end"),
+    .dg_texto(yv[1] + 14, yv[2] + 4, "y (observado)", "tY", tam, "start"),
+    .dg_texto(h[1] + 14, h[2] + 14, "ŷ = Xb (ajustado)", "tH", tam, "start"),
+    .dg_texto(h[1] + 14, (h[2] + yv[2]) / 2, "e = y − ŷ (residuo)", "tE", tam, "start"))
+  .dg_svg(ancho, alto, s, titulo)
+}

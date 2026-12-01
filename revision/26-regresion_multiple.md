@@ -14,3 +14,8 @@ Fecha: 2026-11-25. Estado: borrador.
 - Secciones nuevas: por qué no bastan varias regresiones simples, con fórmulas de dos predictores en sumas centradas; gráfico de regresión parcial (@fox2019companion cap. 8); tamaño del efecto de cada predictor (coeficientes estandarizados y $f^2$ parcial) y lectura de la $F$ global contra las $t$; codificación de tres categorías y por qué no se usan 1, 2, 3; interactivo de multicolinealidad con la nube de $(b_1, b_2)$ (`#fig-rlm-interactivo-vif`); AIC y BIC (@akaike1974new) y advertencia sobre la selección paso a paso; cuadro de errores comunes con la extrapolación oculta.
 - Ejemplo nuevo (transportes): ahuellamiento contra tránsito y espesor de carpeta, donde la pendiente simple del espesor es positiva y el coeficiente parcial negativo. Datos: `datos/ahuellamiento_tramos_hipotetico.csv`.
 - Se quitó el comentario de epígrafe pendiente. Ejercicios 9 a 12 nuevos.
+
+## Cambios (2026-12-01): la regresión como proyección
+
+- Lo que estaba en el recuadro "Para profundizar" de la forma matricial pasa a una subsección visible, `#sec-rlm-proyeccion`, porque la presentación del tema 7 (Semana 7 del curso) lo trata como contenido: vector observado, plano del modelo, norma del residuo, proyección perpendicular, cuadro paso a paso de $\mathbf{X}^{\mathsf T}\mathbf{e} = \mathbf{0}$ a las ecuaciones normales (`#tbl-rlm-proyeccion`) y lectura de $\sum e_i = 0$ y de $SST = SSR + SSE$ como ángulos rectos.
+- Figura nueva `#fig-rlm-proyeccion`, dibujada con `dg_proyeccion()` de `R/diagramas.R` (SVG con modo oscuro). La misma función dibuja la diapositiva del tema 7.
