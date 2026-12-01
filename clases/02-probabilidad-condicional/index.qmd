@@ -1,0 +1,1589 @@
+---
+pagetitle: "Tema 2. Probabilidad condicional y técnicas de conteo"
+# El formato (revealjs, tema de colores, barra de botones) viene de clases/_quarto.yml.
+bibliography: ../../references.bib
+csl: ../../assets/csl/apa.csl
+---
+
+```{r}
+#| include: false
+# Funciones comunes de diagramas del libro (SVG con la paleta petróleo y ámbar)
+library(ggplot2)
+source("../../R/diagramas.R")
+petroleo <- "#0f5560"; serie <- "#1b7f8c"; ambar <- "#a26800"; naranja <- "#E69F00"
+tema_clase <- theme_minimal(base_size = 17) +
+  theme(panel.grid.minor = element_blank(), legend.position = "top")
+# Botón de descarga de un CSV: el archivo va dentro del HTML, así funciona sin conexión
+boton_csv <- function(ruta, texto) {
+  b64 <- base64enc_simple(readBin(ruta, "raw", file.info(ruta)$size))
+  knitr::asis_output(paste0('<a class="boton-datos" download="', basename(ruta),
+                            '" href="data:text/csv;base64,', b64, '">', texto, '</a>'))
+}
+# Los diagramas del libro traen un ancho máximo pensado para la página del libro;
+# en las diapositivas se dejan crecer hasta el ancho disponible
+ampliar <- function(x, alto = NULL) {
+  estilo <- if (is.null(alto)) "max-width:100%" else paste0("max-width:100%;max-height:", alto, "px")
+  knitr::asis_output(sub("max-width:[0-9]+px", estilo, x))
+}
+base64enc_simple <- function(x) {
+  # Codificación base64 sin paquetes adicionales
+  tabla <- c(LETTERS, letters, 0:9, "+", "/")
+  n <- length(x); relleno <- (3 - n %% 3) %% 3
+  x <- c(as.integer(x), rep(0L, relleno))
+  m <- matrix(x, nrow = 3)
+  v <- m[1, ] * 65536 + m[2, ] * 256 + m[3, ]
+  car <- rbind(tabla[v %/% 262144 + 1], tabla[(v %/% 4096) %% 64 + 1],
+               tabla[(v %/% 64) %% 64 + 1], tabla[v %% 64 + 1])
+  s <- paste(car, collapse = "")
+  if (relleno > 0) substr(s, nchar(s) - relleno + 1, nchar(s)) <- strrep("=", relleno)
+  s
+}
+```
+
+## {.portada-clase background-gradient="linear-gradient(120deg, #062a30 0%, #0f5560 60%, #2b8a96 100%)" data-capitulo="https://ems270900.github.io/Libro_Estad-stica/12-probabilidad_condicional.html"}
+
+[Tema 2]{.tema}
+
+[Probabilidad condicional y técnicas de conteo]{.titulo-portada}
+
+Presentación de clase basada en el libro *Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil*
+
+[Ing. Edwin Matarrita Segura]{.autor}<br>
+[Escuela de Ingeniería Civil, Universidad de Costa Rica]{.afiliacion}
+
+::: {.logos}
+![](../assets/img/logoeic.png){height=80} ![](../assets/img/logoucr.png){height=80}
+:::
+
+## Clases del tema {#indice}
+
+| Clase | Contenido | Capítulos del libro |
+|:--:|:--|:--:|
+| 2.1 | [Probabilidad condicional y cuadros de contingencia](#/clase1) | [12](https://ems270900.github.io/Libro_Estad-stica/12-probabilidad_condicional.html) |
+| 2.2 | [Regla de la multiplicación e independencia](#/clase2) | [12](https://ems270900.github.io/Libro_Estad-stica/12-probabilidad_condicional.html#sec-condicional-multiplicacion) |
+| 2.3 | [Probabilidad total y teorema de Bayes](#/clase3) | [12](https://ems270900.github.io/Libro_Estad-stica/12-probabilidad_condicional.html#sec-condicional-total) |
+| 2.4 | [Conteo: principios y permutaciones](#/clase4) | [11](https://ems270900.github.io/Libro_Estad-stica/11-tecnicas_conteo.html) |
+| 2.5 | [Combinaciones y cómo escoger la fórmula](#/clase5) | [11](https://ems270900.github.io/Libro_Estad-stica/11-tecnicas_conteo.html#sec-conteo-combinaciones) |
+
+Se parte de lo visto en el [Tema 1](https://ems270900.github.io/Libro_Estad-stica/clases/01-introduccion/): espacio muestral, eventos, axiomas, regla de la suma, probabilidad clásica e independencia.
+
+# 2.1 Probabilidad condicional y cuadros de contingencia {#clase1 .separador background-color="#0f5560"}
+
+Capítulo 12 del libro
+
+## Qué es y para qué sirve
+
+::: {.pregunta}
+Si se sabe que dos dados sumaron 9, ¿cuál es la probabilidad de que el primero haya sido un 6?
+:::
+
+- En ingeniería casi nunca se calcula una probabilidad a ciegas: casi siempre se sabe algo.
+- Se sabe que la varilla comprada es lisa, que el ensayo dio positivo o que la temporada viene muy lluviosa.
+- Esa información cambia las probabilidades. La probabilidad condicional es la forma de meter en el cálculo lo que ya se sabe.
+
+En esta clase: la definición, tres formas de leerla, el error más común y cómo se lee en un cuadro de contingencia.
+
+## Los dos dados que suman 9
+
+:::: {.columns}
+::: {.column width="48%"}
+- Sin información, la probabilidad de que el primer dado sea 6 es $6/36 = 1/6$.
+- Si se sabe que la suma fue 9, ya no hay 36 resultados posibles: quedan 4, que siguen siendo igual de probables.
+- Entre esos 4, solo (6, 3) tiene un 6 en el primer dado.
+- La probabilidad pasa de 1/6 a 1/4.
+
+::: {.idea}
+Saber algo achica el espacio muestral.
+:::
+:::
+::: {.column width="52%"}
+```{r}
+#| fig-width: 5.6
+#| fig-height: 6.2
+#| fig-alt: "Cuadrícula de 6 por 6 con los resultados de dos dados; resaltadas las cuatro casillas que suman 9 y, más oscura, la casilla 6 y 3"
+dados <- expand.grid(d1 = 1:6, d2 = 1:6)
+dados$grupo <- ifelse(dados$d1 + dados$d2 != 9, "Suma distinta de 9",
+                      ifelse(dados$d1 == 6, "Suma 9 y primer dado 6", "Suma 9"))
+ggplot(dados, aes(d1, d2, fill = grupo)) +
+  geom_tile(color = "white", linewidth = 1.2) +
+  geom_text(aes(label = d1 + d2, color = grupo == "Suma 9 y primer dado 6"), size = 5.5, show.legend = FALSE) +
+  scale_fill_manual(values = c("Suma distinta de 9" = "#eef2f3", "Suma 9" = "#9ccbd1",
+                               "Suma 9 y primer dado 6" = petroleo), name = NULL) +
+  scale_color_manual(values = c("FALSE" = "#3b3f45", "TRUE" = "white")) +
+  scale_x_continuous(breaks = 1:6, expand = c(0, 0)) +
+  scale_y_continuous(breaks = 1:6, expand = c(0, 0)) +
+  labs(x = "Primer dado", y = "Segundo dado") +
+  coord_equal() + tema_clase +
+  guides(fill = guide_legend(ncol = 1)) +
+  theme(panel.grid = element_blank(), legend.text = element_text(size = 15))
+```
+:::
+::::
+
+## Definición
+
+::: {.formula}
+$$
+P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \qquad P(B) > 0
+$$
+:::
+
+donde
+
+- $P(A \mid B)$ es la probabilidad de $A$ sabiendo que ocurrió $B$ (entre 0 y 1). La barra se lee "dado".
+- $P(A \cap B)$ es la probabilidad de que ocurran los dos eventos.
+- $P(B)$ es la probabilidad del evento que se sabe que ocurrió; debe ser mayor que 0.
+- Con los dados: $P(A \mid B) = (1/36)/(4/36) = 1/4$, igual que al contar.
+
+[Fuente: @bertsekas2008introduction, sec. 1.3.]{.nota}
+
+## Tres formas de leerla
+
+- **Espacio muestral más pequeño.** Lo que está fuera de $B$ desaparece; lo que queda se reparte para sumar 1. Por eso se divide entre $P(B)$.
+- **Proporción dentro de un grupo.** Entre los elementos que cumplen $B$, qué fracción cumple también $A$.
+- **Lupa.** Se acerca la vista a la región $B$ y se mira qué parte de ella es también $A$.
+
+```{r}
+#| fig-alt: "Dos diagramas de Venn. En el izquierdo se colorea el círculo A dentro del rectángulo S. En el derecho solo queda el círculo B y se colorea la intersección de A y B"
+ampliar(dg_venn(list(
+  list(titulo = "Sin información: P(A)", region = "A"),
+  list(titulo = "Sabiendo B: P(A | B)", region = "AnB", secundaria = "B",
+       punteado = "A", marco = FALSE)),
+  titulo = "Probabilidad condicional en un diagrama de Venn", tam = 17), alto = 260)
+```
+
+## Las condicionales son probabilidades
+
+- Cumplen los axiomas del Tema 1 dentro del nuevo espacio muestral $B$. Todas las reglas siguen valiendo si a cada término se le agrega "dado $B$".
+- Regla del complemento: $P(A^c \mid B) = 1 - P(A \mid B)$.
+
+::: {.callout-warning title="Cuidado"}
+Lo que suma 1 es $P(A \mid B) + P(A^c \mid B)$, con la misma condición. En cambio, $P(A \mid B) + P(A \mid B^c)$ no tiene por qué sumar 1: son probabilidades en dos grupos distintos.
+:::
+
+## El error más común: invertir la condición
+
+$P(A \mid B)$ y $P(B \mid A)$ casi nunca son iguales.
+
+:::: {.columns}
+::: {.column width="50%"}
+**$P(\text{lluvia intensa} \mid \text{deslizamiento})$**
+
+De los taludes que se deslizaron, casi todos lo hicieron durante lluvias intensas. Esta probabilidad es alta.
+:::
+::: {.column width="50%"}
+**$P(\text{deslizamiento} \mid \text{lluvia intensa})$**
+
+De todas las lluvias intensas, solo unas pocas terminan en un deslizamiento. Esta probabilidad es baja.
+:::
+::::
+
+::: {.idea}
+El numerador es el mismo, $P(A \cap B)$, pero se divide entre grupos de tamaño muy distinto. El teorema de Bayes (clase 2.3) es la forma correcta de pasar de una a otra.
+:::
+
+## Ejemplo: falla de una columna
+
+En una columna de concreto reforzado sometida a una carga axial de compresión extrema, sean $C$ = "falla el concreto" y $A$ = "falla el acero". Se estima que $P(C) = 0.50$, $P(A) = 0.60$ y $P(C \cap A) = 0.30$ (valores hipotéticos).
+
+Calcule:
+
+a. la probabilidad de que falle el concreto si se sabe que ya falló el acero de refuerzo;
+b. la probabilidad de que falle el acero si se sabe que falló el concreto.
+
+::: {.idea}
+Antes de usar la fórmula conviene preguntarse qué es lo que ya se sabe: eso va en el denominador.
+:::
+
+## Solución paso a paso
+
+| Paso | Cálculo | Resultado |
+|:-:|:--------------------------------|-------:|
+| 1 | Lo que se sabe es $A$: se pide $P(C \mid A) = P(C \cap A)/P(A)$ | |
+| 2 | $0.30 / 0.60$ | $P(C \mid A) = 0.50$ |
+| 3 | Lo que se sabe es $C$: se pide $P(A \mid C) = P(A \cap C)/P(C)$ | |
+| 4 | $0.30 / 0.50$ | $P(A \mid C) = 0.60$ |
+
+- Las dos condicionales son distintas: $P(C \mid A) \neq P(A \mid C)$.
+- Además, $P(C \mid A) = 0.50 = P(C)$: saber que falló el acero no cambió la probabilidad de que falle el concreto. Eso se retoma en la clase 2.2.
+
+## Cuadros de contingencia
+
+- Cuando cada elemento se clasifica según dos características, los conteos se resumen en un cuadro de contingencia (o de doble entrada).
+- Las filas son las categorías de una característica; las columnas, las de la otra; cada celda cuenta los elementos que tienen las dos.
+- La probabilidad condicional se lee casi directamente: se fija la fila (o la columna) de lo que se sabe y se divide entre su total.
+
+::: {.idea}
+Condicionar en una fila es tomar esa fila como el nuevo espacio muestral.
+:::
+
+[Fuente: @illowsky2018introductory, sec. 3.4.]{.nota}
+
+## Ejemplo: inspección de varillas de acero
+
+Una fábrica produce 1000 varillas por semana, corrugadas y lisas. En una semana se inspeccionaron todas (datos hipotéticos).
+
+:::: {.columns}
+::: {.column width="52%"}
+| Tipo | Buenas | Defectuosas | Total |
+|:--|:--:|:--:|:--:|
+| Corrugada | 508 | 92 | 600 |
+| Lisa | 315 | 85 | 400 |
+| Total | 823 | 177 | 1000 |
+
+: Varillas por tipo y condición.
+
+```{r}
+boton_csv("datos/inspeccion_varillas_hipotetica.csv", "Descargar los 1000 registros (CSV)")
+```
+:::
+::: {.column width="48%"}
+Si se escoge una varilla al azar, calcule la probabilidad de que:
+
+a. esté defectuosa;
+b. sea lisa;
+c. esté defectuosa, si se sabe que es lisa;
+d. esté defectuosa, si se sabe que es corrugada;
+e. sea lisa, si se sabe que está defectuosa.
+:::
+::::
+
+## Solución paso a paso
+
+Sean $D$ = "defectuosa", $L$ = "lisa" y $R$ = "corrugada".
+
+| Inciso | Lo que se sabe | Cálculo | Resultado |
+|:-:|:--------------|:-----------|-----:|
+| a | Nada: todo el cuadro | $P(D) = 177/1000$ | 0.177 |
+| b | Nada: todo el cuadro | $P(L) = 400/1000$ | 0.400 |
+| c | Fila de las lisas (400) | $P(D \mid L) = 85/400$ | 0.2125 |
+| d | Fila de las corrugadas (600) | $P(D \mid R) = 92/600$ | 0.1533 |
+| e | Columna de las defectuosas (177) | $P(L \mid D) = 85/177$ | 0.4802 |
+
+: {.tabla-compacta}
+
+Con la fórmula se llega a lo mismo. Para el inciso c:
+
+$$
+P(D \mid L) = \frac{P(D \cap L)}{P(L)} = \frac{85/1000}{400/1000} = 0.2125
+$$
+
+## Interpretación
+
+- Una varilla lisa sale defectuosa con más probabilidad (21.25 %) que una corrugada (15.33 %).
+- De cada 100 defectuosas, 48 son lisas, aunque las lisas son solo el 40 % de la producción.
+- Si hubiera que mejorar un proceso, conviene empezar por la línea de varillas lisas.
+
+::: {.callout-warning title="Cuidado"}
+$P(D \mid L) = 0.2125$ y $P(L \mid D) = 0.4802$ responden preguntas distintas. La primera divide entre las 400 lisas; la segunda, entre las 177 defectuosas.
+:::
+
+## El mismo cálculo en R
+
+:::: {.columns}
+::: {.column width="58%"}
+```{r}
+#| echo: true
+#| collapse: true
+#| comment: "#>"
+# 1) Datos y cuadro de contingencia
+varillas <- read.csv(
+  "datos/inspeccion_varillas_hipotetica.csv")
+cuadro <- table(varillas$tipo, varillas$condicion)
+addmargins(cuadro)
+
+# 2) Condicionales dado el tipo: cada fila suma 1
+round(prop.table(cuadro, margin = 1), 4)
+```
+:::
+::: {.column width="42%"}
+- `table()` cuenta los elementos de cada combinación de tipo y condición.
+- `addmargins()` agrega los totales de filas y columnas.
+- `prop.table(cuadro, margin = 1)` divide cada celda entre el total de su fila: son las probabilidades dado el tipo.
+- Con `margin = 2` divide entre el total de su columna: son las probabilidades dada la condición.
+:::
+::::
+
+## Gráfico de mosaico
+
+:::: {.columns}
+::: {.column width="58%"}
+```{r}
+#| fig-width: 6.4
+#| fig-height: 4.8
+#| fig-alt: "Dos columnas, corrugadas más ancha y lisas más angosta; en cada una la parte inferior oscura representa las defectuosas, más alta en las lisas"
+p_tipo <- c(0.6, 0.4); p_def <- c(92 / 600, 85 / 400)
+mosaico <- data.frame(
+  condicion = rep(c("Defectuosa", "Buena"), 2),
+  xmin = rep(c(0, 0.61), each = 2), xmax = rep(c(0.6, 1.01), each = 2),
+  ymin = c(0, p_def[1], 0, p_def[2]), ymax = c(p_def[1], 1, p_def[2], 1))
+mosaico$rotulo <- sprintf("%.3f", c(0.6, 0.6, 0.4, 0.4) * (mosaico$ymax - mosaico$ymin))
+ggplot(mosaico) +
+  geom_rect(aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax, fill = condicion), color = "white") +
+  geom_text(aes((xmin + xmax) / 2, (ymin + ymax) / 2, label = rotulo),
+            color = ifelse(mosaico$condicion == "Defectuosa", "white", "grey20"), size = 7) +
+  annotate("text", x = c(0.3, 0.81), y = -0.06, label = c("Corrugada (0.6)", "Lisa (0.4)"), size = 7) +
+  scale_fill_manual(values = c(Defectuosa = petroleo, Buena = "#d7e8ea"), name = NULL) +
+  scale_y_continuous(breaks = NULL, name = "Proporción dentro de cada tipo") +
+  labs(x = NULL) + tema_clase +
+  theme(axis.text.x = element_blank(), panel.grid = element_blank())
+```
+:::
+::: {.column width="42%"}
+- El ancho de cada columna es la proporción de cada tipo.
+- La altura de la parte oscura es la probabilidad de estar defectuosa dado el tipo.
+- El área de cada rectángulo es una probabilidad conjunta: $0.4 \times 0.2125 = 0.085 = P(L \cap D)$.
+- Si el tipo no influyera, la frontera estaría a la misma altura en las dos columnas.
+:::
+::::
+
+[Fuente: @friendly1994mosaic.]{.nota}
+
+## Resumen de la clase
+
+- $P(A \mid B) = P(A \cap B)/P(B)$: la probabilidad de $A$ cuando ya se sabe que ocurrió $B$.
+- Condicionar es achicar el espacio muestral al evento que se sabe.
+- $P(A \mid B)$ y $P(B \mid A)$ son cosas distintas.
+- En un cuadro de contingencia, la condicional es una celda entre el total de su fila o de su columna.
+
+::: {.pregunta}
+En el cuadro de las varillas, ¿cuánto vale $P(R \mid D^c)$? ¿Entre qué total se divide?
+:::
+
+# 2.2 Regla de la multiplicación e independencia {#clase2 .separador background-color="#0f5560"}
+
+Capítulo 12 del libro
+
+## Qué es y para qué sirve
+
+::: {.pregunta}
+Si de un lote de 10 vigas prefabricadas, con 3 defectuosas, se sacan 2 sin devolver la primera, ¿cuál es la probabilidad de que las dos sean defectuosas?
+:::
+
+- Muchos procesos ocurren por etapas: primero una viga y después otra, primero la cantera y después la báscula.
+- La regla de la multiplicación calcula la probabilidad de que pasen varias cosas seguidas.
+- El diagrama de árbol organiza el cálculo para que no se pierda ningún caso.
+
+En esta clase: la regla, el árbol, dos ejemplos y la independencia vista desde la condicional.
+
+## La regla de la multiplicación
+
+Se despeja $P(A \cap B)$ de la definición de probabilidad condicional:
+
+::: {.formula}
+$$
+P(A \cap B) = P(A) \, P(B \mid A) = P(B) \, P(A \mid B)
+$$
+:::
+
+- Vale siempre, sean los eventos dependientes o no. Se usa la forma que tenga los datos disponibles.
+- Con tres eventos, en cadena: $P(A \cap B \cap C) = P(A) \, P(B \mid A) \, P(C \mid A \cap B)$.
+- Si los eventos son independientes, $P(B \mid A) = P(B)$ y queda la regla del producto del Tema 1.
+
+[Fuente: @bertsekas2008introduction, sec. 1.3.]{.nota}
+
+## Diagrama de árbol
+
+:::: {.columns}
+::: {.column width="62%"}
+```{=html}
+<svg viewBox="0 0 1440 820" width="100%" role="img" aria-label="Árbol de probabilidad de dos etapas con las ramas A y A complemento, y en cada una B y B complemento; a la derecha un recuadro indica multiplicar a lo largo y sumar entre caminos" style="font-family:Roboto,'Segoe UI',sans-serif">
+  <g stroke="#3b3f45" stroke-width="3" fill="none">
+    <line x1="55" y1="408" x2="413" y2="213"/><line x1="55" y1="408" x2="413" y2="600"/>
+    <line x1="413" y1="213" x2="898" y2="62"/><line x1="413" y1="213" x2="894" y2="325"/>
+    <line x1="413" y1="600" x2="895" y2="488"/><line x1="413" y1="600" x2="900" y2="751"/>
+  </g>
+  <g fill="#0f5560">
+    <circle cx="55" cy="408" r="17"/><circle cx="413" cy="213" r="17"/><circle cx="413" cy="600" r="17"/>
+    <circle cx="898" cy="62" r="17"/><circle cx="894" cy="325" r="17"/><circle cx="895" cy="488" r="17"/><circle cx="900" cy="751" r="17"/>
+  </g>
+  <g font-size="46" fill="#a26800" text-anchor="middle">
+    <rect x="185" y="275" width="125" height="62" fill="#fff"/><text x="248" y="322">P(A)</text>
+    <rect x="185" y="480" width="125" height="62" fill="#fff"/><text x="248" y="527">P(Ā)</text>
+    <rect x="595" y="108" width="170" height="62" fill="#fff"/><text x="680" y="155">P(B | A)</text>
+    <rect x="595" y="250" width="170" height="62" fill="#fff"/><text x="680" y="297">P(B̄ | A)</text>
+    <rect x="598" y="512" width="170" height="62" fill="#fff"/><text x="684" y="559">P(B | Ā)</text>
+    <rect x="598" y="648" width="170" height="62" fill="#fff"/><text x="686" y="695">P(B̄ | Ā)</text>
+  </g>
+  <g font-size="44" fill="#1d2327">
+    <text x="418" y="302" text-anchor="middle">P(A)</text>
+    <text x="418" y="696" text-anchor="middle">P(Ā)</text>
+    <text x="940" y="78">P(A ∩ B)</text>
+    <text x="940" y="342">P(A ∩ B̄)</text>
+    <text x="940" y="505">P(Ā ∩ B)</text>
+    <text x="940" y="768">P(Ā ∩ B̄)</text>
+  </g>
+  <rect x="1177" y="325" width="218" height="263" fill="#fff" stroke="#1d2327" stroke-width="3"/>
+  <line x1="1182" y1="405" x2="1352" y2="405" stroke="#a26800" stroke-width="10"/>
+  <polygon points="1352,385 1384,405 1352,425" fill="#a26800"/>
+  <text x="1265" y="385" font-size="48" font-weight="700" fill="#a26800" text-anchor="middle">×</text>
+  <line x1="1265" y1="440" x2="1265" y2="545" stroke="#1d2327" stroke-width="10"/>
+  <polygon points="1245,545 1265,578 1285,545" fill="#1d2327"/>
+  <text x="1300" y="505" font-size="52" font-weight="700" fill="#1d2327" text-anchor="middle">+</text>
+</svg>
+```
+:::
+::: {.column width="38%"}
+- Cada nivel es una etapa; cada rama lleva una probabilidad condicional.
+- **A lo largo (×).** Se multiplican las ramas de un camino.
+- **Entre caminos (+).** Los caminos que responden la pregunta se suman.
+- Las ramas de un mismo nodo suman 1.
+:::
+::::
+
+[$\bar{A}$ es otra forma de escribir el complemento $A^c$.]{.nota}
+
+## Ejemplo: inspección de vigas sin reemplazo
+
+Un lote de 10 vigas prefabricadas tiene 3 defectuosas (datos hipotéticos). Se escogen 2 al azar, una después de la otra, sin devolver la primera. Calcule la probabilidad de que:
+
+a. las dos sean defectuosas;
+b. exactamente una sea defectuosa;
+c. ninguna sea defectuosa.
+
+Sean $D_1$ = "la primera es defectuosa", $D_2$ = "la segunda es defectuosa", y $B_1$, $B_2$ los eventos de que sean buenas.
+
+::: {.idea}
+La segunda extracción depende de la primera, porque la viga no se devuelve: después de sacar una defectuosa quedan 9 vigas y solo 2 defectuosas.
+:::
+
+## El árbol de las vigas
+
+```{r}
+#| fig-alt: "Árbol con dos ramas iniciales, D1 con 3/10 y B1 con 7/10; de D1 salen D2 con 2/9 y B2 con 7/9; de B1 salen D2 con 3/9 y B2 con 6/9; a la derecha las probabilidades de los cuatro caminos"
+ampliar(dg_arbol_prob(nivel1 = c("D1", "B1"), p1 = c(0.3, 0.7), et_p1 = c("3/10", "7/10"),
+              nivel2 = c("D2", "B2"),
+              p2 = matrix(c(2/9, 7/9, 3/9, 6/9), nrow = 2, byrow = TRUE),
+              et_p2 = c("2/9", "7/9", "3/9", "6/9"), titulo = "Árbol de dos vigas"))
+```
+
+## Solución paso a paso
+
+| Paso | Cálculo | Resultado |
+|:-:|:-----------------------------------|------:|
+| 1 | Primera viga: $P(D_1) = 3/10$, $P(B_1) = 7/10$ | |
+| 2 | Segunda viga: $P(D_2 \mid D_1) = 2/9$, $P(D_2 \mid B_1) = 3/9$ | |
+| a | Un camino: $P(D_1 \cap D_2) = \dfrac{3}{10} \times \dfrac{2}{9} = \dfrac{6}{90}$ | 0.0667 |
+| b | Dos caminos que se excluyen: $\dfrac{3}{10} \times \dfrac{7}{9} + \dfrac{7}{10} \times \dfrac{3}{9} = \dfrac{21}{90} + \dfrac{21}{90}$ | 0.4667 |
+| c | Un camino: $P(B_1 \cap B_2) = \dfrac{7}{10} \times \dfrac{6}{9} = \dfrac{42}{90}$ | 0.4667 |
+| Revisión | $0.0667 + 0.4667 + 0.4667$ | 1 |
+
+: {.tabla-compacta}
+
+Hay una probabilidad de 0.467 de que la muestra de 2 no detecte ninguna viga defectuosa, aunque el 30 % del lote lo es. Con 2 vigas la inspección detecta poco.
+
+## Ejemplo: camiones de tres canteras
+
+Una planta de asfalto recibe agregado de tres canteras: el 50 % de los viajes viene de la cantera $A$, el 30 % de la $B$ y el 20 % de la $C$. En las tres, el 40 % de los viajes llega con sobrepeso a la báscula (datos hipotéticos). Sea $S$ = "el viaje llega con sobrepeso".
+
+a. Si se escoge un viaje al azar, ¿cuál es la probabilidad de que venga de la cantera $B$ y no tenga sobrepeso?
+b. ¿Cuál es la probabilidad de que tenga sobrepeso y venga de la cantera $B$ o de la $C$?
+
+## El árbol de las canteras
+
+```{r}
+#| fig-alt: "Árbol con tres ramas iniciales, canteras A, B y C con 0.5, 0.3 y 0.2; de cada una salen S con 0.4 y sin sobrepeso con 0.6"
+ampliar(dg_arbol_prob(nivel1 = c("A", "B", "C"), p1 = c(0.5, 0.3, 0.2),
+              nivel2 = c("S", "Sᶜ"),
+              p2 = matrix(c(0.4, 0.6), nrow = 3, ncol = 2, byrow = TRUE),
+              titulo = "Árbol de las canteras"))
+```
+
+## Solución paso a paso
+
+| Paso | Cálculo | Resultado |
+|:-:|:-----------------------------------|------:|
+| a | Un camino: $P(B \cap S^c) = P(B) \, P(S^c \mid B) = 0.30 \times 0.60$ | 0.18 |
+| b.1 | Camino de $B$: $P(B \cap S) = 0.30 \times 0.40$ | 0.12 |
+| b.2 | Camino de $C$: $P(C \cap S) = 0.20 \times 0.40$ | 0.08 |
+| b.3 | Los dos caminos no pueden ocurrir a la vez, se suman: $P(S \cap (B \cup C)) = 0.12 + 0.08$ | 0.20 |
+
+: {.tabla-compacta}
+
+::: {.idea}
+Como la probabilidad de sobrepeso es 0.40 en las tres canteras, saber de qué cantera viene el viaje no cambia esa probabilidad: el sobrepeso y la cantera son independientes. Eso es lo que sigue.
+:::
+
+## Independencia vista desde la condicional
+
+En la [clase 1.6 del Tema 1](https://ems270900.github.io/Libro_Estad-stica/clases/01-introduccion/) se definió: $A$ y $B$ son independientes si $P(A \cap B) = P(A) \, P(B)$. Con la probabilidad condicional se lee así:
+
+::: {.formula}
+$$
+A \text{ y } B \text{ son independientes} \iff P(A \mid B) = P(A)
+$$
+:::
+
+- Saber que ocurrió $B$ no cambia la probabilidad de $A$.
+- Al sustituir $P(A \mid B) = P(A)$ en la regla de la multiplicación se vuelve a la regla del producto.
+
+[Fuente: @bertsekas2008introduction, sec. 1.5.]{.nota}
+
+## Cómo se comprueba la independencia
+
+Se comparan los dos lados de la regla del producto con los ejemplos vistos:
+
+| Caso | $P(A \cap B)$ | $P(A) \, P(B)$ | ¿Independientes? |
+|:--|:--:|:--:|:--:|
+| Columna: concreto y acero | 0.30 | $0.50 \times 0.60 = 0.30$ | Sí |
+| Varillas: defectuosa y lisa | 0.085 | $0.177 \times 0.400 = 0.0708$ | No |
+| Canteras: sobrepeso y cantera $B$ | 0.12 | $0.40 \times 0.30 = 0.12$ | Sí |
+
+::: {.idea}
+En las varillas, $P(D \mid L) = 0.2125$ es distinto de $P(D) = 0.177$: saber que la varilla es lisa sí cambia la probabilidad de que esté defectuosa.
+:::
+
+## Cuándo dos eventos son independientes
+
+El ancho de cada columna es $P(A)$ y la altura oscura, la probabilidad de $B$ dentro de la columna. Los eventos son independientes solo cuando las dos alturas coinciden.
+
+```{=html}
+<div class="explorador" id="s2-indep">
+  <div class="explorador-controles">
+    <label><i>P</i>(<i>A</i>) = <output class="s-a">0.30</output>
+      <input class="c-a" type="range" min="0.05" max="0.95" step="0.01" value="0.3"></label>
+    <label><i>P</i>(<i>B</i> | <i>A</i>) = <output class="s-ba">0.60</output>
+      <input class="c-ba" type="range" min="0" max="1" step="0.01" value="0.6"></label>
+    <label><i>P</i>(<i>B</i> | <i>A</i><sup>c</sup>) = <output class="s-bna">0.20</output>
+      <input class="c-bna" type="range" min="0" max="1" step="0.01" value="0.2"></label>
+  </div>
+  <svg viewBox="0 0 900 290" style="max-height:340px" role="img" aria-label="Mosaico con dos columnas, A y no A, cada una partida en B y no B"></svg>
+  <p class="resultado" aria-live="polite" style="margin:0.2em 0 0;font-size:1.05em"></p>
+</div>
+<script>
+(function () {
+  var raiz = document.getElementById("s2-indep");
+  var ca = raiz.querySelector(".c-a"), cba = raiz.querySelector(".c-ba"), cbna = raiz.querySelector(".c-bna");
+  var sa = raiz.querySelector(".s-a"), sba = raiz.querySelector(".s-ba"), sbna = raiz.querySelector(".s-bna");
+  var svg = raiz.querySelector("svg"), texto = raiz.querySelector(".resultado");
+  var x0 = 20, ancho = 860, y0 = 30, alto = 220, sep = 6;
+  function caja(x, y, w, h, color, op, rot, claro) {
+    var s = '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(w, 0).toFixed(1) +
+      '" height="' + Math.max(h, 0).toFixed(1) + '" fill="' + color + '" fill-opacity="' + op + '"/>';
+    if (w > 150 && h > 30) s += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (y + h / 2 + 8).toFixed(1) +
+      '" text-anchor="middle" font-size="22" fill="' + (claro ? '#fff' : '#1d2327') + '">' + rot + '</text>';
+    return s;
+  }
+  function dibujar() {
+    var a = +ca.value, ba = +cba.value, bna = +cbna.value;
+    sa.textContent = a.toFixed(2); sba.textContent = ba.toFixed(2); sbna.textContent = bna.toFixed(2);
+    var wa = a * (ancho - sep), wna = (1 - a) * (ancho - sep), xna = x0 + wa + sep;
+    var pab = a * ba, panb = (1 - a) * bna, pb = pab + panb;
+    var s = "";
+    s += caja(x0, y0, wa, alto * (1 - ba), "#1b7f8c", 0.22, "A y no B: " + (a * (1 - ba)).toFixed(3), false);
+    s += caja(x0, y0 + alto * (1 - ba), wa, alto * ba, "#0f5560", 1, "A y B: " + pab.toFixed(3), true);
+    s += caja(xna, y0, wna, alto * (1 - bna), "#E69F00", 0.25, "no A y no B: " + ((1 - a) * (1 - bna)).toFixed(3), false);
+    s += caja(xna, y0 + alto * (1 - bna), wna, alto * bna, "#a26800", 1, "no A y B: " + panb.toFixed(3), true);
+    if (wa > 170) s += '<text x="' + (x0 + wa / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="20" fill="#1d2327">P(B | A) = ' + ba.toFixed(2) + '</text>';
+    if (wna > 170) s += '<text x="' + (xna + wna / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="20" fill="#1d2327">P(B | Aᶜ) = ' + bna.toFixed(2) + '</text>';
+    if (wa > 170) s += '<text x="' + (x0 + wa / 2).toFixed(1) + '" y="' + (y0 + alto + 32) + '" text-anchor="middle" font-size="22" fill="#1d2327">A (ancho ' + a.toFixed(2) + ')</text>';
+    if (wna > 170) s += '<text x="' + (xna + wna / 2).toFixed(1) + '" y="' + (y0 + alto + 32) + '" text-anchor="middle" font-size="22" fill="#1d2327">no A (ancho ' + (1 - a).toFixed(2) + ')</text>';
+    svg.innerHTML = s;
+    var indep = Math.abs(ba - bna) < 0.005;
+    texto.textContent = "P(B) = " + pb.toFixed(3) + ".  P(A ∩ B) = " + pab.toFixed(3) + " y P(A) P(B) = " + (a * pb).toFixed(3) + ". " +
+      (indep ? "Alturas iguales: A y B son independientes." : "Alturas distintas: A y B no son independientes.");
+  }
+  [ca, cba, cbna].forEach(function (c) { c.addEventListener("input", dibujar); });
+  dibujar();
+})();
+</script>
+```
+
+## Excluyentes e independientes
+
+::: {.callout-warning title="Cuidado"}
+Si $A$ y $B$ son mutuamente excluyentes y los dos tienen probabilidad positiva, saber que ocurrió $A$ dice que $B$ no ocurrió: $P(B \mid A) = 0$, que es distinto de $P(B)$. Dos eventos excluyentes con probabilidad positiva nunca son independientes.
+:::
+
+- Tampoco basta con ver que $P(A \cap B) \neq 0$ para decir que son dependientes. La prueba es siempre comparar $P(A \cap B)$ con $P(A) \, P(B)$, o $P(A \mid B)$ con $P(A)$.
+- Las extracciones sin reemplazo, como las de las vigas, no son independientes: lo que sale primero cambia lo que queda.
+
+## Resumen de la clase
+
+- Regla de la multiplicación: $P(A \cap B) = P(A) \, P(B \mid A)$. Vale siempre.
+- En un árbol se multiplica a lo largo de un camino y se suma entre caminos que se excluyen.
+- Independencia: $P(A \mid B) = P(A)$, que equivale a $P(A \cap B) = P(A) \, P(B)$.
+- Excluyentes e independientes son ideas distintas.
+
+::: {.pregunta}
+Si en las vigas la primera se devolviera al lote antes de sacar la segunda, ¿cuánto valdría $P(D_1 \cap D_2)$?
+:::
+
+# 2.3 Probabilidad total y teorema de Bayes {#clase3 .separador background-color="#0f5560"}
+
+Capítulo 12 del libro
+
+## Qué es y para qué sirve
+
+:::: {.columns}
+::: {.column width="50%"}
+**Probabilidad total: hacia adelante**
+
+Se conocen las causas posibles y la probabilidad del efecto con cada una. Se quiere la probabilidad del efecto.
+
+*¿Qué probabilidad hay de que el talud se deslice la próxima temporada?*
+:::
+::: {.column width="50%"}
+**Teorema de Bayes: hacia atrás**
+
+Ya se observó el efecto. Se quiere la probabilidad de cada causa.
+
+*El ensayo de integridad dio positivo: ¿qué probabilidad hay de que el pilote tenga un defecto?*
+:::
+::::
+
+En esta clase: partición, probabilidad total, teorema de Bayes, pruebas con resultado positivo o negativo y el error de olvidar la proporción inicial.
+
+## Partición del espacio muestral
+
+:::: {.columns}
+::: {.column width="45%"}
+- Una partición es un grupo de eventos $A_1, A_2, \ldots, A_k$ que no se traslapan y que juntos cubren todo $S$.
+- Ejemplo: cada temporada lluviosa es baja, media o alta, y solo una de las tres.
+- Cualquier evento $B$ queda partido en pedazos $B \cap A_1$, $B \cap A_2$, …, que no se traslapan.
+- La probabilidad de $B$ es la suma de los pedazos.
+:::
+::: {.column width="55%"}
+```{r}
+#| fig-alt: "Rectángulo dividido en tres franjas verticales A1, A2 y A3; una elipse B las atraviesa y cada pedazo de la elipse está sombreado con un tono distinto"
+ampliar(dg_particion(cortes = c(0.45, 0.8), tam = 26))
+```
+:::
+::::
+
+## Teorema de la probabilidad total
+
+Cada pedazo se calcula con la regla de la multiplicación y luego se suman [@bertsekas2008introduction, sec. 1.4]:
+
+::: {.formula}
+$$
+P(B) = \sum_{i=1}^{k} P(A_i) \, P(B \mid A_i) = P(A_1) \, P(B \mid A_1) + \cdots + P(A_k) \, P(B \mid A_k)
+$$
+:::
+
+donde
+
+- $A_1, \ldots, A_k$ son los eventos de la partición (las causas o caminos posibles);
+- $P(A_i)$ es la probabilidad de cada camino;
+- $P(B \mid A_i)$ es la probabilidad de $B$ por ese camino.
+
+En un árbol, es la suma de los caminos que terminan en $B$.
+
+## Ejemplo: deslizamiento de un talud
+
+En un corte de carretera en zona montañosa, cada temporada lluviosa se clasifica según su lluvia acumulada. Con registros hipotéticos:
+
+| Temporada | Probabilidad de la temporada | Probabilidad de deslizamiento en esa temporada |
+|:--|:--:|:--:|
+| Baja ($A_1$) | 0.60 | 0.01 |
+| Media ($A_2$) | 0.30 | 0.05 |
+| Alta ($A_3$) | 0.10 | 0.20 |
+
+: {.tabla-compacta}
+
+Sea $D$ = "el talud se desliza". Calcule la probabilidad de que el talud se deslice la próxima temporada, sin saber todavía cómo será la lluvia.
+
+## Solución paso a paso
+
+| Temporada | $P(A_i)$ | $P(D \mid A_i)$ | Camino $P(A_i) \, P(D \mid A_i)$ |
+|:--|:--:|:--:|:--:|
+| Baja | 0.60 | 0.01 | 0.006 |
+| Media | 0.30 | 0.05 | 0.015 |
+| Alta | 0.10 | 0.20 | 0.020 |
+| **Suma** | **1.00** | | $\mathbf{P(D) = 0.041}$ |
+
+- Unas 4 temporadas de cada 100 terminan en deslizamiento.
+- Las temporadas de lluvia alta son solo el 10 %, pero aportan casi la mitad de esa probabilidad (0.020 de 0.041).
+- Un sistema de alerta que vigile la lluvia acumulada concentra la atención donde más pesa.
+
+## Teorema de Bayes
+
+Se escribe $P(A_i \cap B)$ de las dos formas de la regla de la multiplicación y en el denominador se usa la probabilidad total:
+
+```{=html}
+<svg viewBox="0 0 960 330" width="92%" role="img" aria-label="Fórmula del teorema de Bayes con cuatro rótulos: probabilidad a posteriori, verosimilitud, probabilidad a priori y probabilidad total" style="display:block;margin:0 auto;font-family:Roboto,'Segoe UI',sans-serif">
+  <defs><marker id="s2-fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10Z" fill="#0f5560"/></marker></defs>
+  <g font-family="'STIX Two Text','Cambria Math','Times New Roman',serif" font-style="italic" font-size="42" fill="#1d2327">
+    <text x="345" y="183" text-anchor="end">P(A<tspan font-size="28" dy="8">i</tspan><tspan dy="-8"> | B)  =</tspan></text>
+    <text x="555" y="140" text-anchor="middle">P(B | A<tspan font-size="28" dy="8">i</tspan><tspan dy="-8">) · P(A</tspan><tspan font-size="28" dy="8">i</tspan><tspan dy="-8">)</tspan></text>
+    <text x="555" y="226" text-anchor="middle">P(B)</text>
+  </g>
+  <line x1="390" y1="168" x2="720" y2="168" stroke="#1d2327" stroke-width="2.5"/>
+  <g font-size="22" font-weight="600" text-anchor="middle">
+    <rect x="345" y="18" width="190" height="44" rx="8" fill="#e4f0f1" stroke="#0f5560" stroke-width="2"/>
+    <text x="440" y="47" fill="#0f5560">Verosimilitud</text>
+    <rect x="640" y="18" width="230" height="44" rx="8" fill="#e4f0f1" stroke="#0f5560" stroke-width="2"/>
+    <text x="755" y="47" fill="#0f5560">Probabilidad a priori</text>
+    <rect x="30" y="262" width="260" height="44" rx="8" fill="#fbf3e3" stroke="#a26800" stroke-width="2"/>
+    <text x="160" y="291" fill="#8a5a00">Probabilidad a posteriori</text>
+    <rect x="430" y="270" width="250" height="44" rx="8" fill="#e4f0f1" stroke="#0f5560" stroke-width="2"/>
+    <text x="555" y="299" fill="#0f5560">Probabilidad total</text>
+  </g>
+  <g stroke="#0f5560" stroke-width="2.5" fill="none" marker-end="url(#s2-fl)">
+    <path d="M440,64 L470,104"/><path d="M745,64 L680,104"/>
+    <path d="M200,260 L250,206"/><path d="M555,268 L555,240"/>
+  </g>
+</svg>
+```
+
+[Fuente: @bayes1763essay; @bertsekas2008introduction, sec. 1.4.]{.nota}
+
+## Cómo se lee el teorema
+
+::: {.formula}
+$$
+P(A_i \mid B) = \frac{P(A_i) \, P(B \mid A_i)}{\sum_{j=1}^{k} P(A_j) \, P(B \mid A_j)}
+$$
+:::
+
+- **A priori, $P(A_i)$.** Lo que se sabía de la causa antes del dato.
+- **Verosimilitud, $P(B \mid A_i)$.** Qué tan probable es el dato si la causa es $A_i$.
+- **A posteriori, $P(A_i \mid B)$.** Lo que se sabe de la causa después de ver el dato.
+- El denominador suma los mismos caminos del numerador, para que las probabilidades a posteriori sumen 1.
+- Bayes favorece a las causas que mejor explican el dato, sin olvidar qué tan frecuentes eran desde el principio.
+
+## Ejemplo: origen de un desbordamiento
+
+En una cuenca, el 45 % de las tormentas importantes son frentes fríos ($A_1$), el 35 % ondas tropicales ($A_2$) y el 20 % ciclones tropicales ($A_3$). La proporción de tormentas que desbordan el río ($F$) en el puente de la carretera es 0.04, 0.06 y 0.10 (valores hipotéticos). Si el río se desbordó, ¿cuál es la probabilidad de cada tipo de tormenta?
+
+| Tormenta | A priori $P(A_i)$ | Verosimilitud $P(F \mid A_i)$ | Camino $P(A_i) \, P(F \mid A_i)$ | A posteriori $P(A_i \mid F)$ |
+|:--|:--:|:--:|:--:|:--:|
+| Frente frío | 0.45 | 0.04 | 0.018 | $0.018/0.059 = 0.305$ |
+| Onda tropical | 0.35 | 0.06 | 0.021 | $0.021/0.059 = 0.356$ |
+| Ciclón | 0.20 | 0.10 | 0.020 | $0.020/0.059 = 0.339$ |
+| Suma | 1.00 | | $P(F) = 0.059$ | 1.000 |
+
+: {.tabla-compacta}
+
+Los ciclones son solo el 20 % de las tormentas, pero si hubo desbordamiento su probabilidad sube a 0.339: el dato pesa a favor de la causa que con más facilidad lo produce.
+
+## Pruebas con resultado positivo o negativo
+
+El uso más conocido del teorema de Bayes es interpretar una prueba de detección: un ensayo no destructivo que busca defectos ocultos, un sensor de fugas en una red de tuberías o una prueba médica. Ninguna es perfecta y se describen con tres números:
+
+- **Prevalencia, $P(D)$.** Proporción de elementos que de verdad tienen el problema, antes de la prueba.
+- **Sensibilidad, $P(+ \mid D)$.** Probabilidad de que la prueba dé positivo si el problema existe.
+- **Tasa de falsos positivos, $P(+ \mid D^c)$.** Probabilidad de que dé positivo si el problema no existe. Su complemento, $P(- \mid D^c)$, se llama especificidad.
+
+::: {.idea}
+A quien recibe un positivo le interesa otra cosa: $P(D \mid +)$, la probabilidad de que el problema exista dado que la prueba lo señaló. Suele ser bastante menor de lo que se espera.
+:::
+
+## Ejemplo: ensayo de integridad en pilotes
+
+En una obra con muchos pilotes colados en sitio se usa un ensayo de integridad para detectar defectos en el fuste. Con valores hipotéticos:
+
+- el 5 % de los pilotes tiene un defecto: $P(D) = 0.05$;
+- el ensayo detecta el defecto el 90 % de las veces cuando existe: $P(+ \mid D) = 0.90$;
+- da una falsa alarma en el 8 % de los pilotes sanos: $P(+ \mid D^c) = 0.08$.
+
+::: {.pregunta}
+Un pilote da positivo. ¿Se puede concluir que tiene un defecto?
+:::
+
+## Solución con probabilidades
+
+| Paso | Cálculo | Resultado |
+|:-:|:-----------------------------------|------:|
+| 1 | Datos: $P(D) = 0.05$, $P(D^c) = 0.95$, $P(+ \mid D) = 0.90$, $P(+ \mid D^c) = 0.08$ | |
+| 2 | Camino defecto y positivo: $0.05 \times 0.90$ | 0.045 |
+| 3 | Camino sano y positivo: $0.95 \times 0.08$ | 0.076 |
+| 4 | Probabilidad total de un positivo: $P(+) = 0.045 + 0.076$ | 0.121 |
+| 5 | Teorema de Bayes: $P(D \mid +) = 0.045 / 0.121$ | 0.372 |
+
+: {.tabla-compacta}
+
+Un positivo sube la probabilidad de defecto del 5 % al 37 %, pero todavía es más probable que el pilote esté sano. No se puede concluir que tiene un defecto.
+
+## La misma solución con 1000 pilotes
+
+Con frecuencias en vez de probabilidades el resultado se entiende mejor [@gigerenzer1995improve]:
+
+| | Positivo | Negativo | Total |
+|:--|:--:|:--:|:--:|
+| Con defecto | $50 \times 0.90 = 45$ | 5 | 50 |
+| Sanos | $950 \times 0.08 = 76$ | 874 | 950 |
+| Total | 121 | 879 | 1000 |
+
+: {.tabla-compacta}
+
+- De los 121 positivos, solo 45 tienen defecto: $45/121 = 0.372$.
+- Los pilotes sanos son tantos que, aunque la tasa de falsas alarmas sea baja, producen más positivos (76) que los pilotes con defecto (45).
+
+## Un segundo ensayo
+
+Si se hace un segundo ensayo independiente, la probabilidad a posteriori del primero pasa a ser la probabilidad a priori del segundo.
+
+| Paso | Cálculo | Resultado |
+|:-:|:-----------------------------------|------:|
+| 1 | Nueva a priori, sin redondear: $P(D) = 0.3719$, $P(D^c) = 0.6281$ | |
+| 2 | Camino defecto y positivo: $0.3719 \times 0.90$ | 0.3347 |
+| 3 | Camino sano y positivo: $0.6281 \times 0.08$ | 0.0502 |
+| 4 | Dos positivos: $P(D \mid +_1 \cap +_2) = 0.3347 / (0.3347 + 0.0502) = 0.3347/0.3850$ | 0.869 |
+
+: {.tabla-compacta}
+
+Con dos positivos la probabilidad sube a 0.869. Por eso, antes de reforzar o reponer un elemento por un único ensayo positivo, se acostumbra confirmar con otro método, como la extracción de núcleos.
+
+## La falacia de la tasa base
+
+- Concluir que el pilote tiene un defecto solo porque el ensayo dio positivo es un error frecuente: se mira la sensibilidad (0.90) y se olvida la prevalencia (0.05).
+- A ese error se le llama falacia de la tasa base: ignorar la proporción inicial del problema al interpretar un dato nuevo [@barhillel1980base].
+- Es el mismo error de la clase 2.1: confundir $P(+ \mid D) = 0.90$ con $P(D \mid +) = 0.372$.
+
+::: {.idea}
+Antes de interpretar un positivo, pregunte qué tan común era el problema desde el principio.
+:::
+
+## El teorema de Bayes con 1000 elementos
+
+Cada cuadro es un elemento. $P(D \mid +)$ es la proporción de oscuros entre los de borde ámbar. Pruebe con una prevalencia de 0.01.
+
+```{=html}
+<div class="explorador" id="s2-bayes">
+  <div class="explorador-controles">
+    <label>Prevalencia <i>P</i>(<i>D</i>) = <output class="s-prev">0.05</output>
+      <input class="c-prev" type="range" min="0.01" max="0.5" step="0.01" value="0.05"></label>
+    <label>Sensibilidad <i>P</i>(+ | <i>D</i>) = <output class="s-sens">0.90</output>
+      <input class="c-sens" type="range" min="0.5" max="1" step="0.01" value="0.9"></label>
+    <label>Falsos positivos <i>P</i>(+ | <i>D</i><sup>c</sup>) = <output class="s-fp">0.08</output>
+      <input class="c-fp" type="range" min="0" max="0.3" step="0.01" value="0.08"></label>
+  </div>
+  <svg viewBox="0 0 1000 230" style="max-height:330px" role="img" aria-label="Cuadrícula de 1000 elementos coloreados según si tienen el problema y si la prueba dio positivo"></svg>
+  <p class="resultado" aria-live="polite" style="margin:0;font-size:1.05em"></p>
+</div>
+<script>
+(function () {
+  var raiz = document.getElementById("s2-bayes");
+  var cp = raiz.querySelector(".c-prev"), cs = raiz.querySelector(".c-sens"), cf = raiz.querySelector(".c-fp");
+  var sp = raiz.querySelector(".s-prev"), ss = raiz.querySelector(".s-sens"), sf = raiz.querySelector(".s-fp");
+  var svg = raiz.querySelector("svg"), texto = raiz.querySelector(".resultado");
+  var columnas = 50, filas = 20, lado = 9.6, sep = 1.6, x0 = 8, y0 = 4;
+  function dibujar() {
+    var prev = +cp.value, sens = +cs.value, fp = +cf.value;
+    sp.textContent = prev.toFixed(2); ss.textContent = sens.toFixed(2); sf.textContent = fp.toFixed(2);
+    var enfermos = Math.round(1000 * prev), vp = Math.round(enfermos * sens);
+    var sanos = 1000 - enfermos, fpos = Math.round(sanos * fp);
+    var s = "";
+    for (var i = 0; i < 1000; i++) {
+      var c = i % columnas, f = Math.floor(i / columnas);
+      var x = x0 + c * (lado + sep), y = y0 + f * (lado + sep);
+      var tiene = i < enfermos, positivo = tiene ? (i < vp) : (i - enfermos < fpos);
+      s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + lado + '" height="' + lado +
+        '" fill="' + (tiene ? '#0f5560' : '#cfe3e6') + '"' +
+        (positivo ? ' stroke="#E69F00" stroke-width="2.4"' : '') + '/>';
+    }
+    var lx = 600, ly = 40;
+    s += '<rect x="' + lx + '" y="' + ly + '" width="18" height="18" fill="#0f5560"/><text x="' + (lx + 28) + '" y="' + (ly + 15) + '" font-size="20" fill="#1d2327">Tiene el problema</text>';
+    s += '<rect x="' + lx + '" y="' + (ly + 36) + '" width="18" height="18" fill="#cfe3e6"/><text x="' + (lx + 28) + '" y="' + (ly + 51) + '" font-size="20" fill="#1d2327">No lo tiene</text>';
+    s += '<rect x="' + lx + '" y="' + (ly + 72) + '" width="18" height="18" fill="none" stroke="#E69F00" stroke-width="3"/><text x="' + (lx + 28) + '" y="' + (ly + 87) + '" font-size="20" fill="#1d2327">Prueba positiva</text>';
+    var p = (prev * sens) / (prev * sens + (1 - prev) * fp), pos = vp + fpos;
+    s += '<text x="' + lx + '" y="' + (ly + 140) + '" font-size="22" font-weight="700" fill="#0f5560">P(D | +) = ' + (isFinite(p) ? p.toFixed(3) : "—") + '</text>';
+    s += '<text x="' + lx + '" y="' + (ly + 172) + '" font-size="20" fill="#1d2327">En la cuadrícula: ' + vp + ' de ' + pos + ' positivos</text>';
+    svg.innerHTML = s;
+    texto.textContent = "De 1000, " + enfermos + " tienen el problema y la prueba detecta " + vp +
+      "; de los " + sanos + " sanos, " + fpos + " dan falsa alarma.";
+  }
+  [cp, cs, cf].forEach(function (c) { c.addEventListener("input", dibujar); });
+  dibujar();
+})();
+</script>
+```
+
+## El mismo cálculo en R
+
+:::: {.columns}
+::: {.column width="56%"}
+```{r}
+#| echo: true
+# Teorema de Bayes para una prueba
+prob_si_positivo <- function(prevalencia, sensibilidad,
+                             falso_positivo) {
+  p_positivo <- prevalencia * sensibilidad +
+    (1 - prevalencia) * falso_positivo   # probabilidad total
+  prevalencia * sensibilidad / p_positivo
+}
+p1 <- prob_si_positivo(0.05, 0.90, 0.08)  # primer ensayo
+p2 <- prob_si_positivo(p1, 0.90, 0.08)    # segundo ensayo
+round(c(p1, p2), 3)
+
+# Desbordamiento: tres causas a la vez
+a_priori <- c(frente = 0.45, onda = 0.35, ciclon = 0.20)
+caminos <- a_priori * c(0.04, 0.06, 0.10)
+round(caminos / sum(caminos), 3)
+```
+:::
+::: {.column width="44%"}
+- La función escribe la probabilidad total en el denominador y el camino de interés en el numerador.
+- En el segundo ensayo se le pasa como prevalencia el resultado del primero.
+- Con varias causas, al multiplicar el vector `a_priori` por las verosimilitudes salen todos los caminos de una vez; al dividir entre su suma se obtienen las probabilidades a posteriori.
+:::
+::::
+
+## Resumen de la clase
+
+- Probabilidad total: $P(B) = \sum P(A_i) \, P(B \mid A_i)$, de las causas al efecto.
+- Teorema de Bayes: $P(A_i \mid B) = P(A_i) \, P(B \mid A_i) / P(B)$, del efecto a las causas.
+- A priori, verosimilitud y a posteriori: lo que se sabía, qué tan bien explica cada causa el dato y lo que se sabe después.
+- Un positivo no basta: con una prevalencia baja, la mayoría de los positivos pueden ser falsas alarmas.
+
+::: {.pregunta}
+Si la prevalencia de defectos en los pilotes fuera del 1 %, ¿cuánto valdría $P(D \mid +)$ con el mismo ensayo?
+:::
+
+# 2.4 Conteo: principios y permutaciones {#clase4 .separador background-color="#0f5560"}
+
+Capítulo 11 del libro
+
+## Qué es y para qué sirve
+
+- La probabilidad clásica del Tema 1 es un cociente: casos favorables entre casos posibles.
+- Con un dado se cuenta con los dedos. Con 12 tramos de alcantarillado de los que se escogen 4 ya hay 495 muestras posibles.
+- Las técnicas de conteo dicen cuántos elementos tiene un conjunto sin hacer la lista completa.
+- También responden preguntas de planificación: cuántos planes de trabajo hay, cuántos órdenes de visita, cuántos códigos.
+
+::: {.idea}
+Todas salen del principio multiplicativo y se diferencian en dos preguntas: ¿importa el orden? ¿se pueden repetir los elementos?
+:::
+
+## Principio multiplicativo
+
+:::: {.columns}
+::: {.column width="52%"}
+Si un procedimiento se hace en $k$ etapas, y la etapa $i$ se puede hacer de $n_i$ formas sin importar qué se escogió antes:
+
+::: {.formula}
+$$
+N = n_1 \times n_2 \times \cdots \times n_k
+$$
+:::
+
+donde $N$ es el número total de resultados y $n_i$ el número de opciones de la etapa $i$.
+
+Ejemplo: 2 rutas de la planta al puente y 3 del puente a la obra dan $2 \times 3 = 6$ trayectos.
+
+[Fuente: @bertsekas2008introduction, sec. 1.6.]{.nota}
+:::
+::: {.column width="48%"}
+```{r}
+#| fig-alt: "Árbol que parte de un punto, se abre en dos rutas R1 y R2, y cada una se abre en tres rutas S1, S2 y S3, para un total de seis trayectos"
+ampliar(dg_arbol(nivel1 = c("R1", "R2"), nivel2 = c("S1", "S2", "S3"),
+         resultados = c("R1, S1", "R1, S2", "R1, S3", "R2, S1", "R2, S2", "R2, S3"),
+         encabezados = c("Planta a puente", "Puente a obra", "Trayecto"),
+         titulo = "Árbol de trayectos", tam = 18))
+```
+:::
+::::
+
+## Principio aditivo
+
+- El principio multiplicativo se usa con etapas que van una después de otra ("y").
+- Cuando hay que escoger entre alternativas que no pueden darse a la vez ("o"), los conteos se suman.
+- Ejemplo: una inspección se encarga a una de 5 personas de planta o a una de 3 externas: $5 + 3 = 8$ opciones.
+
+## Cuándo no basta con multiplicar
+
+El producto exige que la cantidad de opciones de cada etapa no cambie según lo que se escogió antes.
+
+**Ejemplo.** Una cuadrilla escoge uno de 4 tramos de carretera y después un tipo de reparación. En 3 tramos se puede bachear, sellar fisuras o recarpetear; en el cuarto, que es de lastre, solo se puede bachear.
+
+| Caso | Tramos | Reparaciones | Planes |
+|:--|:-:|:-:|--:|
+| Tramos asfaltados | 3 | 3 | $3 \times 3 = 9$ |
+| Tramo de lastre | 1 | 1 | $1 \times 1 = 1$ |
+| Total | | | $9 + 1 = 10$ |
+
+::: {.idea}
+No son $4 \times 3 = 12$ planes: se multiplica dentro de cada caso y se suma entre casos.
+:::
+
+## Factorial
+
+:::: {.columns}
+::: {.column width="55%"}
+El número de formas de ordenar $n$ elementos distintos en fila es
+
+::: {.formula}
+$$
+n! = n \times (n - 1) \times \cdots \times 2 \times 1
+$$
+:::
+
+- Hay $n$ opciones para el primer lugar, $n - 1$ para el segundo, y así hasta el último.
+- Por convención, $0! = 1$: hay una sola forma de ordenar cero elementos.
+- En R: `factorial(n)`.
+:::
+::: {.column width="45%"}
+| $n$ | $n!$ |
+|:--:|--:|
+| 3 | 6 |
+| 5 | 120 |
+| 6 | 720 |
+| 8 | 40 320 |
+| 10 | 3 628 800 |
+| 15 | 1 307 674 368 000 |
+
+: Valores de n!. {.tabla-compacta}
+:::
+::::
+
+## Permutaciones sin repetición
+
+Una permutación es un arreglo en el que importa el orden. Si se escogen $k$ de $n$ elementos distintos y ninguno se puede repetir:
+
+::: {.formula}
+$$
+P(n, k) = n \times (n - 1) \times \cdots \times (n - k + 1) = \frac{n!}{(n - k)!}
+$$
+:::
+
+donde
+
+- $n$ es el número total de elementos distintos;
+- $k$ es el número de lugares que se llenan, con $k \le n$;
+- $P(n, k)$ es el número de arreglos ordenados.
+
+[Otros textos escriben $P_k^n$ o $_nP_k$. Fuente: @bertsekas2008introduction, sec. 1.6.]{.nota}
+
+## Ejemplo: cargos en un proyecto
+
+En una empresa hay 7 ingenieros disponibles para tres cargos distintos: dirección, residencia de obra e inspección. Nadie puede ocupar dos cargos. ¿De cuántas formas se pueden asignar?
+
+| Paso | Cálculo | Resultado |
+|:-:|:-----------------------------------|--------:|
+| 1 | Importa el orden (cada cargo es distinto) y no hay repetición | Permutación |
+| 2 | Dirección: 7 opciones; residencia: quedan 6; inspección: quedan 5 | |
+| 3 | $P(7, 3) = 7 \times 6 \times 5$ | 210 |
+| 4 | Con factoriales: $\dfrac{7!}{4!} = \dfrac{5040}{24}$ | 210 |
+
+: {.tabla-compacta}
+
+Si los tres cargos fueran iguales (una comisión de tres), el orden no importaría y habría menos formas: eso son las combinaciones de la clase 2.5.
+
+## Ejemplo: lugares de una licitación
+
+Tres empresas ($E_1$, $E_2$, $E_3$) compiten en una licitación de un puente. Se adjudica la obra al primer lugar y el segundo queda como suplente. ¿De cuántas formas pueden quedar el primer y el segundo lugar?
+
+:::: {.columns}
+::: {.column width="55%"}
+| Paso | Cálculo | Resultado |
+|:-:|:-------------------|--------:|
+| 1 | Importa el orden y nadie ocupa dos lugares | Permutación |
+| 2 | $P(3, 2) = \dfrac{3!}{(3 - 2)!} = \dfrac{6}{1}$ | 6 |
+
+: {.tabla-compacta}
+:::
+::: {.column width="45%"}
+| Primero | Segundo |
+|:--:|:--:|
+| $E_1$ | $E_2$ |
+| $E_1$ | $E_3$ |
+| $E_2$ | $E_1$ |
+| $E_2$ | $E_3$ |
+| $E_3$ | $E_1$ |
+| $E_3$ | $E_2$ |
+
+: Los 6 arreglos. {.tabla-compacta}
+:::
+::::
+
+## Permutaciones con repetición
+
+Si importa el orden y cada elemento se puede usar más de una vez, cada uno de los $k$ lugares tiene las $n$ opciones:
+
+::: {.formula}
+$$
+PR(n, k) = n^k
+$$
+:::
+
+donde $n$ es el número de opciones para cada lugar y $k$ el número de lugares.
+
+**Ejemplo.** Un laboratorio identifica cada muestra con dos letras y tres dígitos, como "KT‑047". Con 26 letras y 10 dígitos, repitiendo:
+
+| Paso | Cálculo | Resultado |
+|:--:|:--|--:|
+| 1 | Letras: $26 \times 26 = 26^2$ | 676 |
+| 2 | Dígitos: $10 \times 10 \times 10 = 10^3$ | 1000 |
+| 3 | Principio multiplicativo: $676 \times 1000$ | 676 000 |
+
+: {.tabla-compacta}
+
+## Con y sin repetición: un tablero de señales
+
+```{=html}
+<svg viewBox="0 0 1000 150" width="80%" role="img" aria-label="Cinco tipos de señal: alto octogonal, ceda triangular, preventiva en rombo, reglamentaria circular e informativa rectangular" style="display:block;margin:0 auto;font-family:Roboto,'Segoe UI',sans-serif">
+  <polygon points="75,15 115,15 143,43 143,83 115,111 75,111 47,83 47,43" fill="#b8312f"/>
+  <text x="95" y="70" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">ALTO</text>
+  <polygon points="250,108 200,18 300,18" fill="#fff" stroke="#b8312f" stroke-width="10" stroke-linejoin="round"/>
+  <polygon points="450,12 503,63 450,114 397,63" fill="#f2c200" stroke="#1d2327" stroke-width="4"/>
+  <circle cx="650" cy="63" r="48" fill="#fff" stroke="#b8312f" stroke-width="10"/>
+  <rect x="790" y="28" width="120" height="70" rx="6" fill="#2e7d4f"/>
+  <g font-size="20" fill="#1d2327" text-anchor="middle">
+    <text x="95" y="142">Alto</text><text x="250" y="142">Ceda</text><text x="450" y="142">Preventiva</text>
+    <text x="650" y="142">Reglamentaria</text><text x="850" y="142">Informativa</text>
+  </g>
+</svg>
+```
+
+Un tablero de práctica tiene 4 posiciones en fila y hay 5 tipos de señal. ¿Cuántos arreglos distintos hay?
+
+| Caso | Técnica | Cálculo | Resultado |
+|:------------|:------------|:----------|----:|
+| Cada tipo se usa una sola vez | Permutación sin repetición | $P(5, 4) = \dfrac{5!}{1!}$ | 120 |
+| Un tipo se puede repetir | Permutación con repetición | $PR(5, 4) = 5^4$ | 625 |
+
+: {.tabla-compacta}
+
+## Permutaciones circulares
+
+:::: {.columns}
+::: {.column width="55%"}
+- Los elementos se ordenan en círculo, importa el orden y participan todos.
+- Girar todo el círculo no cambia el arreglo: lo que importa es quién queda al lado de quién.
+- Se fija un elemento y se ordenan los otros $n - 1$:
+
+::: {.formula}
+$$
+PC(n) = (n - 1)!
+$$
+:::
+:::
+::: {.column width="45%"}
+```{=html}
+<svg viewBox="0 0 460 300" width="100%" role="img" aria-label="Dos tanques circulares con seis sensores; el segundo es el primero girado una posición, y los vecinos de cada sensor son los mismos" style="font-family:Roboto,'Segoe UI',sans-serif">
+  <g id="s2-tanque1">
+    <circle cx="110" cy="130" r="80" fill="#e4f0f1" stroke="#0f5560" stroke-width="3"/>
+  </g>
+  <circle cx="350" cy="130" r="80" fill="#e4f0f1" stroke="#0f5560" stroke-width="3"/>
+  <g font-size="20" font-weight="700" fill="#fff" text-anchor="middle">
+    <circle cx="110" cy="50" r="20" fill="#0f5560"/><text x="110" y="57">1</text>
+    <circle cx="179" cy="90" r="20" fill="#0f5560"/><text x="179" y="97">2</text>
+    <circle cx="179" cy="170" r="20" fill="#0f5560"/><text x="179" y="177">3</text>
+    <circle cx="110" cy="210" r="20" fill="#0f5560"/><text x="110" y="217">4</text>
+    <circle cx="41" cy="170" r="20" fill="#0f5560"/><text x="41" y="177">5</text>
+    <circle cx="41" cy="90" r="20" fill="#0f5560"/><text x="41" y="97">6</text>
+    <circle cx="350" cy="50" r="20" fill="#a26800"/><text x="350" y="57">6</text>
+    <circle cx="419" cy="90" r="20" fill="#a26800"/><text x="419" y="97">1</text>
+    <circle cx="419" cy="170" r="20" fill="#a26800"/><text x="419" y="177">2</text>
+    <circle cx="350" cy="210" r="20" fill="#a26800"/><text x="350" y="217">3</text>
+    <circle cx="281" cy="170" r="20" fill="#a26800"/><text x="281" y="177">4</text>
+    <circle cx="281" cy="90" r="20" fill="#a26800"/><text x="281" y="97">5</text>
+  </g>
+  <text x="230" y="137" font-size="34" fill="#1d2327" text-anchor="middle">=</text>
+  <text x="230" y="275" font-size="19" fill="#1d2327" text-anchor="middle">Girado una posición: el mismo arreglo</text>
+</svg>
+```
+
+**Ejemplo.** Se colocan 6 sensores distintos en 6 posiciones igualmente espaciadas alrededor de un tanque: $PC(6) = 5! = 120$ arreglos.
+:::
+::::
+
+## Permutaciones con elementos repetidos
+
+Si de $n$ elementos hay $n_1$ iguales de una clase, $n_2$ iguales de otra, …, $n_r$ de la última, con $n_1 + \cdots + n_r = n$:
+
+::: {.formula}
+$$
+P(n; n_1, n_2, \ldots, n_r) = \frac{n!}{n_1! \, n_2! \cdots n_r!}
+$$
+:::
+
+- $n$ es el total de elementos y $n_i$ el número de elementos iguales de la clase $i$.
+- Se divide entre $n_i!$ porque intercambiar elementos iguales entre sí no produce un arreglo nuevo.
+
+## Ejemplo: orden de llegada de camiones
+
+Durante la mañana llegan a una obra 9 camiones: 4 de agregado, 3 de mezcla asfáltica y 2 de acero. Si solo interesa el tipo de camión que llega en cada turno:
+
+| Paso | Cálculo | Resultado |
+|:-:|:-----------------------------------|------:|
+| 1 | $n = 9$, $n_1 = 4$, $n_2 = 3$, $n_3 = 2$ | |
+| 2 | $\dfrac{9!}{4! \, 3! \, 2!} = \dfrac{362\,880}{24 \times 6 \times 2} = \dfrac{362\,880}{288}$ | 1260 |
+
+: {.tabla-compacta}
+
+::: {.idea}
+Si los 9 camiones se distinguieran entre sí habría $9! = 362\,880$ órdenes; como solo interesa el tipo, muchos de esos órdenes se ven iguales.
+:::
+
+## Ejemplo: las letras de MATEMATICA
+
+¿Cuántas palabras distintas (con o sin sentido) se forman con las 10 letras de MATEMATICA?
+
+| Paso | Cálculo | Resultado |
+|:-:|:-----------------------------------|----------:|
+| 1 | Letras: M (2), A (3), T (2), E (1), I (1), C (1); $n = 10$ | |
+| 2 | Importa el orden y hay letras repetidas | Permutación con elementos repetidos |
+| 3 | $\dfrac{10!}{2! \, 3! \, 2! \, 1! \, 1! \, 1!} = \dfrac{3\,628\,800}{24}$ | 151 200 |
+
+: {.tabla-compacta}
+
+Si las 10 letras fueran distintas habría $10! = 3\,628\,800$ arreglos. Las letras repetidas dividen ese número entre $2! \times 3! \times 2! = 24$.
+
+## Las permutaciones en R
+
+:::: {.columns}
+::: {.column width="56%"}
+```{r}
+#| echo: true
+#| collapse: true
+#| comment: "#>"
+factorial(7) / factorial(4)  # P(7, 3): cargos
+prod(7:5)                    # lo mismo: 7 x 6 x 5
+26^2 * 10^3                  # códigos de muestras
+factorial(6 - 1)             # PC(6): sensores
+factorial(9) / (factorial(4) * factorial(3) *
+                factorial(2))  # camiones
+# Los 6 arreglos de la licitación
+e <- expand.grid(primero = c("E1", "E2", "E3"),
+                 segundo = c("E1", "E2", "E3"))
+e[e$primero != e$segundo, ]
+```
+:::
+::: {.column width="44%"}
+- `factorial(n)` calcula $n!$.
+- `prod(7:5)` da $7 \times 6 \times 5 = P(7, 3)$ sin factoriales grandes.
+- `expand.grid()` arma todas las parejas posibles (con repetición); al quitar las que repiten empresa quedan las permutaciones sin repetición.
+:::
+::::
+
+## Resumen de la clase
+
+- Principio multiplicativo para etapas seguidas ("y"); aditivo para alternativas que se excluyen ("o").
+- En una permutación importa el orden.
+
+| Situación | Fórmula |
+|:--|:--|
+| $k$ de $n$, sin repetir | $P(n, k) = n!/(n - k)!$ |
+| $k$ lugares, repitiendo | $PR(n, k) = n^k$ |
+| $n$ en círculo | $PC(n) = (n - 1)!$ |
+| $n$ con grupos de iguales | $n!/(n_1! \cdots n_r!)$ |
+
+: {.tabla-compacta}
+
+::: {.pregunta}
+¿Cuántas palabras distintas se forman con las letras de CARRETERA?
+:::
+
+# 2.5 Combinaciones y cómo escoger la fórmula {#clase5 .separador background-color="#0f5560"}
+
+Capítulo 11 del libro
+
+## Qué es y para qué sirve
+
+:::: {.columns}
+::: {.column width="55%"}
+- Una combinación es una selección en la que no importa el orden: solo importa quién queda en el grupo.
+- Sirve para contar muestras, comisiones, pares de elementos o grupos de ensayos.
+- Cada grupo de $k$ elementos aparece $k!$ veces entre las permutaciones, una por cada orden. Por eso se divide entre $k!$.
+
+En esta clase: combinaciones sin y con repetición, problemas con condiciones y cómo escoger la fórmula.
+:::
+::: {.column width="45%"}
+| Combinación | Permutaciones |
+|:--:|:--:|
+| AB | AB, BA |
+| AC | AC, CA |
+| AD | AD, DA |
+| BC | BC, CB |
+| BD | BD, DB |
+| CD | CD, DC |
+
+: Escoger 2 de 4: 6 grupos y 12 arreglos. {.tabla-compacta}
+:::
+::::
+
+## Combinaciones sin repetición
+
+::: {.formula}
+$$
+C(n, k) = \binom{n}{k} = \frac{P(n, k)}{k!} = \frac{n!}{k! \, (n - k)!}
+$$
+:::
+
+donde
+
+- $n$ es el número de elementos distintos;
+- $k$ es el tamaño del grupo, con $0 \le k \le n$;
+- $C(n, k)$ es el número de grupos distintos. Se lee "$n$ en $k$".
+
+[Otros textos escriben $C_k^n$ o $_nC_k$. Fuente: @bertsekas2008introduction, sec. 1.6.]{.nota}
+
+## Ejemplo: tramos para inspeccionar
+
+Una red de alcantarillado tiene 12 tramos entre pozos. El presupuesto alcanza para inspeccionar 4 con cámara, escogidos al azar. ¿Cuántas muestras distintas hay?
+
+| Paso | Cálculo | Resultado |
+|:-:|:-----------------------------------|--------:|
+| 1 | No importa el orden en que se escogen los tramos y no se repiten | Combinación |
+| 2 | $C(12, 4) = \dfrac{12!}{4! \, 8!} = \dfrac{12 \times 11 \times 10 \times 9}{4 \times 3 \times 2 \times 1} = \dfrac{11\,880}{24}$ | 495 |
+
+: {.tabla-compacta}
+
+::: {.idea}
+Si se escogiera también el orden de inspección habría $P(12, 4) = 11\,880$ arreglos: cada muestra aparece $4! = 24$ veces.
+:::
+
+## Dos ejemplos cortos
+
+:::: {.columns}
+::: {.column width="50%"}
+**Ensayos de un suelo**
+
+De cuatro ensayos (granulometría, límites de Atterberg, Proctor y CBR) el presupuesto alcanza para dos. ¿Cuántas parejas de ensayos se pueden escoger?
+
+$$
+C(4, 2) = \frac{4!}{2! \, 2!} = \frac{24}{4} = 6 \text{ parejas}
+$$
+:::
+::: {.column width="50%"}
+**Red de caminos**
+
+Se quiere unir 10 pueblos con un camino directo entre cada par, sin repetir. ¿Cuántos tramos hay que construir?
+
+$$
+C(10, 2) = \frac{10!}{2! \, 8!} = \frac{10 \times 9}{2} = 45 \text{ tramos}
+$$
+:::
+::::
+
+::: {.idea}
+En los dos casos el par {A, B} es el mismo que {B, A}: un tramo que une dos pueblos no tiene orden.
+:::
+
+## Combinaciones con repetición
+
+Si no importa el orden pero cada tipo se puede escoger varias veces:
+
+::: {.formula}
+$$
+CR(n, k) = \binom{n + k - 1}{k} = \frac{(n + k - 1)!}{k! \, (n - 1)!}
+$$
+:::
+
+donde $n$ es el número de tipos y $k$ el número de objetos que se escogen.
+
+- No importa el orden y un mismo tipo puede salir varias veces.
+- $k$ puede ser mayor que $n$: se pueden pedir 5 bolsas de solo 3 marcas.
+
+## Ejemplo: pedido de bolsas de cemento
+
+Una ferretería vende cemento de 3 marcas. Un cliente pide 5 bolsas y acepta cualquier mezcla de marcas. ¿Cuántos pedidos distintos hay, si solo importa cuántas bolsas hay de cada marca?
+
+| Paso | Cálculo | Resultado |
+|:-:|:-----------------------------------|------------:|
+| 1 | No importa el orden y las marcas se repiten | Combinación con repetición |
+| 2 | $CR(3, 5) = \dfrac{(3 + 5 - 1)!}{5! \, (3 - 1)!} = \dfrac{7!}{5! \, 2!} = \dfrac{5040}{240}$ | 21 |
+
+: {.tabla-compacta}
+
+## Ejemplo: comisión con certificados
+
+Un laboratorio tiene 10 técnicos, 4 con certificación en ensayos de suelos. Se forma una comisión de 3 técnicos, sin cargos. ¿Cuántas comisiones tienen al menos un técnico certificado?
+
+| Caso | Certificados | No certificados | Cálculo | Resultado |
+|:--|:--:|:--:|:--|--:|
+| 1 | 1 de 4 | 2 de 6 | $C(4, 1) \times C(6, 2) = 4 \times 15$ | 60 |
+| 2 | 2 de 4 | 1 de 6 | $C(4, 2) \times C(6, 1) = 6 \times 6$ | 36 |
+| 3 | 3 de 4 | 0 de 6 | $C(4, 3) \times C(6, 0) = 4 \times 1$ | 4 |
+| Total | | | $60 + 36 + 4$ | 100 |
+
+: {.tabla-compacta}
+
+Por el complemento es más corto: todas las comisiones menos las que no tienen ningún certificado, $C(10, 3) - C(6, 3) = 120 - 20 = 100$.
+
+## Ejemplo: cargos con condiciones
+
+Un consorcio tiene 100 profesionales: 60 ingenieros civiles y 40 ingenieros topógrafos. Se nombran director, subdirector, jefe de estructuras y jefe de topografía. El jefe de estructuras debe ser ingeniero civil, el de topografía debe ser topógrafo y nadie ocupa dos cargos. ¿De cuántas formas se pueden nombrar?
+
+| Paso | Cargo | Opciones | Por qué |
+|:--:|:--|:--:|:--|
+| 1 | Jefe de estructuras | 60 | Solo ingenieros civiles |
+| 2 | Jefe de topografía | 40 | Solo topógrafos |
+| 3 | Director | 98 | Cualquiera de los que quedan |
+| 4 | Subdirector | 97 | Cualquiera de los que quedan |
+| Total | | $60 \times 40 \times 98 \times 97$ | 22 814 400 |
+
+: {.tabla-compacta}
+
+Se empieza por los cargos con condiciones: así la cantidad de opciones de cada etapa no depende de quién se escogió antes.
+
+## ¿Por qué se suma o se multiplica?
+
+:::: {.columns}
+::: {.column width="48%"}
+**Comisión: combinaciones y suma**
+
+- No importa el orden: la comisión no tiene cargos, solo importa quién está.
+- Los tres casos (exactamente 1, 2 o 3 certificados) no pueden ocurrir a la vez.
+- Casos que se excluyen se suman: principio aditivo.
+- Dentro de cada caso hay dos etapas seguidas (certificados y no certificados) que se multiplican.
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="48%"}
+**Cargos: permutación y producto**
+
+- Sí importa el orden: cada cargo es distinto, así que la misma persona en otro cargo es otro nombramiento.
+- Los cargos se llenan uno después de otro y nadie se repite.
+- Las etapas no son independientes (cada nombramiento quita una persona), pero el número de opciones de cada etapa es fijo.
+- Etapas seguidas se multiplican: principio multiplicativo.
+:::
+::::
+
+## Cómo escoger la fórmula
+
+```{=html}
+<svg viewBox="0 0 1200 430" width="100%" style="max-height:440px;font-family:Roboto,'Segoe UI',sans-serif" role="img" aria-label="Diagrama de decisión: primero si importa el orden, luego si se pueden repetir los elementos; las cuatro hojas son permutación con repetición, permutación sin repetición, combinación con repetición y combinación sin repetición">
+  <g fill="none" stroke="#6c7a80" stroke-width="2.5">
+    <path d="M600,92 V122 H300 V160"/><path d="M600,122 H900 V160"/>
+    <path d="M300,216 V246 H150 V284"/><path d="M300,246 H450 V284"/>
+    <path d="M900,216 V246 H750 V284"/><path d="M900,246 H1050 V284"/>
+  </g>
+  <rect x="430.0" y="36" width="340" height="56" rx="10" fill="#e4f0f1" stroke="#0f5560" stroke-width="2"/>
+  <text x="600" y="73" text-anchor="middle" font-size="26" font-weight="700" fill="#0f5560">¿Importa el orden?</text>
+  <rect x="140.0" y="160" width="320" height="56" rx="10" fill="#e4f0f1" stroke="#0f5560" stroke-width="2"/>
+  <text x="300" y="197" text-anchor="middle" font-size="25" font-weight="700" fill="#0f5560">¿Se pueden repetir?</text>
+  <rect x="740.0" y="160" width="320" height="56" rx="10" fill="#e4f0f1" stroke="#0f5560" stroke-width="2"/>
+  <text x="900" y="197" text-anchor="middle" font-size="25" font-weight="700" fill="#0f5560">¿Se pueden repetir?</text>
+  <rect x="426" y="106" width="48" height="30" rx="8" fill="#fff" stroke="#a26800" stroke-width="1.5"/><text x="450" y="129" text-anchor="middle" font-size="20" font-weight="700" fill="#a26800">Sí</text>
+  <rect x="726" y="106" width="48" height="30" rx="8" fill="#fff" stroke="#a26800" stroke-width="1.5"/><text x="750" y="129" text-anchor="middle" font-size="20" font-weight="700" fill="#a26800">No</text>
+  <rect x="126" y="230" width="48" height="30" rx="8" fill="#fff" stroke="#a26800" stroke-width="1.5"/><text x="150" y="253" text-anchor="middle" font-size="20" font-weight="700" fill="#a26800">Sí</text>
+  <rect x="426" y="230" width="48" height="30" rx="8" fill="#fff" stroke="#a26800" stroke-width="1.5"/><text x="450" y="253" text-anchor="middle" font-size="20" font-weight="700" fill="#a26800">No</text>
+  <rect x="726" y="230" width="48" height="30" rx="8" fill="#fff" stroke="#a26800" stroke-width="1.5"/><text x="750" y="253" text-anchor="middle" font-size="20" font-weight="700" fill="#a26800">Sí</text>
+  <rect x="1026" y="230" width="48" height="30" rx="8" fill="#fff" stroke="#a26800" stroke-width="1.5"/><text x="1050" y="253" text-anchor="middle" font-size="20" font-weight="700" fill="#a26800">No</text>
+  <rect x="6.0" y="284" width="288" height="124" rx="10" fill="#fbf3e4" stroke="#a26800" stroke-width="2"/>
+  <text x="150" y="322" text-anchor="middle" font-size="25" font-weight="700" fill="#1d2327">Permutación</text>
+  <text x="150" y="352" text-anchor="middle" font-size="21" fill="#4a5459">con repetición</text>
+  <text x="150" y="389" text-anchor="middle" font-size="19" font-weight="700" fill="#7f5200">PR(n, k) = nᵏ</text>
+  <rect x="306.0" y="284" width="288" height="124" rx="10" fill="#fbf3e4" stroke="#a26800" stroke-width="2"/>
+  <text x="450" y="322" text-anchor="middle" font-size="25" font-weight="700" fill="#1d2327">Permutación</text>
+  <text x="450" y="352" text-anchor="middle" font-size="21" fill="#4a5459">sin repetición</text>
+  <text x="450" y="389" text-anchor="middle" font-size="19" font-weight="700" fill="#7f5200">P(n, k) = n! / (n − k)!</text>
+  <rect x="606.0" y="284" width="288" height="124" rx="10" fill="#fbf3e4" stroke="#a26800" stroke-width="2"/>
+  <text x="750" y="322" text-anchor="middle" font-size="25" font-weight="700" fill="#1d2327">Combinación</text>
+  <text x="750" y="352" text-anchor="middle" font-size="21" fill="#4a5459">con repetición</text>
+  <text x="750" y="389" text-anchor="middle" font-size="19" font-weight="700" fill="#7f5200">CR(n, k) = C(n + k − 1, k)</text>
+  <rect x="906.0" y="284" width="288" height="124" rx="10" fill="#fbf3e4" stroke="#a26800" stroke-width="2"/>
+  <text x="1050" y="322" text-anchor="middle" font-size="25" font-weight="700" fill="#1d2327">Combinación</text>
+  <text x="1050" y="352" text-anchor="middle" font-size="21" fill="#4a5459">sin repetición</text>
+  <text x="1050" y="389" text-anchor="middle" font-size="19" font-weight="700" fill="#7f5200">C(n, k) = n! / (k! (n − k)!)</text>
+</svg>
+```
+
+Casos especiales de permutación: todos en círculo, $(n - 1)!$; todos con grupos de iguales, $n!/(n_1! \cdots n_r!)$.
+
+## Explore las cuatro fórmulas
+
+Escoja $n$ y $k$ y responda las dos preguntas. Con letras A, B, C, … se listan los arreglos cuando son pocos.
+
+```{=html}
+<div class="explorador" id="s2-conteo" style="font-size:0.85em">
+  <div class="explorador-controles">
+    <label><i>n</i> = <output class="s-n">4</output> <input class="c-n" type="range" min="1" max="8" step="1" value="4" style="width:9em"></label>
+    <label><i>k</i> = <output class="s-k">2</output> <input class="c-k" type="range" min="0" max="8" step="1" value="2" style="width:9em"></label>
+    <label><input class="c-orden" type="checkbox" checked> Importa el orden</label>
+    <label><input class="c-rep" type="checkbox"> Se pueden repetir</label>
+  </div>
+  <p class="s2-formula" style="margin:0.3em 0;font-size:1.25em;color:#0f5560;font-weight:700"></p>
+  <div class="s2-lista" style="display:flex;flex-wrap:wrap;gap:6px;max-height:300px;overflow:hidden"></div>
+  <p class="s2-nota" style="margin:0.3em 0 0;font-size:1em;color:#555"></p>
+</div>
+<script>
+(function () {
+  var raiz = document.getElementById("s2-conteo");
+  var cn = raiz.querySelector(".c-n"), ck = raiz.querySelector(".c-k");
+  var co = raiz.querySelector(".c-orden"), cr = raiz.querySelector(".c-rep");
+  var sn = raiz.querySelector(".s-n"), sk = raiz.querySelector(".s-k");
+  var formula = raiz.querySelector(".s2-formula"), lista = raiz.querySelector(".s2-lista"), nota = raiz.querySelector(".s2-nota");
+  var letras = "ABCDEFGH";
+  function fact(m) { var r = 1; for (var i = 2; i <= m; i++) r *= i; return r; }
+  function arreglos(n, k, orden, rep) {
+    var out = [];
+    (function rec(pref, inicio) {
+      if (pref.length === k) { out.push(pref.join("")); return; }
+      for (var i = (orden ? 0 : inicio); i < n; i++) {
+        if (!rep && pref.indexOf(letras[i]) >= 0) continue;
+        rec(pref.concat(letras[i]), rep ? i : i + 1);
+        if (out.length > 200) return;
+      }
+    })([], 0);
+    return out;
+  }
+  function dibujar() {
+    var n = +cn.value, orden = co.checked, rep = cr.checked;
+    ck.max = rep ? 8 : n;
+    if (+ck.value > +ck.max) ck.value = ck.max;
+    var k = +ck.value;
+    sn.textContent = n; sk.textContent = k;
+    var nombre, texto, total;
+    if (orden && !rep) { total = fact(n) / fact(n - k); nombre = "Permutación sin repetición";
+      texto = "P(" + n + ", " + k + ") = " + n + "! / " + (n - k) + "! = " + total; }
+    else if (orden && rep) { total = Math.pow(n, k); nombre = "Permutación con repetición";
+      texto = "PR(" + n + ", " + k + ") = " + n + "^" + k + " = " + total; }
+    else if (!orden && !rep) { total = fact(n) / (fact(k) * fact(n - k)); nombre = "Combinación sin repetición";
+      texto = "C(" + n + ", " + k + ") = " + n + "! / (" + k + "! " + (n - k) + "!) = " + total; }
+    else { total = fact(n + k - 1) / (fact(k) * fact(n - 1)); nombre = "Combinación con repetición";
+      texto = "CR(" + n + ", " + k + ") = " + (n + k - 1) + "! / (" + k + "! " + (n - 1) + "!) = " + total; }
+    formula.textContent = nombre + ":  " + texto;
+    lista.innerHTML = "";
+    if (total <= 60) {
+      arreglos(n, k, orden, rep).forEach(function (a) {
+        var e = document.createElement("span");
+        e.textContent = a === "" ? "∅" : a;
+        e.style.cssText = "padding:2px 9px;border-radius:5px;background:#e4f0f1;border:1px solid #0f5560;font-family:monospace;font-size:1em";
+        lista.appendChild(e);
+      });
+      nota.textContent = "Se muestran los " + total + " arreglos.";
+    } else {
+      nota.textContent = "Son " + total.toLocaleString("es-CR") + " arreglos: demasiados para mostrarlos.";
+    }
+  }
+  [cn, ck, co, cr].forEach(function (c) { c.addEventListener("input", dibujar); });
+  dibujar();
+})();
+</script>
+```
+
+## Las combinaciones en R
+
+:::: {.columns}
+::: {.column width="52%"}
+```{r}
+#| echo: true
+#| collapse: true
+#| comment: "#>"
+choose(12, 4)          # tramos de alcantarillado
+choose(10, 2)          # caminos entre 10 pueblos
+choose(3 + 5 - 1, 5)   # pedidos de cemento
+# Comisión: por casos y por complemento
+choose(4, 1) * choose(6, 2) + choose(4, 2) *
+  choose(6, 1) + choose(4, 3) * choose(6, 0)
+choose(10, 3) - choose(6, 3)
+# Las 6 parejas de ensayos, una por columna
+combn(c("Gran", "Lím", "Proc", "CBR"), 2)
+```
+:::
+::: {.column width="48%"}
+- `choose()` calcula $C(n, k)$ sin factoriales grandes.
+- Para las combinaciones con repetición se usa `choose(n + k - 1, k)`.
+- `combn(x, k)` lista todos los grupos de `k` elementos de `x`, uno por columna. Sirve para comprobar conteos pequeños.
+:::
+::::
+
+## Resumen de la clase
+
+- En una combinación no importa el orden: $C(n, k) = n!/(k! \, (n - k)!)$.
+- Con repetición: $CR(n, k) = (n + k - 1)!/(k! \, (n - 1)!)$.
+- "Al menos uno" se resuelve por casos que se suman o, más corto, por el complemento.
+- Para escoger la fórmula: ¿importa el orden? ¿se pueden repetir?
+
+::: {.pregunta}
+Si la comisión de 3 técnicos tuviera presidente, secretario y vocal, ¿cuántas comisiones habría en total? ¿Cambia la técnica?
+:::
+
+## Referencias {#referencias .smaller .scrollable}
+
+::: {#refs}
+:::

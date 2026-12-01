@@ -6,9 +6,11 @@ project:
   output-dir: _site
   render:
     - index.qmd
-    - "semana-*/index.qmd"
+    - "0*/index.qmd"
   resources:
     - assets/img/favicon.png
+    # Direcciones antiguas (semana-0N): páginas que redirigen a la carpeta de cada tema
+    - "semana-0*/index.html"
 
 lang: es
 

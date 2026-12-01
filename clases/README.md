@@ -4,20 +4,22 @@ Presentaciones del curso, una por tema, hechas con Quarto (formato `revealjs`) y
 
 - Libro: <https://ems270900.github.io/Libro_Estad-stica/>
 - Índice de clases: <https://ems270900.github.io/Libro_Estad-stica/clases/>
-- Tema N: `https://ems270900.github.io/Libro_Estad-stica/clases/semana-0N/`
+- Tema N: `https://ems270900.github.io/Libro_Estad-stica/clases/<carpeta del tema>/` (por ejemplo, `clases/06-prueba-hipotesis/`)
 
 `clases/` es un proyecto de Quarto aparte del libro (tiene su propio `_quarto.yml`). El libro no lo compila y las presentaciones no tocan la configuración del libro.
 
 ## Temas
 
-| Tema | Carpeta | Contenido (carpeta del curso) |
+| Tema | Carpeta | Contenido |
 |:--:|:--|:--|
-| 1 | `semana-01/` | Introducción y conceptos básicos |
-| 2 | `semana-02/` | Probabilidad condicional y técnicas de conteo |
-| 3 | `semana-03/` | Estadística descriptiva |
-| 4 | `semana-04/` | Distribuciones de probabilidad |
-| 5 | `semana-05/` | Distribuciones paramétricas |
-| 6 | `semana-06/` | Estimación, intervalos de confianza y pruebas de hipótesis |
+| 1 | `01-introduccion/` | Introducción y conceptos básicos |
+| 2 | `02-probabilidad-condicional/` | Probabilidad condicional y técnicas de conteo |
+| 3 | `03-estadistica-descriptiva/` | Estadística descriptiva |
+| 4 | `04-distribuciones-probabilidad/` | Distribuciones de probabilidad |
+| 5 | `05-distribuciones-parametricas/` | Distribuciones paramétricas |
+| 6 | `06-prueba-hipotesis/` | Prueba de hipótesis (estimación, intervalos y pruebas) |
+
+Las carpetas se nombran por tema, con el número adelante para que queden en orden. Las direcciones antiguas `semana-01/` a `semana-06/` solo tienen un `index.html` que redirige a la carpeta nueva y conserva la diapositiva (`#/...`); se publican como recursos en `_quarto.yml`.
 
 ## Convención
 
@@ -33,8 +35,8 @@ clases/
 │   ├── barra-clase.html
 │   ├── indice.css
 │   └── img/               # logoeic.png, logoucr.png, favicon.png
-├── _freeze/semana-0N/     # resultados congelados del código R de cada tema (van en git)
-└── semana-0N/
+├── _freeze/NN-tema/     # resultados congelados del código R de cada tema (van en git)
+└── NN-tema/
     ├── index.qmd          # la presentación del tema (un solo archivo por tema)
     ├── img/               # imágenes propias del tema
     └── datos/             # CSV descargables del tema, si hay
@@ -42,7 +44,7 @@ clases/
 
 Reglas:
 
-- Un archivo `semana-0N/index.qmd` por tema, con todas sus clases. Cada clase empieza con un separador de nivel 1: `# N.k Título {#claseK .separador background-color="#0f5560"}`.
+- Un archivo `NN-tema/index.qmd` por tema, con todas sus clases. Cada clase empieza con un separador de nivel 1: `# N.k Título {#claseK .separador background-color="#0f5560"}`.
 - Copiar `_plantilla_tema.qmd` y conservar sus tres primeras diapositivas: portada (`.portada-clase` con `data-capitulo` apuntando al capítulo principal del libro), índice de clases con `{#indice}` (la casita de la barra lleva ahí) y separadores.
 - El formato no se repite en el `.qmd`: viene de `clases/_quarto.yml` (revealjs 1280 × 720, tema `assets/clases.scss`, barra de botones `assets/barra-clase.html`, código R oculto por defecto y gráficos en SVG).
 - Rutas a lo común con `../assets/...`; bibliografía con `bibliography: ../../references.bib` y `csl: ../../assets/csl/apa.csl`. Si hace falta una referencia nueva, se agrega a `references.bib` en orden alfabético sin renombrar claves existentes.
@@ -51,18 +53,18 @@ Reglas:
 - Interactivos en HTML y JS propios, sin bibliotecas externas. Todos los `id` llevan el prefijo del tema (`s1-`, `s2-`, …) para que no choquen.
 - Gráficos: R con ggplot2 o base R; colores de la paleta (petróleo `#0f5560`, serie principal `#1b7f8c`, ámbar `#a26800`, naranja `#E69F00` como segunda serie). Bloques pesados con `#| cache: true`.
 - Paquetes de R: solo los que ya usa el libro (lista en `.github/workflows/publicar.yml`). Si un tema necesita otro, avisar al hilo de publicación para agregarlo.
-- No se editan `clases/_quarto.yml`, `clases/index.qmd`, `clases/assets/` ni nada fuera de `clases/semana-0N/` y `clases/_freeze/semana-0N/`. Un cambio común se pide al hilo de publicación.
+- No se editan `clases/_quarto.yml`, `clases/index.qmd`, `clases/assets/` ni nada fuera de `clases/NN-tema/` y `clases/_freeze/NN-tema/`. Un cambio común se pide al hilo de publicación.
 
 ## Compilar
 
 ```bash
 export LANG=C.UTF-8 LC_ALL=C.UTF-8
 cd clases
-quarto render semana-01/index.qmd     # un tema, queda en clases/_site/semana-01/
+quarto render 01-introduccion/index.qmd   # un tema, queda en clases/_site/01-introduccion/
 quarto render                         # índice y todos los temas
 ```
 
-Después de compilar, incluir en el commit `clases/_freeze/semana-0N/`. `clases/_site/` no va en git.
+Después de compilar, incluir en el commit `clases/_freeze/NN-tema/`. `clases/_site/` no va en git.
 
 ## Publicación
 
