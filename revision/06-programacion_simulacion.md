@@ -1,4 +1,4 @@
-# Capítulo 6. Funciones, condiciones, ciclos y simulación
+# Capítulo 6. Programación y simulación en R
 
 Fecha: 2026-11-25. Estado: borrador.
 
@@ -21,3 +21,7 @@ Fecha: 2026-11-25. Estado: borrador.
 ## Menos ejemplos de concreto (2026-11-30)
 
 - Ejercicio 7: el lote de 10 cilindros pasa a 10 tramos de alcantarillado con uno fisurado (sanitaria). Cambio solo de contexto: los números y el código dan los mismos resultados.
+
+## Cambio de título (2026-12-01)
+
+El título pasó de "Programar sin miedo: funciones, condiciones, ciclos y simulación" a "Programación y simulación en R", a pedido del autor.
