@@ -645,14 +645,17 @@ data.frame(
             "Errores dependientes", "Error en el dato o caso diferente", "Predictores redundantes",
             "Respuesta asimétrica o atípicos"),
   medida = c("Transformar <i>x</i> (logaritmo, raíz), agregar <i>x</i><sup>2</sup> o una variable omitida",
-             "Transformar <i>y</i> (logaritmo, raíz o Box-Cox) o usar mínimos cuadrados ponderados",
-             "Agregar el tiempo o la estación como predictor; usar modelos de series de tiempo",
-             "Verificar, comparar con y sin el punto, documentar", "Dejar una de las variables o combinarlas",
+             "Transformar <i>y</i> (logaritmo, raíz o Box-Cox), usar mínimos cuadrados ponderados o errores estándar robustos",
+             "Agregar el tiempo, la ubicación o el grupo como predictor; usar modelos de series de tiempo o con errores correlacionados",
+             "Verificar, comparar con y sin el punto, documentar",
+             "Dejar una de las variables o combinarlas; centrar <i>x</i> antes de crear <i>x</i><sup>2</sup> o interacciones; medir donde los predictores varíen por separado",
              "Transformar <i>y</i>; revisar atípicos")
 ) %>%
   kbl(col.names = c("Patrón", "Causa probable", "Medida razonable"), escape = FALSE, align = "lll") %>%
   kable_styling(full_width = FALSE, bootstrap_options = c("hover", "condensed"))
 ```
+
+Tres medidas del cuadro necesitan una explicación corta. Los errores estándar robustos (también llamados de sándwich) dejan los coeficientes como están y solo corrigen sus errores estándar, para que las pruebas y los intervalos sigan siendo válidos con varianza no constante. En R se obtienen con `car::hccm()` [@fox2019companion, cap. 5]. Centrar $x$, es decir, restarle su media antes de elevarla al cuadrado o de multiplicarla por otro predictor, reduce mucho la correlación entre $x$ y $x^2$ sin cambiar el ajuste. Y cuando los errores dependen del tiempo, del lugar o del grupo (lecturas diarias de un piezómetro, tramos vecinos de una carretera), la primera medida es poner esa estructura en el modelo como predictor. Si no alcanza, se pasa a modelos que permiten errores correlacionados, que quedan fuera de este libro.
 
 ### Transformaciones
 
@@ -675,7 +678,7 @@ data.frame(
           "Conteos (vehículos, fallas) con varianza moderadamente creciente",
           "Curvatura con un máximo o un mínimo"),
   interp = c("Al duplicar <i>x</i>, <i>y</i> cambia <i>β</i><sub>1</sub> ln 2 unidades",
-             "Cada unidad de <i>x</i> multiplica <i>y</i> por <i>e</i><sup><i>β</i><sub>1</sub></sup>",
+             "Cada unidad de <i>x</i> multiplica <i>y</i> por <i>e</i><sup><i>β</i><sub>1</sub></sup>: un cambio de 100(<i>e</i><sup><i>β</i><sub>1</sub></sup> − 1) %, cerca de 100<i>β</i><sub>1</sub> % si <i>β</i><sub>1</sub> es pequeño",
              "Un aumento de 1 % en <i>x</i> cambia <i>y</i> cerca de <i>β</i><sub>1</sub> %",
              "Sin lectura directa; se interpreta con predicciones",
              "La pendiente depende de <i>x</i>: <i>β</i><sub>1</sub> + 2<i>β</i><sub>2</sub><i>x</i>")
@@ -683,6 +686,8 @@ data.frame(
   kbl(col.names = c("Modelo", "Uso frecuente", "Lectura de la pendiente"), escape = FALSE, align = "lll") %>%
   kable_styling(full_width = FALSE, bootstrap_options = c("hover", "condensed"))
 ```
+
+La lectura en porcentaje del modelo $\ln y = \beta_0 + \beta_1 x$ sale de restar dos predicciones: si $x$ aumenta en una unidad, $\ln y$ aumenta en $\beta_1$, así que $y$ queda multiplicada por $e^{\beta_1}$ y cambia en $100\,(e^{\beta_1} - 1)$ %. Por ejemplo, con $\ln y = 2 + 0.05\,x$, cada unidad de $x$ aumenta $y$ en $100\,(e^{0.05} - 1) = 5.1$ %. La aproximación $100\,\beta_1 = 5$ % funciona bien mientras $|\beta_1|$ sea menor que 0.1; con $\beta_1 = 0.5$ la diferencia ya es grande (65 % contra 50 %), y se usa la fórmula exacta.
 
 ### Transformación de Box-Cox {#sec-diag-boxcox}
 

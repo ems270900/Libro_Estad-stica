@@ -356,9 +356,44 @@ e <- y - y_aj
 round(t(X) %*% e, 10)
 ```
 
-::: {.callout-note title="Para profundizar" collapse="true"}
-La última línea del código muestra que $\mathbf{X}^{\mathsf T}\mathbf{e} = \mathbf{0}$. Geométricamente, el vector ajustado $\hat{\mathbf{y}} = \mathbf{X}\mathbf{b}$ es la proyección perpendicular de $\mathbf{y}$ sobre el espacio que generan las columnas de $\mathbf{X}$: el punto de ese espacio más cercano a $\mathbf{y}$. El residuo es el segmento que une $\mathbf{y}$ con su proyección, y por eso es perpendicular a cada columna de $\mathbf{X}$. Minimizar $SSE = \mathbf{e}^{\mathsf T}\mathbf{e}$ es lo mismo que minimizar la longitud de ese segmento. De esa perpendicularidad salen las propiedades de la recta de la @sec-rls-mco: como la primera columna de $\mathbf{X}$ son unos, $\sum e_i = 0$.
-:::
+### La regresión como una proyección {#sec-rlm-proyeccion}
+
+La última línea del código anterior da ceros: $\mathbf{X}^{\mathsf T}\mathbf{e} = \mathbf{0}$. Ese resultado tiene una lectura geométrica que explica de dónde salen las ecuaciones normales y por qué los residuos cumplen las propiedades de la @sec-rls-mco [@montgomery2012introduction, cap. 3].
+
+Las $n$ respuestas forman un vector $\mathbf{y}$, que se puede ver como una flecha en un espacio de $n$ dimensiones (con el relleno, nueve). Al cambiar $\mathbf{b}$, el producto $\mathbf{X}\mathbf{b}$ recorre todos los vectores que el modelo puede producir. Con dos predictores y el intercepto esos vectores llenan un "plano" dentro de ese espacio, el que generan las tres columnas de $\mathbf{X}$. El vector observado $\mathbf{y}$ casi nunca está en ese plano, porque los datos tienen ruido. Mínimos cuadrados busca el punto del plano más cercano a $\mathbf{y}$, y la distancia se mide con la norma del residuo, $\lVert \mathbf{e} \rVert = \sqrt{\sum e_i^2}$, así que hacer mínima la distancia es lo mismo que hacer mínimo $SSE = \lVert \mathbf{e} \rVert^2$. La @fig-rlm-proyeccion muestra la idea con tres dimensiones, que son las que se pueden dibujar.
+
+```{r}
+#| label: fig-rlm-proyeccion
+#| fig-cap: "La regresión como proyección perpendicular de y sobre el plano del modelo."
+#| fig-alt: "Un plano inclinado representa todos los valores que el modelo puede producir. Desde el origen sale el vector y, que queda fuera del plano, y el vector y gorro, su sombra sobre el plano. El residuo e une las dos puntas y forma un ángulo recto con el plano."
+#| echo: false
+source("R/diagramas.R")
+dg_proyeccion(titulo = "La regresión como proyección perpendicular")
+```
+
+El punto del plano más cercano a $\mathbf{y}$ es su sombra perpendicular, igual que el punto de un piso más cercano a una lámpara es el que queda justo debajo de ella. Por eso el residuo $\mathbf{e} = \mathbf{y} - \hat{\mathbf{y}}$ forma un ángulo recto con el plano, y en particular con cada columna de $\mathbf{X}$. De esa perpendicularidad salen la solución y las propiedades de los residuos, paso a paso (@tbl-rlm-proyeccion).
+
+```{r}
+#| label: tbl-rlm-proyeccion
+#| tbl-cap: "Solución de mínimos cuadrados a partir del ángulo recto."
+#| echo: false
+pasos_proy <- data.frame(
+  paso = 1:4,
+  expr = c("<b>X</b><sup>T</sup><b>e</b> = <b>0</b>",
+           "<b>X</b><sup>T</sup>(<b>y</b> − <b>X</b><b>b</b>) = <b>0</b>",
+           "(<b>X</b><sup>T</sup><b>X</b>)<b>b</b> = <b>X</b><sup>T</sup><b>y</b>",
+           "<b>b</b> = (<b>X</b><sup>T</sup><b>X</b>)<sup>−1</sup><b>X</b><sup>T</sup><b>y</b>"),
+  que = c("El residuo es perpendicular a cada columna de <b>X</b>",
+          "Se sustituye <b>e</b> = <b>y</b> − <b>X</b><b>b</b>",
+          "Se distribuye el producto: son las ecuaciones normales",
+          "Se despeja <b>b</b>, si <b>X</b><sup>T</sup><b>X</b> tiene inversa"))
+pasos_proy %>%
+  kbl(col.names = c("Paso", "Expresión", "Qué se hizo"), escape = FALSE, align = "cll") %>%
+  kable_styling(full_width = FALSE, bootstrap_options = c("hover", "condensed"))
+```
+
+El paso 1 es una ecuación por cada columna de $\mathbf{X}$. Con la columna de unos dice $\sum e_i = 0$: los residuos suman cero. Con la columna de $x_1$ dice $\sum x_{i1} e_i = 0$: los residuos no tienen tendencia lineal con $x_1$, y lo mismo con $x_2$. Son las propiedades que en la regresión simple salían de derivar $SSE$, ahora leídas como ángulos rectos. La misma figura explica también la descomposición $SST = SSR + SSE$ de la @sec-rlm-anova: medidos desde la media, el vector ajustado y el residuo son los catetos de un triángulo rectángulo y $\mathbf{y}$ es la hipotenusa, así que se cumple el teorema de Pitágoras.
+
 
 ## Calidad del ajuste y prueba global {#sec-rlm-anova}
 

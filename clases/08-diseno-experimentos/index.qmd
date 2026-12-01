@@ -1,0 +1,1588 @@
+---
+pagetitle: "Tema 8. Diseño de experimentos"
+# El formato (revealjs, tema de colores, barra de botones) viene de clases/_quarto.yml.
+bibliography: ../../references.bib
+csl: ../../assets/csl/apa.csl
+---
+
+## {.portada-clase background-gradient="linear-gradient(120deg, #062a30 0%, #0f5560 60%, #2b8a96 100%)" data-capitulo="https://ems270900.github.io/Libro_Estad-stica/28-anova_un_factor.html"}
+
+```{r}
+#| include: false
+library(ggplot2)
+library(patchwork)
+source("../../R/diagramas.R")
+source("../../R/zonas_rechazo.R")
+petroleo <- "#0f5560"
+serie <- "#1b7f8c"
+ambar <- "#a26800"
+naranja <- "#E69F00"
+rojo <- "#c0392b"
+tema_s8 <- theme_minimal(base_size = 15) +
+  theme(panel.grid.minor = element_blank(), plot.margin = margin(4, 8, 4, 4),
+        strip.text = element_text(face = "bold", size = 13))
+
+# Hilo del tema: la prueba de jarras de los capítulos 28 y 29 (datos hipotéticos)
+niveles <- c("sulfato_aluminio", "sulfato_ferrico", "pac", "cloruro_ferrico")
+nombres <- c("Sulfato de aluminio", "Sulfato férrico", "PAC", "Cloruro férrico")
+jarras <- read.csv("../../datos/jarras_coagulantes_hipotetico.csv")
+jarras$coagulante <- factor(jarras$coagulante, levels = niveles, labels = nombres)
+muestras <- read.csv("../../datos/jarras_muestras_hipotetico.csv")
+muestras$coagulante <- factor(muestras$coagulante, levels = niveles, labels = nombres)
+pintura <- read.csv("../../datos/adherencia_pintura_hipotetica.csv")
+asfalto <- read.csv("../../datos/pelicula_asfalto_hipotetica.csv")
+
+# Botón de descarga de un CSV: el archivo va dentro del HTML, así funciona sin conexión
+boton_csv <- function(ruta, texto = "Descargar CSV") {
+  bytes <- readBin(ruta, "raw", file.info(ruta)$size)
+  htmltools::HTML(sprintf('<a class="boton-datos" download="%s" href="data:text/csv;base64,%s">%s</a>',
+                          basename(ruta), jsonlite::base64_enc(bytes), texto))
+}
+```
+
+```{=html}
+<style>
+/* Estilos propios del tema 8 */
+.reveal .tabla-media table { font-size: 0.8em; }
+.reveal .tabla-media table td { padding: 0.12em 0.6em !important; }
+.reveal .explorador input[type=range] { width: 11em; }
+.reveal .explorador svg .eje { stroke: #555; stroke-width: 1; }
+.reveal .explorador svg .guia { stroke: #ccc; stroke-width: 1; stroke-dasharray: 3 4; }
+.reveal .explorador svg .texto { font-size: 15px; fill: #333; }
+.reveal .explorador svg .punto { fill: #1b7f8c; }
+.reveal .explorador svg .media { stroke: #a26800; stroke-width: 4; }
+.reveal .explorador svg .general { stroke: #0f5560; stroke-width: 2; stroke-dasharray: 8 5; }
+.reveal .explorador svg .barra { fill: #b9d6da; }
+.reveal .explorador svg .barra-activa { fill: #a26800; }
+.reveal .explorador svg .linea-b1 { stroke: #1b7f8c; stroke-width: 4; fill: none; }
+.reveal .explorador svg .linea-b2 { stroke: #a26800; stroke-width: 4; fill: none; }
+.reveal .explorador .resultado { margin: 0.2em 0; font-size: 1.15em; }
+.reveal .explorador button { font-size: 1em; font-family: inherit; padding: 0.15em 0.7em; border: 1px solid #0f5560; border-radius: 6px; background: #fff; color: #0f5560; cursor: pointer; }
+.reveal .explorador button:hover { background: #0f5560; color: #fff; }
+.reveal .slides section:not(.portada-clase):not(.separador) > *:not(h2) { font-size: 0.86em; }
+.reveal .slides section .columns > .column > * { font-size: 1em; }
+.reveal code { hyphens: none; -webkit-hyphens: none; }
+</style>
+```
+
+[Tema 8]{.tema}
+
+[Diseño de experimentos]{.titulo-portada}
+
+Presentación de clase basada en el libro *Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil*
+
+[Ing. Edwin Matarrita Segura]{.autor}<br>
+[Escuela de Ingeniería Civil, Universidad de Costa Rica]{.afiliacion}
+
+::: {.logos}
+![](../assets/img/logoeic.png){height=80} ![](../assets/img/logoucr.png){height=80}
+:::
+
+## Clases del tema {#indice}
+
+| Clase | Contenido | Capítulos del libro |
+|:--:|:--|:--:|
+| 8.1 | [Principios del diseño experimental](#/clase1) | [28](https://ems270900.github.io/Libro_Estad-stica/28-anova_un_factor.html) |
+| 8.2 | [Análisis de varianza de un factor](#/clase2) | [28](https://ems270900.github.io/Libro_Estad-stica/28-anova_un_factor.html#sec-dce-idea) |
+| 8.3 | [Comparaciones múltiples y supuestos](#/clase3) | [29](https://ems270900.github.io/Libro_Estad-stica/29-comparaciones_bloques.html) |
+| 8.4 | [Diseño en bloques completos aleatorizados](#/clase4) | [29](https://ems270900.github.io/Libro_Estad-stica/29-comparaciones_bloques.html#sec-mc-bloques) |
+| 8.5 | [Diseño factorial de dos factores](#/clase5) | [30](https://ems270900.github.io/Libro_Estad-stica/30-factoriales.html) |
+| 8.6 | [Diseños factoriales 2^k^ y repaso](#/clase6) | [30](https://ems270900.github.io/Libro_Estad-stica/30-factoriales.html#sec-fac-2k) |
+
+[Este tema usa la distribución $F$, la prueba $t$, el valor $p$ y la zona de rechazo del [Tema 6](../06-prueba-hipotesis/), y los residuos del [Tema 7](../07-regresion-lineal/). Aquí se aplican sin repetirlos.]{.nota}
+
+# 8.1 Principios del diseño experimental {#clase1 .separador background-color="#0f5560"}
+
+Capítulo 28 del libro
+
+## Qué es un experimento y para qué sirve
+
+::: {.pregunta}
+Una planta potabilizadora tiene cuatro coagulantes posibles. ¿Cuál remueve más turbiedad del agua cruda que toma del río?
+:::
+
+- Con los registros de operación se ve qué coagulante se usó cada mes, pero también cambiaron el río, la época y el operador.
+- En un experimento, quien investiga asigna el tratamiento: llena jarras iguales con la misma agua, sortea el coagulante de cada una y mide la turbiedad final (prueba de jarras).
+
+```{r}
+#| fig-alt: "Tres cajas unidas por flechas: condiciones controladas, unidad experimental y respuesta medida."
+dg_flujo(
+  list(list(c("Condiciones", "t1"), c("controladas", "t1"), c("el coagulante", "t2")),
+       list(c("Unidad", "t1"), c("experimental", "t1"), c("una jarra", "t2")),
+       list(c("Respuesta", "t1"), c("medida", "t1"), c("remoción de turbiedad (%)", "t2"))),
+  numerar = FALSE, titulo = "Qué hace un experimento")
+```
+
+::: {.idea}
+La diferencia con un estudio observacional es que el tratamiento se asigna. Si la asignación se hace bien, la diferencia en la respuesta se puede atribuir al tratamiento [@montgomery2017design, cap. 1].
+:::
+
+## Pregunta experimental y pregunta estadística
+
+La pregunta de ingeniería se traduce en una hipótesis sobre medias de población:
+
+| Pregunta de ingeniería | Pregunta estadística |
+|:--|:--|
+| ¿El coagulante cambia la remoción media de turbiedad? | $H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4$ contra $H_1$: al menos una media es distinta |
+
+- $\mu_j$: remoción media de turbiedad (%) que daría el coagulante $j$ si se ensayara muchas veces.
+- El análisis de varianza (ANOVA) responde si hay alguna diferencia. Si se rechaza $H_0$, todavía falta saber cuáles coagulantes difieren (clase 8.3).
+
+[Cuando hay solo dos tratamientos, la prueba $t$ de dos muestras del Tema 6 responde la misma pregunta.]{.nota}
+
+## Vocabulario del diseño experimental
+
+| Término | Qué es | En la prueba de jarras |
+|:--|:--|:--|
+| Factor | Condición que se cambia a propósito | Coagulante |
+| Nivel | Cada valor que toma el factor | Sulfato de aluminio, sulfato férrico, PAC, cloruro férrico |
+| Tratamiento | Combinación de niveles que recibe una unidad | Con un factor, coincide con el nivel |
+| Unidad experimental | Lo que recibe un tratamiento por separado | Cada jarra |
+| Respuesta | Lo que se mide para comparar | Remoción de turbiedad (%) |
+| Error experimental | Diferencia entre unidades tratadas igual | Dos jarras con el mismo coagulante no dan lo mismo |
+
+[PAC: policloruro de aluminio. Todos los datos de la prueba de jarras de este tema son hipotéticos, los mismos de los capítulos 28 y 29.]{.nota}
+
+## Unidad experimental y unidad de observación
+
+:::: {.columns}
+::: {.column width="55%"}
+No siempre son lo mismo:
+
+- Unidad experimental: recibe el tratamiento de forma independiente.
+- Unidad de observación: produce el dato que se anota.
+
+Si a cada una de cuatro jarras se le pone un coagulante y de cada jarra se toman tres alícuotas para leer la turbiedad, el coagulante se aplicó a la jarra. Hay cuatro unidades experimentales y doce lecturas.
+:::
+::: {.column width="45%"}
+::: {.callout-warning title="Cuidado"}
+Contar las tres alícuotas como si fueran tres repeticiones se llama pseudorreplicación [@hurlbert1984pseudoreplication]. Las alícuotas de una jarra se parecen porque comparten la floculación, el análisis subestima el error y declara diferencias que no existen.
+:::
+
+Pregunta para detectarla: ¿a qué se le asignó el tratamiento por separado?
+:::
+::::
+
+## Del tratamiento al dato
+
+```{r}
+#| fig-alt: "Cuatro cajas unidas por flechas: el factor coagulante, el tratamiento PAC, la unidad experimental jarra 13 y la observación y igual a 89 por ciento."
+dg_flujo(
+  list(list(c("Factor", "t1"), c("coagulante", "t2")),
+       list(c("Tratamiento", "t1"), c("PAC", "t2")),
+       list(c("Unidad experimental", "t1"), c("jarra 13", "t2")),
+       list(c("Observación", "t1"), c("y = 89 %", "t2"))),
+  notas = c("", "se asigna a", "se mide", ""), numerar = FALSE, titulo = "Del tratamiento al dato")
+```
+
+Un grupo reúne las unidades que recibieron el mismo tratamiento. El grupo del PAC tiene cinco jarras y cinco observaciones:
+
+$$
+\text{PAC} = \{88,\ 88,\ 89,\ 89,\ 91\}\ \% \qquad \bar{y}_{\text{PAC}} = \frac{445}{5} = 89\ \%
+$$
+
+- $k = 4$ tratamientos, $n_j = 5$ observaciones por grupo y $N = 20$ observaciones en total.
+
+## Los tres principios del diseño
+
+| Principio | Qué es | Para qué sirve |
+|:--|:--|:--|
+| Aleatorización | Sortear qué unidad recibe cada tratamiento y en qué orden se corre | Que las causas que no se conocen no favorezcan siempre al mismo tratamiento |
+| Repetición | Aplicar cada tratamiento a varias unidades independientes | Estimar el error experimental y comparar medias con más precisión |
+| Bloqueo | Agrupar unidades parecidas y comparar los tratamientos dentro de cada grupo | Quitar del error una fuente de variación conocida que no interesa |
+
+::: {.idea}
+Los tres principios se aplican al planear el ensayo, no al analizar los datos. Un análisis muy bueno no corrige un experimento mal asignado [@fisher1935design].
+:::
+
+## Aleatorización
+
+::: {.explorador}
+::: {.explorador-controles}
+<button id="s8-ord-orden">Correr en orden (A, A, …, D)</button>
+<button id="s8-ord-sortear">Sortear el orden</button>
+:::
+<p class="resultado" id="s8-ord-texto"></p>
+<svg id="s8-ord-svg" style="max-height:300px" viewBox="0 0 900 300" role="img" aria-label="Veinte corridas en el orden del ensayo, coloreadas por coagulante, con la deriva del equipo que crece con el orden"></svg>
+:::
+
+```{=html}
+<script>
+(function () {
+  var colores = ["#0f5560", "#E69F00", "#1b7f8c", "#a26800"], etiquetas = ["SA", "SF", "PAC", "CF"];
+  var svg = document.getElementById("s8-ord-svg"), texto = document.getElementById("s8-ord-texto");
+  var W = 900, H = 300, ml = 60, mb = 50, mt = 20, mr = 20, deriva = 0.3;
+  function dibujar(orden, sorteado) {
+    var g = "", ancho = (W - ml - mr) / 20, maximo = deriva * 19, sesgo = [0, 0, 0, 0], i;
+    g += '<line class="eje" x1="' + ml + '" x2="' + (W - mr) + '" y1="' + (H - mb) + '" y2="' + (H - mb) + '"/>';
+    for (i = 0; i < 20; i++) {
+      var t = orden[i], d = deriva * i, alto = d / maximo * (H - mb - mt), x = ml + i * ancho + 4;
+      sesgo[t] += d / 5;
+      g += '<rect x="' + x.toFixed(1) + '" y="' + (H - mb - alto).toFixed(1) + '" width="' + (ancho - 8).toFixed(1) + '" height="' + alto.toFixed(1) + '" fill="' + colores[t] + '"/>';
+      g += '<text class="texto" x="' + (x + (ancho - 8) / 2).toFixed(1) + '" y="' + (H - mb + 18) + '" text-anchor="middle">' + etiquetas[t] + '</text>';
+    }
+    g += '<text class="texto" x="' + ((W + ml) / 2) + '" y="' + (H - 6) + '" text-anchor="middle">Orden de la corrida (1 a 20) y coagulante</text>';
+    g += '<text class="texto" x="16" y="' + ((H - mb + mt) / 2) + '" text-anchor="middle" transform="rotate(-90 16 ' + ((H - mb + mt) / 2) + ')">Deriva (puntos)</text>';
+    svg.innerHTML = g;
+    texto.innerHTML = (sorteado ? "Orden sorteado. " : "Orden fijo. ") + "Lo que la deriva le suma en promedio a cada coagulante: " +
+      etiquetas.map(function (e, j) { return e + " <b>+" + sesgo[j].toFixed(2) + "</b>"; }).join(", ") + " puntos.";
+  }
+  function fijo() { var o = []; for (var t = 0; t < 4; t++) for (var r = 0; r < 5; r++) o.push(t); return o; }
+  function sortear() {
+    var o = fijo();
+    for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), z = o[i]; o[i] = o[j]; o[j] = z; }
+    return o;
+  }
+  document.getElementById("s8-ord-orden").addEventListener("click", function () { dibujar(fijo(), false); });
+  document.getElementById("s8-ord-sortear").addEventListener("click", function () { dibujar(sortear(), true); });
+  dibujar(fijo(), false);
+})();
+</script>
+```
+
+[Supuesto del ejemplo: el turbidímetro se descalibra y suma 0.3 puntos por corrida. En orden fijo, el cloruro férrico (CF) recibe +5.1 y el sulfato de aluminio (SA) +0.6: el orden queda confundido con el coagulante. Al sortear, la deriva se reparte.]{.nota}
+
+## Repetición
+
+Con una sola jarra por coagulante no se distingue el efecto del coagulante de una particularidad de esa jarra. Con varias jarras independientes se estima el error experimental:
+
+::: {.formula}
+$$
+s_j^2 = \frac{\sum_{i=1}^{n_j} (y_{ij} - \bar{y}_j)^2}{n_j - 1}
+$$
+:::
+
+- $y_{ij}$: observación $i$ del tratamiento $j$; $\bar{y}_j$: media del tratamiento $j$; $n_j$: número de unidades del tratamiento $j$.
+- Más repeticiones dan medias más estables, una mejor estimación del error y más probabilidad de detectar una diferencia real.
+
+::: {.callout-warning title="Cuidado"}
+Leer tres veces la turbiedad de la misma jarra mejora la precisión de la medición, pero no es repetición experimental: la unidad sigue siendo una.
+:::
+
+## Bloqueo
+
+Un bloque agrupa unidades parecidas respecto de una fuente de variación conocida que no interesa estudiar. Dentro de cada bloque se sortean todos los tratamientos.
+
+:::: {.columns}
+::: {.column width="50%"}
+Bloques frecuentes en ingeniería civil:
+
+- muestra de agua cruda o día de ensayo;
+- lote de material (cemento, asfalto, agregado);
+- operador o equipo de laboratorio;
+- tramo de carretera o sitio de la obra.
+:::
+::: {.column width="50%"}
+::: {.idea}
+El bloqueo hace que cada comparación entre tratamientos se haga entre unidades parecidas. La variación entre bloques sale del error, y las diferencias entre tratamientos se ven con más claridad.
+:::
+:::
+::::
+
+[El diseño en bloques se analiza en la clase 8.4.]{.nota}
+
+## Control local y factores de ruido
+
+Un factor de ruido cambia la respuesta pero no es lo que se quiere estudiar: la temperatura del agua, el operador, la hora del ensayo.
+
+| Situación del factor de ruido | Qué se hace | Efecto |
+|:--|:--|:--|
+| Se puede mantener constante | Control local: fijarlo en todo el ensayo | Reduce la variación |
+| Se puede medir y agrupar | Bloqueo | Separa su efecto del error |
+| No se puede controlar ni medir | Aleatorización | Reparte su efecto entre los tratamientos |
+
+::: {.callout-warning title="Cuidado"}
+Controlar demasiado tiene un costo: si todas las jarras se corren con agua destilada a 20 °C, el resultado puede no representar el agua real del río.
+:::
+
+## Diseño completamente aleatorizado
+
+Es el diseño más simple: todas las unidades se consideran parecidas y cada una puede recibir cualquier tratamiento, asignado por sorteo. El modelo es
+
+::: {.formula}
+$$
+Y_{ij} = \mu + \tau_j + \varepsilon_{ij}
+$$
+:::
+
+- $Y_{ij}$: respuesta de la unidad $i$ con el tratamiento $j$ (%).
+- $\mu$: media general (%).
+- $\tau_j$: efecto del tratamiento $j$, cuánto se aparta su media de la general (%). Se cumple $\sum_j n_j \tau_j = 0$.
+- $\varepsilon_{ij}$: error, la parte que el tratamiento no explica. Se supone normal, con media 0 y la misma varianza $\sigma^2$ en todos los tratamientos.
+
+En la prueba de jarras: 20 jarras con la misma agua, cinco por coagulante, asignadas y corridas en orden sorteado.
+
+# 8.2 Análisis de varianza de un factor {#clase2 .separador background-color="#0f5560"}
+
+Capítulo 28 del libro
+
+## Por qué no se hacen muchas pruebas t
+
+Con cuatro coagulantes habría que comparar seis parejas:
+
+$$
+\text{SA–SF},\ \ \text{SA–PAC},\ \ \text{SA–CF},\ \ \text{SF–PAC},\ \ \text{SF–CF},\ \ \text{PAC–CF}
+$$
+
+El número de parejas con $k$ tratamientos es
+
+::: {.formula}
+$$
+m = \binom{k}{2} = \frac{k\,(k-1)}{2}
+$$
+:::
+
+Cada prueba $t$ con $\alpha = 0.05$ tiene 5 % de probabilidad de dar una falsa alarma cuando las medias son iguales. Con seis pruebas hay seis oportunidades de equivocarse: el 5 % vale para cada prueba por separado, no para el conjunto.
+
+## Cómo se acumula el error
+
+::: {.explorador}
+::: {.explorador-controles}
+<label>Número de tratamientos $k$: <output id="s8-fam-k-v">4</output> <input type="range" id="s8-fam-k" min="2" max="10" step="1" value="4"></label>
+:::
+<p class="resultado" id="s8-fam-texto"></p>
+<svg id="s8-fam-svg" style="max-height:290px" viewBox="0 0 900 290" role="img" aria-label="Barras de la probabilidad de al menos una falsa alarma según el número de tratamientos"></svg>
+:::
+
+```{=html}
+<script>
+(function () {
+  var control = document.getElementById("s8-fam-k"), salida = document.getElementById("s8-fam-k-v");
+  var texto = document.getElementById("s8-fam-texto"), svg = document.getElementById("s8-fam-svg");
+  var W = 900, H = 290, ml = 70, mr = 20, mt = 15, mb = 50;
+  function dibujar() {
+    var kSel = parseInt(control.value, 10), g = "", ancho = (W - ml - mr) / 9;
+    salida.textContent = kSel;
+    var mSel = kSel * (kSel - 1) / 2, rSel = 1 - Math.pow(0.95, mSel);
+    texto.innerHTML = "Parejas: <b>" + mSel + "</b>. Probabilidad de al menos una falsa alarma: <b>" + (100 * rSel).toFixed(1) + " %</b>, contra 5 % de una sola prueba.";
+    for (var p = 0; p <= 100; p += 25) {
+      var yp = H - mb - p / 100 * (H - mb - mt);
+      g += '<line class="guia" x1="' + ml + '" x2="' + (W - mr) + '" y1="' + yp + '" y2="' + yp + '"/>' +
+           '<text class="texto" x="' + (ml - 8) + '" y="' + (yp + 5) + '" text-anchor="end">' + p + ' %</text>';
+    }
+    for (var k = 2; k <= 10; k++) {
+      var r = 1 - Math.pow(0.95, k * (k - 1) / 2), x = ml + (k - 2) * ancho + 0.15 * ancho, alto = r * (H - mb - mt);
+      g += '<rect class="' + (k === kSel ? "barra-activa" : "barra") + '" x="' + x.toFixed(1) + '" y="' + (H - mb - alto).toFixed(1) + '" width="' + (0.7 * ancho).toFixed(1) + '" height="' + alto.toFixed(1) + '"/>' +
+           '<text class="texto" x="' + (x + 0.35 * ancho).toFixed(1) + '" y="' + (H - mb + 20) + '" text-anchor="middle">' + k + '</text>';
+    }
+    g += '<text class="texto" x="' + ((W + ml) / 2) + '" y="' + (H - 6) + '" text-anchor="middle">Número de tratamientos k</text>';
+    svg.innerHTML = g;
+  }
+  control.addEventListener("input", dibujar);
+  dibujar();
+})();
+</script>
+```
+
+[Si las $m$ pruebas fueran independientes, $P(\text{al menos una falsa alarma}) = 1 - (1 - 0.05)^m$: 14.3 % con 3 tratamientos, 26.5 % con 4, 40.1 % con 5 y 53.7 % con 6. Es una aproximación, porque las parejas comparten datos [@laneintroduction, cap. 12].]{.nota}
+
+## La familia de comparaciones
+
+Las pruebas que responden una misma pregunta forman una familia. Comparar entre sí los cuatro coagulantes es una familia de seis pruebas.
+
+| Error | Qué mide |
+|:--|:--|
+| Error individual | Probabilidad de una falsa alarma en una comparación concreta |
+| Error familiar | Probabilidad de al menos una falsa alarma en toda la familia |
+
+::: {.idea}
+El ANOVA hace una sola prueba para toda la pregunta, con error $\alpha$. Si rechaza $H_0$, las comparaciones múltiples de la clase 8.3 buscan cuáles medias difieren sin perder el control del error familiar.
+:::
+
+[En una simulación del libro con 2000 experimentos sin diferencias reales, las seis pruebas $t$ declararon alguna diferencia en cerca del 20 % de los casos; el ANOVA, en cerca del 5 %.]{.nota}
+
+## Qué es el ANOVA y para qué sirve
+
+::: {.pregunta}
+Las cuatro medias de la prueba de jarras son 79, 83, 89 y 85 %. ¿Están tan separadas que no puede ser casualidad?
+:::
+
+- El análisis de varianza compara dos variaciones: cuánto se separan las medias de los tratamientos entre sí y cuánto varían las jarras dentro de un mismo tratamiento.
+- Si las medias se separan mucho más de lo que varían las jarras con el mismo coagulante, se concluye que el coagulante importa.
+- A pesar del nombre, el ANOVA compara medias. Usa varianzas para hacerlo.
+
+[Mueva los controles de la diapositiva siguiente: con la misma separación de medias, la conclusión cambia según la dispersión dentro de los grupos.]{.nota}
+
+## Entre grupos contra dentro de los grupos
+
+::: {.explorador}
+::: {.explorador-controles}
+<label>Separación entre medias: <output id="s8-an-s-v">1.0</output> <input type="range" id="s8-an-s" min="0" max="1.6" step="0.05" value="1"></label>
+<label>Dispersión dentro de cada grupo: <output id="s8-an-w-v">1.0</output> <input type="range" id="s8-an-w" min="0.3" max="4" step="0.1" value="1"></label>
+:::
+<p class="resultado" id="s8-an-texto"></p>
+<svg id="s8-an-svg" style="max-height:300px" viewBox="0 0 900 300" role="img" aria-label="Cuatro grupos de cinco puntos con su media y la media general; las medias se separan o se juntan y los puntos se dispersan según los controles"></svg>
+:::
+
+```{=html}
+<script>
+(function () {
+  var D = [[-1, 1, 0, 2, -2], [-3, 1, 0, 1, 1], [-1, -1, 0, 0, 2], [3, -1, -1, -1, 0]];
+  var M = [-5, -1, 5, 1], G = 84, etiquetas = ["Sulfato de aluminio", "Sulfato férrico", "PAC", "Cloruro férrico"];
+  var cs = document.getElementById("s8-an-s"), cw = document.getElementById("s8-an-w");
+  var svg = document.getElementById("s8-an-svg"), texto = document.getElementById("s8-an-texto");
+  var W = 900, H = 300, ml = 60, mr = 20, mt = 10, mb = 40, ymin = 66, ymax = 102;
+  var sy = function (v) { return H - mb - (v - ymin) / (ymax - ymin) * (H - mb - mt); };
+  function dibujar() {
+    var s = parseFloat(cs.value), w = parseFloat(cw.value), g = "", j, i;
+    document.getElementById("s8-an-s-v").textContent = s.toFixed(2);
+    document.getElementById("s8-an-w-v").textContent = w.toFixed(1);
+    for (var v = 70; v <= 100; v += 10) g += '<line class="guia" x1="' + ml + '" x2="' + (W - mr) + '" y1="' + sy(v) + '" y2="' + sy(v) + '"/><text class="texto" x="' + (ml - 8) + '" y="' + (sy(v) + 5) + '" text-anchor="end">' + v + '</text>';
+    g += '<line class="general" x1="' + ml + '" x2="' + (W - mr) + '" y1="' + sy(G) + '" y2="' + sy(G) + '"/>';
+    var ancho = (W - ml - mr) / 4;
+    for (j = 0; j < 4; j++) {
+      var xc = ml + (j + 0.5) * ancho, media = G + s * M[j];
+      g += '<line class="media" x1="' + (xc - 55) + '" x2="' + (xc + 55) + '" y1="' + sy(media) + '" y2="' + sy(media) + '"/>';
+      for (i = 0; i < 5; i++) g += '<circle class="punto" r="7" cx="' + (xc - 36 + 18 * i) + '" cy="' + sy(media + w * D[j][i]).toFixed(1) + '"/>';
+      g += '<text class="texto" x="' + xc + '" y="' + (H - 12) + '" text-anchor="middle">' + etiquetas[j] + '</text>';
+    }
+    g += '<text class="texto" x="16" y="' + ((H - mb + mt) / 2) + '" text-anchor="middle" transform="rotate(-90 16 ' + ((H - mb + mt) / 2) + ')">Remoción (%)</text>';
+    svg.innerHTML = g;
+    var sct = 260 * s * s, sce = 40 * w * w, F = (sct / 3) / (sce / 16);
+    texto.innerHTML = "<i>SC</i><sub>trat</sub> = " + sct.toFixed(1) + ", <i>SC</i><sub>E</sub> = " + sce.toFixed(1) + ", <b><i>F</i> = " + F.toFixed(2) + "</b>. Con <i>F</i><sub>0.05; 3, 16</sub> = 3.24: " +
+      (F > 3.24 ? "<b>se rechaza H<sub>0</sub></b>." : "<b>no se rechaza H<sub>0</sub></b>.");
+  }
+  [cs, cw].forEach(function (c) { c.addEventListener("input", dibujar); });
+  dibujar();
+})();
+</script>
+```
+
+[Barras ámbar: media de cada coagulante. Línea discontinua: media general. Con los dos controles en 1.0 se ven los datos de la prueba de jarras.]{.nota}
+
+## Descomposición de la variación
+
+:::: {.columns}
+::: {.column width="48%"}
+```{r}
+#| fig-width: 6
+#| fig-height: 4.6
+#| out-width: "100%"
+#| fig-alt: "Remoción de cada jarra por coagulante, con la media de cada grupo y la media general; una flecha marca la distancia de la media del PAC a la general y otra la de una jarra a la media de su grupo."
+medias <- tapply(jarras$remocion_pct, jarras$coagulante, mean)
+d_med <- data.frame(coagulante = factor(nombres, levels = nombres), media = as.numeric(medias), x = 1:4)
+ggplot(jarras, aes(as.numeric(coagulante), remocion_pct)) +
+  geom_hline(yintercept = 84, linetype = "dashed", colour = petroleo) +
+  geom_segment(data = d_med, aes(x = x - 0.3, xend = x + 0.3, y = media, yend = media), colour = ambar, linewidth = 1.6) +
+  geom_point(colour = serie, size = 3, position = position_jitter(width = 0.08, height = 0, seed = 3)) +
+  annotate("segment", x = 3.45, xend = 3.45, y = 84, yend = 89, colour = petroleo, linewidth = 0.9,
+           arrow = arrow(length = unit(0.18, "cm"), ends = "both")) +
+  annotate("text", x = 3.5, y = 86.5, label = "entre", hjust = 0, colour = petroleo, size = 4.6) +
+  annotate("segment", x = 1.45, xend = 1.45, y = 79, yend = 81, colour = rojo, linewidth = 0.9,
+           arrow = arrow(length = unit(0.15, "cm"), ends = "both")) +
+  annotate("text", x = 1.5, y = 80, label = "dentro", hjust = 0, colour = rojo, size = 4.6) +
+  annotate("text", x = 0.55, y = 84.6, label = "media general = 84", hjust = 0, colour = petroleo, size = 4) +
+  scale_x_continuous(breaks = 1:4, labels = c("SA", "SF", "PAC", "CF"), limits = c(0.5, 4.6)) +
+  labs(x = "Coagulante", y = "Remoción de turbiedad (%)") + tema_s8
+```
+:::
+::: {.column width="52%"}
+Cada dato se aparta de la media general en dos pedazos: la distancia de su grupo a la media general y la de él a la media de su grupo.
+
+::: {.formula}
+$$
+\underbrace{\sum_{j}\sum_{i} (y_{ij} - \bar{y})^2}_{SC_T}
+= \underbrace{\sum_{j} n_j (\bar{y}_j - \bar{y})^2}_{SC_{\text{trat}}}
++ \underbrace{\sum_{j}\sum_{i} (y_{ij} - \bar{y}_j)^2}_{SC_E}
+$$
+:::
+
+- $SC_T$: variación total; $SC_{\text{trat}}$: entre tratamientos; $SC_E$: dentro de los tratamientos (error).
+- $\bar{y}$: media general; $\bar{y}_j$: media del tratamiento $j$.
+:::
+::::
+
+## Cuadrados medios, grados de libertad y estadístico F
+
+Las sumas de cuadrados crecen con el número de datos. Para compararlas se dividen entre sus grados de libertad:
+
+::: {.formula}
+$$
+CM_{\text{trat}} = \frac{SC_{\text{trat}}}{k - 1} \qquad CM_E = \frac{SC_E}{N - k} \qquad F = \frac{CM_{\text{trat}}}{CM_E}
+$$
+:::
+
+| Fuente | Grados de libertad | Por qué |
+|:--|:-:|:--|
+| Tratamientos | $k - 1$ | $k$ medias, ligadas por la media general |
+| Error | $N - k$ | Cada grupo pierde uno al estimar su media |
+| Total | $N - 1$ | Se estima una media general |
+
+- $CM_E$ estima la varianza $\sigma^2$ del error. Si $H_0$ es cierta, $CM_{\text{trat}}$ también la estima y $F$ queda cerca de 1.
+- Si los tratamientos separan las medias, $CM_{\text{trat}}$ crece y $F$ sale mucho mayor que 1. Se rechaza $H_0$ si $F > F_{\alpha;\,k-1,\,N-k}$: la prueba siempre usa la cola derecha.
+
+## Cuadro ANOVA de un factor
+
+| Fuente | Suma de cuadrados | g. l. | Cuadrado medio | $F$ |
+|:--|:-:|:-:|:-:|:-:|
+| Tratamientos | $SC_{\text{trat}}$ | $k - 1$ | $CM_{\text{trat}} = SC_{\text{trat}}/(k - 1)$ | $CM_{\text{trat}}/CM_E$ |
+| Error | $SC_E$ | $N - k$ | $CM_E = SC_E/(N - k)$ | |
+| Total | $SC_T$ | $N - 1$ | | |
+
+Antes de decidir conviene revisar dos sumas:
+
+$$
+SC_T = SC_{\text{trat}} + SC_E \qquad\qquad (k - 1) + (N - k) = N - 1
+$$
+
+[Si alguna de las dos no cuadra, hay un error de cálculo antes del estadístico.]{.nota}
+
+## Ejemplo: prueba de jarras
+
+:::: {.columns}
+::: {.column width="56%"}
+Veinte jarras con la misma agua cruda, cinco por coagulante, asignadas y corridas en orden sorteado. Respuesta: remoción de turbiedad, $100\,(T_0 - T_f)/T_0$ (%), con $T_0$ y $T_f$ la turbiedad inicial y final. Datos hipotéticos. Con $\alpha = 0.05$, ¿la remoción media depende del coagulante?
+
+| Coagulante | Jarras (%) | $\bar{y}_j$ |
+|:--|:-:|:-:|
+| Sulfato de aluminio (SA) | 78, 80, 79, 81, 77 | 79 |
+| Sulfato férrico (SF) | 80, 84, 83, 84, 84 | 83 |
+| PAC | 88, 88, 89, 89, 91 | 89 |
+| Cloruro férrico (CF) | 88, 84, 84, 84, 85 | 85 |
+
+`r boton_csv("../../datos/jarras_coagulantes_hipotetico.csv")`
+:::
+::: {.column width="44%"}
+```{r}
+#| fig-width: 5
+#| fig-height: 4.6
+#| out-width: "100%"
+#| fig-alt: "Puntos de la remoción de cada jarra para los cuatro coagulantes, con la media de cada uno marcada con una barra ámbar; el PAC tiene la mayor media y el sulfato de aluminio la menor."
+ggplot(jarras, aes(coagulante, remocion_pct)) +
+  stat_summary(fun = mean, geom = "crossbar", width = 0.5, colour = ambar, linewidth = 0.6) +
+  geom_point(colour = serie, size = 3, position = position_jitter(width = 0.08, height = 0, seed = 3)) +
+  scale_x_discrete(labels = c("SA", "SF", "PAC", "CF")) +
+  labs(x = "Coagulante", y = "Remoción de turbiedad (%)") + tema_s8
+```
+:::
+::::
+
+## Ejemplo: medias y suma de cuadrados de tratamientos
+
+$H_0: \mu_{\text{SA}} = \mu_{\text{SF}} = \mu_{\text{PAC}} = \mu_{\text{CF}}$ contra $H_1$: al menos una media es distinta.
+
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | Medias: $395/5$, $415/5$, $445/5$, $425/5$ | 79, 83, 89 y 85 % |
+| 2 | Media general (grupos iguales): $(79 + 83 + 89 + 85)/4$ | 84 % |
+| 3 | $(\bar{y}_j - \bar{y})^2$: $(-5)^2$, $(-1)^2$, $5^2$, $1^2$ | 25, 1, 25, 1 |
+| 4 | $SC_{\text{trat}} = 5\,(25 + 1 + 25 + 1)$ | 260 %² |
+| 5 | $CM_{\text{trat}} = 260/(4 - 1)$ | 86.67 %² |
+
+[%² es la unidad de la remoción al cuadrado: las sumas de cuadrados no se leen en porcentaje.]{.nota}
+
+## Ejemplo: suma de cuadrados del error
+
+Dentro de cada coagulante se resta cada jarra a la media de su grupo, se eleva al cuadrado y se suma:
+
+| Coagulante | $\bar{y}_j$ | $y_{ij} - \bar{y}_j$ | $\sum (y_{ij} - \bar{y}_j)^2$ |
+|:--|:-:|:-:|:-:|
+| Sulfato de aluminio | 79 | −1, +1, 0, +2, −2 | 10 |
+| Sulfato férrico | 83 | −3, +1, 0, +1, +1 | 12 |
+| PAC | 89 | −1, −1, 0, 0, +2 | 6 |
+| Cloruro férrico | 85 | +3, −1, −1, −1, 0 | 12 |
+| Total | | | $SC_E = 40$ %² |
+
+- $CM_E = 40/(20 - 4) = 2.50$ %².
+- Comprobación: cada fila de desviaciones suma cero. $SC_T = 260 + 40 = 300$ %², igual que si se calcula directo.
+
+## Ejemplo: cuadro ANOVA y decisión
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.tabla-media}
+| Fuente | SC (%²) | g. l. | CM (%²) | $F$ |
+|:--|:-:|:-:|:-:|:-:|
+| Coagulante | 260 | 3 | 86.67 | 34.67 |
+| Error | 40 | 16 | 2.50 | |
+| Total | 300 | 19 | | |
+:::
+
+- $F = 86.67/2.50 = 34.67$.
+- Valor crítico (apéndice A): $F_{0.05;\,3,\,16} = 3.24$.
+- Como $34.67 > 3.24$, el estadístico cae en la zona de rechazo: se rechaza $H_0$ ($p < 0.001$).
+
+Con un nivel de significancia del 5 %, la remoción media de turbiedad no es igual con los cuatro coagulantes.
+:::
+::: {.column width="50%"}
+```{r}
+#| fig-width: 6
+#| fig-height: 4
+#| out-width: "100%"
+#| fig-alt: "Curva F con 3 y 16 grados de libertad; la zona de rechazo está a la derecha de 3.24; el estadístico observado, 34.67, queda muy a la derecha, fuera del eje."
+graf_zona(dist = "f", alternativa = "derecha", alfa = 0.05, gl = 3, gl2 = 16, rango = c(0, 6),
+          eje_x = "Estadístico F con 3 y 16 g. l. si H₀ es cierta", tam = 4.2, base = 15) +
+  annotate("label", x = 3.6, y = 0.55, hjust = 0, size = 4.2, label.size = 0.2,
+           label = "F observado = 34.67\n(más a la derecha)")
+```
+:::
+::::
+
+## Valor p y tamaño del efecto
+
+:::: {.columns}
+::: {.column width="50%"}
+Valor $p$
+
+- $p = P(F_{3,\,16} \geq 34.67) = 3 \times 10^{-7}$, si $H_0$ fuera cierta.
+- Se lee así: si los cuatro coagulantes removieran lo mismo, una separación de medias como esta casi nunca saldría por azar.
+- No dice cuáles coagulantes difieren ni si la diferencia importa en la planta.
+:::
+::: {.column width="50%"}
+Tamaño del efecto
+
+::: {.formula}
+$$
+\eta^2 = \frac{SC_{\text{trat}}}{SC_T} = \frac{260}{300} = 0.867
+$$
+:::
+
+- En esta muestra, el coagulante explica el 86.7 % de la variación de la remoción.
+- En la práctica, la diferencia que importa se lee en las medias: 10 puntos entre el PAC y el sulfato de aluminio.
+:::
+::::
+
+[Más sobre la lectura del valor $p$ del ANOVA y sobre cuántas repeticiones hacen falta: [sección del libro](https://ems270900.github.io/Libro_Estad-stica/28-anova_un_factor.html#sec-dce-valor-p).]{.nota}
+
+## El ANOVA en R
+
+```{r}
+#| echo: true
+# jarras <- read.csv("jarras_coagulantes_hipotetico.csv")  # lectura del CSV descargado
+jarras$coagulante <- factor(jarras$coagulante)
+modelo <- aov(remocion_pct ~ coagulante, data = jarras)
+summary(modelo)
+qf(0.95, df1 = 3, df2 = 16)           # valor crítico F con alfa = 0.05
+```
+
+[`aov()` arma el cuadro ANOVA. El factor tiene que ser `factor`: si los niveles fueran números (1, 2, 3, 4), R los trataría como una variable cuantitativa y haría una regresión.]{.nota}
+
+# 8.3 Comparaciones múltiples y supuestos {#clase3 .separador background-color="#0f5560"}
+
+Capítulo 29 del libro
+
+## Qué son las comparaciones múltiples y para qué sirven
+
+::: {.pregunta}
+El ANOVA dijo que los coagulantes no remueven lo mismo. ¿Cuáles son distintos? ¿El PAC es mejor que todos?
+:::
+
+- Las comparaciones múltiples examinan las parejas de medias como una sola familia: $\mu_{\text{SA}} - \mu_{\text{SF}}$, $\mu_{\text{SA}} - \mu_{\text{PAC}}$, …, $\mu_{\text{PAC}} - \mu_{\text{CF}}$.
+- Buscan qué tratamientos se pueden distinguir y mantienen controlada la probabilidad de una o más falsas alarmas en el conjunto.
+
+```{r}
+#| fig-alt: "Cuatro cajas en fila: ANOVA como prueba global, decisión de si se rechaza H0, comparaciones de Tukey si se rechaza y parejas distintas con grupos de letras."
+dg_flujo(
+  list(list(c("Prueba global", "t1"), c("ANOVA", "t2")),
+       list(c("¿Se rechaza H₀?", "t1"), c("si no, no se buscan", "t2"), c("diferencias", "t2")),
+       list(c("Comparaciones", "t1"), c("múltiples", "t1"), c("Tukey", "t2")),
+       list(c("Parejas distintas", "t1"), c("y grupos de letras", "t2"))),
+  notas = c("", "", "sí", ""), titulo = "Del ANOVA a las comparaciones")
+```
+
+## Método de Tukey
+
+@tukey1949comparing propuso comparar todas las parejas con una sola distancia mínima, la diferencia honestamente significativa (HSD):
+
+::: {.formula}
+$$
+HSD = q_{\alpha;\,k,\,gl_E}\,\sqrt{\frac{CM_E}{n}} \qquad\qquad |\bar{y}_j - \bar{y}_{j'}| > HSD \;\Rightarrow\; \mu_j \neq \mu_{j'}
+$$
+:::
+
+- $q_{\alpha;\,k,\,gl_E}$: valor crítico del rango estudentizado para $k$ medias y $gl_E$ grados de libertad del error (apéndice A; en R, `qtukey(0.95, k, gl_E)`).
+- $CM_E$: cuadrado medio del error del ANOVA; $n$: observaciones por tratamiento.
+- El valor de $q$ crece con $k$: así se protege a toda la familia con error $\alpha$.
+
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | Del ANOVA: $CM_E = 2.50$, $gl_E = 16$, $k = 4$, $n = 5$ | |
+| 2 | $q_{0.05;\,4,\,16}$ (apéndice A) | 4.05 |
+| 3 | $HSD = 4.05\sqrt{2.50/5} = 4.05 \times 0.707$ | 2.86 puntos |
+
+## Tukey como regla de distancia
+
+```{r}
+#| fig-width: 12
+#| fig-height: 3.4
+#| out-width: "100%"
+#| fig-alt: "Eje de remoción media de 78 a 90 por ciento con las cuatro medias; una llave ámbar muestra el largo de la HSD, 2.86 puntos; entre sulfato férrico y cloruro férrico hay 2 puntos, menos que la HSD; entre sulfato de aluminio y sulfato férrico, 4 puntos, más que la HSD."
+md <- data.frame(x = c(79, 83, 89, 85), nom = c("SA", "SF", "PAC", "CF"))
+ggplot() +
+  annotate("segment", x = 78, xend = 90.3, y = 0, yend = 0, colour = petroleo, linewidth = 1,
+           arrow = arrow(length = unit(0.25, "cm"))) +
+  geom_point(data = md, aes(x, 0), size = 5, colour = serie) +
+  geom_text(data = md, aes(x, 0.35, label = nom), size = 5.5, fontface = "bold", colour = petroleo) +
+  annotate("errorbarh", xmin = 79, xmax = 79 + 2.86, y = 0.85, height = 0.15, colour = ambar, linewidth = 1.2) +
+  annotate("text", x = 79 + 1.43, y = 1.1, label = "HSD = 2.86", colour = ambar, size = 5) +
+  annotate("segment", x = 83, xend = 85, y = -0.55, yend = -0.55, colour = ambar, linewidth = 1,
+           arrow = arrow(length = unit(0.15, "cm"), ends = "both")) +
+  annotate("text", x = 84, y = -0.85, label = "2 < 2.86: no se distinguen", colour = ambar, size = 4.6) +
+  annotate("segment", x = 79, xend = 83, y = -0.55, yend = -0.55, colour = petroleo, linewidth = 1,
+           arrow = arrow(length = unit(0.15, "cm"), ends = "both")) +
+  annotate("text", x = 81, y = -0.85, label = "4 > 2.86: distintas", colour = petroleo, size = 4.6) +
+  scale_x_continuous(breaks = seq(78, 90, 2)) + coord_cartesian(ylim = c(-1.05, 1.3)) +
+  labs(x = "Remoción media (%)", y = NULL) +
+  tema_s8 + theme(axis.text.y = element_blank(), panel.grid = element_blank())
+```
+
+La decisión depende del tamaño de la separación, $|\bar{y}_j - \bar{y}_{j'}|$. El signo solo dice cuál media es mayor.
+
+## Ejemplo: Tukey a mano
+
+:::: {.columns}
+::: {.column width="58%"}
+| Pareja | $|\bar{y}_j - \bar{y}_{j'}|$ | ¿Supera 2.86? | Conclusión |
+|:--|:-:|:-:|:--|
+| SF − SA | 4 | Sí | Distintas |
+| PAC − SA | 10 | Sí | Distintas |
+| CF − SA | 6 | Sí | Distintas |
+| PAC − SF | 6 | Sí | Distintas |
+| CF − SF | 2 | No | Sin evidencia de diferencia |
+| PAC − CF | 4 | Sí | Distintas |
+:::
+::: {.column width="42%"}
+Resumen con letras: medias que comparten letra no difieren.
+
+| Coagulante | Media (%) | Grupo |
+|:--|:-:|:-:|
+| PAC | 89 | a |
+| Cloruro férrico | 85 | b |
+| Sulfato férrico | 83 | b |
+| Sulfato de aluminio | 79 | c |
+:::
+::::
+
+::: {.callout-warning title="Cuidado"}
+Que CF y SF no se distingan no prueba que sean iguales: con cinco jarras por coagulante, los datos no alcanzan para separarlas. Las letras tampoco dicen si una diferencia importa en la planta; para eso se reportan las medias y los intervalos.
+:::
+
+## Intervalo para una diferencia de medias
+
+Un intervalo individual del 95 % para $\mu_j - \mu_{j'}$, con $n$ observaciones por grupo, usa la $t$ con los grados de libertad del error:
+
+::: {.formula}
+$$
+(\bar{y}_j - \bar{y}_{j'}) \pm t_{\alpha/2;\,gl_E}\,\sqrt{CM_E\left(\frac{1}{n} + \frac{1}{n}\right)}
+$$
+:::
+
+| Paso | Cálculo para PAC − SA | Resultado |
+|:-:|:--|--:|
+| 1 | Diferencia: $89 - 79$ | 10 puntos |
+| 2 | $t_{0.025;\,16}$ (apéndice A) | 2.120 |
+| 3 | Margen: $2.120\sqrt{2.50\,(1/5 + 1/5)} = 2.120 \times 1$ | 2.12 puntos |
+| 4 | Intervalo del 95 % | 7.88 a 12.12 puntos |
+
+El intervalo no contiene el cero: el PAC remueve en promedio entre 7.9 y 12.1 puntos más que el sulfato de aluminio. El intervalo de Tukey, que protege a las seis parejas, es más ancho: $10 \pm 2.86$, de 7.14 a 12.86.
+
+## Tukey en R
+
+```{r}
+#| echo: true
+TukeyHSD(modelo)                      # diferencias, intervalos familiares y valores p ajustados
+qtukey(0.95, nmeans = 4, df = 16)     # valor q del apéndice A
+```
+
+[Cada fila da la diferencia de medias, el intervalo con confianza familiar del 95 % y el valor $p$ ajustado. Aquí los niveles siguen el orden del cuadro; al leer el CSV tal cual, R los ordena alfabéticamente. Otros métodos (Bonferroni, Holm, contrastes): [capítulo 29](https://ems270900.github.io/Libro_Estad-stica/29-comparaciones_bloques.html#sec-mc-bonferroni).]{.nota}
+
+## Supuestos del ANOVA
+
+| Supuesto | Qué dice | De dónde sale o cómo se revisa |
+|:--|:--|:--|
+| Independencia | Una jarra no da información sobre otra | Del diseño: sorteo y unidades separadas |
+| Normalidad | Los errores siguen una normal | Gráfico cuantil-cuantil de los residuos; pesa más con pocos datos |
+| Varianza constante | Todos los tratamientos tienen la misma dispersión | Residuos contra valores ajustados; prueba de Levene |
+| Modelo adecuado | No queda estructura sin explicar | Residuos contra el orden y contra otros factores |
+
+::: {.idea}
+Los supuestos son sobre los errores $\varepsilon_{ij}$, no sobre la respuesta sin separar por tratamiento. Se revisan con los residuos, igual que en la regresión del Tema 7.
+:::
+
+## Residuos del ANOVA
+
+En el ANOVA de un factor, el valor ajustado de una observación es la media de su tratamiento:
+
+::: {.formula}
+$$
+\hat{y}_{ij} = \bar{y}_j \qquad\qquad e_{ij} = y_{ij} - \hat{y}_{ij} = y_{ij} - \bar{y}_j
+$$
+:::
+
+- Primera jarra con sulfato de aluminio: $e_{11} = 78 - 79 = -1$ punto. Quedó un punto por debajo de la media de su coagulante.
+- Los residuos son las desviaciones de la diapositiva de $SC_E$: con ellos se revisa lo que el modelo no explicó.
+
+```{r}
+#| fig-width: 12
+#| fig-height: 3
+#| out-width: "100%"
+#| fig-alt: "Izquierda: residuos contra valores ajustados de la prueba de jarras, cuatro columnas de puntos alrededor de cero con dispersión parecida. Derecha: gráfico cuantil-cuantil de los residuos, cerca de la recta."
+aj <- fitted(aov(remocion_pct ~ coagulante, data = jarras)); e <- jarras$remocion_pct - aj
+g1 <- ggplot(data.frame(aj, e), aes(aj, e)) + geom_hline(yintercept = 0, colour = ambar) +
+  geom_point(colour = serie, size = 2.8, position = position_jitter(width = 0.15, height = 0, seed = 2)) +
+  labs(x = "Valor ajustado (%)", y = "Residuo") + tema_s8
+g2 <- ggplot(data.frame(e), aes(sample = e)) + stat_qq(colour = serie, size = 2.8) + stat_qq_line(colour = ambar) +
+  labs(x = "Cuantil normal", y = "Residuo") + tema_s8
+g1 | g2
+```
+
+## Cómo se ven los problemas en los residuos
+
+```{r}
+#| fig-width: 12
+#| fig-height: 2.7
+#| out-width: "100%"
+#| fig-alt: "Cuatro gráficos de residuos contra valores ajustados con datos simulados: una nube pareja, un embudo que se abre, una curva y una nube con un punto muy alejado."
+set.seed(8)
+xa <- runif(60, 1, 9)
+pat <- rbind(data.frame(x = xa, e = rnorm(60, 0, 0.9), caso = "Adecuado"),
+             data.frame(x = xa, e = rnorm(60, 0, 0.12 * xa^1.2), caso = "Embudo"),
+             data.frame(x = xa, e = 0.25 * (xa - 5)^2 - 1.3 + rnorm(60, 0, 0.35), caso = "Curvatura"),
+             data.frame(x = c(xa[-1], 7.5), e = c(rnorm(59, 0, 0.6), 4), caso = "Punto aislado"))
+pat$caso <- factor(pat$caso, levels = c("Adecuado", "Embudo", "Curvatura", "Punto aislado"))
+ggplot(pat, aes(x, e)) + geom_hline(yintercept = 0, colour = ambar) + geom_point(colour = serie, size = 1.8) +
+  facet_wrap(~caso, nrow = 1, scales = "free_y") + labs(x = "Valor ajustado", y = "Residuo") + tema_s8
+```
+
+| Patrón | Problema probable | Qué conviene revisar |
+|:--|:--|:--|
+| Embudo | Varianza distinta entre tratamientos | Transformar o usar el ANOVA de Welch |
+| Curva o grupos | Falta un factor | Incluir el factor o bloquear |
+| Racha larga de un signo | Dependencia con el orden | Orden de las corridas y aleatorización |
+| Punto muy alejado | Error de registro o condición especial | Verificar; no borrar sin razón |
+
+[Datos simulados.]{.nota}
+
+## Medidas remediales
+
+La medida depende de la causa del problema:
+
+- Si la desviación estándar crece con la media: ANOVA sobre $\ln y$.
+- En conteos (fallas, vehículos): $\sqrt{y}$.
+- En proporciones de éxitos sobre un total: un modelo para datos binomiales.
+- Si las varianzas son distintas y no hay una transformación natural: el ANOVA de @welch1951comparison, `oneway.test()` en R.
+- Si hay un factor de ruido identificable: incorporarlo como bloque (clase 8.4).
+- Si las unidades no son independientes: corregir el diseño o usar un modelo que represente esa dependencia.
+
+::: {.callout-warning title="Cuidado"}
+Una transformación cambia la escala de análisis y también la interpretación. No se escoge para conseguir un valor $p$ menor.
+:::
+
+# 8.4 Diseño en bloques completos aleatorizados {#clase4 .separador background-color="#0f5560"}
+
+Capítulo 29 del libro
+
+## Qué es un diseño en bloques y para qué sirve
+
+::: {.pregunta}
+El equipo de jarras solo tiene cuatro jarras y el agua del río cambia de un día a otro. ¿Cómo se comparan los coagulantes sin que el agua de cada día ensucie la comparación?
+:::
+
+- Se toman cinco muestras de agua cruda en días distintos. Cada muestra es un bloque.
+- Con cada muestra se llenan cuatro jarras, una por coagulante, sorteadas dentro de la muestra.
+- Así cada coagulante se prueba una vez con cada agua, y las comparaciones se hacen dentro de una misma muestra.
+
+::: {.idea}
+Completo: cada bloque tiene todos los tratamientos. Aleatorizado: el sorteo se hace dentro de cada bloque.
+:::
+
+## Modelo y sumas de cuadrados
+
+Con $a$ tratamientos, $b$ bloques y una observación por combinación:
+
+::: {.formula}
+$$
+y_{ij} = \mu + \tau_i + \beta_j + \varepsilon_{ij} \qquad\qquad SC_T = SC_{\text{trat}} + SC_{\text{bloq}} + SC_E
+$$
+:::
+
+- $\tau_i$: efecto del tratamiento $i$; $\beta_j$: efecto del bloque $j$. Se supone que se suman: una muestra que sube la remoción 2 puntos la sube igual con cualquier coagulante.
+
+$$
+SC_{\text{trat}} = b \sum_{i=1}^{a} (\bar{y}_{i\cdot} - \bar{y})^2 \qquad SC_{\text{bloq}} = a \sum_{j=1}^{b} (\bar{y}_{\cdot j} - \bar{y})^2 \qquad SC_E = SC_T - SC_{\text{trat}} - SC_{\text{bloq}}
+$$
+
+| Fuente | g. l. | $F$ |
+|:--|:-:|:-:|
+| Tratamientos | $a - 1$ | $CM_{\text{trat}}/CM_E$ |
+| Bloques | $b - 1$ | $CM_{\text{bloq}}/CM_E$ |
+| Error | $(a - 1)(b - 1)$ | |
+| Total | $ab - 1$ | |
+
+## Ejemplo: coagulantes con cinco muestras de agua
+
+:::: {.columns}
+::: {.column width="60%"}
+::: {.tabla-media}
+| Coagulante | M1 | M2 | M3 | M4 | M5 | $\bar{y}_{i\cdot}$ |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|
+| SA | 77 | 79 | 78 | 80 | 81 | 79 |
+| SF | 80 | 82 | 84 | 84 | 85 | 83 |
+| PAC | 88 | 87 | 89 | 90 | 91 | 89 |
+| CF | 83 | 84 | 85 | 86 | 87 | 85 |
+| Media $\bar{y}_{\cdot j}$ | 82 | 83 | 84 | 85 | 86 | 84 |
+:::
+
+`r boton_csv("../../datos/jarras_muestras_hipotetico.csv")`
+
+[Remoción de turbiedad (%) por coagulante (filas) y muestra de agua (columnas). SA: sulfato de aluminio; SF: sulfato férrico; CF: cloruro férrico. Datos hipotéticos.]{.nota}
+:::
+::: {.column width="40%"}
+```{r}
+#| fig-width: 5
+#| fig-height: 4.4
+#| out-width: "100%"
+#| fig-alt: "Remoción contra la muestra de agua, una línea por coagulante; las cuatro líneas suben de la muestra 1 a la 5 casi en paralelo."
+ggplot(muestras, aes(muestra, remocion_pct, colour = coagulante)) + geom_line(linewidth = 1.1) + geom_point(size = 2.4) +
+  scale_colour_manual(values = c(petroleo, naranja, serie, ambar), labels = c("SA", "SF", "PAC", "CF"), name = NULL) +
+  labs(x = "Muestra de agua (bloque)", y = "Remoción (%)") + tema_s8 + theme(legend.position = "top")
+```
+:::
+::::
+
+Las muestras siguen un patrón claro: de la 1 a la 5 la remoción sube con todos los coagulantes. El bloqueo saca esa variación del error.
+
+## Ejemplo: sumas de cuadrados paso a paso
+
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | $SC_{\text{trat}} = 5\left[(79-84)^2 + (83-84)^2 + (89-84)^2 + (85-84)^2\right] = 5 \times 52$ | 260 %² |
+| 2 | $SC_{\text{bloq}} = 4\left[(82-84)^2 + (83-84)^2 + 0^2 + (85-84)^2 + (86-84)^2\right] = 4 \times 10$ | 40 %² |
+| 3 | $SC_T$: cuadrados de las 20 diferencias con 84; por coagulante dan 135, 21, 135 y 15 | 306 %² |
+| 4 | $SC_E = 306 - 260 - 40$ | 6 %² |
+| 5 | Grados de libertad: tratamientos 3, bloques 4, error $3 \times 4 = 12$, total 19 | |
+
+[En el capítulo 29 está el mismo cálculo con R, paso a paso.]{.nota}
+
+## Ejemplo: cuadro ANOVA en bloques
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.tabla-media}
+| Fuente | SC (%²) | g. l. | CM (%²) | $F$ |
+|:--|:-:|:-:|:-:|:-:|
+| Coagulante | 260 | 3 | 86.67 | 173.3 |
+| Muestra | 40 | 4 | 10.00 | 20.0 |
+| Error | 6 | 12 | 0.50 | |
+| Total | 306 | 19 | | |
+:::
+
+- Coagulante: $173.3 > F_{0.05;\,3,\,12} = 3.49$, se rechaza $H_0$.
+- Muestra: $20.0 > F_{0.05;\,4,\,12} = 3.26$: valió la pena bloquear.
+:::
+::: {.column width="48%"}
+Si se ignoran las muestras, sus 40 %² pasan al error:
+
+| Análisis | $CM_E$ (%²) | $F$ del coagulante |
+|:--|:-:|:-:|
+| Sin bloques | $46/16 = 2.88$ | 30.1 |
+| Con bloques | $6/12 = 0.50$ | 173.3 |
+
+El bloqueo bajó el error de 2.88 a 0.50: la comparación entre coagulantes es mucho más precisa.
+:::
+::::
+
+[El $F$ de bloques solo dice si bloquear sirvió. Las muestras no se sortearon, así que no se interpreta como una prueba de causa.]{.nota}
+
+## Cuándo conviene bloquear
+
+Conviene bloquear cuando:
+
+- se conoce una fuente importante de variación antes de empezar el ensayo;
+- cada bloque puede recibir todos los tratamientos;
+- las unidades dentro de un bloque se parecen más entre sí que las de bloques distintos.
+
+No conviene bloquear por una variable que casi no se relaciona con la respuesta: cada bloque consume grados de libertad del error.
+
+::: {.idea}
+El bloque no es lo que se quiere comparar. Su papel es hacer más precisa la comparación entre tratamientos.
+:::
+
+```{r}
+#| echo: true
+# muestras <- read.csv("jarras_muestras_hipotetico.csv")  # lectura del CSV descargado
+muestras$muestra <- factor(muestras$muestra)   # el bloque es un factor, no un número
+summary(aov(remocion_pct ~ coagulante + muestra, data = muestras))
+```
+
+# 8.5 Diseño factorial de dos factores {#clase5 .separador background-color="#0f5560"}
+
+Capítulo 30 del libro
+
+## Qué es un diseño factorial y para qué sirve
+
+::: {.pregunta}
+Para proteger las placas de acero de un puente hay tres pinturas anticorrosivas y dos métodos de aplicación. ¿Qué combinación adhiere mejor? ¿El mejor método es el mismo con todas las pinturas?
+:::
+
+- Un diseño factorial estudia dos o más factores a la vez y ensaya todas las combinaciones de sus niveles.
+- Factor A: método de aplicación, 2 niveles (inmersión y rociado). Factor B: pintura, 3 niveles (P1, P2 y P3). Tratamientos: $2 \times 3 = 6$.
+- Con él se estiman el efecto de A, el efecto de B y su interacción.
+
+[Interacción: el efecto de un factor cambia según el nivel del otro.]{.nota}
+
+## Ventaja frente a variar un factor a la vez
+
+:::: {.columns}
+::: {.column width="50%"}
+```{r}
+#| fig-width: 6
+#| fig-height: 4.3
+#| out-width: "100%"
+#| fig-alt: "Respuesta contra el factor A en dos niveles, con una línea para B bajo que baja y otra para B alto que sube; las líneas se cruzan."
+cruce <- data.frame(A = rep(c("Bajo", "Alto"), 2), B = rep(c("B bajo", "B alto"), each = 2), y = c(70, 58, 56, 78))
+cruce$A <- factor(cruce$A, levels = c("Bajo", "Alto"))
+ggplot(cruce, aes(A, y, colour = B, group = B)) + geom_line(linewidth = 1.4) + geom_point(size = 3.5) +
+  scale_colour_manual(values = c("B bajo" = serie, "B alto" = ambar), name = NULL) +
+  labs(x = "Factor A", y = "Respuesta") + tema_s8 + theme(legend.position = "top")
+```
+:::
+::: {.column width="50%"}
+- Variar un factor a la vez: se fija B en bajo y se prueba A; después se fija A en el mejor nivel y se prueba B.
+- Con estas respuestas, ese camino escoge A bajo y nunca ensaya la combinación A alto con B alto, que es la mejor.
+- Cuando hay interacción no existe un único efecto de A válido para todos los niveles de B.
+- Además, un factorial usa todas las corridas para estimar cada efecto: con el mismo número de ensayos da estimaciones más precisas [@montgomery2017design, cap. 5].
+:::
+::::
+
+[Respuestas hipotéticas.]{.nota}
+
+## Qué es la interacción
+
+::: {.explorador}
+::: {.explorador-controles}
+<label>Efecto de A: <output id="s8-in-a-v">10</output> <input type="range" id="s8-in-a" min="-20" max="20" step="1" value="10"></label>
+<label>Efecto de B: <output id="s8-in-b-v">6</output> <input type="range" id="s8-in-b" min="-20" max="20" step="1" value="6"></label>
+<label>Interacción AB: <output id="s8-in-ab-v">0</output> <input type="range" id="s8-in-ab" min="-20" max="20" step="1" value="0"></label>
+:::
+<p class="resultado" id="s8-in-texto"></p>
+<svg id="s8-in-svg" style="max-height:300px" viewBox="0 0 900 300" role="img" aria-label="Gráfico de interacción con dos líneas, una por nivel de B, sobre los dos niveles de A"></svg>
+:::
+
+```{=html}
+<script>
+(function () {
+  var ca = document.getElementById("s8-in-a"), cb = document.getElementById("s8-in-b"), cab = document.getElementById("s8-in-ab");
+  var svg = document.getElementById("s8-in-svg"), texto = document.getElementById("s8-in-texto");
+  var W = 900, H = 300, ml = 70, mr = 170, mt = 15, mb = 45, ymin = 20, ymax = 80;
+  var sy = function (v) { return H - mb - (v - ymin) / (ymax - ymin) * (H - mb - mt); };
+  var xA = [ml + 80, W - mr - 80];
+  function dibujar() {
+    var A = parseFloat(ca.value), B = parseFloat(cb.value), AB = parseFloat(cab.value), g = "";
+    document.getElementById("s8-in-a-v").textContent = A;
+    document.getElementById("s8-in-b-v").textContent = B;
+    document.getElementById("s8-in-ab-v").textContent = AB;
+    var media = function (a, b) { return 50 + A / 2 * a + B / 2 * b + AB / 2 * a * b; };
+    for (var v = 20; v <= 80; v += 20) g += '<line class="guia" x1="' + ml + '" x2="' + (W - mr) + '" y1="' + sy(v) + '" y2="' + sy(v) + '"/><text class="texto" x="' + (ml - 8) + '" y="' + (sy(v) + 5) + '" text-anchor="end">' + v + '</text>';
+    var b1 = [media(-1, -1), media(1, -1)], b2 = [media(-1, 1), media(1, 1)];
+    g += '<path class="linea-b1" d="M' + xA[0] + ',' + sy(b1[0]) + 'L' + xA[1] + ',' + sy(b1[1]) + '"/>';
+    g += '<path class="linea-b2" d="M' + xA[0] + ',' + sy(b2[0]) + 'L' + xA[1] + ',' + sy(b2[1]) + '"/>';
+    [[b1, "#1b7f8c", "B bajo"], [b2, "#a26800", "B alto"]].forEach(function (l) {
+      g += '<circle r="7" fill="' + l[1] + '" cx="' + xA[0] + '" cy="' + sy(l[0][0]) + '"/><circle r="7" fill="' + l[1] + '" cx="' + xA[1] + '" cy="' + sy(l[0][1]) + '"/>';
+      g += '<text class="texto" x="' + (xA[1] + 16) + '" y="' + (sy(l[0][1]) + 5) + '" fill="' + l[1] + '">' + l[2] + ' (' + l[0][1].toFixed(0) + ')</text>';
+      g += '<text class="texto" x="' + (xA[0] - 14) + '" y="' + (sy(l[0][0]) + 5) + '" text-anchor="end">' + l[0][0].toFixed(0) + '</text>';
+    });
+    g += '<text class="texto" x="' + xA[0] + '" y="' + (H - 18) + '" text-anchor="middle">A bajo</text><text class="texto" x="' + xA[1] + '" y="' + (H - 18) + '" text-anchor="middle">A alto</text>';
+    g += '<text class="texto" x="16" y="' + ((H - mb + mt) / 2) + '" text-anchor="middle" transform="rotate(-90 16 ' + ((H - mb + mt) / 2) + ')">Respuesta media</text>';
+    svg.innerHTML = g;
+    var dB1 = b1[1] - b1[0], dB2 = b2[1] - b2[0];
+    texto.innerHTML = "Efecto de A con B bajo: <b>" + dB1.toFixed(0) + "</b>; con B alto: <b>" + dB2.toFixed(0) + "</b>. " +
+      (AB === 0 ? "Líneas paralelas: no hay interacción." : (dB1 * dB2 < 0 ? "Las líneas se cruzan: el efecto de A cambia de signo." : "Líneas no paralelas: el efecto de A depende de B."));
+  }
+  [ca, cb, cab].forEach(function (c) { c.addEventListener("input", dibujar); });
+  dibujar();
+})();
+</script>
+```
+
+[El efecto de A es el cambio promedio de la respuesta al pasar A de bajo a alto. La interacción mide cuánto cambia ese efecto con B: es la mitad de la diferencia entre el efecto de A con B alto y con B bajo.]{.nota}
+
+## Modelo e hipótesis del factorial de dos factores
+
+Con $a$ niveles de A, $b$ niveles de B y $r$ repeticiones por combinación:
+
+::: {.formula}
+$$
+y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk} \qquad\qquad SC_T = SC_A + SC_B + SC_{AB} + SC_E
+$$
+:::
+
+- $\alpha_i$ y $\beta_j$: efectos principales de A y de B; $(\alpha\beta)_{ij}$: interacción, lo que no se explica sumando los dos efectos por separado.
+
+| Hipótesis nula | Qué dice | Estadístico |
+|:--|:--|:-:|
+| $\alpha_1 = \cdots = \alpha_a = 0$ | El factor A no cambia la media | $CM_A/CM_E$ |
+| $\beta_1 = \cdots = \beta_b = 0$ | El factor B no cambia la media | $CM_B/CM_E$ |
+| $(\alpha\beta)_{ij} = 0$ para todo $i, j$ | No hay interacción | $CM_{AB}/CM_E$ |
+
+## Cuadro ANOVA factorial
+
+| Fuente | SC | g. l. | CM | $F$ |
+|:--|:-:|:-:|:-:|:-:|
+| A | $SC_A$ | $a - 1$ | $SC_A/(a - 1)$ | $CM_A/CM_E$ |
+| B | $SC_B$ | $b - 1$ | $SC_B/(b - 1)$ | $CM_B/CM_E$ |
+| A × B | $SC_{AB}$ | $(a - 1)(b - 1)$ | $SC_{AB}/[(a - 1)(b - 1)]$ | $CM_{AB}/CM_E$ |
+| Error | $SC_E$ | $ab\,(r - 1)$ | $SC_E/[ab\,(r - 1)]$ | |
+| Total | $SC_T$ | $abr - 1$ | | |
+
+$$
+SC_A = br\sum_i (\bar{y}_{i\cdot\cdot} - \bar{y})^2 \qquad SC_B = ar\sum_j (\bar{y}_{\cdot j\cdot} - \bar{y})^2 \qquad SC_{AB} = r\sum_i\sum_j (\bar{y}_{ij\cdot} - \bar{y}_{i\cdot\cdot} - \bar{y}_{\cdot j\cdot} + \bar{y})^2
+$$
+
+[$\bar{y}_{ij\cdot}$: media de la celda; $\bar{y}_{i\cdot\cdot}$ y $\bar{y}_{\cdot j\cdot}$: medias marginales de A y de B. $SC_E$ suma los cuadrados de cada dato menos la media de su celda.]{.nota}
+
+## Orden de interpretación
+
+1. Se revisa primero la interacción.
+2. Si la interacción es significativa, se describe con el gráfico de interacción y se compara un factor dentro de cada nivel del otro (efectos simples).
+3. Si no es significativa, los efectos principales se leen como promedios sobre los niveles del otro factor, y sus niveles se comparan con Tukey.
+
+::: {.callout-warning title="Cuidado"}
+Cuando las líneas del gráfico de interacción se cruzan, el efecto principal promedia situaciones opuestas y puede salir cerca de cero aunque el factor importe mucho. Con interacción, los efectos principales se reportan con cautela.
+:::
+
+## Ejemplo: adherencia de pinturas
+
+:::: {.columns}
+::: {.column width="55%"}
+Seis combinaciones, cada una en tres placas sorteadas. Respuesta: índice de adherencia (0 a 100 puntos). Datos hipotéticos, basados en un ejemplo de @montgomery2017design [sec. 5.3].
+
+| Método | P1 | P2 | P3 |
+|:--|:-:|:-:|:-:|
+| Inmersión | 70, 72, 74 | 76, 78, 80 | 80, 82, 84 |
+| Rociado | 74, 76, 78 | 78, 80, 82 | 90, 92, 94 |
+
+`r boton_csv("../../datos/adherencia_pintura_hipotetica.csv")`
+:::
+::: {.column width="45%"}
+Medias de celda $\bar{y}_{ij\cdot}$ y marginales:
+
+| Método | P1 | P2 | P3 | $\bar{y}_{i\cdot\cdot}$ |
+|:--|:-:|:-:|:-:|:-:|
+| Inmersión | 72 | 78 | 82 | 77.33 |
+| Rociado | 76 | 80 | 92 | 82.67 |
+| $\bar{y}_{\cdot j\cdot}$ | 74 | 79 | 87 | 80 |
+
+Rociado menos inmersión: 4 puntos con P1, 2 con P2 y 10 con P3. Que la diferencia no sea constante sugiere interacción.
+:::
+::::
+
+## Ejemplo: sumas de cuadrados del factorial
+
+Con las medias de la diapositiva anterior (general $\bar{y} = 80$), $a = 2$ métodos, $b = 3$ pinturas y $r = 3$ placas por celda:
+
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | $SC_A = b\,r \sum_i (\bar{y}_{i\cdot} - \bar{y})^2 = 3 \times 3\,[(77.33 - 80)^2 + (82.67 - 80)^2]$ | 128 |
+| 2 | $SC_B = a\,r \sum_j (\bar{y}_{\cdot j} - \bar{y})^2 = 2 \times 3\,[(74 - 80)^2 + (79 - 80)^2 + (87 - 80)^2]$ | 516 |
+| 3 | Interacción de cada celda, $\bar{y}_{ij} - \bar{y}_{i\cdot} - \bar{y}_{\cdot j} + \bar{y}$: inmersión $+0.67, +1.67, -2.33$; rociado, los mismos con signo contrario | |
+| 4 | $SC_{AB} = 3 \times 2\,(0.67^2 + 1.67^2 + 2.33^2) = 3 \times 17.33$ | 52 |
+| 5 | $SC_E$: en cada celda los datos están a −2, 0 y +2 de su media: $6\,(4 + 0 + 4)$ | 48 |
+| 6 | Comprobación: $SC_T = 128 + 516 + 52 + 48$ | 744 |
+
+[SC en puntos². Las seis celdas tienen la misma dispersión, por eso el paso 5 es tan corto; con datos reales se suma celda por celda.]{.nota}
+
+## Ejemplo: cuadro ANOVA factorial y decisión
+
+:::: {.columns}
+::: {.column width="50%"}
+| Fuente | SC | g. l. | CM | $F$ | $F_{0.05}$ |
+|:--|:-:|:-:|:-:|:-:|:-:|
+| Método (A) | 128 | 1 | 128 | 32.0 | 4.75 |
+| Pintura (B) | 516 | 2 | 258 | 64.5 | 3.89 |
+| A × B | 52 | 2 | 26 | 6.5 | 3.89 |
+| Error | 48 | 12 | 4 | | |
+| Total | 744 | 17 | | | |
+:::
+::: {.column width="50%"}
+1. Se empieza por la interacción: $6.5 > 3.89$ ($p = 0.012$). Se rechaza la hipótesis de que no hay interacción.
+2. Como hay interacción, el efecto del método depende de la pintura. Los efectos principales (32.0 y 64.5) son significativos, pero se leen con cautela.
+3. El paso siguiente es el gráfico de interacción y la comparación de los métodos dentro de cada pintura.
+:::
+::::
+
+[SC y CM en puntos². Los valores críticos son $F_{0.05;\,1,\,12}$ y $F_{0.05;\,2,\,12}$ del apéndice A.]{.nota}
+
+## Ejemplo: gráfico de interacción y conclusión
+
+:::: {.columns}
+::: {.column width="50%"}
+```{r}
+#| fig-width: 6
+#| fig-height: 4.3
+#| out-width: "100%"
+#| fig-alt: "Adherencia media contra la pintura, una línea para inmersión y otra para rociado; las líneas no son paralelas y se separan mucho en la pintura P3."
+celda <- aggregate(adherencia ~ metodo + pintura, data = pintura, FUN = mean)
+celda$metodo <- factor(celda$metodo, levels = c("inmersion", "rociado"), labels = c("Inmersión", "Rociado"))
+ggplot(celda, aes(pintura, adherencia, colour = metodo, group = metodo)) + geom_line(linewidth = 1.4) + geom_point(size = 3.5) +
+  scale_colour_manual(values = c(serie, ambar), name = NULL) +
+  labs(x = "Pintura", y = "Adherencia media (puntos)") + tema_s8 + theme(legend.position = "top")
+```
+:::
+::: {.column width="50%"}
+- Las líneas no son paralelas: la ventaja del rociado es pequeña con P1 y P2 y grande con P3.
+- La diferencia entre métodos depende de la pintura. Conviene comparar los métodos dentro de cada pintura y no quedarse con las medias generales.
+- Para la especificación de la obra: P3 aplicada por rociado, con la mayor media (92 puntos).
+:::
+::::
+
+## Efectos simples
+
+Con interacción, se compara el método dentro de cada pintura. La diferencia de dos medias de celda tiene error estándar
+
+$$
+SE = \sqrt{\frac{2\,CM_E}{r}} = \sqrt{\frac{2 \times 4}{3}} = 1.633 \text{ puntos}
+$$
+
+| Pintura | Rociado − inmersión | $t = \text{dif.}/1.633$ | ¿Supera 2.78? | Conclusión |
+|:-:|:-:|:-:|:-:|:--|
+| P1 | 4 | 2.45 | No | Sin evidencia de diferencia |
+| P2 | 2 | 1.22 | No | Sin evidencia de diferencia |
+| P3 | 10 | 6.12 | Sí | El rociado adhiere más |
+
+[Son tres comparaciones de una familia, así que se usa Bonferroni: $t_{0.05/6;\,12} = 2.78$. Con P1, una prueba aislada daría $p = 0.031$, pero no al proteger a la familia. Detalle en la [sección del libro](https://ems270900.github.io/Libro_Estad-stica/30-factoriales.html#sec-fac-valores-p).]{.nota}
+
+## El factorial en R
+
+```{r}
+#| echo: true
+# pintura <- read.csv("adherencia_pintura_hipotetica.csv")  # lectura del CSV descargado
+modelo_p <- aov(adherencia ~ metodo * pintura, data = pintura)   # * incluye A, B y A×B
+summary(modelo_p)
+```
+
+[`metodo * pintura` es lo mismo que `metodo + pintura + metodo:pintura`. En base R, `interaction.plot(pintura$pintura, pintura$metodo, pintura$adherencia)` dibuja el gráfico de interacción. Sin repeticiones ($r = 1$) el error se queda sin grados de libertad: [sección del libro](https://ems270900.github.io/Libro_Estad-stica/30-factoriales.html#sec-fac-sin-repeticion-ab).]{.nota}
+
+# 8.6 Diseños factoriales 2^k^ y repaso {#clase6 .separador background-color="#0f5560"}
+
+Capítulo 30 del libro
+
+## Qué es un diseño 2^k^ y para qué sirve
+
+::: {.pregunta}
+Una mezcla asfáltica tiene varios ingredientes que se pueden ajustar. ¿Cuáles cambian el espesor de la película de asfalto que recubre el agregado?
+:::
+
+- Cada uno de los $k$ factores se estudia en dos niveles: bajo ($-$) y alto ($+$). Hay $2^k$ combinaciones.
+- Sirve para explorar varios factores con pocas corridas y ver cuáles importan antes de un estudio más fino.
+- Con $k = 2$ hay cuatro combinaciones, que se nombran con las letras de los factores en nivel alto: $(1)$, $a$, $b$ y $ab$. $(1)$ es la combinación con los dos factores en bajo.
+
+::: {.callout-warning title="Cuidado"}
+Con dos niveles solo se ve una dirección lineal entre bajo y alto. Si la respuesta tiene curvatura en medio, el $2^k$ no la ve; para eso se agregan puntos centrales ([sección del libro](https://ems270900.github.io/Libro_Estad-stica/30-factoriales.html#sec-fac-curvatura)).
+:::
+
+## Matriz de diseño 2^2^ y contrastes
+
+:::: {.columns}
+::: {.column width="42%"}
+| Combinación | A | B | AB |
+|:-:|:-:|:-:|:-:|
+| $(1)$ | $-$ | $-$ | $+$ |
+| $a$ | $+$ | $-$ | $-$ |
+| $b$ | $-$ | $+$ | $-$ |
+| $ab$ | $+$ | $+$ | $+$ |
+
+La columna AB es el producto de los signos de A y B. Cada columna tiene tantos $+$ como $-$.
+:::
+::: {.column width="58%"}
+Con $r$ repeticiones y $T$ el total de cada combinación:
+
+::: {.formula}
+$$
+\begin{aligned}
+\text{Efecto A} &= \frac{-T_{(1)} + T_a - T_b + T_{ab}}{2r} \\
+\text{Efecto B} &= \frac{-T_{(1)} - T_a + T_b + T_{ab}}{2r} \\
+\text{Efecto AB} &= \frac{T_{(1)} - T_a - T_b + T_{ab}}{2r}
+\end{aligned}
+$$
+:::
+
+Cada numerador es un contraste $C$, con los signos de su columna. Para cualquier efecto:
+
+$$
+SC_{\text{efecto}} = \frac{C^2}{2^k\,r}
+$$
+:::
+::::
+
+## Ejemplo: espesor de película asfáltica
+
+Contenido de asfalto (A) y de fibra (B), cada uno en nivel bajo y alto, dos corridas por combinación en orden sorteado. Respuesta: espesor de película (µm). Datos hipotéticos.
+
+:::: {.columns}
+::: {.column width="50%"}
+| Combinación | A | B | Corridas (µm) | Total $T$ |
+|:-:|:-:|:-:|:-:|:-:|
+| $(1)$ | $-$ | $-$ | 8, 10 | 18 |
+| $a$ | $+$ | $-$ | 14, 16 | 30 |
+| $b$ | $-$ | $+$ | 12, 14 | 26 |
+| $ab$ | $+$ | $+$ | 20, 22 | 42 |
+
+`r boton_csv("../../datos/pelicula_asfalto_hipotetica.csv")`
+:::
+::: {.column width="50%"}
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | $C_A = -18 + 30 - 26 + 42$ | 28 |
+| 2 | $C_B = -18 - 30 + 26 + 42$ | 20 |
+| 3 | $C_{AB} = 18 - 30 - 26 + 42$ | 4 |
+| 4 | Efectos: $C/(2r) = C/4$ | A = 7, B = 5, AB = 1 µm |
+| 5 | $SC = C^2/(2^2 \times 2) = C^2/8$ | 98, 50 y 2 µm² |
+:::
+::::
+
+Al pasar el asfalto de bajo a alto, el espesor aumenta en promedio 7 µm; con la fibra, 5 µm. La interacción estimada es pequeña.
+
+## Ejemplo: cuadro ANOVA e interpretación
+
+:::: {.columns}
+::: {.column width="50%"}
+En cada combinación las dos corridas están a 1 µm de su media:
+
+$$
+SC_E = 4\,(1^2 + 1^2) = 8 \qquad gl_E = 4\,(2 - 1) = 4
+$$
+
+::: {.tabla-media}
+| Fuente | SC (µm²) | g. l. | CM | $F$ |
+|:--|:-:|:-:|:-:|:-:|
+| A (asfalto) | 98 | 1 | 98 | 49 |
+| B (fibra) | 50 | 1 | 50 | 25 |
+| AB | 2 | 1 | 2 | 1 |
+| Error | 8 | 4 | 2 | |
+| Total | 158 | 7 | | |
+:::
+:::
+::: {.column width="50%"}
+Con $F_{0.05;\,1,\,4} = 7.71$:
+
+- $F_A = 49 > 7.71$ y $F_B = 25 > 7.71$: los dos factores cambian el espesor medio.
+- $F_{AB} = 1 < 7.71$: no hay evidencia de interacción.
+
+::: {.idea}
+Dentro del rango ensayado, subir el asfalto o la fibra aumenta el espesor medio de película. La conclusión vale para esos niveles, no para mezclas fuera de ellos.
+:::
+:::
+::::
+
+```{r}
+#| echo: true
+# asfalto <- read.csv("pelicula_asfalto_hipotetica.csv")  # lectura del CSV descargado
+summary(aov(espesor_um ~ asfalto * fibra, data = asfalto))
+```
+
+## Diseño 2^3^
+
+Con tres factores hay ocho combinaciones y siete efectos: A, B, C, AB, AC, BC y ABC.
+
+:::: {.columns}
+::: {.column width="55%"}
+::: {.tabla-media}
+| Corrida | A | B | C | AB | AC | BC | ABC |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| $(1)$ | $-$ | $-$ | $-$ | $+$ | $+$ | $+$ | $-$ |
+| $a$ | $+$ | $-$ | $-$ | $-$ | $-$ | $+$ | $+$ |
+| $b$ | $-$ | $+$ | $-$ | $-$ | $+$ | $-$ | $+$ |
+| $ab$ | $+$ | $+$ | $-$ | $+$ | $-$ | $-$ | $-$ |
+| $c$ | $-$ | $-$ | $+$ | $+$ | $-$ | $-$ | $+$ |
+| $ac$ | $+$ | $-$ | $+$ | $-$ | $+$ | $-$ | $-$ |
+| $bc$ | $-$ | $+$ | $+$ | $-$ | $-$ | $+$ | $-$ |
+| $abc$ | $+$ | $+$ | $+$ | $+$ | $+$ | $+$ | $+$ |
+:::
+:::
+::: {.column width="45%"}
+- Las columnas de las interacciones son productos de signos: AC es A por C.
+- Cada efecto se calcula igual que en el $2^2$: contraste con los signos de su columna, dividido entre $2^{k-1}r$.
+- $SC_{\text{efecto}} = C^2/(2^3\,r)$.
+
+[Ejemplo completo con cubos de mortero y su gráfico de efectos: [sección del libro](https://ems270900.github.io/Libro_Estad-stica/30-factoriales.html#sec-fac-2k).]{.nota}
+:::
+::::
+
+## Jerarquía de efectos y experimentos sin repetición
+
+:::: {.columns}
+::: {.column width="50%"}
+Jerarquía
+
+- En la mayoría de los procesos pocos efectos son grandes, y las interacciones de orden alto (ABC) suelen ser pequeñas.
+- Si una interacción importa, el modelo conserva los efectos principales que la forman, aunque no salgan significativos: si AB importa, A y B se quedan [@montgomery2017design, sec. 6.5].
+:::
+::: {.column width="50%"}
+Sin repetición ($r = 1$)
+
+- No hay corridas repetidas, así que no hay una estimación directa del error.
+- Opciones: repetir el experimento; suponer, con conocimiento previo, que las interacciones altas son despreciables; o usar un gráfico de efectos, donde los efectos que son solo ruido quedan sobre una recta [@daniel1959halfnormal].
+:::
+::::
+
+::: {.callout-warning title="Cuidado"}
+Suponer que las interacciones altas valen cero es una suposición, no un resultado de los datos. Se dice siempre en el informe.
+:::
+
+## Diseño experimental y control de calidad
+
+```{r}
+#| fig-alt: "Tres cajas en fila unidas por flechas: medir el proceso, experimentar con los factores que se pueden controlar y verificar la mejora vigilando la estabilidad."
+dg_flujo(
+  list(list(c("Medir", "t1"), c("el proceso", "t2")),
+       list(c("Experimentar", "t1"), c("con los factores", "t2"), c("controlables", "t2")),
+       list(c("Verificar la mejora", "t1"), c("y vigilar", "t2"), c("la estabilidad", "t2"))),
+  titulo = "Diseño experimental y control de calidad")
+```
+
+- El control estadístico de procesos vigila que un proceso (una planta de concreto, una de mezcla asfáltica, una potabilizadora) se mantenga estable. El diseño de experimentos busca cómo cambiarlo para mejorarlo [@montgomery2017design, cap. 1].
+- Si el proceso cambia mientras se hacen las corridas, el experimento se confunde. La aleatorización y el bloqueo ayudan, pero no reemplazan un proceso estable.
+
+## Qué puede concluirse de un experimento
+
+Una conclusión experimental dice:
+
+1. Qué unidades se usaron y qué población o condiciones representan.
+2. Qué factores y niveles se compararon.
+3. Qué respuesta se midió, cómo y cuándo.
+4. El resultado de las pruebas y la magnitud de los efectos, en sus unidades.
+5. Las limitaciones del diseño: supuestos sobre interacciones, rango de los niveles.
+
+::: {.callout-warning title="Cuidado"}
+No se extrapola a niveles que no se ensayaron, ni a materiales, procedimientos o climas que no estuvieron en el experimento. Un $2^k$ con asfalto entre 5.0 % y 6.0 % no dice nada de una mezcla con 7 %.
+:::
+
+## Ruta para resolver un problema de diseño de experimentos
+
+```{r}
+#| fig-alt: "Cinco cajas numeradas en dos filas: definir la pregunta, la unidad y los factores; reconocer el diseño y plantear las hipótesis; calcular medias y sumas de cuadrados; completar el cuadro ANOVA y comparar con F; interpretar, revisar los residuos y decir los límites."
+dg_flujo(
+  list(list(c("Definir", "t1"), c("pregunta, unidad", "t2"), c("y factores", "t2")),
+       list(c("Reconocer", "t1"), c("el diseño y", "t2"), c("las hipótesis", "t2")),
+       list(c("Calcular", "t1"), c("medias y sumas", "t2"), c("de cuadrados", "t2")),
+       list(c("Completar", "t1"), c("el cuadro ANOVA", "t2"), c("y comparar F", "t2")),
+       list(c("Interpretar", "t1"), c("residuos, efectos", "t2"), c("y límites", "t2"))),
+  por_fila = 3, titulo = "Ruta de solución")
+```
+
+Una buena solución deja a la vista las operaciones, las unidades, los grados de libertad y la conclusión en el lenguaje del problema.
+
+## Ejercicio 1: ANOVA de un factor a mano
+
+:::: {.columns}
+::: {.column width="45%"}
+Se estabiliza un suelo arcilloso con tres contenidos de cal y se mide el índice de soporte de California, CBR (%), en cuatro especímenes por contenido. Datos hipotéticos.
+
+| Cal | Especímenes (CBR, %) |
+|:-:|:-:|
+| 0 % | 24, 26, 25, 23 |
+| 3 % | 28, 30, 29, 27 |
+| 6 % | 31, 32, 30, 33 |
+
+1. Calcule las medias y la media general.
+2. Calcule $SC_{\text{trat}}$, $SC_E$ y $SC_T$.
+3. Arme el cuadro ANOVA y decida con $\alpha = 0.05$.
+:::
+::: {.column width="55%"}
+Solución:
+
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | Medias: $98/4$, $114/4$, $126/4$ | 24.5, 28.5, 31.5 |
+| 2 | Media general: $338/12$ | 28.167 |
+| 3 | $SC_{\text{trat}} = 4\,[(-3.667)^2 + 0.333^2 + 3.333^2]$ | 98.667 |
+| 4 | $SC_E$: cada contenido aporta 5 | 15 |
+| 5 | $SC_T = 98.667 + 15$ | 113.667 |
+| 6 | $CM_{\text{trat}} = 98.667/2$; $CM_E = 15/9$ | 49.333; 1.667 |
+| 7 | $F = 49.333/1.667$ | 29.6 |
+| 8 | $29.6 > F_{0.05;\,2,\,9} = 4.26$ | Se rechaza $H_0$ |
+
+El CBR medio cambia con el contenido de cal. Falta Tukey para saber cuáles contenidos difieren.
+:::
+::::
+
+## Ejercicio 2: cuadro factorial incompleto
+
+:::: {.columns}
+::: {.column width="45%"}
+Se ensayan tres geotextiles (A, $a = 3$) en dos suelos (B, $b = 2$), con $r = 4$ repeticiones. Respuesta: fuerza de extracción (kN). Datos hipotéticos.
+
+| Fuente | SC | g. l. | CM | $F$ |
+|:--|:-:|:-:|:-:|:-:|
+| A | 96 | ? | ? | ? |
+| B | 45 | ? | ? | ? |
+| AB | 30 | ? | ? | ? |
+| Error | 72 | ? | ? | |
+| Total | ? | ? | | |
+
+Complete el cuadro y decida con $F_{0.05;\,2,\,18} = 3.55$ y $F_{0.05;\,1,\,18} = 4.41$.
+:::
+::: {.column width="55%"}
+Solución:
+
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | g. l.: $a - 1$, $b - 1$, $(a - 1)(b - 1)$, $ab\,(r - 1)$ | 2, 1, 2, 18 |
+| 2 | Total: $96 + 45 + 30 + 72$; $abr - 1$ | 243; 23 |
+| 3 | CM: $96/2$, $45/1$, $30/2$, $72/18$ | 48, 45, 15, 4 |
+| 4 | $F$: $48/4$, $45/4$, $15/4$ | 12, 11.25, 3.75 |
+| 5 | Interacción: $3.75 > 3.55$ | Se rechaza $H_0$ |
+
+Se empieza por la interacción, que es significativa: el geotextil que conviene depende del suelo. Se comparan los geotextiles dentro de cada suelo (efectos simples).
+:::
+::::
+
+## Ejercicio 3: diseño 2^2^
+
+:::: {.columns}
+::: {.column width="45%"}
+En un ensayo Marshall se varían la temperatura de compactación (A) y el número de golpes (B), con dos briquetas por combinación. Totales de estabilidad (kN), datos hipotéticos:
+
+$$
+T_{(1)} = 40,\quad T_a = 52,\quad T_b = 44,\quad T_{ab} = 64
+$$
+
+1. Estime los efectos A, B y AB.
+2. Calcule las sumas de cuadrados.
+3. Con $SC_E = 12$, complete el ANOVA y decida con $F_{0.05;\,1,\,4} = 7.71$.
+:::
+::: {.column width="55%"}
+Solución:
+
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | $C_A = -40 + 52 - 44 + 64$ | 32 |
+| 2 | $C_B = -40 - 52 + 44 + 64$ | 16 |
+| 3 | $C_{AB} = 40 - 52 - 44 + 64$ | 8 |
+| 4 | Efectos $C/4$ | A = 8, B = 4, AB = 2 kN |
+| 5 | $SC = C^2/8$ | 128, 32, 8 |
+| 6 | $CM_E = 12/4 = 3$; $F = SC/3$ | 42.7, 10.7, 2.7 |
+| 7 | Comparar con 7.71 | A y B sí; AB no |
+
+La temperatura y el número de golpes aumentan la estabilidad media; no hay evidencia de interacción.
+:::
+::::
+
+## Resumen de fórmulas: un factor y bloques
+
+| Concepto | Fórmula |
+|:--|:--|
+| Parejas y error familiar | $m = k(k - 1)/2$; $1 - (1 - \alpha)^m$ si fueran independientes |
+| Descomposición | $SC_T = SC_{\text{trat}} + SC_E$; $SC_{\text{trat}} = \sum_j n_j(\bar{y}_j - \bar{y})^2$; $SC_E = \sum_j\sum_i (y_{ij} - \bar{y}_j)^2$ |
+| Cuadrados medios y $F$ | $CM_{\text{trat}} = SC_{\text{trat}}/(k - 1)$; $CM_E = SC_E/(N - k)$; $F = CM_{\text{trat}}/CM_E$, cola derecha |
+| Tamaño del efecto | $\eta^2 = SC_{\text{trat}}/SC_T$ |
+| Tukey | $HSD = q_{\alpha;\,k,\,gl_E}\sqrt{CM_E/n}$ |
+| Intervalo de una diferencia | $(\bar{y}_j - \bar{y}_{j'}) \pm t_{\alpha/2;\,gl_E}\sqrt{CM_E\,(1/n + 1/n)}$ |
+| Bloques | $SC_T = SC_{\text{trat}} + SC_{\text{bloq}} + SC_E$; $gl_E = (a - 1)(b - 1)$ |
+
+## Resumen de fórmulas: factoriales
+
+| Concepto | Fórmula |
+|:--|:--|
+| Dos factores | $SC_T = SC_A + SC_B + SC_{AB} + SC_E$; $gl_E = ab\,(r - 1)$ |
+| Efectos principales | $SC_A = br\sum_i(\bar{y}_{i\cdot\cdot} - \bar{y})^2$; $SC_B = ar\sum_j(\bar{y}_{\cdot j\cdot} - \bar{y})^2$ |
+| Interacción | $SC_{AB} = r\sum_i\sum_j(\bar{y}_{ij\cdot} - \bar{y}_{i\cdot\cdot} - \bar{y}_{\cdot j\cdot} + \bar{y})^2$ |
+| Efectos simples | $t = (\bar{y}_{ij\cdot} - \bar{y}_{i'j\cdot})/\sqrt{2\,CM_E/r}$, con Bonferroni |
+| Efecto en un $2^k$ | $C/(2^{k-1}r)$, con $C$ el contraste de los totales |
+| Suma de cuadrados en un $2^k$ | $SC = C^2/(2^k\,r)$, un grado de libertad |
+
+## Referencias {#referencias .smaller .scrollable}
+
+::: {#refs}
+:::

@@ -1,0 +1,1935 @@
+---
+pagetitle: "Tema 7. Regresión lineal"
+# El formato (revealjs, tema de colores, barra de botones) viene de clases/_quarto.yml.
+bibliography: ../../references.bib
+csl: ../../assets/csl/apa.csl
+---
+
+## {.portada-clase background-gradient="linear-gradient(120deg, #062a30 0%, #0f5560 60%, #2b8a96 100%)" data-capitulo="https://ems270900.github.io/Libro_Estad-stica/25-regresion_simple.html"}
+
+```{r}
+#| include: false
+library(ggplot2)
+library(patchwork)
+petroleo <- "#0f5560"
+serie <- "#1b7f8c"
+ambar <- "#a26800"
+naranja <- "#E69F00"
+rojo <- "#c0392b"
+tema_s7 <- theme_minimal(base_size = 15) +
+  theme(panel.grid.minor = element_blank(), plot.margin = margin(4, 8, 4, 4),
+        strip.text = element_text(face = "bold", size = 13))
+
+# Hilo de datos del tema: diez periodos de un tramo de autopista (capítulos 24, 25 y 27)
+tramo <- read.csv("../../datos/greenshields_tramo_hipotetico.csv")
+x <- tramo$densidad_veh_km
+y <- tramo$velocidad_km_h
+mod_tramo <- lm(velocidad_km_h ~ densidad_veh_km, data = tramo)
+
+# Regresión múltiple: asentamiento de un relleno (capítulo 26)
+relleno <- read.csv("../../datos/asentamiento_relleno_hipotetico.csv")
+mod_relleno <- lm(asentamiento_mm ~ altura_relleno_m + espesor_arcilla_m, data = relleno)
+
+# Botón de descarga de un CSV: el archivo va dentro del HTML, así funciona sin conexión
+boton_csv <- function(ruta, texto = "Descargar CSV") {
+  datos <- base64enc_csv(ruta)
+  htmltools::HTML(sprintf('<a class="boton-datos" download="%s" href="data:text/csv;base64,%s">%s</a>',
+                          basename(ruta), datos, texto))
+}
+base64enc_csv <- function(ruta) {
+  bytes <- readBin(ruta, "raw", file.info(ruta)$size)
+  jsonlite::base64_enc(bytes)
+}
+```
+
+```{=html}
+<style>
+/* Estilos propios de los interactivos del tema 7 */
+.reveal .tabla-media table { font-size: 0.8em; }
+.reveal .tabla-media table td { padding: 0.12em 0.6em !important; }
+.reveal .explorador svg .eje { stroke: #555; stroke-width: 1; }
+.reveal .explorador svg .texto { font-size: 15px; fill: #333; }
+.reveal .explorador svg .punto { fill: #1b7f8c; }
+.reveal .explorador svg .recta { stroke: #a26800; stroke-width: 3; }
+.reveal .explorador svg .optima { stroke: #0f5560; stroke-width: 2; stroke-dasharray: 7 5; }
+.reveal .explorador svg .residuo { stroke: #c0392b; stroke-width: 1.6; }
+.reveal .explorador svg .cuadrado { fill: #E69F00; opacity: 0.22; stroke: #E69F00; }
+.reveal .explorador .resultado { margin: 0.2em 0; font-size: 1.15em; }
+.reveal .explorador button { font-size: 1em; font-family: inherit; padding: 0.15em 0.7em; border: 1px solid #0f5560; border-radius: 6px; background: #fff; color: #0f5560; cursor: pointer; }
+.reveal .explorador button:hover { background: #0f5560; color: #fff; }
+/* Diapositivas con mucho contenido: letra un poco menor que en el tema común */
+.reveal .slides section:not(.portada-clase):not(.separador) > *:not(h2) { font-size: 0.86em; }
+.reveal .slides section.s7-denso:not(.portada-clase):not(.separador) > *:not(h2) { font-size: 0.76em; }
+.reveal .slides section .columns > .column > * { font-size: 1em; }
+.reveal code { hyphens: none; -webkit-hyphens: none; }
+</style>
+```
+
+[Tema 7]{.tema}
+
+[Regresión lineal]{.titulo-portada}
+
+Presentación de clase basada en el libro *Probabilidad e Inferencia Estadística Aplicada a la Ingeniería Civil*
+
+[Ing. Edwin Matarrita Segura]{.autor}<br>
+[Escuela de Ingeniería Civil, Universidad de Costa Rica]{.afiliacion}
+
+::: {.logos}
+![](../assets/img/logoeic.png){height=80} ![](../assets/img/logoucr.png){height=80}
+:::
+
+## Clases del tema {#indice}
+
+| Clase | Contenido | Capítulos del libro |
+|:--:|:--|:--:|
+| 7.1 | [Asociación y correlación](#/clase1) | [24](https://ems270900.github.io/Libro_Estad-stica/24-correlacion.html) |
+| 7.2 | [Regresión lineal simple: la recta de mínimos cuadrados](#/clase2) | [25](https://ems270900.github.io/Libro_Estad-stica/25-regresion_simple.html) |
+| 7.3 | [Qué tan buena es la recta: ajuste, pruebas y predicción](#/clase3) | [25](https://ems270900.github.io/Libro_Estad-stica/25-regresion_simple.html) |
+| 7.4 | [Regresión lineal múltiple](#/clase4) | [26](https://ems270900.github.io/Libro_Estad-stica/26-regresion_multiple.html) |
+| 7.5 | [Supuestos, diagnóstico y medidas remediales](#/clase5) | [27](https://ems270900.github.io/Libro_Estad-stica/27-diagnostico_regresion.html) |
+| 7.6 | [Repaso: ejercicios resueltos](#/clase6) | [24 a 27](https://ems270900.github.io/Libro_Estad-stica/27-diagnostico_regresion.html#sec-diag-estrategia) |
+
+[Este tema usa la prueba $t$, la distribución $F$, los intervalos de confianza y el valor $p$ del [Tema 6](../06-prueba-hipotesis/). Aquí se aplican sin repetirlos.]{.nota}
+
+# 7.1 Asociación y correlación {#clase1 .separador background-color="#0f5560"}
+
+Capítulo 24 del libro
+
+## Qué es una asociación y para qué sirve
+
+::: {.pregunta}
+Cuando hay más vehículos por kilómetro en una autopista, ¿la velocidad baja? ¿Cuánto baja por cada vehículo adicional?
+:::
+
+- Dos variables están asociadas cuando conocer el valor de una da información sobre la otra.
+- La variable que interesa explicar o predecir es la respuesta, $Y$. La que se usa para explicarla es el predictor, $X$.
+- Ejemplos: velocidad ($Y$) y densidad del tránsito ($X$); asentamiento ($Y$) y altura de un relleno ($X$); sólidos suspendidos ($Y$) y turbiedad ($X$) en un río.
+
+::: {.idea}
+La correlación dice si dos variables se mueven juntas y con qué fuerza. La regresión va un paso más allá: da la ecuación para estimar $Y$ a partir de $X$.
+:::
+
+[Una asociación no garantiza que la relación sea lineal, que una variable cause la otra ni que sirva para predecir. Eso se revisa en esta clase.]{.nota}
+
+## El diagrama de dispersión
+
+:::: {.columns}
+::: {.column width="58%"}
+```{r}
+#| fig-width: 6.8
+#| fig-height: 4.9
+#| out-width: "100%"
+#| fig-alt: "Cuatro paneles de puntos: uno sube en línea recta, otro baja, otro es una nube sin forma y otro forma una U."
+set.seed(42)
+xs <- seq(1, 10, length.out = 35)
+formas <- rbind(
+  data.frame(x = xs, y = 2 + 1.8 * xs + rnorm(35, 0, 1.2), tipo = "Lineal positiva"),
+  data.frame(x = xs, y = 24 - 1.5 * xs + rnorm(35, 0, 1.2), tipo = "Lineal negativa"),
+  data.frame(x = xs, y = 8 + rnorm(35, 0, 3.2), tipo = "Sin relación"),
+  data.frame(x = xs, y = 2 + 0.35 * (xs - 5.5)^2 + rnorm(35, 0, 0.8), tipo = "Curva")
+)
+formas$tipo <- factor(formas$tipo, levels = c("Lineal positiva", "Lineal negativa", "Sin relación", "Curva"))
+ggplot(formas, aes(x, y)) +
+  geom_point(colour = serie, size = 2) +
+  facet_wrap(~tipo, scales = "free_y") +
+  labs(x = "Predictor X", y = "Respuesta Y") +
+  tema_s7 + theme(axis.text = element_blank())
+```
+:::
+::: {.column width="42%"}
+Cada punto es un par $(x_i, y_i)$: un periodo, una muestra, un ensayo. Antes de calcular nada se mira:
+
+1. **Dirección.** ¿Sube (positiva) o baja (negativa)?
+2. **Forma.** ¿Recta, curva o sin patrón?
+3. **Fuerza.** ¿Los puntos se pegan a la tendencia o se dispersan?
+4. **Puntos raros.** ¿Alguno se aleja del resto?
+
+[Datos simulados.]{.nota}
+:::
+::::
+
+## Ejemplo del tema: velocidad y densidad del tránsito
+
+:::: {.columns}
+::: {.column width="44%"}
+En un tramo de autopista se registraron diez periodos de 15 minutos con distinta congestión (datos hipotéticos):
+
+- $x$: densidad, en vehículos por kilómetro y por carril (veh/km).
+- $y$: velocidad media, en km/h.
+
+| $i$ | $x_i$ | $y_i$ | $i$ | $x_i$ | $y_i$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 | 12 | 76.5 | 6 | 44 | 49.8 |
+| 2 | 18 | 73.4 | 7 | 52 | 45.4 |
+| 3 | 24 | 71.3 | 8 | 60 | 43.7 |
+| 4 | 30 | 64.4 | 9 | 68 | 32.9 |
+| 5 | 36 | 58.5 | 10 | 76 | 27.1 |
+
+`r boton_csv("../../datos/greenshields_tramo_hipotetico.csv")`
+:::
+::: {.column width="56%"}
+```{r}
+#| fig-width: 6.2
+#| fig-height: 4.6
+#| out-width: "100%"
+#| fig-alt: "Diez puntos que bajan casi en línea recta desde 76.5 km/h con 12 veh/km hasta 27.1 km/h con 76 veh/km."
+ggplot(tramo, aes(densidad_veh_km, velocidad_km_h)) +
+  geom_point(colour = serie, size = 3.4) +
+  labs(x = "Densidad x (veh/km por carril)", y = "Velocidad media y (km/h)") +
+  tema_s7
+```
+:::
+::::
+
+[Este mismo tramo se usa en todo el tema: correlación, recta, pruebas, predicción y diagnóstico. Es el modelo de @greenshields1935study.]{.nota}
+
+## Covarianza: la idea
+
+:::: {.columns}
+::: {.column width="52%"}
+```{r}
+#| fig-width: 6
+#| fig-height: 4.7
+#| out-width: "100%"
+#| fig-alt: "Los diez puntos con una línea vertical en la media de x y una horizontal en la media de y; casi todos los puntos caen en los cuadrantes superior izquierdo e inferior derecho, marcados con signo menos."
+ggplot(tramo, aes(densidad_veh_km, velocidad_km_h)) +
+  annotate("rect", xmin = -Inf, xmax = 42, ymin = 54.3, ymax = Inf, fill = naranja, alpha = 0.15) +
+  annotate("rect", xmin = 42, xmax = Inf, ymin = -Inf, ymax = 54.3, fill = naranja, alpha = 0.15) +
+  geom_vline(xintercept = 42, linetype = "dashed", colour = petroleo) +
+  geom_hline(yintercept = 54.3, linetype = "dashed", colour = petroleo) +
+  geom_point(colour = serie, size = 3.2) +
+  annotate("text", x = c(20, 70, 20, 70), y = c(32, 80, 80, 32), size = 6.5, fontface = "bold",
+           label = c("+", "+", "−", "−"), colour = c("grey45", "grey45", ambar, ambar)) +
+  annotate("text", x = 43, y = 25, label = "x̄ = 42", hjust = 0, size = 4.4, colour = petroleo) +
+  annotate("text", x = 75, y = 55.6, label = "ȳ = 54.3", hjust = 1, size = 4.4, colour = petroleo) +
+  labs(x = "Densidad x (veh/km)", y = "Velocidad y (km/h)") +
+  tema_s7
+```
+:::
+::: {.column width="48%"}
+Para cada punto se mide cuánto se aparta de las medias, $x_i - \bar{x}$ y $y_i - \bar{y}$, y se multiplican:
+
+- Arriba a la derecha o abajo a la izquierda: producto positivo.
+- Arriba a la izquierda o abajo a la derecha: producto negativo.
+
+$$
+s_{xy} = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{n - 1}
+$$
+
+Aquí casi todos los productos son negativos, así que $s_{xy} < 0$: más densidad va con menos velocidad.
+:::
+::::
+
+[Problema de la covarianza: sus unidades son (veh/km)(km/h) y su tamaño cambia si se mide en millas. Por eso se estandariza. Detalle en la [sección de covarianza](https://ems270900.github.io/Libro_Estad-stica/24-correlacion.html#sec-cor-covarianza).]{.nota}
+
+## Coeficiente de correlación de Pearson
+
+La covarianza se divide entre las dos desviaciones estándar. El resultado no tiene unidades [@pearson1896mathematical]:
+
+::: {.formula}
+$$
+r = \frac{s_{xy}}{s_x\, s_y} = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum (x_i - \bar{x})^2 \, \sum (y_i - \bar{y})^2}} = \frac{S_{xy}}{\sqrt{S_{xx}\, S_{yy}}}
+$$
+:::
+
+- $S_{xx}$, $S_{yy}$ y $S_{xy}$ son las sumas de cuadrados y de productos de las desviaciones; se usan en todo el tema.
+- $r$ siempre está entre $-1$ y $1$. El signo da la dirección y el valor absoluto la fuerza de la relación lineal.
+- $r = \pm 1$: todos los puntos sobre una recta. $r \approx 0$: no hay relación lineal, aunque puede haber una curva.
+
+::: {.idea}
+$r$ estima a $\rho$, la correlación de toda la población. Igual que $\bar{x}$ estima a $\mu$, $r$ cambia de una muestra a otra.
+:::
+
+## Correlación paso a paso
+
+$\bar{x} = 420/10 = 42$ veh/km y $\bar{y} = 543.0/10 = 54.30$ km/h.
+
+::: {.tabla-media}
+```{r}
+#| results: asis
+enc <- c("| $i$ | $x_i$ | $y_i$ | $x_i - \\bar{x}$ | $y_i - \\bar{y}$ | $(x_i - \\bar{x})^2$ | $(y_i - \\bar{y})^2$ | $(x_i - \\bar{x})(y_i - \\bar{y})$ |",
+    "|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|")
+dx <- x - mean(x); dy <- y - mean(y)
+filas <- sprintf("| %d | %d | %.1f | %d | %.1f | %d | %.2f | %.1f |", 1:10, x, y, dx, dy, dx^2, dy^2, dx * dy)
+cat(enc, filas, sprintf("| **Suma** | **%d** | **%.1f** | **0** | **0.0** | **%d** | **%.2f** | **%.1f** |",
+            sum(x), sum(y), sum(dx^2), sum(dy^2), sum(dx * dy)), sep = "\n")
+```
+:::
+
+$$
+r = \frac{-3346.8}{\sqrt{(4240)(2675.92)}} = \frac{-3346.8}{3368.37} = -0.994
+$$
+
+[Control: las columnas de desviaciones suman cero. Si no, hay un error en las medias.]{.nota}
+
+## Qué tan grande es una correlación
+
+```{r}
+#| fig-width: 12
+#| fig-height: 2.3
+#| out-width: "92%"
+#| fig-alt: "Barra horizontal de 0 a 1 dividida en cuatro tramos: muy pequeña hasta 0.10, pequeña hasta 0.30, mediana hasta 0.50 y grande desde 0.50."
+escala <- data.frame(xmin = c(0, 0.10, 0.30, 0.50), xmax = c(0.10, 0.30, 0.50, 1),
+                     cat = c("Muy\npequeña", "Pequeña", "Mediana", "Grande"))
+ggplot(escala) +
+  geom_rect(aes(xmin = xmin, xmax = xmax, ymin = 0, ymax = 1, fill = cat), colour = "white", linewidth = 1.2) +
+  geom_text(aes(x = (xmin + xmax) / 2, y = 0.5, label = cat), size = 5.4, fontface = "bold",
+            colour = c("grey20", "grey20", "grey20", "white")) +
+  scale_fill_manual(values = c("Muy\npequeña" = "#e6eef0", "Pequeña" = "#b9d6da", "Mediana" = "#5ea8b2", "Grande" = petroleo), guide = "none") +
+  scale_x_continuous(breaks = c(0, 0.1, 0.3, 0.5, 1), labels = c("0", "0.10", "0.30", "0.50", "1")) +
+  labs(x = "Valor absoluto de la correlación |r|", y = NULL) +
+  tema_s7 + theme(axis.text.y = element_blank(), panel.grid = element_blank())
+```
+
+- @cohen1988statistical propuso 0.10, 0.30 y 0.50 como referencias de efecto pequeño, mediano y grande. Las propuso para ciencias del comportamiento; en ingeniería se interpretan según el problema.
+- El signo no dice nada de la fuerza: $r = -0.80$ es una asociación más fuerte que $r = 0.35$.
+- En el tramo, $|r| = 0.994$: una relación lineal negativa muy fuerte.
+
+## Cómo se ve una correlación
+
+::: {.explorador}
+::: {.explorador-controles}
+<label>Correlación de la población $\rho$: <output id="s7-r-v">0.70</output> <input type="range" id="s7-r" min="-1" max="1" step="0.05" value="0.7"></label>
+<label>Número de puntos *n*: <output id="s7-r-n-v">50</output> <input type="range" id="s7-r-n" min="10" max="200" step="10" value="50"></label>
+<button type="button" id="s7-r-boton">Otra muestra</button>
+:::
+<p class="resultado" id="s7-r-texto"></p>
+<svg id="s7-r-svg" style="max-height:310px" viewBox="0 0 900 380" role="img" aria-label="Nube de puntos con la correlación elegida"></svg>
+:::
+
+[Mueva $\rho$ y observe: con $|\rho| = 0.3$ la nube apenas se inclina; con 0.9 ya parece una recta. Con pocos puntos, $r$ puede quedar lejos de $\rho$.]{.nota}
+
+```{=html}
+<script>
+(function () {
+  var cr = document.getElementById("s7-r"), cn = document.getElementById("s7-r-n");
+  var svg = document.getElementById("s7-r-svg"), texto = document.getElementById("s7-r-texto");
+  var W = 900, H = 380, m = 40, z1 = [], z2 = [];
+  function rnorm() { var u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  function muestrear() { z1 = []; z2 = []; for (var i = 0; i < 200; i++) { z1.push(rnorm()); z2.push(rnorm()); } }
+  function dibujar() {
+    var rho = parseFloat(cr.value), n = parseInt(cn.value, 10);
+    document.getElementById("s7-r-v").textContent = rho.toFixed(2);
+    document.getElementById("s7-r-n-v").textContent = n;
+    var xs = [], ys = [], i;
+    for (i = 0; i < n; i++) { xs.push(z1[i]); ys.push(rho * z1[i] + Math.sqrt(1 - rho * rho) * z2[i]); }
+    var mx = 0, my = 0; for (i = 0; i < n; i++) { mx += xs[i]; my += ys[i]; } mx /= n; my /= n;
+    var sxy = 0, sxx = 0, syy = 0;
+    for (i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) * (xs[i] - mx); syy += (ys[i] - my) * (ys[i] - my); }
+    var r = sxy / Math.sqrt(sxx * syy);
+    var sx = function (v) { return W / 2 + v / 3.3 * (W / 2 - m); }, sy = function (v) { return H / 2 - v / 3.3 * (H / 2 - 20); };
+    var g = '<line class="eje" x1="' + m + '" x2="' + (W - m) + '" y1="' + (H - 18) + '" y2="' + (H - 18) + '"/>' +
+            '<line class="eje" x1="' + m + '" x2="' + m + '" y1="10" y2="' + (H - 18) + '"/>';
+    for (i = 0; i < n; i++) g += '<circle class="punto" r="5" cx="' + sx(xs[i]).toFixed(1) + '" cy="' + sy(ys[i]).toFixed(1) + '"/>';
+    svg.innerHTML = g;
+    texto.innerHTML = "Correlación de esta muestra: <b><i>r</i> = " + r.toFixed(3) + "</b>. Proporción de la variación de <i>Y</i> que explica una recta: <i>r</i>² = " + (r * r).toFixed(2) + ".";
+  }
+  cr.addEventListener("input", dibujar); cn.addEventListener("input", dibujar);
+  document.getElementById("s7-r-boton").addEventListener("click", function () { muestrear(); dibujar(); });
+  muestrear(); dibujar();
+})();
+</script>
+```
+
+## Prueba de significancia para la correlación
+
+::: {.pregunta}
+Con solo diez periodos, ¿podría la correlación de $-0.994$ ser casualidad y en realidad $\rho = 0$?
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+$$
+H_0: \rho = 0 \qquad H_1: \rho \neq 0
+$$
+
+$$
+t = r\,\sqrt{\frac{n - 2}{1 - r^2}} \qquad \text{con } n - 2 \text{ grados de libertad}
+$$
+
+Se pierden dos grados de libertad porque se estiman dos medias, $\bar{x}$ y $\bar{y}$.
+:::
+::: {.column width="50%"}
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | $1 - r^2 = 1 - 0.99360^2$ | 0.012765 |
+| 2 | $t = -0.99360\sqrt{8/0.012765}$ | $-24.87$ |
+| 3 | $t_{0.025,\,8}$ (apéndice A) | 2.306 |
+| 4 | $\lvert -24.87 \rvert > 2.306$ | Se rechaza $H_0$ |
+:::
+::::
+
+Con un nivel de significancia del 5 %, hay evidencia de una correlación lineal distinta de cero entre la densidad y la velocidad ($p < 0.001$).
+
+[Una correlación significativa no es necesariamente grande: con 500 pares, $r = 0.09$ ya da $p < 0.05$. La prueba dice si $\rho \neq 0$; el valor de $r$ dice si importa.]{.nota}
+
+## Cuándo usar Pearson
+
+Pearson mide relaciones lineales entre dos variables cuantitativas. Funciona bien cuando:
+
+- el diagrama de dispersión muestra una tendencia aproximadamente recta;
+- los pares son independientes entre sí;
+- ningún punto aislado domina el resultado.
+
+::: {.callout-warning title="Cuidado"}
+Para calcular $r$ como número descriptivo no hace falta normalidad. La normalidad de los pares solo se necesita para la prueba $t$ y el intervalo de confianza de $\rho$ con muestras pequeñas.
+:::
+
+Cuando la relación es curva pero siempre creciente (o siempre decreciente), o los datos son puestos en una lista, se usan Spearman o Kendall, que trabajan con el orden de los datos.
+
+[Intervalo de confianza para $\rho$ con la transformación de Fisher: [sección del libro](https://ems270900.github.io/Libro_Estad-stica/24-correlacion.html#sec-cor-ic).]{.nota}
+
+## Correlación de Spearman
+
+:::: {.columns}
+::: {.column width="52%"}
+Se reemplaza cada dato por su rango (su puesto al ordenarlos) y se calcula Pearson con los rangos [@spearman1904proof]. Sin empates:
+
+$$
+r_s = 1 - \frac{6\sum d_i^2}{n\,(n^2 - 1)}
+$$
+
+- $d_i$: diferencia entre los dos rangos del dato $i$.
+- $n$: número de pares.
+
+Sirve para variables ordinales y para relaciones monótonas (siempre suben o siempre bajan) aunque no sean rectas. Es poco sensible a valores extremos.
+:::
+::: {.column width="48%"}
+**Ejemplo.** Dos inspectores ordenan siete tramos de carretera del más deteriorado (1) al menos deteriorado (7). Datos hipotéticos.
+
+| Tramo | $R_A$ | $R_B$ | $d_i$ | $d_i^2$ |
+|:-:|:-:|:-:|:-:|:-:|
+| A | 1 | 2 | $-1$ | 1 |
+| B | 2 | 1 | 1 | 1 |
+| C | 3 | 4 | $-1$ | 1 |
+| D | 4 | 3 | 1 | 1 |
+| E | 5 | 6 | $-1$ | 1 |
+| F | 6 | 7 | $-1$ | 1 |
+| G | 7 | 5 | 2 | 4 |
+| **Suma** | | | **0** | **10** |
+
+$r_s = 1 - \dfrac{6(10)}{7(49 - 1)} = 1 - \dfrac{60}{336} = 0.821$
+:::
+::::
+
+## Correlación de Kendall
+
+:::: {.columns}
+::: {.column width="50%"}
+Kendall compara todos los pares de observaciones [@kendall1938new]:
+
+- Un par es concordante si los dos inspectores ordenan esos dos tramos en el mismo sentido.
+- Es discordante si los ordenan al revés.
+
+$$
+\tau = \frac{C - D}{\binom{n}{2}}
+$$
+
+- $C$ y $D$: número de pares concordantes y discordantes.
+- $\binom{n}{2} = n(n-1)/2$: número de pares posibles.
+:::
+::: {.column width="50%"}
+**Ejemplo de los inspectores:**
+
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | Pares posibles $7 \times 6/2$ | 21 |
+| 2 | Discordantes: (A, B), (C, D), (E, G), (F, G) | $D = 4$ |
+| 3 | Concordantes $21 - 4$ | $C = 17$ |
+| 4 | $\tau = (17 - 4)/21$ | 0.619 |
+
+Un $\tau$ positivo dice que, al escoger dos tramos al azar, lo más probable es que los dos inspectores los ordenen igual.
+:::
+::::
+
+[Con empates se usa la versión $\tau_b$, que corrige el denominador. Detalle en la [sección de Kendall](https://ems270900.github.io/Libro_Estad-stica/24-correlacion.html#sec-cor-kendall).]{.nota}
+
+## Pearson, Spearman o Kendall
+
+:::: {.columns}
+::: {.column width="55%"}
+::: {.tabla-compacta}
+| Coeficiente | Qué detecta | Datos adecuados | Cuidado |
+|:--|:--|:--|:--|
+| Pearson $r$ | Relación lineal | Dos variables cuantitativas | Sensible a curvas y a puntos aislados |
+| Spearman $r_s$ | Relación monótona | Cuantitativas u ordinales | Pierde la información de las distancias entre datos |
+| Kendall $\tau$ | Acuerdo en el orden | Ordinales, muestras pequeñas, empates | Su valor suele ser menor que $r_s$: no se comparan directamente |
+:::
+
+La elección depende de la pregunta, del tipo de variable y de la forma del gráfico. No se calculan los tres para quedarse con el mayor.
+:::
+::: {.column width="45%"}
+```{r}
+#| fig-width: 5.4
+#| fig-height: 4.6
+#| out-width: "100%"
+#| fig-alt: "Puntos que suben rápido al principio y luego se aplanan, como un logaritmo, con los valores de Pearson, Spearman y Kendall en un recuadro."
+set.seed(951)
+d_mono <- data.frame(x = seq(0.2, 12, length.out = 45))
+d_mono$y <- log(d_mono$x) + rnorm(45, 0, 0.08)
+r_p <- cor(d_mono$x, d_mono$y); r_s <- cor(d_mono$x, d_mono$y, method = "spearman"); r_k <- cor(d_mono$x, d_mono$y, method = "kendall")
+ggplot(d_mono, aes(x, y)) +
+  geom_point(colour = serie, size = 2.4) +
+  annotate("label", x = 6.2, y = -0.6, hjust = 0, size = 4.6, label.size = 0.2,
+           label = sprintf("Pearson = %.2f\nSpearman = %.2f\nKendall = %.2f", r_p, r_s, r_k)) +
+  labs(x = "X", y = "Y") +
+  tema_s7
+```
+
+[Relación monótona pero curva (datos simulados): Spearman y Kendall valen 1 o casi 1; Pearson queda por debajo.]{.nota}
+:::
+::::
+
+## Correlación no es causalidad
+
+:::: {.columns}
+::: {.column width="52%"}
+```{r}
+#| fig-width: 6
+#| fig-height: 4.1
+#| out-width: "100%"
+#| fig-alt: "Puntos que suben: los meses con más caudal tienen más deslizamientos; los puntos de la izquierda son azules (poca lluvia) y los de la derecha amarillos (mucha lluvia)."
+set.seed(73)
+lluvia <- runif(48, 50, 600)
+conf <- data.frame(lluvia = lluvia, caudal = 2 + 0.035 * lluvia + rnorm(48, 0, 2),
+                   desl = pmax(0, round(0.012 * lluvia + rnorm(48, 0, 1.2))))
+ggplot(conf, aes(caudal, desl, colour = lluvia)) +
+  geom_jitter(size = 2.8, width = 0, height = 0.15) +
+  scale_colour_viridis_c(name = "Lluvia del\nmes (mm)") +
+  labs(x = "Caudal medio mensual (m³/s)", y = "Deslizamientos en el mes") +
+  tema_s7
+```
+:::
+::: {.column width="48%"}
+En una cuenca, los meses con más caudal tienen más deslizamientos. ¿El caudal los provoca? No: la lluvia aumenta las dos cosas. A esa tercera variable se le llama variable de confusión.
+
+Dos variables pueden moverse juntas porque:
+
+1. una causa la otra;
+2. las dos responden a una tercera variable;
+3. por azar o por la forma en que se escogieron los datos.
+
+[Datos simulados, como en el libro.]{.nota}
+:::
+::::
+
+::: {.idea}
+Para hablar de causa hace falta más que una correlación alta: un experimento que controle $X$ (Tema 8), un orden en el tiempo que tenga sentido y un mecanismo físico.
+:::
+
+## El gráfico antes que el número
+
+```{r}
+#| fig-width: 12
+#| fig-height: 3.6
+#| out-width: "100%"
+#| fig-alt: "Cuatro diagramas de dispersión con la misma recta: uno lineal con ruido, uno en curva, uno lineal con un punto alto y uno con todos los puntos en una columna salvo uno."
+ans <- data.frame(conjunto = rep(c("I", "II", "III", "IV"), each = 11),
+                  x = c(anscombe$x1, anscombe$x2, anscombe$x3, anscombe$x4),
+                  y = c(anscombe$y1, anscombe$y2, anscombe$y3, anscombe$y4))
+ggplot(ans, aes(x, y)) +
+  geom_smooth(method = "lm", se = FALSE, colour = "grey55", linewidth = 0.8, formula = y ~ x) +
+  geom_point(colour = serie, size = 2.4) +
+  facet_wrap(~conjunto, nrow = 1) +
+  labs(x = "X", y = "Y") +
+  tema_s7
+```
+
+- Los cuatro conjuntos de @anscombe1973graphs tienen casi las mismas medias, varianzas, recta y correlación ($r = 0.82$).
+- Solo en el conjunto I el número resume bien la relación: el II es una curva, el III tiene un punto aislado y en el IV un solo punto crea toda la correlación.
+
+::: {.idea}
+Siempre se grafica primero. Un $r$ alto no prueba que la relación sea una recta.
+:::
+
+# 7.2 Regresión lineal simple: la recta de mínimos cuadrados {#clase2 .separador background-color="#0f5560"}
+
+Capítulo 25 del libro
+
+## Qué es la regresión y para qué sirve
+
+::: {.pregunta}
+Si mañana el tramo tiene 40 veh/km, ¿qué velocidad media se espera? ¿Cuánto baja la velocidad por cada vehículo adicional por kilómetro?
+:::
+
+- La regresión lineal simple da una ecuación para estimar el valor medio de una respuesta $Y$ a partir de un predictor $X$.
+- Sirve para predecir (velocidad para una densidad dada), para cuantificar un efecto (cuánto cambia $Y$ por unidad de $X$) y para calibrar (sólidos suspendidos a partir de la turbiedad).
+- La correlación solo dice si hay relación lineal; la regresión dice cuál es la recta y con qué incertidumbre.
+
+[El nombre viene de @galton1886regression, que observó que los hijos de padres muy altos tienden a "regresar" hacia la estatura media.]{.nota}
+
+## El modelo de la población
+
+:::: {.columns}
+::: {.column width="52%"}
+$$
+Y_i = \beta_0 + \beta_1 x_i + \varepsilon_i
+$$
+
+- $Y_i$: respuesta de la observación $i$ (km/h).
+- $x_i$: valor del predictor (veh/km), que se considera fijo.
+- $\beta_0$: intercepto de la población, el valor medio de $Y$ cuando $x = 0$ (km/h).
+- $\beta_1$: pendiente de la población, el cambio del valor medio de $Y$ por cada unidad de $x$ ((km/h)/(veh/km)).
+- $\varepsilon_i$: error, todo lo que hace que un periodo se aparte de la media (conductores, clima, mezcla de vehículos).
+:::
+::: {.column width="48%"}
+```{r}
+#| fig-width: 5.4
+#| fig-height: 4.6
+#| out-width: "100%"
+#| fig-alt: "Una recta que baja; en tres valores de x hay una pequeña campana de lado centrada en la recta, que muestra la dispersión de y alrededor de su media."
+xx <- c(20, 45, 70)
+campanas <- do.call(rbind, lapply(xx, function(x0) {
+  yy <- seq(-7, 7, length.out = 80)
+  data.frame(x0 = x0, y = 87.45 - 0.789 * x0 + yy, x = x0 - 9 * dnorm(yy, 0, 2.1) / dnorm(0, 0, 2.1))
+}))
+ggplot() +
+  geom_abline(intercept = 87.45, slope = -0.789, colour = ambar, linewidth = 1.3) +
+  geom_path(data = campanas, aes(x, y, group = x0), colour = serie, linewidth = 1) +
+  geom_point(aes(x = xx, y = 87.45 - 0.789 * xx), colour = petroleo, size = 3) +
+  annotate("text", x = 60, y = 78, label = "E(Y | x) = β₀ + β₁x", colour = ambar, size = 5) +
+  scale_x_continuous(limits = c(5, 80)) + scale_y_continuous(limits = c(20, 85)) +
+  labs(x = "Densidad x (veh/km)", y = "Velocidad Y (km/h)") +
+  tema_s7
+```
+:::
+::::
+
+[La recta une las medias de $Y$ para cada $x$. Alrededor de cada media los datos se dispersan con la misma varianza $\sigma^2$.]{.nota}
+
+## La recta estimada y los residuos
+
+:::: {.columns}
+::: {.column width="56%"}
+```{r}
+#| fig-width: 6.4
+#| fig-height: 4.6
+#| out-width: "100%"
+#| fig-alt: "Los diez puntos del tramo con la recta de mínimos cuadrados; cada punto está unido a la recta con un segmento vertical rojo que representa su residuo."
+tramo$aj <- fitted(mod_tramo)
+ggplot(tramo, aes(densidad_veh_km, velocidad_km_h)) +
+  geom_abline(intercept = coef(mod_tramo)[1], slope = coef(mod_tramo)[2], colour = ambar, linewidth = 1.2) +
+  geom_segment(aes(xend = densidad_veh_km, yend = aj), colour = rojo, linewidth = 0.9) +
+  geom_point(colour = serie, size = 3.2) +
+  geom_point(aes(y = aj), shape = 21, fill = "white", colour = ambar, size = 2.4) +
+  annotate("text", x = 61.5, y = 48.5, label = "e₈ = 3.6 km/h", hjust = 0, size = 4.6, colour = rojo) +
+  labs(x = "Densidad x (veh/km)", y = "Velocidad y (km/h)") +
+  tema_s7
+```
+:::
+::: {.column width="44%"}
+Con la muestra se estima la recta
+
+$$
+\hat{y}_i = b_0 + b_1 x_i
+$$
+
+- $b_0$ y $b_1$ estiman $\beta_0$ y $\beta_1$.
+- $\hat{y}_i$ es el valor ajustado: lo que la recta dice para $x_i$ (círculo blanco).
+- El residuo es la distancia vertical entre el dato y la recta:
+
+$$
+e_i = y_i - \hat{y}_i
+$$
+
+Punto arriba de la recta: $e_i > 0$. Abajo: $e_i < 0$.
+:::
+::::
+
+::: {.idea}
+El residuo $e_i$ se calcula con los datos. El error $\varepsilon_i$ es del modelo de la población y nunca se observa.
+:::
+
+## Método de mínimos cuadrados
+
+¿Cuál recta es "la mejor"? La que deja los residuos más pequeños en conjunto. Como unos residuos son positivos y otros negativos, se elevan al cuadrado y se suman:
+
+::: {.formula}
+$$
+SSE = \sum_{i=1}^{n} e_i^2 = \sum_{i=1}^{n} \left(y_i - b_0 - b_1 x_i\right)^2 \quad \longrightarrow \quad \text{mínima}
+$$
+:::
+
+- $SSE$ es la suma de cuadrados del error (en inglés, *sum of squared errors*), en (km/h)².
+- Elevar al cuadrado evita que los residuos se cancelen y castiga más los residuos grandes.
+- El método se debe a Legendre y Gauss, a inicios del siglo XIX [@montgomery2012introduction, cap. 2].
+
+::: {.pregunta}
+En la siguiente diapositiva, mueva la recta con los controles. ¿Puede dejar un $SSE$ menor que el de mínimos cuadrados?
+:::
+
+## Ajuste una recta a ojo
+
+::: {.explorador}
+::: {.explorador-controles}
+<label>Intercepto $b_0$: <output id="s7-mc-b0-v">80</output> <input type="range" id="s7-mc-b0" min="70" max="100" step="0.5" value="80"></label>
+<label>Pendiente $b_1$: <output id="s7-mc-b1-v">-0.60</output> <input type="range" id="s7-mc-b1" min="-1.2" max="-0.3" step="0.01" value="-0.6"></label>
+<label><input type="checkbox" id="s7-mc-cuad"> Ver los cuadrados</label>
+<label><input type="checkbox" id="s7-mc-opt"> Ver la recta de mínimos cuadrados</label>
+:::
+<p class="resultado" id="s7-mc-texto"></p>
+<svg id="s7-mc-svg" style="max-height:320px" viewBox="0 0 900 390" role="img" aria-label="Los diez puntos del tramo con una recta que se mueve y sus residuos"></svg>
+:::
+
+```{=html}
+<script>
+(function () {
+  var X = [12, 18, 24, 30, 36, 44, 52, 60, 68, 76], Y = [76.5, 73.4, 71.3, 64.4, 58.5, 49.8, 45.4, 43.7, 32.9, 27.1];
+  var B0 = 87.452, B1 = -0.78934, SSEmin = 34.158;
+  var c0 = document.getElementById("s7-mc-b0"), c1 = document.getElementById("s7-mc-b1");
+  var cq = document.getElementById("s7-mc-cuad"), co = document.getElementById("s7-mc-opt");
+  var svg = document.getElementById("s7-mc-svg"), texto = document.getElementById("s7-mc-texto");
+  var W = 900, H = 390, ml = 60, mb = 45, mt = 10, mr = 20;
+  var sx = function (x) { return ml + (x - 0) / 85 * (W - ml - mr); };
+  var sy = function (y) { return H - mb - (y - 10) / 85 * (H - mb - mt); };
+  function dibujar() {
+    var b0 = parseFloat(c0.value), b1 = parseFloat(c1.value);
+    document.getElementById("s7-mc-b0-v").textContent = b0.toFixed(1);
+    document.getElementById("s7-mc-b1-v").textContent = b1.toFixed(2);
+    var g = '<line class="eje" x1="' + ml + '" x2="' + (W - mr) + '" y1="' + (H - mb) + '" y2="' + (H - mb) + '"/>' +
+            '<line class="eje" x1="' + ml + '" x2="' + ml + '" y1="' + mt + '" y2="' + (H - mb) + '"/>';
+    for (var k = 0; k <= 80; k += 20) g += '<text class="texto" x="' + sx(k) + '" y="' + (H - mb + 20) + '" text-anchor="middle">' + k + '</text>';
+    for (var j = 20; j <= 90; j += 20) g += '<text class="texto" x="' + (ml - 8) + '" y="' + (sy(j) + 5) + '" text-anchor="end">' + j + '</text>';
+    g += '<text class="texto" x="' + ((W + ml) / 2) + '" y="' + (H - 4) + '" text-anchor="middle">Densidad (veh/km)</text>' +
+         '<text class="texto" x="16" y="' + (H / 2) + '" text-anchor="middle" transform="rotate(-90 16 ' + (H / 2) + ')">Velocidad (km/h)</text>';
+    var sse = 0, i;
+    var esc = (H - mb - mt) / 85;
+    for (i = 0; i < X.length; i++) {
+      var aj = b0 + b1 * X[i], e = Y[i] - aj; sse += e * e;
+      if (cq.checked) {
+        var lado = Math.abs(e) * esc;
+        g += '<rect class="cuadrado" x="' + sx(X[i]).toFixed(1) + '" y="' + Math.min(sy(Y[i]), sy(aj)).toFixed(1) + '" width="' + lado.toFixed(1) + '" height="' + lado.toFixed(1) + '"/>';
+      }
+      g += '<line class="residuo" x1="' + sx(X[i]) + '" x2="' + sx(X[i]) + '" y1="' + sy(Y[i]).toFixed(1) + '" y2="' + sy(aj).toFixed(1) + '"/>';
+    }
+    g += '<line class="recta" x1="' + sx(0) + '" x2="' + sx(85) + '" y1="' + sy(b0) + '" y2="' + sy(b0 + b1 * 85) + '"/>';
+    if (co.checked) g += '<line class="optima" x1="' + sx(0) + '" x2="' + sx(85) + '" y1="' + sy(B0) + '" y2="' + sy(B0 + B1 * 85) + '"/>';
+    for (i = 0; i < X.length; i++) g += '<circle class="punto" r="6" cx="' + sx(X[i]) + '" cy="' + sy(Y[i]).toFixed(1) + '"/>';
+    svg.innerHTML = g;
+    texto.innerHTML = "Su recta: <i>ŷ</i> = " + b0.toFixed(1) + " " + (b1 < 0 ? "− " : "+ ") + Math.abs(b1).toFixed(2) + "<i>x</i>, con <b><i>SSE</i> = " + sse.toFixed(1) +
+      "</b> (km/h)². Mínimos cuadrados: <i>ŷ</i> = 87.45 − 0.789<i>x</i>, con <i>SSE</i> = " + SSEmin.toFixed(1) + " (km/h)².";
+  }
+  [c0, c1, cq, co].forEach(function (el) { el.addEventListener("input", dibujar); });
+  dibujar();
+})();
+</script>
+```
+
+[Cada segmento rojo es un residuo; cada cuadrado naranja, un residuo al cuadrado. Mínimos cuadrados hace mínima el área total de los cuadrados.]{.nota}
+
+## Ecuaciones normales
+
+Para hallar el mínimo de $SSE$ se deriva con respecto a $b_0$ y a $b_1$ y se iguala a cero:
+
+$$
+\frac{\partial SSE}{\partial b_0} = -2\sum (y_i - b_0 - b_1 x_i) = 0
+\qquad\qquad
+\frac{\partial SSE}{\partial b_1} = -2\sum x_i\,(y_i - b_0 - b_1 x_i) = 0
+$$
+
+Al ordenar quedan dos ecuaciones con dos incógnitas, las ecuaciones normales:
+
+::: {.formula}
+$$
+\sum y_i = n\,b_0 + b_1 \sum x_i
+\qquad\qquad
+\sum x_i y_i = b_0 \sum x_i + b_1 \sum x_i^2
+$$
+:::
+
+- La primera dice que los residuos suman cero: $\sum e_i = 0$.
+- La segunda dice que los residuos no tienen tendencia lineal con $x$: $\sum x_i e_i = 0$.
+- De la primera, dividida entre $n$: $\bar{y} = b_0 + b_1\bar{x}$. La recta siempre pasa por el punto $(\bar{x}, \bar{y})$.
+
+## Fórmulas de los coeficientes
+
+Al resolver las ecuaciones normales:
+
+::: {.formula}
+$$
+b_1 = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2} = \frac{S_{xy}}{S_{xx}}
+\qquad\qquad
+b_0 = \bar{y} - b_1\,\bar{x}
+$$
+:::
+
+Forma equivalente con sumas directas, útil con calculadora:
+
+$$
+b_1 = \frac{n\sum x_i y_i - \left(\sum x_i\right)\left(\sum y_i\right)}{n\sum x_i^2 - \left(\sum x_i\right)^2}
+$$
+
+- $b_1$ tiene unidades de $y$ entre unidades de $x$: (km/h)/(veh/km).
+- $b_0$ tiene las unidades de $y$: km/h.
+- La pendiente y la correlación tienen siempre el mismo signo, porque las dos llevan $S_{xy}$ en el numerador.
+
+## Ejemplo: la recta del tramo paso a paso
+
+Del cuadro de la correlación: $\bar{x} = 42$, $\bar{y} = 54.30$, $S_{xx} = 4240$ y $S_{xy} = -3346.8$.
+
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | Pendiente $b_1 = S_{xy}/S_{xx} = -3346.8/4240$ | $-0.78934$ (km/h)/(veh/km) |
+| 2 | Intercepto $b_0 = 54.30 - (-0.78934)(42) = 54.30 + 33.152$ | 87.452 km/h |
+| 3 | Recta estimada | $\hat{y} = 87.452 - 0.78934\,x$ |
+| 4 | Valor ajustado del periodo 1: $87.452 - 0.78934(12)$ | 77.98 km/h |
+| 5 | Residuo del periodo 1: $76.5 - 77.98$ | $-1.48$ km/h |
+
+::: {.idea}
+La recta es el modelo de @greenshields1935study: la velocidad baja en línea recta al aumentar la densidad. Con la vía casi vacía ($x \to 0$) se espera la velocidad libre, unos 87 km/h.
+:::
+
+## Valores ajustados y residuos
+
+:::: {.columns}
+::: {.column width="55%"}
+::: {.tabla-compacta}
+```{r}
+#| results: asis
+enc <- c("| $i$ | $x_i$ | $y_i$ | $\\hat{y}_i$ | $e_i = y_i - \\hat{y}_i$ | $e_i^2$ |",
+    "|:-:|:-:|:-:|:-:|:-:|:-:|")
+aj <- fitted(mod_tramo); e <- residuals(mod_tramo)
+cat(enc, sprintf("| %d | %d | %.1f | %.2f | %.2f | %.3f |", 1:10, x, y, aj, e, e^2), sprintf("| **Suma** | | **%.1f** | **%.1f** | **0.00** | **%.3f** |", sum(y), sum(aj), sum(e^2)), sep = "\n")
+```
+:::
+:::
+::: {.column width="45%"}
+Comprobaciones:
+
+- $\sum e_i = 0$ (salvo redondeo): la recta pasa "por el medio" de los datos.
+- $\sum \hat{y}_i = \sum y_i = 543.0$.
+- $SSE = 34.158$ (km/h)². Ninguna otra recta logra un valor menor.
+
+Lectura: en el periodo 8 la velocidad real fue 3.6 km/h mayor que la que da la recta; en el 10, 1.9 km/h menor.
+:::
+::::
+
+## Cómo se interpretan los coeficientes
+
+:::: {.columns}
+::: {.column width="50%"}
+**Pendiente**, $b_1 = -0.789$ (km/h)/(veh/km):
+
+- Por cada vehículo adicional por kilómetro y carril, la velocidad media estimada baja 0.79 km/h.
+- Con 10 veh/km más, baja unos 7.9 km/h.
+- Vale dentro del rango observado: de 12 a 76 veh/km.
+:::
+::: {.column width="50%"}
+**Intercepto**, $b_0 = 87.45$ km/h:
+
+- Es la velocidad media estimada con densidad cero: la velocidad libre del tramo.
+- Aquí tiene sentido físico, pero $x = 0$ está fuera de los datos.
+- Muchas veces $x = 0$ no es posible (una viga sin carga que se deforma, una cuenca de área cero): entonces el intercepto solo sirve para ubicar la recta.
+:::
+::::
+
+::: {.callout-warning title="Cuidado"}
+La pendiente describe una asociación en los datos. Decir que "al aumentar la densidad, baja la velocidad" como causa necesita conocimiento de ingeniería de tránsito, no solo la regresión.
+:::
+
+## La dirección de la regresión importa
+
+- La recta de $y$ contra $x$ minimiza las distancias verticales. La de $x$ contra $y$ minimiza las horizontales. Son rectas distintas, salvo que $r = \pm 1$.
+- Se escoge como respuesta la variable que se quiere estimar: si se necesita la velocidad a partir de la densidad, la velocidad va en $Y$.
+- Despejar $x$ de la recta de $y$ contra $x$ no da la mejor estimación de $x$.
+
+```{r}
+#| echo: true
+modelo <- lm(velocidad_km_h ~ densidad_veh_km, data = tramo)
+coef(modelo)                       # b0 y b1
+head(cbind(ajustado = fitted(modelo), residuo = residuals(modelo)), 3)
+```
+
+[En R, `lm(y ~ x)` ajusta la recta; `fitted()` y `residuals()` dan $\hat{y}_i$ y $e_i$. Más formas de ajustar una recta en la [sección de mínimos cuadrados](https://ems270900.github.io/Libro_Estad-stica/25-regresion_simple.html#sec-rls-mco).]{.nota}
+
+# 7.3 Qué tan buena es la recta: ajuste, pruebas y predicción {#clase3 .separador background-color="#0f5560"}
+
+Capítulo 25 del libro
+
+## Qué se pregunta después de tener la recta
+
+::: {.pregunta}
+La recta existe siempre, aun con datos sin relación. ¿Cómo se sabe si explica bien la velocidad, si la pendiente es real y qué tan precisas son sus predicciones?
+:::
+
+| Pregunta | Herramienta |
+|:--|:--|
+| ¿Cuánto de la variación de $Y$ explica la recta? | Coeficiente de determinación $R^2$ |
+| ¿De qué tamaño es el error típico de la recta? | Error estándar de la estimación $s$ |
+| ¿La pendiente de la población es distinta de cero? | Prueba $t$ o prueba $F$ |
+| ¿Entre qué valores está la pendiente? | Intervalo de confianza para $\beta_1$ |
+| ¿Qué velocidad se espera con $x_0$ veh/km? | Intervalo para la media y de predicción |
+
+## Descomposición de la variación
+
+:::: {.columns}
+::: {.column width="52%"}
+```{r}
+#| fig-width: 6.2
+#| fig-height: 4.6
+#| out-width: "100%"
+#| fig-alt: "Un punto del tramo con tres segmentos verticales: del punto a la media de y (total), de la recta a la media (explicada) y del punto a la recta (residuo)."
+xi <- 60; yi <- 43.7; ai <- fitted(mod_tramo)[8]
+ggplot(tramo, aes(densidad_veh_km, velocidad_km_h)) +
+  geom_hline(yintercept = 54.3, linetype = "dashed", colour = "grey45") +
+  geom_abline(intercept = coef(mod_tramo)[1], slope = coef(mod_tramo)[2], colour = ambar, linewidth = 1.2) +
+  geom_point(colour = "grey70", size = 2.6) +
+  annotate("segment", x = xi - 1.2, xend = xi - 1.2, y = yi, yend = 54.3, colour = petroleo, linewidth = 1.2) +
+  annotate("segment", x = xi + 1.2, xend = xi + 1.2, y = ai, yend = 54.3, colour = serie, linewidth = 1.2) +
+  annotate("segment", x = xi + 1.2, xend = xi + 1.2, y = yi, yend = ai, colour = rojo, linewidth = 1.2) +
+  annotate("point", x = xi, y = yi, colour = petroleo, size = 3.6) +
+  annotate("text", x = xi - 2.5, y = 49, label = "y − ȳ\n(total)", hjust = 1, size = 4.4, colour = petroleo) +
+  annotate("text", x = xi + 2.8, y = 51.8, label = "ŷ − ȳ (explicada)", hjust = 0, size = 4.4, colour = serie) +
+  annotate("text", x = xi + 2.8, y = 41.5, label = "y − ŷ (residuo)", hjust = 0, size = 4.4, colour = rojo) +
+  annotate("text", x = 14, y = 56.5, label = "ȳ = 54.3", hjust = 0, size = 4.2, colour = "grey35") +
+  scale_x_continuous(limits = c(10, 82)) +
+  labs(x = "Densidad x (veh/km)", y = "Velocidad y (km/h)") +
+  tema_s7
+```
+:::
+::: {.column width="48%"}
+Cada dato se aparta de la media $\bar{y}$. Una parte de esa distancia la explica la recta y el resto es residuo. Con los cuadrados sumados:
+
+::: {.formula}
+$$
+\underbrace{\sum (y_i - \bar{y})^2}_{SST} = \underbrace{\sum (\hat{y}_i - \bar{y})^2}_{SSR} + \underbrace{\sum (y_i - \hat{y}_i)^2}_{SSE}
+$$
+:::
+
+- $SST$: variación total de $Y$.
+- $SSR$: variación explicada por la regresión.
+- $SSE$: variación que queda sin explicar.
+
+Tramo: $SST = 2675.920$, $SSE = 34.158$ y $SSR = 2641.762$ (km/h)².
+:::
+::::
+
+## Coeficiente de determinación $R^2$
+
+::: {.formula}
+$$
+R^2 = \frac{SSR}{SST} = 1 - \frac{SSE}{SST}
+$$
+:::
+
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | $R^2 = 2641.762/2675.920$ | 0.987 |
+| 2 | Comprobación: $r^2 = (-0.99360)^2$ | 0.987 |
+
+- La densidad explica el 98.7 % de la variación de la velocidad entre los diez periodos.
+- En la regresión simple con intercepto, $R^2 = r^2$. La correlación conserva el signo; $R^2$ siempre es positivo.
+
+::: {.callout-warning title="Cuidado"}
+Un $R^2$ alto no prueba que la relación sea causal, no garantiza que se cumplan los supuestos (clase 7.5) y no autoriza a predecir fuera del rango de los datos.
+:::
+
+## Error estándar de la estimación
+
+La varianza del error, $\sigma^2$, se estima con el cuadrado medio del error:
+
+::: {.formula}
+$$
+MSE = \frac{SSE}{n - 2} \qquad\qquad s = \sqrt{MSE}
+$$
+:::
+
+- Se divide entre $n - 2$ porque se estimaron dos coeficientes, $b_0$ y $b_1$: se pierden dos grados de libertad.
+- $s$ está en las unidades de $y$ y es el tamaño típico de un residuo.
+
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | $MSE = 34.158/(10 - 2)$ | 4.270 (km/h)² |
+| 2 | $s = \sqrt{4.270}$ | 2.066 km/h |
+
+Lectura: la velocidad de un periodo suele quedar a unos 2 km/h de la recta.
+
+## La pendiente cambia de una muestra a otra
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r}
+#| fig-width: 6.4
+#| fig-height: 4.6
+#| out-width: "100%"
+#| fig-alt: "Veinte rectas grises de muestras simuladas, todas con pendientes parecidas pero distintas, alrededor de la recta de la población en ámbar."
+set.seed(25)
+rectas <- do.call(rbind, lapply(1:20, function(k) {
+  ysim <- 87.45 - 0.789 * x + rnorm(10, 0, 2.07)
+  b <- coef(lm(ysim ~ x)); data.frame(k = k, b0 = b[1], b1 = b[2])
+}))
+ggplot() +
+  geom_abline(data = rectas, aes(intercept = b0, slope = b1), colour = "grey65", linewidth = 0.5) +
+  geom_abline(intercept = 87.45, slope = -0.789, colour = ambar, linewidth = 1.4) +
+  scale_x_continuous(limits = c(10, 80)) + scale_y_continuous(limits = c(20, 85)) +
+  labs(x = "Densidad x (veh/km)", y = "Velocidad (km/h)") +
+  tema_s7
+```
+:::
+::: {.column width="45%"}
+Con otros diez periodos saldría otra recta. El error estándar de la pendiente mide cuánto varía $b_1$:
+
+::: {.formula}
+$$
+SE(b_1) = \frac{s}{\sqrt{S_{xx}}}
+$$
+:::
+
+- Más dispersión de los residuos ($s$ grande): pendiente menos precisa.
+- Valores de $x$ más repartidos ($S_{xx}$ grande): pendiente más precisa. Por eso conviene medir con la vía casi vacía y cerca de la congestión.
+
+[20 muestras simuladas de la recta de la población (ámbar).]{.nota}
+:::
+::::
+
+## Prueba de la pendiente
+
+:::: {.columns}
+::: {.column width="48%"}
+$$
+H_0: \beta_1 = 0 \qquad H_1: \beta_1 \neq 0
+$$
+
+$$
+t = \frac{b_1 - 0}{SE(b_1)} \qquad \text{con } n - 2 \text{ g. l.}
+$$
+
+Si $\beta_1 = 0$, la recta sería horizontal: la densidad no ayudaría a estimar la velocidad.
+
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | $SE(b_1) = 2.0663/\sqrt{4240}$ | 0.03173 |
+| 2 | $t = -0.78934/0.03173$ | $-24.87$ |
+| 3 | $t_{0.025,\,8}$ | 2.306 |
+| 4 | $\lvert t \rvert = 24.87 > 2.306$ | Se rechaza $H_0$ |
+:::
+::: {.column width="52%"}
+```{r}
+#| fig-width: 6
+#| fig-height: 3.8
+#| out-width: "100%"
+#| fig-alt: "Curva t con 8 grados de libertad y las dos colas sombreadas más allá de más y menos 2.306; el estadístico observado, menos 24.87, queda muy lejos a la izquierda, fuera del eje."
+source("../../R/zonas_rechazo.R")
+graf_zona(dist = "t", alternativa = "bilateral", alfa = 0.05, gl = 8, rango = c(-5, 5),
+          eje_x = "Estadístico t con 8 g. l. si H₀ es cierta", tam = 4.2, base = 15) +
+  annotate("label", x = -4.95, y = 0.36, hjust = 0, size = 4.2, label.size = 0.2,
+           label = "t observado = −24.87\n(más a la izquierda)")
+```
+
+Con un nivel de significancia del 5 %, la pendiente es distinta de cero: la densidad sí explica la velocidad media ($p < 0.001$).
+:::
+::::
+
+## Intervalos de confianza para los coeficientes
+
+::: {.formula}
+$$
+b_1 \pm t_{\alpha/2,\,n-2}\,SE(b_1)
+\qquad\qquad
+b_0 \pm t_{\alpha/2,\,n-2}\,SE(b_0), \quad SE(b_0) = s\sqrt{\frac{1}{n} + \frac{\bar{x}^2}{S_{xx}}}
+$$
+:::
+
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | Margen de la pendiente $2.306 \times 0.03173$ | 0.0732 |
+| 2 | Intervalo del 95 % para $\beta_1$: $-0.78934 \pm 0.0732$ | $-0.863$ a $-0.716$ (km/h)/(veh/km) |
+| 3 | $SE(b_0) = 2.0663\sqrt{0.1 + 42^2/4240}$ | 1.484 km/h |
+| 4 | Intervalo del 95 % para $\beta_0$: $87.452 \pm 2.306(1.484)$ | 84.03 a 90.88 km/h |
+
+- Con 95 % de confianza, cada veh/km adicional baja la velocidad media entre 0.72 y 0.86 km/h.
+- El intervalo de la pendiente no contiene el cero: coincide con el rechazo de $H_0: \beta_1 = 0$.
+
+## Cuadro ANOVA de la regresión
+
+La misma prueba se puede hacer comparando la variación explicada con la residual:
+
+:::: {.columns}
+::: {.column width="55%"}
+Forma general:
+
+::: {.tabla-media}
+| Fuente | Suma de cuadrados | g. l. | Cuadrado medio | $F$ |
+|:--|:-:|:-:|:-:|:-:|
+| Regresión | $SSR$ | 1 | $MSR = SSR/1$ | $MSR/MSE$ |
+| Error | $SSE$ | $n - 2$ | $MSE = SSE/(n - 2)$ | |
+| Total | $SST$ | $n - 1$ | | |
+:::
+
+Ejemplo del tramo:
+
+::: {.tabla-media}
+| Fuente | SC (km/h)² | g. l. | CM | $F$ |
+|:--|:-:|:-:|:-:|:-:|
+| Regresión | 2641.762 | 1 | 2641.762 | 618.7 |
+| Error | 34.158 | 8 | 4.270 | |
+| Total | 2675.920 | 9 | | |
+:::
+:::
+::: {.column width="45%"}
+- $H_0: \beta_1 = 0$ contra $H_1: \beta_1 \neq 0$.
+- $F = 2641.762/4.270 = 618.7$.
+- Valor crítico $F_{0.05;\,1,\,8} = 5.32$ (apéndice A). Como $618.7 > 5.32$, se rechaza $H_0$.
+- En la regresión simple, $F = t^2$: $(-24.87)^2 = 618.7$. Las dos pruebas siempre coinciden.
+- La prueba $F$ es de una cola (derecha): un $F$ grande dice que la recta explica mucho más que el ruido.
+:::
+::::
+
+## Estimar la media y predecir un periodo
+
+::: {.pregunta}
+Con 40 veh/km, ¿qué velocidad se espera? ¿Es lo mismo la velocidad media de todos los periodos con 40 veh/km que la de un periodo en particular?
+:::
+
+El valor central es el mismo: $\hat{y}_0 = 87.452 - 0.78934(40) = 55.88$ km/h. La incertidumbre no:
+
+::: {.formula}
+$$
+\text{Media:}\quad \hat{y}_0 \pm t_{\alpha/2,\,n-2}\; s\sqrt{\frac{1}{n} + \frac{(x_0 - \bar{x})^2}{S_{xx}}}
+\qquad
+\text{Un periodo:}\quad \hat{y}_0 \pm t_{\alpha/2,\,n-2}\; s\sqrt{1 + \frac{1}{n} + \frac{(x_0 - \bar{x})^2}{S_{xx}}}
+$$
+:::
+
+- $x_0$: valor del predictor donde se estima (40 veh/km); $\bar{x} = 42$ veh/km y $S_{xx} = 4240$ (veh/km)².
+- $s = 2.0663$ km/h es el error estándar de la estimación y $t_{0.025,\,8} = 2.306$.
+- El 1 dentro de la raíz del segundo intervalo agrega la variación propia de un periodo.
+
+## Media y periodo: cálculo paso a paso
+
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | $(40 - 42)^2/4240$ | 0.00094 |
+| 2 | Media: $2.0663\sqrt{0.1 + 0.00094}$ y margen $\times 2.306$ | 0.657 y 1.51 km/h |
+| 3 | Intervalo de confianza del 95 % para la velocidad media | 54.36 a 57.39 km/h |
+| 4 | Un periodo: $2.0663\sqrt{1 + 0.1 + 0.00094}$ y margen $\times 2.306$ | 2.168 y 5.00 km/h |
+| 5 | Intervalo de predicción del 95 % para un periodo | 50.88 a 60.88 km/h |
+
+## Dos bandas con significados distintos
+
+:::: {.columns}
+::: {.column width="58%"}
+```{r}
+#| fig-width: 6.8
+#| fig-height: 4.8
+#| out-width: "100%"
+#| fig-alt: "Los diez puntos con la recta, una banda angosta alrededor de la recta (media) que se abre en los extremos, y una banda ancha (predicción) que contiene casi todos los puntos."
+rej <- data.frame(densidad_veh_km = seq(8, 80, length.out = 150))
+pm <- predict(mod_tramo, rej, interval = "confidence")
+pp <- predict(mod_tramo, rej, interval = "prediction")
+bandas <- cbind(rej, pm, lp = pp[, "lwr"], up = pp[, "upr"])
+ggplot(bandas, aes(densidad_veh_km)) +
+  geom_ribbon(aes(ymin = lp, ymax = up), fill = naranja, alpha = 0.25) +
+  geom_ribbon(aes(ymin = lwr, ymax = upr), fill = serie, alpha = 0.45) +
+  geom_line(aes(y = fit), colour = petroleo, linewidth = 1.1) +
+  geom_point(data = tramo, aes(densidad_veh_km, velocidad_km_h), colour = petroleo, size = 2.8) +
+  annotate("text", x = 64, y = 56, label = "Predicción de\nun periodo", colour = "#8a5a00", size = 4.4) +
+  annotate("text", x = 24, y = 58, label = "Velocidad\nmedia", colour = petroleo, size = 4.4) +
+  annotate("segment", x = 26, xend = 30, y = 61.5, yend = 64, colour = petroleo) +
+  labs(x = "Densidad x (veh/km)", y = "Velocidad (km/h)") +
+  tema_s7
+```
+:::
+::: {.column width="42%"}
+- La banda angosta (intervalo de confianza) dice dónde está la recta de la población: la velocidad media.
+- La banda ancha (intervalo de predicción) dice dónde caerá un periodo nuevo. Suma la incertidumbre de la recta y la dispersión de cada dato: el "1 +" de la fórmula.
+- Las dos bandas se abren en los extremos: lejos de $\bar{x} = 42$ la recta es menos segura.
+
+[En R: `predict(modelo, nuevos, interval = "confidence")` o `interval = "prediction"`.]{.nota}
+:::
+::::
+
+## Extrapolación
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r}
+#| fig-width: 6.4
+#| fig-height: 4.6
+#| out-width: "100%"
+#| fig-alt: "Seis puntos en línea recta hasta 60 kN en una zona sombreada; más allá, una curva ámbar que sube cada vez más rápido y una recta punteada que queda muy por debajo."
+viga <- data.frame(carga = c(10, 20, 30, 40, 50, 60), deflexion = c(0.8, 1.6, 2.5, 3.1, 4.1, 4.9))
+mod_viga <- lm(deflexion ~ carga, data = viga)
+real <- data.frame(carga = seq(0, 100, 1))
+real$deflexion <- ifelse(real$carga <= 60, 0.082 * real$carga, 4.92 + 0.14 * (real$carga - 60) + 0.003 * (real$carga - 60)^2)
+recta <- data.frame(carga = seq(60, 100, 1)); recta$deflexion <- predict(mod_viga, recta)
+ggplot() +
+  annotate("rect", xmin = 10, xmax = 60, ymin = -Inf, ymax = Inf, fill = "#dcecef", alpha = 0.8) +
+  geom_line(data = real, aes(carga, deflexion), colour = naranja, linewidth = 1.2) +
+  geom_line(data = recta, aes(carga, deflexion), colour = petroleo, linetype = "dashed", linewidth = 1.1) +
+  geom_point(data = viga, aes(carga, deflexion), size = 3, colour = petroleo) +
+  annotate("text", x = 35, y = 15, label = "Rango ensayado", size = 4.6) +
+  annotate("text", x = 80, y = 16.5, label = "Comportamiento real\ndespués de fisurar", size = 4.2, colour = "#8a5a00") +
+  annotate("text", x = 84, y = 5.2, label = "Recta extrapolada", size = 4.2, colour = petroleo) +
+  labs(x = "Carga aplicada (kN)", y = "Deflexión al centro (mm)") +
+  tema_s7
+```
+:::
+::: {.column width="45%"}
+Usar la recta fuera del rango de $x$ en que se ajustó es extrapolar.
+
+- Una viga hipotética se ensayó de 10 a 60 kN, en su rango elástico, y la deflexión siguió una recta.
+- Después de fisurarse, la viga pierde rigidez: la recta subestima mucho la deflexión con 90 kN.
+- En el tramo, 120 veh/km darían una velocidad negativa, que es imposible.
+
+::: {.idea}
+Un $R^2$ de 0.99 no autoriza a extrapolar. Fuera del rango hay que ensayar o usar un modelo físico.
+:::
+:::
+::::
+
+## Cómo leer la salida de R
+
+```{r}
+#| echo: true
+modelo <- lm(velocidad_km_h ~ densidad_veh_km, data = tramo)
+summary(modelo)$coefficients     # b, SE(b), t y valor p de cada coeficiente
+c(R2 = summary(modelo)$r.squared, s = sigma(modelo))
+confint(modelo)                  # intervalos del 95 % para beta0 y beta1
+predict(modelo, data.frame(densidad_veh_km = 40), interval = "prediction")
+```
+
+[Cada número coincide con los cálculos a mano de esta clase. Guía completa de `summary()` en la [sección del libro](https://ems270900.github.io/Libro_Estad-stica/25-regresion_simple.html#sec-rls-summary).]{.nota}
+
+# 7.4 Regresión lineal múltiple {#clase4 .separador background-color="#0f5560"}
+
+Capítulo 26 del libro
+
+## Qué es y para qué sirve
+
+::: {.pregunta}
+El asentamiento de un relleno depende de su altura, pero también del espesor de la arcilla que tiene debajo. ¿Cómo se estima el efecto de cada uno a la vez?
+:::
+
+- La regresión múltiple explica una respuesta con dos o más predictores:
+
+$$
+Y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \cdots + \beta_p x_{ip} + \varepsilon_i
+$$
+
+- $p$ es el número de predictores; $x_{ij}$ es el valor del predictor $j$ en la observación $i$.
+- Sirve para separar efectos que actúan juntos, para predecir mejor y para controlar variables de confusión (clase 7.1).
+
+::: {.idea}
+Hacer una regresión simple con cada predictor por separado no es lo mismo: si los predictores están relacionados entre sí, cada recta simple mezcla el efecto de los dos.
+:::
+
+## Cómo se interpreta un coeficiente
+
+En el modelo $\hat{y} = b_0 + b_1 x_1 + b_2 x_2$:
+
+- $b_1$ es el cambio esperado de $Y$ por cada unidad de $x_1$, manteniendo constante $x_2$.
+- $b_2$ es el cambio esperado de $Y$ por cada unidad de $x_2$, manteniendo constante $x_1$.
+- Por eso se llaman coeficientes parciales.
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r}
+#| fig-width: 6.4
+#| fig-height: 3.9
+#| out-width: "100%"
+#| fig-alt: "Tres rectas paralelas de asentamiento contra altura del relleno, una para cada espesor de arcilla: 3, 5 y 7 m; los puntos de cada espesor están sobre su recta."
+b <- coef(mod_relleno)
+cortes <- expand.grid(altura = seq(1.5, 6.5, length.out = 50), espesor = c(3, 5, 7))
+cortes$y <- b[1] + b[2] * cortes$altura + b[3] * cortes$espesor
+ggplot() +
+  geom_line(data = cortes, aes(altura, y, colour = factor(espesor)), linewidth = 1.2) +
+  geom_point(data = relleno, aes(altura_relleno_m, asentamiento_mm, colour = factor(espesor_arcilla_m)), size = 3) +
+  scale_colour_manual(values = c(serie, naranja, petroleo), name = "Espesor de\narcilla (m)") +
+  labs(x = "Altura del relleno x₁ (m)", y = "Asentamiento y (mm)") +
+  tema_s7
+```
+:::
+::: {.column width="45%"}
+Con dos predictores la ecuación es un plano. Cortado en cada espesor de arcilla, el plano da rectas paralelas:
+
+- La pendiente de cada recta es $b_1$.
+- La separación entre rectas es $b_2$ por cada metro de arcilla.
+:::
+::::
+
+## Ejemplo: asentamiento de un relleno
+
+:::: {.columns}
+::: {.column width="40%"}
+Rellenos de 2, 4 y 6 m sobre arcilla de 3, 5 y 7 m, en las nueve combinaciones (datos hipotéticos).
+
+- $x_1$: altura del relleno (m).
+- $x_2$: espesor de arcilla (m).
+- $y$: asentamiento al final de la construcción (mm).
+
+`r boton_csv("../../datos/asentamiento_relleno_hipotetico.csv")`
+:::
+::: {.column width="60%"}
+::: {.tabla-media}
+```{r}
+#| results: asis
+enc <- c("| $i$ | $x_1$ | $x_2$ | $y$ | $x_1^2$ | $x_2^2$ | $x_1x_2$ | $x_1y$ | $x_2y$ |",
+    "|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|")
+r <- relleno; x1 <- r$altura_relleno_m; x2 <- r$espesor_arcilla_m; yy <- r$asentamiento_mm
+cat(enc, sprintf("| %d | %d | %d | %d | %d | %d | %d | %d | %d |", 1:9, x1, x2, yy, x1^2, x2^2, x1 * x2, x1 * yy, x2 * yy), sprintf("| **Suma** | **%d** | **%d** | **%d** | **%d** | **%d** | **%d** | **%d** | **%d** |",
+            sum(x1), sum(x2), sum(yy), sum(x1^2), sum(x2^2), sum(x1 * x2), sum(x1 * yy), sum(x2 * yy)), sep = "\n")
+```
+:::
+:::
+::::
+
+[Las sumas de la última fila son las que piden las ecuaciones normales de la diapositiva siguiente.]{.nota}
+
+## Ecuaciones normales con dos predictores
+
+Igual que en la regresión simple, se deriva $SSE$ con respecto a $b_0$, $b_1$ y $b_2$ y se iguala a cero. Resultan tres ecuaciones [@montgomery2012introduction, cap. 3]:
+
+:::: {.columns}
+::: {.column width="52%"}
+$$
+\begin{aligned}
+\textstyle\sum y &= n\,b_0 + b_1 \textstyle\sum x_1 + b_2 \textstyle\sum x_2 \\
+\textstyle\sum x_1 y &= b_0 \textstyle\sum x_1 + b_1 \textstyle\sum x_1^2 + b_2 \textstyle\sum x_1 x_2 \\
+\textstyle\sum x_2 y &= b_0 \textstyle\sum x_2 + b_1 \textstyle\sum x_1 x_2 + b_2 \textstyle\sum x_2^2
+\end{aligned}
+$$
+:::
+::: {.column width="48%"}
+Con las sumas del relleno:
+
+$$
+\begin{aligned}
+9\,b_0 + 36\,b_1 + 45\,b_2 &= 448 \\
+36\,b_0 + 168\,b_1 + 180\,b_2 &= 1936 \\
+45\,b_0 + 180\,b_1 + 249\,b_2 &= 2336
+\end{aligned}
+$$
+:::
+::::
+
+Es un sistema de tres ecuaciones con tres incógnitas. Se resuelve por eliminación (Gauss-Jordan) o por sustitución.
+
+## Solución del sistema por eliminación
+
+| Paso | Operación | Resultado |
+|:-:|:--|:--|
+| 1 | Ecuación 2 menos 4 veces la ecuación 1: $(36 - 36)b_0 + (168 - 144)b_1 + (180 - 180)b_2 = 1936 - 1792$ | $24\,b_1 = 144$ |
+| 2 | Despejar | $b_1 = 6$ mm/m |
+| 3 | Ecuación 3 menos 5 veces la ecuación 1: $(45 - 45)b_0 + (180 - 180)b_1 + (249 - 225)b_2 = 2336 - 2240$ | $24\,b_2 = 96$ |
+| 4 | Despejar | $b_2 = 4$ mm/m |
+| 5 | Sustituir en la ecuación 1: $9\,b_0 + 36(6) + 45(4) = 448$ | $b_0 = 52/9 = 5.778$ mm |
+
+::: {.idea}
+Modelo estimado: $\hat{y} = 5.778 + 6\,x_1 + 4\,x_2$. Con el espesor de arcilla fijo, cada metro de relleno agrega 6 mm de asentamiento; con la altura fija, cada metro de arcilla agrega 4 mm.
+:::
+
+[El intercepto (5.8 mm con altura y espesor nulos) está fuera del rango ensayado y no tiene sentido físico. Las dos eliminaciones salieron tan limpias porque el diseño es completo: cada altura se ensayó con cada espesor.]{.nota}
+
+## La regresión con matrices: vectores y matriz de diseño
+
+Con más de dos predictores las ecuaciones normales a mano se vuelven largas. El álgebra lineal escribe el modelo para todas las observaciones en una línea.
+
+:::: {.columns}
+::: {.column width="55%"}
+$$
+\mathbf{y} = \begin{bmatrix} 30 \\ 37 \\ 47 \\ \vdots \\ 70 \end{bmatrix}
+\qquad
+\mathbf{X} = \begin{bmatrix} 1 & 2 & 3 \\ 1 & 2 & 5 \\ 1 & 2 & 7 \\ \vdots & \vdots & \vdots \\ 1 & 6 & 7 \end{bmatrix}
+\qquad
+\mathbf{b} = \begin{bmatrix} b_0 \\ b_1 \\ b_2 \end{bmatrix}
+$$
+:::
+::: {.column width="45%"}
+- Un vector es una lista de números en columna. $\mathbf{y}$ tiene las nueve respuestas.
+- Una matriz es un cuadro de números. $\mathbf{X}$, la matriz de diseño, tiene una fila por observación.
+- La primera columna de $\mathbf{X}$ son unos: produce el intercepto. Las otras son $x_1$ y $x_2$.
+- $\mathbf{b}$ reúne los coeficientes.
+:::
+::::
+
+Una fila de $\mathbf{X}$ por $\mathbf{b}$ es un valor ajustado: $1 \cdot b_0 + 2\,b_1 + 3\,b_2 = \hat{y}_1$. Todas las filas a la vez:
+
+::: {.formula}
+$$
+\hat{\mathbf{y}} = \mathbf{X}\,\mathbf{b} \qquad\qquad \mathbf{y} = \mathbf{X}\,\mathbf{b} + \mathbf{e} \qquad\qquad \mathbf{e} = \mathbf{y} - \mathbf{X}\,\mathbf{b}
+$$
+:::
+
+## La regresión como una proyección
+
+:::: {.columns}
+::: {.column width="50%"}
+```{r}
+#| fig-width: 5.6
+#| fig-height: 4.6
+#| out-width: "100%"
+#| fig-alt: "Esquema: un plano inclinado que representa todo lo que el modelo puede producir; desde el origen sale el vector y, que queda fuera del plano, y el vector y gorro, su sombra perpendicular sobre el plano; el residuo e une las puntas y forma un ángulo recto con el plano."
+source("../../R/diagramas.R")
+dg_proyeccion(titulo = "La regresión como proyección perpendicular")
+```
+:::
+::: {.column width="50%"}
+1. Las columnas de $\mathbf{X}$ forman un "plano": todos los $\hat{\mathbf{y}}$ que el modelo puede producir, cambiando $\mathbf{b}$.
+2. El vector observado $\mathbf{y}$ casi nunca está en ese plano.
+3. Mínimos cuadrados busca el punto del plano más cercano a $\mathbf{y}$. La distancia se mide con la norma: $\lVert \mathbf{e} \rVert = \sqrt{\sum e_i^2}$, así que $SSE = \lVert \mathbf{e} \rVert^2$.
+4. El punto más cercano es la sombra perpendicular de $\mathbf{y}$: el residuo forma un ángulo recto con el plano.
+
+[Esquema. Con $n$ observaciones el espacio tiene $n$ dimensiones y no se puede dibujar, pero la idea es la misma.]{.nota}
+:::
+::::
+
+## El ángulo recto da la solución
+
+Que el residuo sea perpendicular a cada columna de $\mathbf{X}$ se escribe $\mathbf{X}^{\mathsf T}\mathbf{e} = \mathbf{0}$, donde $\mathbf{X}^{\mathsf T}$ es la transpuesta (las filas pasan a ser columnas).
+
+| Paso | Expresión | Qué se hizo |
+|:-:|:--|:--|
+| 1 | $\mathbf{X}^{\mathsf T}\mathbf{e} = \mathbf{0}$ | Condición de perpendicularidad |
+| 2 | $\mathbf{X}^{\mathsf T}(\mathbf{y} - \mathbf{X}\mathbf{b}) = \mathbf{0}$ | Se sustituye $\mathbf{e} = \mathbf{y} - \mathbf{X}\mathbf{b}$ |
+| 3 | $\left(\mathbf{X}^{\mathsf T}\mathbf{X}\right)\mathbf{b} = \mathbf{X}^{\mathsf T}\mathbf{y}$ | Ecuaciones normales en forma matricial |
+| 4 | $\mathbf{b} = \left(\mathbf{X}^{\mathsf T}\mathbf{X}\right)^{-1}\mathbf{X}^{\mathsf T}\mathbf{y}$ | Si $\mathbf{X}^{\mathsf T}\mathbf{X}$ tiene inversa |
+
+- Como la primera columna de $\mathbf{X}$ son unos, la perpendicularidad da $\sum e_i = 0$; con la columna de $x$ da $\sum x_i e_i = 0$. Son las propiedades de la clase 7.2.
+- $\mathbf{X}^{\mathsf T}\mathbf{X}$ del relleno es exactamente la matriz de coeficientes del sistema que se resolvió a mano.
+- La fórmula sirve igual para 1, 2 o 20 predictores; a mano no hace falta invertir la matriz: basta resolver el sistema.
+
+## Calidad del ajuste y prueba global
+
+$SST = SSR + SSE$ sigue igual. Cambian los grados de libertad: $p$ para la regresión y $n - p - 1$ para el error.
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.tabla-media}
+| Fuente | SC (mm²) | g. l. | CM | $F$ |
+|:--|:-:|:-:|:-:|:-:|
+| Regresión | 1248.000 | $p = 2$ | 624.0 | 673.9 |
+| Error | 5.556 | $9 - 2 - 1 = 6$ | 0.926 | |
+| Total | 1253.556 | 8 | | |
+:::
+
+$$
+H_0: \beta_1 = \beta_2 = 0 \qquad H_1: \text{al menos un } \beta_j \neq 0
+$$
+
+$F_{0.05;\,2,\,6} = 5.14$. Como $673.9 > 5.14$, se rechaza $H_0$: al menos un predictor explica el asentamiento.
+:::
+::: {.column width="48%"}
+**$R^2$ y $R^2$ ajustado**
+
+$$
+R^2 = \frac{1248}{1253.556} = 0.9956
+$$
+
+$$
+R^2_{\text{aj}} = 1 - \frac{SSE/(n - p - 1)}{SST/(n - 1)} = 1 - \frac{0.926}{156.69} = 0.9941
+$$
+
+$R^2$ nunca baja al agregar un predictor, aunque sea ruido. $R^2_{\text{aj}}$ cobra un grado de libertad por cada coeficiente: si el predictor nuevo no aporta, baja. Se usa para comparar modelos con distinto número de predictores.
+:::
+::::
+
+## Pruebas para cada coeficiente
+
+La prueba global no dice cuál predictor aporta. Para cada uno:
+
+$$
+H_0: \beta_j = 0 \qquad t = \frac{b_j}{SE(b_j)} \qquad SE(b_j) = \sqrt{MSE \cdot C_{jj}} \qquad n - p - 1 \text{ g. l.}
+$$
+
+$C_{jj}$ es el elemento $j$ de la diagonal de $\left(\mathbf{X}^{\mathsf T}\mathbf{X}\right)^{-1}$, contando desde 0 para el intercepto.
+
+| Coeficiente | $b_j$ | $C_{jj}$ | $SE(b_j)$ | $t$ | ¿$\lvert t \rvert > t_{0.025,\,6} = 2.447$? |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $\beta_0$ | 5.778 | 1.8194 | 1.298 | 4.45 | Sí |
+| $\beta_1$ (altura) | 6 | 0.041667 | 0.1964 | 30.55 | Sí |
+| $\beta_2$ (espesor) | 4 | 0.041667 | 0.1964 | 20.37 | Sí |
+
+::: {.callout-warning title="Cuidado"}
+La prueba de un coeficiente es parcial: pregunta si $x_j$ aporta además de los otros predictores del modelo. Si se quita o se agrega un predictor, el coeficiente, su error estándar y su valor $p$ cambian.
+:::
+
+## Multicolinealidad
+
+::: {.pregunta}
+¿Qué pasa si dos predictores dicen casi lo mismo, como el área de una cuenca y la longitud de su cauce principal al estimar un caudal?
+:::
+
+- Hay multicolinealidad cuando dos o más predictores están muy relacionados entre sí.
+- Los coeficientes se vuelven inestables: errores estándar grandes, signos raros, valores que cambian mucho al quitar un dato.
+- El modelo puede predecir bien y, aun así, no permitir separar el efecto de cada predictor.
+- Se mide con el factor de inflación de la varianza: $VIF_j = 1/(1 - R_j^2)$, donde $R_j^2$ es el $R^2$ de $x_j$ contra los demás predictores. Un $VIF$ mayor que 10 es señal de alarma [@montgomery2012introduction, cap. 9].
+
+::: {.idea}
+La multicolinealidad es una relación entre predictores. La independencia (clase 7.5) es una condición de los errores. Son problemas distintos.
+:::
+
+[Ejemplo con el $VIF$ y cómo se ve en los coeficientes: [sección de multicolinealidad](https://ems270900.github.io/Libro_Estad-stica/26-regresion_multiple.html#sec-rlm-multicolinealidad).]{.nota}
+
+## Predictores categóricos e interacción
+
+:::: {.columns}
+::: {.column width="50%"}
+**Predictor categórico.** Una variable como "con aditivo / sin aditivo" entra con una variable indicadora $d$ que vale 1 o 0:
+
+$$
+\hat{y} = b_0 + b_1 x + b_2\,d
+$$
+
+$b_2$ es la diferencia media entre los dos grupos con el mismo $x$: dos rectas paralelas. Con $k$ categorías se usan $k - 1$ indicadoras.
+
+**Interacción.** Si el efecto de $x_1$ cambia según $x_2$:
+
+$$
+\hat{y} = b_0 + b_1 x_1 + b_2 x_2 + b_3\, x_1 x_2
+$$
+
+La pendiente de $x_1$ ya no es $b_1$ sino $b_1 + b_3 x_2$.
+:::
+::: {.column width="50%"}
+```{r}
+#| fig-width: 5.6
+#| fig-height: 4.4
+#| out-width: "100%"
+#| fig-alt: "Izquierda: dos rectas paralelas (sin interacción). Derecha: dos rectas que se separan cada vez más (con interacción)."
+inter <- expand.grid(x1 = seq(0, 10, length.out = 50), grupo = c("x₂ bajo", "x₂ alto"), caso = c("Sin interacción", "Con interacción"))
+inter$y <- with(inter, 20 + 2 * x1 + ifelse(grupo == "x₂ alto", 5, 0) +
+                  ifelse(caso == "Con interacción" & grupo == "x₂ alto", 1.5 * x1, 0))
+inter$caso <- factor(inter$caso, levels = c("Sin interacción", "Con interacción"))
+ggplot(inter, aes(x1, y, colour = grupo)) +
+  geom_line(linewidth = 1.3) +
+  facet_wrap(~caso, ncol = 1) +
+  scale_colour_manual(values = c(serie, naranja), name = NULL) +
+  labs(x = "x₁", y = "Respuesta esperada") +
+  tema_s7 + theme(legend.position = "top")
+```
+:::
+::::
+
+[Ejemplos en las secciones de [predictores categóricos](https://ems270900.github.io/Libro_Estad-stica/26-regresion_multiple.html#sec-rlm-categoricos) y de [interacción](https://ems270900.github.io/Libro_Estad-stica/26-regresion_multiple.html#sec-rlm-interaccion), con un interactivo.]{.nota}
+
+## La regresión múltiple en R
+
+```{r}
+#| echo: true
+modelo <- lm(asentamiento_mm ~ altura_relleno_m + espesor_arcilla_m, data = relleno)
+
+# Forma matricial: b = (X'X)^-1 X'y
+X <- model.matrix(modelo)
+y <- relleno$asentamiento_mm
+solve(t(X) %*% X) %*% t(X) %*% y
+
+summary(modelo)$coefficients            # b, SE, t y valor p de cada coeficiente
+c(R2 = summary(modelo)$r.squared, R2_aj = summary(modelo)$adj.r.squared)
+```
+
+[`t()` transpone, `%*%` multiplica matrices y `solve()` invierte. Para el $VIF$: `car::vif(modelo)`.]{.nota}
+
+# 7.5 Supuestos, diagnóstico y medidas remediales {#clase5 .separador background-color="#0f5560"}
+
+Capítulo 27 del libro
+
+## Qué es el diagnóstico y para qué sirve
+
+::: {.pregunta}
+La recta del tramo tiene $R^2 = 0.987$ y una pendiente muy significativa. ¿Se puede confiar en sus intervalos y predicciones?
+:::
+
+- Las pruebas $t$ y $F$ y los intervalos de las clases 7.3 y 7.4 se apoyan en supuestos sobre los errores.
+- Si los supuestos no se cumplen, los coeficientes pueden seguir describiendo la tendencia, pero los valores $p$ y los intervalos dejan de ser confiables.
+- El diagnóstico revisa los supuestos con los residuos, que son la versión observable de los errores.
+
+::: {.idea}
+Primero se ajusta, luego se diagnostica y solo después se hace inferencia. Un modelo sin diagnóstico es un modelo a medias.
+:::
+
+## Los supuestos del modelo lineal
+
+| Supuesto | Qué dice | Qué pasa si falla |
+|:--|:--|:--|
+| Linealidad | La media de $Y$ sigue una recta (o un plano) en los predictores | Predicciones sesgadas en partes del rango |
+| Independencia | Un error no da información sobre otro | Errores estándar demasiado pequeños: falsa precisión |
+| Varianza constante | Los errores tienen la misma varianza $\sigma^2$ para todo $x$ | Intervalos muy anchos en una zona y muy angostos en otra |
+| Normalidad | Los errores siguen una distribución normal con media 0 | Pruebas e intervalos poco exactos con muestras pequeñas |
+
+- El orden importa: linealidad e independencia son los más graves; la normalidad es el menos grave con muestras grandes.
+- Los supuestos son sobre los errores $\varepsilon_i$, no sobre $Y$ ni sobre $X$. Un $Y$ asimétrico puede tener errores normales.
+
+[Detalle en la [sección de supuestos](https://ems270900.github.io/Libro_Estad-stica/27-diagnostico_regresion.html#sec-diag-supuestos) [@montgomery2012introduction, cap. 4].]{.nota}
+
+## Cómo se ven los problemas en los residuos
+
+```{r}
+#| fig-width: 12
+#| fig-height: 3.3
+#| out-width: "100%"
+#| fig-alt: "Cuatro gráficos de residuos contra valores ajustados: una nube sin forma alrededor de cero, una U, un embudo que se abre y una nube con un punto muy alejado."
+set.seed(119)
+aj <- seq(10, 90, length.out = 45)
+patrones <- rbind(
+  data.frame(aj = aj, e = rnorm(45, 0, 5), caso = "Adecuado"),
+  data.frame(aj = aj, e = 0.012 * (aj - 50)^2 - 9 + rnorm(45, 0, 2.8), caso = "Curvatura"),
+  data.frame(aj = aj, e = rnorm(45, 0, seq(1.2, 10, length.out = 45)), caso = "Embudo"),
+  data.frame(aj = aj, e = c(rnorm(44, 0, 4), 23), caso = "Punto aislado")
+)
+patrones$caso <- factor(patrones$caso, levels = c("Adecuado", "Curvatura", "Embudo", "Punto aislado"))
+ggplot(patrones, aes(aj, e)) +
+  geom_hline(yintercept = 0, colour = ambar, linewidth = 0.9) +
+  geom_point(colour = serie, size = 2) +
+  facet_wrap(~caso, nrow = 1, scales = "free_y") +
+  labs(x = "Valor ajustado ŷ", y = "Residuo e") +
+  tema_s7
+```
+
+| Patrón | Problema probable |
+|:--|:--|
+| Nube sin forma alrededor de cero, de ancho parejo | Ninguno: es lo que se espera |
+| Curva (U o U invertida) | Falta de linealidad: el modelo necesita otra forma |
+| Embudo que se abre o se cierra | Varianza no constante (heterocedasticidad) |
+| Un punto muy alejado | Valor atípico: revisar el dato |
+
+[Datos simulados.]{.nota}
+
+## Los cuatro gráficos de diagnóstico
+
+:::: {.columns}
+::: {.column width="58%"}
+```{r}
+#| fig-width: 6.8
+#| fig-height: 5
+#| out-width: "100%"
+#| fig-alt: "Cuatro gráficos del modelo del tramo: residuos contra ajustados sin patrón claro, gráfico cuantil-cuantil con puntos cerca de la recta, residuos contra la densidad y residuos en el orden de los periodos."
+dg <- data.frame(aj = fitted(mod_tramo), e = residuals(mod_tramo), r = rstandard(mod_tramo), x = x, orden = 1:10)
+dg$teo <- qnorm(ppoints(10))[rank(dg$r)]
+p1 <- ggplot(dg, aes(aj, e)) + geom_hline(yintercept = 0, colour = ambar) + geom_point(colour = serie, size = 2.4) +
+  labs(x = "Ajustado (km/h)", y = "Residuo", title = "Residuos y ajustados") + tema_s7 + theme(plot.title = element_text(size = 13))
+p2 <- ggplot(dg, aes(teo, r)) + geom_abline(colour = ambar) + geom_point(colour = serie, size = 2.4) +
+  labs(x = "Cuantil normal", y = "Residuo estandarizado", title = "Cuantil-cuantil") + tema_s7 + theme(plot.title = element_text(size = 13))
+p3 <- ggplot(dg, aes(x, e)) + geom_hline(yintercept = 0, colour = ambar) + geom_point(colour = serie, size = 2.4) +
+  labs(x = "Densidad (veh/km)", y = "Residuo", title = "Residuos y predictor") + tema_s7 + theme(plot.title = element_text(size = 13))
+p4 <- ggplot(dg, aes(orden, e)) + geom_hline(yintercept = 0, colour = ambar) + geom_line(colour = "grey70") + geom_point(colour = serie, size = 2.4) +
+  labs(x = "Orden del periodo", y = "Residuo", title = "Residuos en orden") + tema_s7 + theme(plot.title = element_text(size = 13))
+(p1 | p2) / (p3 | p4)
+```
+:::
+::: {.column width="42%"}
+Modelo del tramo:
+
+1. **Residuos contra ajustados**: linealidad y varianza constante.
+2. **Cuantil-cuantil (QQ)**: normalidad. Los puntos deben seguir la recta.
+3. **Residuos contra cada predictor**: curvaturas ligadas a ese predictor.
+4. **Residuos en el orden de toma**: independencia. Rachas largas del mismo signo indican dependencia.
+
+Con diez puntos no se ve ningún patrón fuerte: el modelo es razonable.
+:::
+::::
+
+[En R: `plot(modelo)`. Pruebas formales (Shapiro-Wilk, Breusch-Pagan, Durbin-Watson) en la [sección del libro](https://ems270900.github.io/Libro_Estad-stica/27-diagnostico_regresion.html#sec-diag-pruebas).]{.nota}
+
+## Atípicos, apalancamiento e influencia
+
+```{r}
+#| fig-width: 12
+#| fig-height: 3.7
+#| out-width: "100%"
+#| fig-alt: "Tres paneles: A, un punto muy arriba de la recta en el centro de los datos; B, un punto muy a la derecha pero sobre la recta; C, un punto muy a la derecha y muy arriba que inclina la recta, con la recta original punteada."
+base <- data.frame(x = 1:12, y = 10 + 2 * (1:12) + c(-1.8, 1.1, -0.8, 1.5, -1.1, 0.6, 1.3, -0.5, 0.9, -1.4, 0.4, 1.0))
+panel <- function(extra, titulo) {
+  d <- rbind(base, extra)
+  ggplot(d, aes(x, y)) +
+    geom_smooth(data = base, method = "lm", formula = y ~ x, se = FALSE, colour = "grey55", linetype = "dashed", linewidth = 0.8, fullrange = TRUE) +
+    geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = ambar, linewidth = 1.1, fullrange = TRUE) +
+    geom_point(data = base, colour = serie, size = 2.4) +
+    geom_point(data = extra, colour = rojo, size = 4) +
+    coord_cartesian(xlim = c(0, 23), ylim = c(5, 75)) +
+    labs(title = titulo, x = "x", y = "y") + tema_s7 + theme(plot.title = element_text(size = 14))
+}
+panel(data.frame(x = 7, y = 46), "A. Atípico") | panel(data.frame(x = 22, y = 54), "B. Alto apalancamiento") |
+  panel(data.frame(x = 22, y = 72), "C. Influyente")
+```
+
+- **Atípico (A):** respuesta que no sigue el patrón; residuo grande. Mueve poco la recta porque está en el centro.
+- **Alto apalancamiento (B):** $x$ lejos de los demás. Puede "jalar" la recta, aunque aquí está sobre ella.
+- **Influyente (C):** lejos en $x$ y fuera del patrón. Al quitarlo, la recta cambia mucho.
+
+[Línea punteada: recta sin el punto rojo. Ámbar: con él. Datos simulados.]{.nota}
+
+## Cómo se mide la influencia
+
+| Medida | Fórmula (regresión simple) | Límite usual | Tramo, periodo 8 |
+|:--|:--|:--|--:|
+| Apalancamiento | $h_{ii} = \dfrac{1}{n} + \dfrac{(x_i - \bar{x})^2}{S_{xx}}$ | $h_{ii} > 2(p + 1)/n$ | $0.1 + 324/4240 = 0.176$ |
+| Residuo estandarizado | $r_i = \dfrac{e_i}{s\sqrt{1 - h_{ii}}}$ | $\lvert r_i \rvert > 2$ | $3.608/1.875 = 1.92$ |
+| Distancia de Cook | $D_i = \dfrac{r_i^2}{p + 1}\,\dfrac{h_{ii}}{1 - h_{ii}}$ | $D_i > 1$ | $1.851 \times 0.214 = 0.397$ |
+
+- El periodo 8 es el más influyente del tramo, pero no pasa ningún límite: $h = 0.176 < 0.40$, $|r| = 1.92 < 2$ y $D = 0.397 < 1$.
+- La distancia de Cook [@cook1977detection] combina los dos ingredientes: qué tan lejos está en $x$ y qué tan grande es su residuo.
+
+::: {.idea}
+Un punto influyente no se borra por incomodar. Se confirma en la fuente, se ve si pertenece a la población de interés, se compara el ajuste con y sin él y se informa si las conclusiones dependen de ese punto.
+:::
+
+## Qué es una medida remedial
+
+Una medida remedial ataca la causa del problema que mostró el diagnóstico. Orden de trabajo:
+
+1. Identificar el patrón con los gráficos y con el conocimiento del problema.
+2. Revisar la calidad de los datos y cómo se recolectaron.
+3. Proponer un cambio con una razón técnica, no solo estadística.
+4. Ajustar de nuevo y repetir el diagnóstico.
+
+::: {.callout-warning title="Cuidado"}
+Una transformación o la eliminación de un dato no se aplican de forma automática, ni se prueban varias hasta que una "funcione". Eso es buscar el valor $p$ que conviene.
+:::
+
+## Medida según el problema
+
+::: {.tabla-media}
+| Patrón en el diagnóstico | Causa probable | Medidas razonables |
+|:--|:--|:--|
+| Curvatura en los residuos | La forma del modelo está incompleta | Agregar $x^2$, transformar $x$ (logaritmo, raíz), agregar una variable omitida o una interacción |
+| Embudo | La variabilidad crece con el nivel de la respuesta | Transformar $y$ (logaritmo, raíz, Box-Cox), mínimos cuadrados ponderados o errores estándar robustos |
+| Residuos no normales | Respuesta asimétrica o atípicos | Revisar atípicos y errores de medición; transformar $y$; aumentar $n$ |
+| Rachas en el orden de toma | Errores dependientes (tiempo, espacio, grupos) | Agregar el tiempo, la ubicación o el grupo como predictor; modelos con errores correlacionados |
+| Coeficientes inestables, $VIF$ alto | Predictores redundantes | Dejar uno, combinarlos, centrar antes de crear $x^2$ o interacciones, medir donde los predictores varíen por separado |
+| Un punto con mucha influencia | Error en el dato o un caso distinto | Verificar, comparar con y sin el punto, documentar |
+:::
+
+[Con base en @montgomery2012introduction [cap. 5]. Mínimos cuadrados ponderados: [sección del libro](https://ems270900.github.io/Libro_Estad-stica/27-diagnostico_regresion.html#sec-diag-ponderados).]{.nota}
+
+## Transformaciones frecuentes
+
+"Lineal" se refiere a los coeficientes, no a las variables: un modelo con $\ln x$ o con $x^2$ se ajusta igual que una recta.
+
+::: {.tabla-media}
+| Modelo | Uso frecuente | Lectura de la pendiente |
+|:--|:--|:--|
+| $y = \beta_0 + \beta_1 \ln x$ | Crecimiento rápido al inicio que luego se frena | Al duplicar $x$, $y$ cambia $\beta_1 \ln 2$ unidades |
+| $\ln y = \beta_0 + \beta_1 x$ | Cambios porcentuales; varianza que crece con $y$ | Cada unidad de $x$ multiplica $y$ por $e^{\beta_1}$: un cambio de $100(e^{\beta_1} - 1)$ %, cerca de $100\beta_1$ % si $\beta_1$ es pequeño |
+| $\ln y = \beta_0 + \beta_1 \ln x$ | Relaciones potenciales $y = a\,x^{b}$ (caudal y área de cuenca) | Un aumento de 1 % en $x$ cambia $y$ cerca de $\beta_1$ % |
+| $\sqrt{y} = \beta_0 + \beta_1 x$ | Conteos (fallas, vehículos) | Se interpreta con predicciones |
+| $y = \beta_0 + \beta_1 x + \beta_2 x^2$ | Curva con un máximo o un mínimo (Proctor) | La pendiente cambia con $x$: $\beta_1 + 2\beta_2 x$ |
+:::
+
+[Ejemplo: si $\ln y = 2 + 0.05\,x$, cada unidad de $x$ aumenta $y$ en $100(e^{0.05} - 1) = 5.1$ %, cerca del 5 % que da la aproximación.]{.nota}
+
+## Ejemplo: caudal y área de la cuenca
+
+:::: {.columns}
+::: {.column width="56%"}
+```{r}
+#| fig-width: 6.6
+#| fig-height: 4.0
+#| out-width: "100%"
+#| fig-alt: "Izquierda: residuos del caudal contra el área en forma de embudo que se abre. Derecha: residuos del logaritmo del caudal contra el logaritmo del área, en una banda pareja."
+cu <- read.csv("../../datos/cuencas_caudal_hipoteticas.csv")
+m1 <- lm(caudal_m3s ~ area_km2, data = cu); m2 <- lm(log(caudal_m3s) ~ log(area_km2), data = cu)
+d1 <- data.frame(aj = fitted(m1), e = residuals(m1)); d2 <- data.frame(aj = fitted(m2), e = residuals(m2))
+q1 <- ggplot(d1, aes(aj, e)) + geom_hline(yintercept = 0, colour = ambar) + geom_point(colour = serie, size = 2.4) +
+  labs(x = "Ajustado (m³/s)", y = "Residuo (m³/s)", title = "Q contra A") + tema_s7 + theme(plot.title = element_text(size = 14))
+q2 <- ggplot(d2, aes(aj, e)) + geom_hline(yintercept = 0, colour = ambar) + geom_point(colour = serie, size = 2.4) +
+  labs(x = "Ajustado (ln Q)", y = "Residuo (ln Q)", title = "ln Q contra ln A") + tema_s7 + theme(plot.title = element_text(size = 14))
+q1 | q2
+```
+:::
+::: {.column width="44%"}
+Veinte cuencas hipotéticas, área $A$ (km²) y caudal medio anual $Q$ (m³/s).
+
+::: {.tabla-media}
+| Paso | Resultado |
+|:-:|:--|
+| 1 | $\hat{Q} = 1.39 + 0.0428\,A$, $R^2 = 0.771$, residuos en embudo |
+| 2 | Se transforma: $\widehat{\ln Q} = -2.958 + 0.988 \ln A$, $R^2 = 0.965$ |
+| 3 | Los residuos ya no forman embudo |
+| 4 | $A = 300$ km²: $\widehat{\ln Q} = 2.676$ y $\hat{Q} = e^{2.676} = 14.5$ m³/s |
+:::
+
+Lectura: un aumento de 1 % en el área aumenta el caudal cerca de 0.99 %.
+:::
+::::
+
+[La transformación tiene razón física: el caudal crece como una potencia del área. Box-Cox, que escoge la potencia con los datos: [sección del libro](https://ems270900.github.io/Libro_Estad-stica/27-diagnostico_regresion.html#sec-diag-boxcox).]{.nota}
+
+## Estrategia completa de un análisis de regresión
+
+| Paso | Qué se hace |
+|:-:|:--|
+| 1 | Definir el objetivo, la respuesta y los predictores con base en el conocimiento técnico |
+| 2 | Graficar: dispersión de $y$ contra cada predictor y correlación entre predictores |
+| 3 | Ajustar el modelo: sumas, ecuaciones normales y coeficientes |
+| 4 | Calcular ajustados, residuos, $SSE$, $MSE$ y $R^2$ |
+| 5 | Diagnosticar: gráficos de residuos, atípicos e influencia |
+| 6 | Corregir con criterio y volver al paso 4 |
+| 7 | Hacer inferencia: pruebas, intervalos y predicciones |
+| 8 | Comunicar la ecuación con unidades, incertidumbre, rango de validez y limitaciones |
+
+::: {.idea}
+La inferencia va al final, cuando el diagnóstico es aceptable. Al revés se reportan valores $p$ de un modelo que quizás no sirve.
+:::
+
+## Errores comunes
+
+1. Calcular la correlación o la recta sin graficar los datos.
+2. Leer un $r$ o un $R^2$ alto como prueba de causa y efecto.
+3. Interpretar el intercepto cuando $x = 0$ está fuera del rango o no tiene sentido físico.
+4. Extrapolar fuera del rango de $x$.
+5. Confundir el intervalo para la media con el intervalo de predicción de un dato.
+6. Leer un coeficiente de la regresión múltiple sin decir "manteniendo constantes los demás".
+7. Comparar modelos con distinto número de predictores usando $R^2$ en vez de $R^2_{\text{aj}}$.
+8. Borrar un punto influyente sin revisar de dónde viene.
+9. Probar transformaciones hasta que el valor $p$ salga como se quería.
+
+[Más en las secciones de errores comunes de los capítulos [24](https://ems270900.github.io/Libro_Estad-stica/24-correlacion.html#sec-cor-errores), [25](https://ems270900.github.io/Libro_Estad-stica/25-regresion_simple.html#sec-rls-errores), [26](https://ems270900.github.io/Libro_Estad-stica/26-regresion_multiple.html#sec-rlm-errores) y [27](https://ems270900.github.io/Libro_Estad-stica/27-diagnostico_regresion.html#sec-diag-errores).]{.nota}
+
+# 7.6 Repaso: ejercicios resueltos {#clase6 .separador background-color="#0f5560"}
+
+Capítulos 24 a 27 del libro
+
+## Ejercicio 1: una recta a partir de sumas
+
+:::: {.columns}
+::: {.column width="45%"}
+En seis ensayos de permeabilidad de un suelo se registró $x$, el contenido de finos (%), y $y$, una lectura del ensayo en una escala propia del laboratorio. Datos hipotéticos:
+
+$$
+n = 6,\quad \sum x = 21,\quad \sum y = 72
+$$
+$$
+\sum x^2 = 91,\quad \sum xy = 287,\quad \sum y^2 = 938
+$$
+
+1. Calcule la pendiente y el intercepto.
+2. Escriba la ecuación.
+3. Estime $y$ para $x = 4.5$.
+4. Calcule la correlación.
+:::
+::: {.column width="55%"}
+**Solución:**
+
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | $b_1 = \dfrac{6(287) - (21)(72)}{6(91) - 21^2} = \dfrac{210}{105}$ | 2 |
+| 2 | $\bar{x} = 3.5$, $\bar{y} = 12$; $b_0 = 12 - 2(3.5)$ | 5 |
+| 3 | Ecuación | $\hat{y} = 5 + 2x$ |
+| 4 | $\hat{y}(4.5) = 5 + 2(4.5)$ | 14 |
+| 5 | $6(938) - 72^2 = 444$; $r = \dfrac{210}{\sqrt{105 \times 444}}$ | 0.972 |
+
+[La forma con sumas directas es la más cómoda cuando el enunciado da las sumas y no los datos.]{.nota}
+:::
+::::
+
+## Ejercicio 2: prueba e intervalo para una pendiente
+
+:::: {.columns}
+::: {.column width="45%"}
+En una regresión de la profundidad de socavación ($y$, cm) contra la velocidad del agua ($x$, m/s) con $n = 10$ crecidas se obtuvo $b_1 = 3.2$ cm/(m/s) y $SE(b_1) = 0.8$. Datos hipotéticos.
+
+1. Pruebe $H_0: \beta_1 = 0$ con $\alpha = 0.05$, dos colas.
+2. Calcule el intervalo del 95 % para $\beta_1$.
+3. Interprete.
+:::
+::: {.column width="55%"}
+**Solución:**
+
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | $t = 3.2/0.8$ | 4.0 |
+| 2 | $t_{0.025,\,8}$ (apéndice A) | 2.306 |
+| 3 | $4.0 > 2.306$ | Se rechaza $H_0$ |
+| 4 | Margen $2.306 \times 0.8$ | 1.845 |
+| 5 | Intervalo $3.2 \pm 1.845$ | 1.36 a 5.04 cm/(m/s) |
+
+Con 95 % de confianza, cada m/s adicional de velocidad aumenta la socavación media entre 1.4 y 5.0 cm. El intervalo no contiene el cero, como dice la prueba.
+:::
+::::
+
+## Ejercicio 3: cuadro ANOVA incompleto
+
+:::: {.columns}
+::: {.column width="45%"}
+Complete el cuadro de una regresión simple y calcule $R^2$.
+
+| Fuente | SC | g. l. | CM | $F$ |
+|:--|:-:|:-:|:-:|:-:|
+| Regresión | ? | 1 | 180 | ? |
+| Error | 20 | ? | 2 | |
+| Total | 200 | 11 | | |
+:::
+::: {.column width="55%"}
+**Solución:**
+
+| Paso | Cálculo | Resultado |
+|:-:|:--|--:|
+| 1 | $SSR = SST - SSE = 200 - 20$ | 180 |
+| 2 | g. l. del error $= 11 - 1$ | 10 |
+| 3 | Comprobación $CM = 20/10$ | 2 |
+| 4 | $F = 180/2$ | 90 |
+| 5 | $R^2 = 180/200$ | 0.90 |
+| 6 | $n = 11 + 1$; $F_{0.05;\,1,\,10} = 4.96$ | Se rechaza $H_0: \beta_1 = 0$ |
+:::
+::::
+
+## Ejercicio 4: leer un modelo múltiple
+
+:::: {.columns}
+::: {.column width="45%"}
+Para 30 tramos de pavimento se ajustó el ahuellamiento $y$ (mm) contra el tránsito acumulado $x_1$ (millones de ejes equivalentes) y el espesor de la carpeta $x_2$ (cm). Datos hipotéticos:
+
+$$
+\hat{y} = 6.1 + 2.4\,x_1 - 0.35\,x_2
+$$
+
+$SE(b_2) = 0.10$, $R^2 = 0.82$, $R^2_{\text{aj}} = 0.81$.
+
+1. Interprete $b_1$ y $b_2$.
+2. ¿Aporta el espesor, con $\alpha = 0.05$?
+3. Estime $y$ con $x_1 = 2$ y $x_2 = 10$.
+:::
+::: {.column width="55%"}
+**Solución:**
+
+1. Con el mismo espesor, cada millón de ejes adicional aumenta el ahuellamiento medio en 2.4 mm. Con el mismo tránsito, cada centímetro más de carpeta lo reduce en 0.35 mm.
+2. $t = -0.35/0.10 = -3.5$, con $30 - 2 - 1 = 27$ g. l.; $t_{0.025,\,27} = 2.052$. Como $3.5 > 2.052$, el espesor aporta además del tránsito.
+3. $\hat{y} = 6.1 + 2.4(2) - 0.35(10) = 7.4$ mm, válido solo si $x_1 = 2$ y $x_2 = 10$ están dentro del rango de los 30 tramos.
+
+[Ejemplo completo con datos en la [sección del modelo múltiple](https://ems270900.github.io/Libro_Estad-stica/26-regresion_multiple.html#sec-rlm-modelo).]{.nota}
+:::
+::::
+
+## Ejercicio 5: ¿qué medida remedial?
+
+Para cada caso, diga el problema y una medida razonable.
+
+| Caso | Problema | Medida |
+|:--|:--|:--|
+| Residuos de la DBO contra el caudal de entrada forman una U | Falta de linealidad | Agregar un término $x^2$ o transformar $x$ |
+| Los residuos del costo de obras contra el monto del contrato se abren como un embudo | Varianza no constante | Modelar $\ln(\text{costo})$ o usar mínimos cuadrados ponderados |
+| Lecturas diarias de un piezómetro: residuos positivos varios días seguidos, luego negativos | Errores dependientes | Agregar el tiempo o la lluvia previa; modelo para series de tiempo |
+| Un ensayo con un valor diez veces mayor que los demás, que cambia la pendiente | Punto influyente | Revisar la hoja del laboratorio; comparar con y sin el punto |
+| $VIF = 25$ entre el área impermeable y la población de la cuenca | Multicolinealidad | Dejar uno de los dos predictores o combinarlos |
+
+[Más ejercicios al final de los capítulos [24](https://ems270900.github.io/Libro_Estad-stica/24-correlacion.html) a [27](https://ems270900.github.io/Libro_Estad-stica/27-diagnostico_regresion.html) del libro.]{.nota}
+
+## Resumen de fórmulas: correlación y recta simple
+
+::: {.tabla-media}
+| Concepto | Fórmula |
+|:--|:--|
+| Correlación de Pearson | $r = S_{xy}/\sqrt{S_{xx}S_{yy}}$; prueba: $t = r\sqrt{(n - 2)/(1 - r^2)}$, $n - 2$ g. l. |
+| Spearman y Kendall | $r_s = 1 - 6\sum d_i^2/[n(n^2 - 1)]$; $\tau = (C - D)/\binom{n}{2}$ |
+| Recta de mínimos cuadrados | $b_1 = S_{xy}/S_{xx}$; $b_0 = \bar{y} - b_1\bar{x}$ |
+| Descomposición y ajuste | $SST = SSR + SSE$; $R^2 = SSR/SST$; $MSE = SSE/(n - p - 1)$; $s = \sqrt{MSE}$ |
+| Pendiente (simple) | $SE(b_1) = s/\sqrt{S_{xx}}$; $t = b_1/SE(b_1)$; $b_1 \pm t_{\alpha/2,\,n-2}SE(b_1)$ |
+| Media y predicción en $x_0$ | $\hat{y}_0 \pm t_{\alpha/2,\,n-2}\,s\sqrt{\tfrac{1}{n} + \tfrac{(x_0 - \bar{x})^2}{S_{xx}}}$; con "$1 +$" dentro de la raíz para un dato |
+:::
+
+## Resumen de fórmulas: modelo múltiple y diagnóstico
+
+::: {.tabla-media}
+| Concepto | Fórmula |
+|:--|:--|
+| Prueba $F$ | $F = MSR/MSE$ con $p$ y $n - p - 1$ g. l. |
+| Forma matricial | $\mathbf{b} = (\mathbf{X}^{\mathsf T}\mathbf{X})^{-1}\mathbf{X}^{\mathsf T}\mathbf{y}$; $SE(b_j) = \sqrt{MSE\,C_{jj}}$ |
+| $R^2$ ajustado | $R^2_{\text{aj}} = 1 - \dfrac{SSE/(n - p - 1)}{SST/(n - 1)}$ |
+| Influencia | $h_{ii}$; $r_i = e_i/(s\sqrt{1 - h_{ii}})$; $D_i = \dfrac{r_i^2}{p + 1}\dfrac{h_{ii}}{1 - h_{ii}}$ |
+:::
+
+## Referencias {#referencias .smaller .scrollable}
+
+::: {#refs}
+:::
