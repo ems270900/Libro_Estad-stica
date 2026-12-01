@@ -18,6 +18,7 @@ Presentaciones del curso, una por tema, hechas con Quarto (formato `revealjs`) y
 | 4 | `04-distribuciones-probabilidad/` | Distribuciones de probabilidad |
 | 5 | `05-distribuciones-parametricas/` | Distribuciones paramétricas |
 | 6 | `06-prueba-hipotesis/` | Prueba de hipótesis (estimación, intervalos y pruebas) |
+| 7 | `07-regresion-lineal/` | Regresión lineal (correlación, recta, inferencia, múltiple y diagnóstico) |
 
 Las carpetas se nombran por tema, con el número adelante para que queden en orden. Las direcciones antiguas `semana-01/` a `semana-06/` solo tienen un `index.html` que redirige a la carpeta nueva y conserva la diapositiva (`#/...`); se publican como recursos en `_quarto.yml`.
 
