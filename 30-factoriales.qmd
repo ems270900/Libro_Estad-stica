@@ -1247,6 +1247,8 @@ Los errores más frecuentes en los experimentos factoriales de laboratorio son:
 
 Un informe de un experimento debe dejar claros cinco puntos: qué unidades se usaron y qué población representan; qué factores y niveles se compararon; qué respuesta se midió, cómo y cuándo; el resultado de las pruebas junto con la magnitud de los efectos en sus unidades; y las limitaciones del diseño, como los supuestos sobre interacciones o el rango de los niveles. Las conclusiones valen para los niveles ensayados. Un $2^k$ con contenido de asfalto entre 5.0 % y 6.0 % no dice nada sobre una mezcla con 7 %, ni sobre otros agregados u otros climas.
 
+El diseño de experimentos se relaciona de cerca con el control estadístico de procesos, el método con el que una planta de concreto, de mezcla asfáltica o de potabilización vigila que su producción se mantenga estable. El control estadístico es pasivo: observa el proceso, detecta cuándo cambia y ayuda a encontrar la causa. El diseño de experimentos es activo: cambia a propósito los factores que se pueden controlar para saber cuáles mejoran la respuesta y cuánto [@montgomery2017design, cap. 1]. Los dos se usan en secuencia. Primero se mide el proceso para conocer su variación; luego se experimenta con los factores controlables; al final se vigila que la mejora se mantenga. Si el proceso cambia mientras se hacen las corridas, el experimento se confunde con ese cambio: la aleatorización y el bloqueo reducen el daño, pero no reemplazan un proceso estable.
+
 ## Resumen: cuándo usar qué {#sec-fac-resumen}
 
 ```{r}

@@ -24,6 +24,7 @@ format:
 | 5 | [Distribuciones paramétricas](05-distribuciones-parametricas/) |
 | 6 | [Prueba de hipótesis](06-prueba-hipotesis/) |
 | 7 | [Regresión lineal](07-regresion-lineal/) |
+| 8 | [Diseño de experimentos](08-diseno-experimentos/) |
 
 ::: {.pie}
 Ing. Edwin Matarrita Segura. Escuela de Ingeniería Civil, Universidad de Costa Rica. Texto bajo licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es).

@@ -35,3 +35,7 @@
 - Verificado con R: curvatura SC = 2.88, F = 43.2, p = 0.007; Lenth PSE = 4.875, ME = 18.35; η²p de pinturas 0.915, 0.727 y 0.520.
 - Referencias nuevas: Box, Hunter y Hunter (2005); Lenth (1989).
 - Los valores del interactivo de un factor a la vez son hipotéticos y se eligieron para mostrar la interacción.
+
+## Cambios (2026-12-01)
+
+- En la sección «Qué puede concluirse de un experimento» se agregó un párrafo sobre la relación entre el diseño de experimentos y el control estadístico de procesos (pasivo contra activo, uso en secuencia), tomado de la presentación de la Semana 8 y respaldado con @montgomery2017design, cap. 1.
