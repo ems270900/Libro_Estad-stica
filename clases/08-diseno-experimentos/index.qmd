@@ -644,19 +644,6 @@ $$
 
 [Más sobre la lectura del valor $p$ del ANOVA y sobre cuántas repeticiones hacen falta: [sección del libro](https://ems270900.github.io/Libro_Estad-stica/28-anova_un_factor.html#sec-dce-valor-p).]{.nota}
 
-## El ANOVA en R
-
-```{r}
-#| echo: true
-# jarras <- read.csv("jarras_coagulantes_hipotetico.csv")  # lectura del CSV descargado
-jarras$coagulante <- factor(jarras$coagulante)
-modelo <- aov(remocion_pct ~ coagulante, data = jarras)
-summary(modelo)
-qf(0.95, df1 = 3, df2 = 16)           # valor crítico F con alfa = 0.05
-```
-
-[`aov()` arma el cuadro ANOVA. El factor tiene que ser `factor`: si los niveles fueran números (1, 2, 3, 4), R los trataría como una variable cuantitativa y haría una regresión.]{.nota}
-
 # 8.3 Comparaciones múltiples y supuestos {#clase3 .separador background-color="#0f5560"}
 
 Capítulo 29 del libro
@@ -690,7 +677,7 @@ HSD = q_{\alpha;\,k,\,gl_E}\,\sqrt{\frac{CM_E}{n}} \qquad\qquad |\bar{y}_j - \ba
 $$
 :::
 
-- $q_{\alpha;\,k,\,gl_E}$: valor crítico del rango estudentizado para $k$ medias y $gl_E$ grados de libertad del error (apéndice A; en R, `qtukey(0.95, k, gl_E)`).
+- $q_{\alpha;\,k,\,gl_E}$: valor crítico del rango estudentizado para $k$ medias y $gl_E$ grados de libertad del error (apéndice A).
 - $CM_E$: cuadrado medio del error del ANOVA; $n$: observaciones por tratamiento.
 - El valor de $q$ crece con $k$: así se protege a toda la familia con error $\alpha$.
 
@@ -776,16 +763,6 @@ $$
 
 El intervalo no contiene el cero: el PAC remueve en promedio entre 7.9 y 12.1 puntos más que el sulfato de aluminio. El intervalo de Tukey, que protege a las seis parejas, es más ancho: $10 \pm 2.86$, de 7.14 a 12.86.
 
-## Tukey en R
-
-```{r}
-#| echo: true
-TukeyHSD(modelo)                      # diferencias, intervalos familiares y valores p ajustados
-qtukey(0.95, nmeans = 4, df = 16)     # valor q del apéndice A
-```
-
-[Cada fila da la diferencia de medias, el intervalo con confianza familiar del 95 % y el valor $p$ ajustado. Aquí los niveles siguen el orden del cuadro; al leer el CSV tal cual, R los ordena alfabéticamente. Otros métodos (Bonferroni, Holm, contrastes): [capítulo 29](https://ems270900.github.io/Libro_Estad-stica/29-comparaciones_bloques.html#sec-mc-bonferroni).]{.nota}
-
 ## Supuestos del ANOVA
 
 | Supuesto | Qué dice | De dónde sale o cómo se revisa |
@@ -860,7 +837,7 @@ La medida depende de la causa del problema:
 - Si la desviación estándar crece con la media: ANOVA sobre $\ln y$.
 - En conteos (fallas, vehículos): $\sqrt{y}$.
 - En proporciones de éxitos sobre un total: un modelo para datos binomiales.
-- Si las varianzas son distintas y no hay una transformación natural: el ANOVA de @welch1951comparison, `oneway.test()` en R.
+- Si las varianzas son distintas y no hay una transformación natural: el ANOVA de @welch1951comparison.
 - Si hay un factor de ruido identificable: incorporarlo como bloque (clase 8.4).
 - Si las unidades no son independientes: corregir el diseño o usar un modelo que represente esa dependencia.
 
@@ -952,7 +929,6 @@ Las muestras siguen un patrón claro: de la 1 a la 5 la remoción sube con todos
 | 4 | $SC_E = 306 - 260 - 40$ | 6 %² |
 | 5 | Grados de libertad: tratamientos 3, bloques 4, error $3 \times 4 = 12$, total 19 | |
 
-[En el capítulo 29 está el mismo cálculo con R, paso a paso.]{.nota}
 
 ## Ejemplo: cuadro ANOVA en bloques
 
@@ -997,13 +973,6 @@ No conviene bloquear por una variable que casi no se relaciona con la respuesta:
 ::: {.idea}
 El bloque no es lo que se quiere comparar. Su papel es hacer más precisa la comparación entre tratamientos.
 :::
-
-```{r}
-#| echo: true
-# muestras <- read.csv("jarras_muestras_hipotetico.csv")  # lectura del CSV descargado
-muestras$muestra <- factor(muestras$muestra)   # el bloque es un factor, no un número
-summary(aov(remocion_pct ~ coagulante + muestra, data = muestras))
-```
 
 # 8.5 Diseño factorial de dos factores {#clase5 .separador background-color="#0f5560"}
 
@@ -1242,17 +1211,6 @@ $$
 
 [Son tres comparaciones de una familia, así que se usa Bonferroni: $t_{0.05/6;\,12} = 2.78$. Con P1, una prueba aislada daría $p = 0.031$, pero no al proteger a la familia. Detalle en la [sección del libro](https://ems270900.github.io/Libro_Estad-stica/30-factoriales.html#sec-fac-valores-p).]{.nota}
 
-## El factorial en R
-
-```{r}
-#| echo: true
-# pintura <- read.csv("adherencia_pintura_hipotetica.csv")  # lectura del CSV descargado
-modelo_p <- aov(adherencia ~ metodo * pintura, data = pintura)   # * incluye A, B y A×B
-summary(modelo_p)
-```
-
-[`metodo * pintura` es lo mismo que `metodo + pintura + metodo:pintura`. En base R, `interaction.plot(pintura$pintura, pintura$metodo, pintura$adherencia)` dibuja el gráfico de interacción. Sin repeticiones ($r = 1$) el error se queda sin grados de libertad: [sección del libro](https://ems270900.github.io/Libro_Estad-stica/30-factoriales.html#sec-fac-sin-repeticion-ab).]{.nota}
-
 # 8.6 Diseños factoriales 2^k^ y repaso {#clase6 .separador background-color="#0f5560"}
 
 Capítulo 30 del libro
@@ -1364,12 +1322,6 @@ Dentro del rango ensayado, subir el asfalto o la fibra aumenta el espesor medio 
 :::
 :::
 ::::
-
-```{r}
-#| echo: true
-# asfalto <- read.csv("pelicula_asfalto_hipotetica.csv")  # lectura del CSV descargado
-summary(aov(espesor_um ~ asfalto * fibra, data = asfalto))
-```
 
 ## Diseño 2^3^
 

@@ -278,32 +278,6 @@ $$
 $P(D \mid L) = 0.2125$ y $P(L \mid D) = 0.4802$ responden preguntas distintas. La primera divide entre las 400 lisas; la segunda, entre las 177 defectuosas.
 :::
 
-## El mismo cálculo en R
-
-:::: {.columns}
-::: {.column width="58%"}
-```{r}
-#| echo: true
-#| collapse: true
-#| comment: "#>"
-# 1) Datos y cuadro de contingencia
-varillas <- read.csv(
-  "datos/inspeccion_varillas_hipotetica.csv")
-cuadro <- table(varillas$tipo, varillas$condicion)
-addmargins(cuadro)
-
-# 2) Condicionales dado el tipo: cada fila suma 1
-round(prop.table(cuadro, margin = 1), 4)
-```
-:::
-::: {.column width="42%"}
-- `table()` cuenta los elementos de cada combinación de tipo y condición.
-- `addmargins()` agrega los totales de filas y columnas.
-- `prop.table(cuadro, margin = 1)` divide cada celda entre el total de su fila: son las probabilidades dado el tipo.
-- Con `margin = 2` divide entre el total de su columna: son las probabilidades dada la condición.
-:::
-::::
-
 ## Gráfico de mosaico
 
 :::: {.columns}
@@ -890,36 +864,6 @@ Cada cuadro es un elemento. $P(D \mid +)$ es la proporción de oscuros entre los
 </script>
 ```
 
-## El mismo cálculo en R
-
-:::: {.columns}
-::: {.column width="56%"}
-```{r}
-#| echo: true
-# Teorema de Bayes para una prueba
-prob_si_positivo <- function(prevalencia, sensibilidad,
-                             falso_positivo) {
-  p_positivo <- prevalencia * sensibilidad +
-    (1 - prevalencia) * falso_positivo   # probabilidad total
-  prevalencia * sensibilidad / p_positivo
-}
-p1 <- prob_si_positivo(0.05, 0.90, 0.08)  # primer ensayo
-p2 <- prob_si_positivo(p1, 0.90, 0.08)    # segundo ensayo
-round(c(p1, p2), 3)
-
-# Desbordamiento: tres causas a la vez
-a_priori <- c(frente = 0.45, onda = 0.35, ciclon = 0.20)
-caminos <- a_priori * c(0.04, 0.06, 0.10)
-round(caminos / sum(caminos), 3)
-```
-:::
-::: {.column width="44%"}
-- La función escribe la probabilidad total en el denominador y el camino de interés en el numerador.
-- En el segundo ensayo se le pasa como prevalencia el resultado del primero.
-- Con varias causas, al multiplicar el vector `a_priori` por las verosimilitudes salen todos los caminos de una vez; al dividir entre su suma se obtienen las probabilidades a posteriori.
-:::
-::::
-
 ## Resumen de la clase
 
 - Probabilidad total: $P(B) = \sum P(A_i) \, P(B \mid A_i)$, de las causas al efecto.
@@ -1011,7 +955,6 @@ $$
 
 - Hay $n$ opciones para el primer lugar, $n - 1$ para el segundo, y así hasta el último.
 - Por convención, $0! = 1$: hay una sola forma de ordenar cero elementos.
-- En R: `factorial(n)`.
 :::
 ::: {.column width="45%"}
 | $n$ | $n!$ |
@@ -1220,33 +1163,6 @@ Si los 9 camiones se distinguieran entre sí habría $9! = 362\,880$ órdenes; c
 : {.tabla-compacta}
 
 Si las 10 letras fueran distintas habría $10! = 3\,628\,800$ arreglos. Las letras repetidas dividen ese número entre $2! \times 3! \times 2! = 24$.
-
-## Las permutaciones en R
-
-:::: {.columns}
-::: {.column width="56%"}
-```{r}
-#| echo: true
-#| collapse: true
-#| comment: "#>"
-factorial(7) / factorial(4)  # P(7, 3): cargos
-prod(7:5)                    # lo mismo: 7 x 6 x 5
-26^2 * 10^3                  # códigos de muestras
-factorial(6 - 1)             # PC(6): sensores
-factorial(9) / (factorial(4) * factorial(3) *
-                factorial(2))  # camiones
-# Los 6 arreglos de la licitación
-e <- expand.grid(primero = c("E1", "E2", "E3"),
-                 segundo = c("E1", "E2", "E3"))
-e[e$primero != e$segundo, ]
-```
-:::
-::: {.column width="44%"}
-- `factorial(n)` calcula $n!$.
-- `prod(7:5)` da $7 \times 6 \times 5 = P(7, 3)$ sin factoriales grandes.
-- `expand.grid()` arma todas las parejas posibles (con repetición); al quitar las que repiten empresa quedan las permutaciones sin repetición.
-:::
-::::
 
 ## Resumen de la clase
 
@@ -1545,32 +1461,6 @@ Escoja $n$ y $k$ y responda las dos preguntas. Con letras A, B, C, … se listan
 })();
 </script>
 ```
-
-## Las combinaciones en R
-
-:::: {.columns}
-::: {.column width="52%"}
-```{r}
-#| echo: true
-#| collapse: true
-#| comment: "#>"
-choose(12, 4)          # tramos de alcantarillado
-choose(10, 2)          # caminos entre 10 pueblos
-choose(3 + 5 - 1, 5)   # pedidos de cemento
-# Comisión: por casos y por complemento
-choose(4, 1) * choose(6, 2) + choose(4, 2) *
-  choose(6, 1) + choose(4, 3) * choose(6, 0)
-choose(10, 3) - choose(6, 3)
-# Las 6 parejas de ensayos, una por columna
-combn(c("Gran", "Lím", "Proc", "CBR"), 2)
-```
-:::
-::: {.column width="48%"}
-- `choose()` calcula $C(n, k)$ sin factoriales grandes.
-- Para las combinaciones con repetición se usa `choose(n + k - 1, k)`.
-- `combn(x, k)` lista todos los grupos de `k` elementos de `x`, uno por columna. Sirve para comprobar conteos pequeños.
-:::
-::::
 
 ## Resumen de la clase
 
