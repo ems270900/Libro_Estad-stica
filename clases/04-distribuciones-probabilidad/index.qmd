@@ -428,8 +428,6 @@ Si se resta $F_X(1)$, se pierde $P(X = 1)$.
 :::
 ::::
 
-[En R, las funciones que empiezan con `p` (`pbinom()`, `ppois()`, `pnorm()`) calculan $F_X(x)$. Se usan en el tema 5.]{.nota}
-
 ## Ejemplo: hallar la constante $k$
 
 Sea $X$ una variable aleatoria con función de probabilidad
@@ -476,21 +474,6 @@ Con $k = 3/4$, la condición $f_X(x) \ge 0$ también se cumple.
 ::: {.idea}
 Es la misma distribución de las tres monedas: $\tfrac{3/4}{x!(3-x)!} = \tfrac{1}{8}\binom{3}{x}$. La FDA es, por tanto, la escalera de la diapositiva anterior.
 :::
-
-## Lo mismo en R
-
-```{r}
-#| echo: true
-#| code-line-numbers: false
-x <- 0:3
-# 1) Probabilidades sin la constante y valor de k
-g <- 1 / (factorial(x) * factorial(3 - x))
-k <- 1 / sum(g)
-k
-# 2) Función de probabilidad y FDA
-p <- k * g
-data.frame(x, p, F_x = cumsum(p))
-```
 
 # 4.3 Valor esperado y varianza {#clase3 .separador background-color="#0f5560"}
 
@@ -828,20 +811,6 @@ tibble(x = 0:9, p = c(0.20, 0.11, 0.13, 0.24, 0.27, 0.02, 0.01, 0, 0.01, 0.01)) 
 :::
 ::::
 
-## Personas por vivienda en R
-
-```{r}
-#| echo: true
-x <- 0:9
-p <- c(0.20, 0.11, 0.13, 0.24, 0.27, 0.02, 0.01, 0.00, 0.01, 0.01)
-sum(p)                         # debe dar 1
-media <- sum(x * p)            # E(X)
-varianza <- sum(x^2 * p) - media^2
-c(media = media, varianza = varianza, desv = sqrt(varianza))
-weighted.mean(x, w = p)        # el mismo promedio ponderado
-c(total = 400 * media, desv_total = sqrt(400 * varianza))
-```
-
 ## Ejemplo de la constante $k$: inciso c
 
 Con $k = 3/4$, la función de probabilidad es $f_X(0) = 1/8$, $f_X(1) = 3/8$, $f_X(2) = 3/8$, $f_X(3) = 1/8$.
@@ -1137,20 +1106,6 @@ $$\operatorname{Var}(Y) = \tfrac{12}{5} - \left(\tfrac{3}{2}\right)^2 = \tfrac{3
 ::: {.idea}
 Una reparación tarda en promedio 1.5 h, con una desviación estándar de unos 23 minutos. Como la densidad crece con $y$, las reparaciones largas son más frecuentes que las cortas.
 :::
-
-## Tiempo de reparación en R
-
-```{r}
-#| echo: true
-f_y <- function(y) ifelse(y >= 0 & y <= 2, 3 / 8 * y^2, 0)
-integrate(f_y, 0, 2)$value                                   # área total: 1
-media <- integrate(function(y) y * f_y(y), 0, 2)$value       # E(Y)
-m2 <- integrate(function(y) y^2 * f_y(y), 0, 2)$value        # E(Y^2)
-c(media = media, varianza = m2 - media^2, desv = sqrt(m2 - media^2))
-integrate(f_y, 0.5, 1.5)$value                               # P(0.5 <= Y <= 1.5)
-```
-
-[`integrate()` calcula el área bajo una curva por métodos numéricos.]{.nota}
 
 ## Ejemplo: duración de una actividad
 

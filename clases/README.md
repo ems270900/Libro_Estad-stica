@@ -52,6 +52,8 @@ Reglas:
 - Rutas a lo común con `../assets/...`; bibliografía con `bibliography: ../../references.bib` y `csl: ../../assets/csl/apa.csl`. Si hace falta una referencia nueva, se agrega a `references.bib` en orden alfabético sin renombrar claves existentes.
 - Enlaces al libro siempre absolutos: `https://ems270900.github.io/Libro_Estad-stica/<archivo>.html#<ancla>`, con los nombres de archivo de `_quarto.yml` del libro.
 - Clases de estilo disponibles (en `assets/clases.scss`): `.idea` (idea central, ámbar), `.pregunta` (pregunta a la clase), `.formula` (recuadro de fórmula), `.nota` (fuente o aclaración en letra pequeña), `.tabla-compacta` (cuadros largos), `.fila-resultado` (fila destacada), `.explorador` y `.explorador-controles` (interactivos), `a.boton-datos` (descarga de CSV).
+- Sin código de R en las diapositivas: ni bloques visibles, ni salidas de consola, ni diapositivas "en R", ni funciones de R en el texto o en los cuadros. El código queda en el libro; los gráficos y cuadros se generan con código oculto.
+- Las columnas (`.columns`) llevan un espacio entre ellas definido en `assets/clases.scss`; no se quita.
 - Interactivos en HTML y JS propios, sin bibliotecas externas. Todos los `id` llevan el prefijo del tema (`s1-`, `s2-`, …) para que no choquen.
 - Gráficos: R con ggplot2 o base R; colores de la paleta (petróleo `#0f5560`, serie principal `#1b7f8c`, ámbar `#a26800`, naranja `#E69F00` como segunda serie). Bloques pesados con `#| cache: true`.
 - Paquetes de R: solo los que ya usa el libro (lista en `.github/workflows/publicar.yml`). Si un tema necesita otro, avisar al hilo de publicación para agregarlo.

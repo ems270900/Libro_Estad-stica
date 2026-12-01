@@ -106,3 +106,8 @@ $callout-color-warning: $ambar;
 }
 .reveal .slides section:not(.portada-clase) img.ampliable { cursor: zoom-in; }
 .reveal figcaption, .reveal .caption { font-size: 0.6em; color: #555; }
+
+/* Espacio entre columnas: separa el texto de una columna del de la otra */
+.reveal .columns > .column { box-sizing: border-box; }
+.reveal .columns > .column:not(:last-child) { padding-right: 0.8em; }
+.reveal .columns > .column:not(:first-child) { padding-left: 0.8em; }

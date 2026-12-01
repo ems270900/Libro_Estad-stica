@@ -74,27 +74,20 @@ No hace falta memorizar fórmulas. Lo que se aprende es a reconocer la estructur
 
 
 
-## Notación y funciones de R
+## Notación
 
 ::::: {.s5-ajuste style="font-size: 0.88em;"}
 
-
-
-
-
 $X \sim \text{Bin}(n, p)$ se lee "$X$ sigue una distribución binomial con parámetros $n$ y $p$". El símbolo $\sim$ significa "se distribuye como".
 
-| Letra | Qué calcula | Ejemplo con la binomial |
+| Símbolo | Qué representa | Ejemplo con la binomial, $n = 15$ y $p = 0.04$ |
 |:--:|:--|:--|
-| `d` | Función de probabilidad o densidad, $P(X = x)$ | `dbinom(2, size = 15, prob = 0.04)` |
-| `p` | FDA, $P(X \le x)$ | `pbinom(1, size = 15, prob = 0.04)` |
-| `q` | Cuantil: el menor $x$ con $P(X \le x) \ge q$ | `qbinom(0.95, size = 15, prob = 0.04)` |
-| `r` | Números aleatorios (simulación) | `rbinom(5, size = 15, prob = 0.04)` |
-
-Raíces del tema: `binom`, `geom`, `nbinom`, `pois`, `exp`, `weibull` y `norm`.
+| $f_X(x) = P(X = x)$ | Función de probabilidad o densidad | Probabilidad de exactamente 2 defectuosos |
+| $F_X(x) = P(X \le x)$ | Función de distribución acumulada (FDA) | Probabilidad de 1 defectuoso o menos |
+| $x_q$ | Cuantil: el menor $x$ con $P(X \le x) \ge q$ | Número de defectuosos que no se supera con 95 % de probabilidad |
 
 ::: {.callout-warning title="Cuidado"}
-`p` da $P(X \le x)$. Para "al menos 2" se resta con un valor menos: $P(X \ge 2) = 1 - P(X \le 1)$, es decir, `1 - pbinom(1, 15, 0.04)`.
+La FDA da $P(X \le x)$. Para "al menos 2" se resta con un valor menos: $P(X \ge 2) = 1 - P(X \le 1)$.
 :::
 
 :::::
@@ -174,15 +167,6 @@ Solución:
 2. $P(X \le 3) = F_X(3) = \lfloor 3 \rfloor / 8 = 3/8 = 0.375$.
 3. $E(X) = (8 + 1)/2 = 4.5$ y $\operatorname{Var}(X) = (8^2 - 1)/12 = 63/12 = 5.25$.
 
-```{r}
-#| echo: true
-#| eval: false
-tramos <- 1:8
-mean(tramos <= 3)                     # P(X <= 3)
-c(media = (8 + 1) / 2, var = (8^2 - 1) / 12)
-sample(tramos, size = 12, replace = TRUE)   # simula un año de inspecciones
-```
-
 [La media 4.5 no es un tramo posible: es el promedio de muchos meses. El dado ($n = 6$, media 3.5 y varianza 2.917) es el mismo modelo.]{.nota}
 
 ## Ensayo de Bernoulli
@@ -220,7 +204,7 @@ De dónde salen la media y la varianza:
 
 La varianza es máxima con $p = 0.5$: es cuando más difícil resulta adivinar el resultado.
 
-En R, una Bernoulli es una binomial con `size = 1`.
+Una Bernoulli es una binomial con un solo ensayo ($n = 1$).
 :::
 ::::
 
@@ -361,15 +345,6 @@ Solución:
 :::
 
 ::: {.column width="38%"}
-```{r}
-#| echo: true
-#| eval: false
-n <- 25; p <- 0.15
-x <- 0:5        # a mano con choose()
-1 - sum(choose(n, x) * p^x * (1 - p)^(n - x))
-1 - pbinom(5, size = n, prob = p)
-c(media = n * p, desv = sqrt(n * p * (1 - p)))
-```
 
 [En uno de cada seis ciclos (16 %) la fila de giro invade el carril directo: hay que alargar el carril o dar más verde a la fase de giro.]{.nota}
 
@@ -396,14 +371,6 @@ Solución:
 :::
 
 ::: {.column width="38%"}
-```{r}
-#| echo: true
-#| eval: false
-dbinom(20, size = 50, prob = 0.35)
-1 - pbinom(4, size = 50, prob = 0.35)
-c(media = 50 * 0.35,
-  var = 50 * 0.35 * 0.65)
-```
 
 [Que haya al menos 5 defectuosos es casi seguro. El presupuesto debe prever la reposición de unos 17 o 18 pilotes, con una desviación estándar de 3.4.]{.nota}
 
@@ -542,7 +509,7 @@ $$
 - La media se lee fácil: si el éxito tiene probabilidad $1/10$, en promedio llega en el décimo ensayo.
 
 ::: {.callout-warning title="Cuidado"}
-`dgeom()` y `pgeom()` cuentan los fracasos antes del primer éxito ($X - 1$), que empiezan en 0. $P(X = x)$ es `dgeom(x - 1, p)`.
+Algunos libros y programas cuentan los fracasos antes del primer éxito ($X - 1$), que empiezan en 0. Este curso cuenta ensayos, que empiezan en 1.
 :::
 :::
 ::::
@@ -578,16 +545,6 @@ Solución:
 :::
 
 ::: {.column width="40%"}
-```{r}
-#| echo: true
-#| eval: false
-p <- 0.30
-(1 - p)^(3 - 1) * p     # P(X = 3)
-(1 - p)^5               # P(X > 5)
-# R cuenta fracasos (X - 1)
-dgeom(3 - 1, prob = p)
-pgeom(5 - 1, prob = p, lower.tail = FALSE)
-```
 
 [En uno de cada seis casos hacen falta más de cinco sondeos. Conviene cotizar ese escenario y no solo el promedio.]{.nota}
 
@@ -638,7 +595,6 @@ Solución:
 | Función de probabilidad | $(1 - p)^{x - 1} p$ | $\binom{n}{x} p^x (1 - p)^{n - x}$ |
 | Media | $1/p$ | $np$ |
 | Varianza | $(1 - p)/p^2$ | $np(1 - p)$ |
-| R | `dgeom(x - 1, p)` | `dbinom(x, n, p)` |
 
 ::: {.idea}
 Las dos salen del mismo proceso de Bernoulli. La pregunta del enunciado decide cuál usar: "¿cuántos?" lleva a la binomial; "¿cuándo el primero?", a la geométrica.
@@ -709,16 +665,6 @@ Solución:
 :::
 
 ::: {.column width="38%"}
-```{r}
-#| echo: true
-#| eval: false
-T_ret <- 25; n <- 30
-p <- 1 / T_ret
-1 - (1 - p)^n                 # riesgo
-dbinom(0:1, size = n, prob = p)
-pbinom(1, n, p, lower.tail = FALSE)
-dgeom(10 - 1, prob = p)       # año 10
-```
 
 [Un 71 % de riesgo no indica un mal diseño: en una alcantarilla el desborde ocasional causa daños menores. En un puente o una presa se usan periodos de retorno mucho mayores.]{.nota}
 
@@ -820,7 +766,7 @@ donde $k$ es el número de éxitos que se espera y $p$ la probabilidad de éxito
 - Con $k = 1$ se recupera la geométrica.
 
 ::: {.callout-warning title="Cuidado"}
-Hay libros que definen $X$ como el número de fracasos, con media $k(1 - p)/p$. No se mezclan las dos formas. Aquí se cuentan ensayos; `dnbinom()` cuenta fracasos: $P(X = x)$ es `dnbinom(x - k, size = k, prob = p)`.
+Hay libros que definen $X$ como el número de fracasos, con media $k(1 - p)/p$. No se mezclan las dos formas. Aquí se cuentan ensayos.
 :::
 :::
 ::::
@@ -847,14 +793,6 @@ Solución:
 :::
 
 ::: {.column width="38%"}
-```{r}
-#| echo: true
-#| eval: false
-k <- 2; p <- 0.30; x <- 4
-choose(x - 1, k - 1) * p^k * (1 - p)^(x - k)
-dnbinom(x - k, size = k, prob = p)
-c(media = k / p, var = k * (1 - p) / p^2)
-```
 
 [Hay un 13 % de probabilidad de que el segundo pesado sea justo el cuarto vehículo.]{.nota}
 
@@ -880,14 +818,6 @@ Solución:
 :::
 
 ::: {.column width="38%"}
-```{r}
-#| echo: true
-#| eval: false
-k <- 5; p <- 0.60; x <- 7
-choose(x - 1, k - 1) * p^k * (1 - p)^(x - k)
-dnbinom(x - k, size = k, prob = p)
-k / p
-```
 
 [En promedio se perforan entre 8 y 9 pozos: ese es el número que se presupuesta, con holgura para dos o tres más.]{.nota}
 
@@ -983,14 +913,6 @@ Solución:
 :::
 
 ::: {.column width="38%"}
-```{r}
-#| echo: true
-#| eval: false
-lambda <- 0.8 * 2.5
-x <- 0:2
-1 - sum(lambda^x * exp(-lambda) / factorial(x))
-1 - ppois(2, lambda = lambda)
-```
 
 ::: {.callout-warning title="Cuidado"}
 $\lambda$ se ajusta a los kilómetros y a los años de la pregunta. En dos años, el mismo tramo tiene $\lambda = 4$.
@@ -1016,12 +938,6 @@ Solución:
 :::
 
 ::: {.column width="38%"}
-```{r}
-#| echo: true
-#| eval: false
-dpois(4, lambda = 3)
-1 - ppois(4, lambda = 3)
-```
 
 [Casi uno de cada cinco proyectos pierde 5 días o más: con ese dato se fija la holgura del cronograma en la época lluviosa.]{.nota}
 
@@ -1099,7 +1015,7 @@ donde $\lambda$ es la tasa (eventos por unidad de tiempo) [@illowsky2018introduc
 - Se usa para esperas entre eventos al azar: tormentas, llegadas, fallas por causas externas.
 
 ::: {.callout-warning title="Cuidado"}
-$\lambda$ y $\theta$ son inversos. No se escribe $e^{-x/\lambda}$ si $\lambda$ es la tasa. En R: `pexp(t, rate = lambda)`.
+$\lambda$ y $\theta$ son inversos. No se escribe $e^{-x/\lambda}$ si $\lambda$ es la tasa.
 :::
 :::
 ::::
@@ -1174,15 +1090,6 @@ Solución:
 :::
 
 ::: {.column width="38%"}
-```{r}
-#| echo: true
-#| eval: false
-lambda <- 1 / 45            # por hora
-1 - exp(-lambda * 72)
-pexp(72, rate = lambda)
-pexp(120, rate = lambda, lower.tail = FALSE)
-c(media = 1 / lambda, var = 1 / lambda^2)
-```
 
 [Si la reparación tarda tres días, hay un 80 % de probabilidad de que llegue una tormenta antes de terminar.]{.nota}
 
@@ -1239,7 +1146,7 @@ $$
 ::: {.column width="45%"}
 - $\beta$, en las unidades de $x$, es la vida característica: antes de $\beta$ falla el 63.2 % de los elementos, porque $F(\beta) = 1 - e^{-1}$.
 - $\alpha$ fija la forma y cómo cambia la tasa de fallas con la edad (diapositiva siguiente).
-- Existe una versión de tres parámetros que agrega un umbral $\gamma$ (se usa $x - \gamma$ en lugar de $x$) cuando ninguna falla ocurre antes de cierta edad. Con $\gamma = 0$ queda la de dos parámetros, que es la que se usa aquí y en R: `pweibull(x, shape = alfa, scale = beta)`.
+- Existe una versión de tres parámetros que agrega un umbral $\gamma$ (se usa $x - \gamma$ en lugar de $x$) cuando ninguna falla ocurre antes de cierta edad. Con $\gamma = 0$ queda la de dos parámetros, que es la que se usa aquí.
 :::
 ::::
 
@@ -1330,7 +1237,7 @@ Valores que conviene tener a mano:
 | 2 | 1 |
 | 3 | 2 |
 
-Para valores no enteros la integral no se resuelve a mano: se usan tablas, la calculadora o R, con `gamma(1.5)`.
+Para valores no enteros la integral no se resuelve a mano: se usan tablas o la calculadora.
 :::
 ::::
 
@@ -1353,17 +1260,6 @@ Solución:
 :::
 
 ::: {.column width="38%"}
-```{r}
-#| echo: true
-#| eval: false
-alfa <- 2; beta <- 10
-beta * gamma(1 + 1 / alfa)
-beta^2 * (gamma(1 + 2 / alfa) -
-            gamma(1 + 1 / alfa)^2)
-pweibull(12, shape = alfa, scale = beta,
-         lower.tail = FALSE)
-pweibull(5, shape = alfa, scale = beta)
-```
 
 [Como $\alpha > 1$, el riesgo de falla crece con la edad: conviene reemplazar los apoyos por programa y no esperar a que fallen.]{.nota}
 
@@ -1525,7 +1421,7 @@ ggplot(d, aes(x, y, color = curva)) +
   tema_clase + theme(legend.position = "top")
 ```
 
-[Este curso escribe $N(\mu, \sigma)$, con la desviación estándar, igual que R: `pnorm(x, mean, sd)`. Otros libros usan $N(\mu, \sigma^2)$.]{.nota}
+[Este curso escribe $N(\mu, \sigma)$, con la desviación estándar. Otros libros usan $N(\mu, \sigma^2)$.]{.nota}
 
 :::
 ::::
@@ -1586,11 +1482,11 @@ $Z$ dice a cuántas desviaciones estándar de la media está $x$. La tabla del [
 :::
 
 ::: {.column width="56%"}
-| Se pide | Con la tabla | En R |
-|:--|:--|:--|
-| $P(X \le a)$ | $\Phi(z_a)$ | `pnorm(a, mu, s)` |
-| $P(X > a)$ | $1 - \Phi(z_a)$ | `1 - pnorm(a, mu, s)` |
-| $P(a < X \le b)$ | $\Phi(z_b) - \Phi(z_a)$ | `pnorm(b, mu, s) - pnorm(a, mu, s)` |
+| Se pide | Con la tabla |
+|:--|:--|
+| $P(X \le a)$ | $\Phi(z_a)$ |
+| $P(X > a)$ | $1 - \Phi(z_a)$ |
+| $P(a < X \le b)$ | $\Phi(z_b) - \Phi(z_a)$ |
 
 Simetría: $\Phi(-z) = 1 - \Phi(z)$, por eso muchas tablas solo traen valores positivos.
 
@@ -1626,16 +1522,7 @@ Solución:
 | b | $z = (42 - 35)/5 = 1.40$ | $1 - \Phi(1.40) = 1 - 0.9192$ | 0.0808 |
 | c | $z_a = 1.00$, $z_b = 3.00$ | $\Phi(3.00) - \Phi(1.00) = 0.9987 - 0.8413$ | 0.1574 |
 
-```{r}
-#| echo: true
-#| eval: false
-mu <- 35; sigma <- 5
-pnorm(30, mu, sigma)
-pnorm(42, mu, sigma, lower.tail = FALSE)
-pnorm(50, mu, sigma) - pnorm(40, mu, sigma)
-```
-
-[Con R, c) da 0.1573: la diferencia es el redondeo de la tabla. Una hora de cada seis la presión queda bajo 30 m.]{.nota}
+[Con más decimales, c) da 0.1573: la diferencia es el redondeo de la tabla. Una hora de cada seis la presión queda bajo 30 m.]{.nota}
 
 :::
 
@@ -1681,7 +1568,7 @@ x = \mu + z\, \sigma
 $$
 :::
 
-- $z_\alpha$ es el valor que deja un área $\alpha$ a su derecha: $z_{0.10} = 1.282$, $z_{0.05} = 1.645$, $z_{0.025} = 1.960$, $z_{0.01} = 2.326$. En R, `qnorm(1 - alfa)`.
+- $z_\alpha$ es el valor que deja un área $\alpha$ a su derecha: $z_{0.10} = 1.282$, $z_{0.05} = 1.645$, $z_{0.025} = 1.960$, $z_{0.01} = 2.326$.
 - Presión que se supera el 95 % de las horas en el nodo anterior: deja 5 % a su izquierda, $z = -1.645$:
 $$
 x = 35 + (-1.645)(5) = 26.8 \text{ m}, \qquad \texttt{qnorm(0.05, 35, 5)}
@@ -1782,11 +1669,6 @@ ggplot(d, aes(teorico, muestra)) +
 - S: colas más livianas, como en datos acotados.
 - Con menos de unos 20 datos solo se toman en serio las desviaciones claras.
 
-```{r}
-#| echo: true
-#| eval: false
-qqnorm(x); qqline(x)
-```
 :::
 ::::
 
@@ -1812,16 +1694,8 @@ La binomial exacta da 0.274.
 :::
 
 ::: {.column width="45%"}
-```{r}
-#| echo: true
-#| eval: false
-n <- 50; p <- 0.35
-mu <- n * p; s <- sqrt(n * p * (1 - p))
-1 - pbinom(19, n, p)            # exacta
-1 - pnorm(19.5, mu, s)          # aproximación
-```
 
-Con R la exacta se calcula al instante. La aproximación importa porque explica por qué los conteos y las proporciones se comportan como normales, que es lo que usan los intervalos para proporciones del [Tema 6](../06-prueba-hipotesis/).
+Con una computadora la exacta se calcula al instante. La aproximación importa porque explica por qué los conteos y las proporciones se comportan como normales, que es lo que usan los intervalos para proporciones del [Tema 6](../06-prueba-hipotesis/).
 :::
 ::::
 
@@ -1918,20 +1792,20 @@ La pregunta del enunciado decide el modelo: "¿cuántos en $n$ ensayos?", "¿cu�
 
 ## Cuadro resumen
 
-::: {.tabla-compacta}
-| Situación | Distribución | Media | Varianza | R |
-|:--|:--|:--:|:--:|:--|
-| $n$ valores igual de probables | Uniforme discreta | $(n + 1)/2$ | $(n^2 - 1)/12$ | `sample()` |
-| Un ensayo con dos resultados | Bernoulli | $p$ | $p(1 - p)$ | `dbinom(x, 1, p)` |
-| Éxitos en $n$ ensayos fijos | Binomial | $np$ | $np(1 - p)$ | `dbinom(x, n, p)` |
-| Ensayos hasta el primer éxito | Geométrica | $1/p$ | $(1 - p)/p^2$ | `dgeom(x - 1, p)` |
-| Ensayos hasta el éxito $k$ | Binomial negativa | $k/p$ | $k(1 - p)/p^2$ | `dnbinom(x - k, k, p)` |
-| Eventos en un intervalo | Poisson | $\lambda$ | $\lambda$ | `dpois(x, lambda)` |
-| Tiempo entre eventos al azar | Exponencial | $1/\lambda$ | $1/\lambda^2$ | `pexp(t, lambda)` |
-| Vida útil con desgaste o fallas tempranas | Weibull | $\beta\,\Gamma(1 + 1/\alpha)$ | ver clase 5.4 | `pweibull(x, alfa, beta)` |
-| Suma de muchos efectos pequeños | Normal | $\mu$ | $\sigma^2$ | `pnorm(x, mu, sigma)` |
-
+::: {style="font-size: 0.8em;"}
+| Situación | Distribución | Media | Varianza |
+|:--|:--|:--:|:--:|
+| $n$ valores igual de probables | Uniforme discreta | $(n + 1)/2$ | $(n^2 - 1)/12$ |
+| Un ensayo con dos resultados | Bernoulli | $p$ | $p(1 - p)$ |
+| Éxitos en $n$ ensayos fijos | Binomial | $np$ | $np(1 - p)$ |
+| Ensayos hasta el primer éxito | Geométrica | $1/p$ | $(1 - p)/p^2$ |
+| Ensayos hasta el éxito $k$ | Binomial negativa | $k/p$ | $k(1 - p)/p^2$ |
+| Eventos en un intervalo | Poisson | $\lambda$ | $\lambda$ |
+| Tiempo entre eventos al azar | Exponencial | $1/\lambda$ | $1/\lambda^2$ |
+| Vida útil con desgaste o fallas tempranas | Weibull | $\beta\,\Gamma(1 + 1/\alpha)$ | ver clase 5.4 |
+| Suma de muchos efectos pequeños | Normal | $\mu$ | $\sigma^2$ |
 :::
+
 
 ## ¿Qué distribución es?
 
@@ -1954,9 +1828,9 @@ Decida el modelo antes de mostrar la respuesta.
 
 - Usar la binomial sin revisar la independencia ni si el número de ensayos está fijo.
 - No ajustar $\lambda$ al intervalo de la pregunta: una tasa por kilómetro y por año se multiplica por los kilómetros y los años del caso.
-- Confundir las dos versiones de la geométrica y la binomial negativa: este curso cuenta ensayos; R cuenta fracasos.
+- Confundir las dos versiones de la geométrica y la binomial negativa: este curso cuenta ensayos; otros libros y programas cuentan fracasos.
 - Mezclar la tasa $\lambda$ con la media $1/\lambda$ en la exponencial, o usar horas en una parte y días en otra.
-- Olvidar el valor del borde: $P(X \ge 3)$ es `1 - pbinom(2, ...)`.
+- Olvidar el valor del borde: $P(X \ge 3)$ es $1 - P(X \le 2)$.
 - Leer el periodo de retorno como un intervalo fijo: la creciente de 100 años puede llegar dos años seguidos.
 - Usar la normal en las colas sin mirar antes el histograma y el gráfico Q-Q.
 

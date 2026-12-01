@@ -283,20 +283,6 @@ ggplot(lluvia, aes(anio, precipitacion_mm)) +
 Si el puente se diseñara con el promedio (75.7 mm), quedaría corto en 4 de cada 10 años. El diseño usa la distribución completa de los máximos y elige un valor según el riesgo que se acepta.
 :::
 
-## Lluvia máxima en R
-
-```{r}
-#| echo: true
-#| results: hold
-lluvia <- read.csv("datos/precipitacion_maxima_diaria.csv")
-nrow(lluvia)                          # número de años
-range(lluvia$precipitacion_mm)        # mínimo y máximo (mm)
-mean(lluvia$precipitacion_mm)         # promedio (mm)
-lluvia[which.max(lluvia$precipitacion_mm), ]   # año del máximo
-```
-
-[`read.csv()` lee el archivo, `range()` da el mínimo y el máximo y `which.max()` dice en qué fila está el mayor valor. El código completo con el gráfico está en el [capítulo 7](https://ems270900.github.io/Libro_Estad-stica/07-estadistica_ingenieria.html#sec-est-aplicaciones).]{.nota}
-
 ## Por qué importa elegir bien el modelo
 
 Para diseñar el puente se busca la lluvia de 100 años ($P_{100}$, en mm): la que se supera, en promedio, una vez cada 100 años (probabilidad 0.01 cada año). Con ella se calculan el caudal de 100 años ($Q_{100}$, en m³/s) y el coeficiente de escorrentía ($C_e$, fracción de la lluvia que escurre). Para obtener $P_{100}$ se ajusta a los datos un modelo de probabilidad, una curva que dice qué tan frecuente es cada valor de lluvia.
@@ -350,7 +336,7 @@ Antes de hacer un cuadro o un cálculo hay que saber de qué tipo es cada variab
 - **Observación o dato:** valor de la variable en una unidad ("concreto", "48.3 m").
 
 ::: {.idea}
-Los datos se ordenan en un cuadro con una fila por unidad y una columna por variable, igual que un data frame de R [@wickham2014tidy].
+Los datos se ordenan en un cuadro con una fila por unidad y una columna por variable [@wickham2014tidy].
 :::
 
 ## Unidades y variables en tres estudios
@@ -519,20 +505,6 @@ Antes de ver la respuesta, piense con qué pregunta se mide cada una: ¿cuántos
 
 [Elija el tipo de cada variable; las preguntas salen en orden al azar.]{.nota}
 
-## Los tipos de variables en R
-
-R guarda las cuantitativas como números y las cualitativas como texto, que conviene convertir en factores con `factor()`. Si las categorías tienen orden, se usa `ordered = TRUE`.
-
-```{r}
-#| echo: true
-estado <- c("Bueno", "Malo", "Regular", "Bueno", "Regular")
-estado <- factor(estado, levels = c("Malo", "Regular", "Bueno"), ordered = TRUE)
-estado
-table(estado)                     # frecuencia de cada categoría, en su orden
-```
-
-[Con el factor ordenado, los cuadros y gráficos muestran las categorías en el orden Malo < Regular < Bueno y no en orden alfabético. Ejemplo completo con el inventario de puentes en el [capítulo 7](https://ems270900.github.io/Libro_Estad-stica/07-estadistica_ingenieria.html#sec-est-variables).]{.nota}
-
 # 1.3 Experimentos, espacio muestral y eventos {#clase3 .separador background-color="#0f5560"}
 
 Capítulo 10 del libro
@@ -548,7 +520,7 @@ Un experimento es cualquier proceso cuyo resultado se puede observar o medir.
 Si se repite en las mismas condiciones, da siempre el mismo resultado.
 
 - Calentar agua pura a nivel del mar: hierve a 100 °C.
-- Calcular el área de una losa de 6 m × 4 m: 24 m².
+- Calcular el área de una losa de 6 m × 4&nbsp;m: 24 m².
 :::
 ::: {.column width="50%"}
 ### Aleatorio
@@ -623,19 +595,6 @@ $A$ tiene 4 de los 8 resultados.
 ::::
 
 [Que $A$ tenga la mitad de los resultados no quiere decir que su probabilidad sea 0.5: eso solo vale si los 8 resultados son igual de probables (clase 1.6).]{.nota}
-
-## El espacio muestral en R
-
-```{r}
-#| echo: true
-tramo <- c("L", "O")
-S <- expand.grid(t1 = tramo, t2 = tramo, t3 = tramo)   # las 8 combinaciones
-obstruidos <- rowSums(S == "O")                         # cuántas O tiene cada fila
-A <- S[obstruidos >= 2, ]                                # al menos dos obstruidos
-nrow(S); nrow(A)
-```
-
-[`expand.grid()` forma todas las combinaciones. `S == "O"` da `TRUE` o `FALSE` en cada celda y `rowSums()` cuenta los `TRUE` de cada fila.]{.nota}
 
 ## Cuidado al armar el espacio muestral
 
@@ -846,33 +805,18 @@ Comprobación con el dado: $(A \cup B)^c = \{1, 3\}$ y $A^c \cap B^c = \{1, 3, 5
 
 ## Resumen de las operaciones
 
-| Operación | En palabras | Con el dado ($A$ par, $B$ mayor que 3) | En R |
-|:--|:--|:--|:--|
-| $A \cup B$ | Ocurre $A$, $B$ o ambos | $\{2, 4, 5, 6\}$ | `union(A, B)` |
-| $A \cap B$ | Ocurren $A$ y $B$ | $\{4, 6\}$ | `intersect(A, B)` |
-| $A^c$ | No ocurre $A$ | $\{1, 3, 5\}$ | `setdiff(S, A)` |
-| $A - B$ | Ocurre $A$ pero no $B$ | $\{2\}$ | `setdiff(A, B)` |
-| $\emptyset$ | Evento imposible | sale un 7: $\{\ \}$ | `integer(0)` |
-| $S$ | Evento seguro | $\{1, 2, 3, 4, 5, 6\}$ | `S` |
+| Operación | En palabras | Con el dado ($A$ par, $B$ mayor que 3) |
+|:--|:--|:--|
+| $A \cup B$ | Ocurre $A$, $B$ o ambos | $\{2, 4, 5, 6\}$ |
+| $A \cap B$ | Ocurren $A$ y $B$ | $\{4, 6\}$ |
+| $A^c$ | No ocurre $A$ | $\{1, 3, 5\}$ |
+| $A - B$ | Ocurre $A$ pero no $B$ | $\{2\}$ |
+| $\emptyset$ | Evento imposible | sale un 7: $\{\ \}$ |
+| $S$ | Evento seguro | $\{1, 2, 3, 4, 5, 6\}$ |
 
 : Operaciones con eventos al lanzar un dado.
 
 [El cuadro de la presentación anterior usaba "$B \geq 4$" y "imposible: $A \geq 6$"; con un dado, "mayor o igual que 6" sí puede ocurrir (sale el 6). El imposible es "mayor que 6".]{.nota}
-
-## Las operaciones en R
-
-```{r}
-#| echo: true
-#| results: hold
-S <- 1:6
-A <- S[S %% 2 == 0]        # pares: el resto de dividir entre 2 es 0
-B <- S[S > 3]
-union(A, B)                # A ∪ B
-intersect(A, B)            # A ∩ B
-setdiff(S, A)              # complemento de A
-setdiff(A, B)              # A − B
-setequal(setdiff(S, union(A, B)), intersect(setdiff(S, A), setdiff(S, B)))  # De Morgan
-```
 
 # 1.5 Axiomas y reglas de la probabilidad {#clase5 .separador background-color="#0f5560"}
 
@@ -1233,21 +1177,6 @@ En un registro de 100 días de trabajo (datos hipotéticos) se anotó si hubo at
 ::::
 
 [Sumar 0.32 + 0.18 = 0.50 contaría dos veces los 7 días con lluvia y falla a la vez.]{.nota}
-
-## Atrasos de una obra en R
-
-```{r}
-#| echo: true
-#| results: hold
-atrasos <- read.csv("datos/atrasos_obra_hipoteticos.csv")
-p_l  <- mean(atrasos$lluvia == "si")                                # proporción de días con lluvia
-p_f  <- mean(atrasos$falla_equipo == "si")
-p_lf <- mean(atrasos$lluvia == "si" & atrasos$falla_equipo == "si")  # & es "y"
-c(P_L = p_l, P_F = p_f, P_LyF = p_lf, al_menos_uno = p_l + p_f - p_lf)
-mean(atrasos$lluvia == "si" | atrasos$falla_equipo == "si")          # | es "o": comprobación
-```
-
-[`mean()` de una condición lógica da la proporción de `TRUE`, que es la frecuencia relativa.]{.nota}
 
 ## El periodo de retorno
 

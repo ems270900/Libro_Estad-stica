@@ -143,7 +143,7 @@ La segunda frase habla de algo que no se midió completo y necesita probabilidad
 - **Columna:** una característica (columna ámbar: la longitud).
 - **Celda:** una observación (61.0 m).
 
-Así se arma una hoja de cálculo y un *data frame* de R. Los datos con esta forma se llaman ordenados [@wickham2014tidy].
+Así se arma una hoja de cálculo. Los datos con esta forma se llaman ordenados [@wickham2014tidy].
 :::
 ::::
 
@@ -506,36 +506,6 @@ ggplot(d_log, aes(t, v)) +
 
 [TPD: tránsito promedio diario, vehículos que pasan por un punto en un día. Datos hipotéticos.]{.nota}
 
-## En R: los gráficos de esta clase
-
-```{r}
-#| echo: true
-#| collapse: true
-#| eval: false
-caudal <- read.csv("caudal_maximo_anual.csv")      # columnas anio y caudal_m3s
-lluvia <- read.csv("precipitacion_maxima_diaria.csv")
-
-# Barras: frecuencias de una variable cualitativa
-material <- c(Concreto = 16, Acero = 13, Mixto = 7, Madera = 4)
-barplot(sort(material), horiz = TRUE, las = 1, xlab = "Puentes")
-
-# Histograma con clases de 16 mm desde 44 mm
-hist(lluvia$precipitacion_mm, breaks = seq(44, 156, by = 16), right = FALSE,
-     xlab = "Lluvia máxima diaria (mm)", ylab = "Número de años", main = "")
-
-# Diagrama lineal y semilogarítmico
-plot(caudal$anio, caudal$caudal_m3s, type = "o", xlab = "Año", ylab = "Caudal (m³/s)")
-plot(caudal$anio, caudal$caudal_m3s, type = "o", log = "y")   # eje y logarítmico
-
-# Lo mismo con ggplot2
-library(ggplot2)
-ggplot(caudal, aes(anio, caudal_m3s)) + geom_line() + geom_point() + scale_y_log10()
-```
-
-[El código de cada tipo de gráfico, con R base y con ggplot2, está en el [capítulo 4 del libro](https://ems270900.github.io/Libro_Estad-stica/04-graficos.html).]{.nota}
-
-<!-- ===================================================================== -->
-
 # 3.2 Medidas de tendencia central {#clase2 .separador background-color="#0f5560"}
 
 Capítulo 9 del libro
@@ -592,7 +562,7 @@ $$
 
 donde $x_i$ es el dato número $i$ (en las unidades de la variable), $i$ es un contador que va de 1 a $n$ y $n$ es el número de datos.
 
-Ejemplo: Asentamientos de tres zapatas: $x_1 = 12$ mm, $x_2 = 15$ mm y $x_3 = 16$ mm, así que $\sum_{i=1}^{3} x_i = 12 + 15 + 16 = 43$ mm. En R, esa suma es `sum(x)`.
+Ejemplo: Asentamientos de tres zapatas: $x_1 = 12$ mm, $x_2 = 15$ mm y $x_3 = 16$ mm, así que $\sum_{i=1}^{3} x_i = 12 + 15 + 16 = 43$ mm.
 
 [Zapata: cimiento que reparte sobre el suelo la carga de una columna. Asentamiento: cuánto baja la zapata cuando se carga (mm).]{.nota}
 
@@ -837,28 +807,6 @@ Solución:
 
 [Fuente: con base en @helsel2020statistical y el capítulo 9 del libro.]{.nota}
 
-## En R: medidas de tendencia central
-
-```{r}
-#| echo: true
-#| collapse: true
-asent <- c(12, 15, 16, 18, 21, 25, 33)
-mean(asent)                       # media aritmética
-median(asent)                     # mediana
-
-dias <- c(0, 1, 1, 2, 1, 3, 0, 1, 2)
-frec <- table(dias)               # cuadro de frecuencias
-names(frec)[frec == max(frec)]    # moda: R no tiene una función propia
-
-longitud <- c(120, 350, 80, 250); comp <- c(94.5, 97.0, 91.0, 96.0)
-weighted.mean(comp, w = longitud) # media ponderada
-
-f <- c(1.300, 0.833, 1.300, 0.852)
-exp(mean(log(f)))                 # media geométrica (igual a prod(f)^(1/4))
-```
-
-<!-- ===================================================================== -->
-
 # 3.3 Medidas de posición y de variabilidad {#clase3 .separador background-color="#0f5560"}
 
 Capítulo 9 del libro
@@ -931,7 +879,7 @@ Ejemplo rápido: si $L = 6.15$, entonces $j = 6$ y $d = 0.15$. El cuantil está 
 @hyndman1996sample describen nueve definiciones de cuantil que usan distintos programas. Con muchos datos dan casi lo mismo; con pocos, no.
 
 - Este curso y el libro usan $L = p\,(n+1)$, el tipo 6 de esa clasificación.
-- La función `quantile()` de R usa por omisión el tipo 7, con $L = 1 + p\,(n-1)$. Para que dé lo mismo que a mano: `quantile(x, type = 6)`.
+- Muchos programas de cómputo usan por omisión el tipo 7, con $L = 1 + p\,(n-1)$. Con pocos datos su resultado puede diferir un poco del cálculo a mano.
 - Otra regla común toma la mediana de cada mitad de los datos (bisagras de Tukey).
 
 ::: {.idea}
@@ -1113,7 +1061,7 @@ $$
 ¿Por qué la muestral divide entre $n - 1$? Los datos de una muestra están más cerca de su propia media $\bar{x}$ que de la media verdadera $\mu$. Dividir entre $n$ daría una varianza menor que la real; $n - 1$ corrige ese defecto [@wasserman2004all].
 :::
 
-Con $n = 5$, dividir entre $n$ o entre $n - 1$ cambia el resultado en 25 %; con $n = 100$, en 1 %. En R, `var()` y `sd()` dividen entre $n - 1$.
+Con $n = 5$, dividir entre $n$ o entre $n - 1$ cambia el resultado en 25 %; con $n = 100$, en 1 %.
 
 ## Ejemplo: varianza paso a paso
 
@@ -1199,13 +1147,12 @@ Cada desviación es el lado de un cuadrado: $s^2 = 304/6 = 50.67$ mm² y $s = 7.
 
 ::: {.formula}
 $$
-s = \sqrt{s^2}
+\begin{aligned} s &= \sqrt{s^2} && \text{muestra} \\ \sigma &= \sqrt{\sigma^2} && \text{población} \end{aligned}
 $$
 :::
 
 - Vuelve a las unidades de los datos (mm, %, m³/s).
-- Se lee como la distancia típica de un dato a la media. No es el promedio de las distancias: pesa más las desviaciones grandes.
-- Para una población, $\sigma = \sqrt{\sigma^2}$.
+- Es la distancia típica de un dato a la media. Pesa más las desviaciones grandes.
 :::
 
 ::: {.column width="50%"}
@@ -1237,25 +1184,6 @@ En proporción a su media, el caudal máximo es el doble de variable que la lluv
 :::
 
 [Datos reales anonimizados de dos estaciones distintas (descarga en la diapositiva de clases del tema).]{.nota}
-
-## En R: posición y variabilidad
-
-```{r}
-#| echo: true
-#| collapse: true
-espera <- c(10, 20, 30, 40, 50, 60, 70, 80, 90, 100)
-quantile(espera, probs = c(0.25, 0.50, 0.75), type = 6)  # como a mano
-quantile(espera, probs = c(0.25, 0.50, 0.75))            # tipo 7, el de R por omisión
-IQR(espera, type = 6)                                    # rango intercuartílico
-
-humedad <- c(10, 12, 14, 15, 18)
-diff(range(humedad))          # rango
-var(humedad)                  # varianza muestral (divide entre n - 1)
-sd(humedad)                   # desviación estándar
-100 * sd(humedad) / mean(humedad)   # coeficiente de variación (%)
-```
-
-<!-- ===================================================================== -->
 
 # 3.4 Diagrama de caja, resistencia y repaso {#clase4 .separador background-color="#0f5560"}
 
@@ -1664,23 +1592,6 @@ ggplot() +
 ```
 :::
 ::::
-
-## En R: diagrama de caja y repaso
-
-```{r}
-#| echo: true
-#| collapse: true
-x <- c(5, 2, 9, 8, 1, 7, 9, 9, 8, 9, 7, 6, 4, 5, 9, 4, 1, 3, 3, 3,
-       5, 6, 2, 1, 4, 6, 6, 8, 3, 6)
-c(media = mean(x), varianza = var(x), desv = sd(x), mediana = median(x))
-table(x)                                   # moda: los valores con mayor frecuencia
-q <- quantile(x, c(0.25, 0.50, 0.75), type = 6); q
-ric <- unname(q[3] - q[1])
-c(lim_inf = unname(q[1]) - 1.5 * ric, lim_sup = unname(q[3]) + 1.5 * ric)
-fivenum(x)          # mínimo, bisagras de Tukey, mediana y máximo (lo que usa boxplot())
-```
-
-[Para dibujar: `boxplot(x)` en R base o `ggplot(data.frame(x), aes(x)) + geom_boxplot()`. Ambas calculan la caja con sus propias reglas (bisagras de Tukey y tipo 7); con pocos datos puede diferir un poco de los cuartiles hechos a mano con el tipo 6.]{.nota}
 
 ## Referencias {#referencias .smaller .scrollable}
 

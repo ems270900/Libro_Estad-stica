@@ -833,14 +833,7 @@ La pendiente describe una asociación en los datos. Decir que "al aumentar la de
 - Se escoge como respuesta la variable que se quiere estimar: si se necesita la velocidad a partir de la densidad, la velocidad va en $Y$.
 - Despejar $x$ de la recta de $y$ contra $x$ no da la mejor estimación de $x$.
 
-```{r}
-#| echo: true
-modelo <- lm(velocidad_km_h ~ densidad_veh_km, data = tramo)
-coef(modelo)                       # b0 y b1
-head(cbind(ajustado = fitted(modelo), residuo = residuals(modelo)), 3)
-```
-
-[En R, `lm(y ~ x)` ajusta la recta; `fitted()` y `residuals()` dan $\hat{y}_i$ y $e_i$. Más formas de ajustar una recta en la [sección de mínimos cuadrados](https://ems270900.github.io/Libro_Estad-stica/25-regresion_simple.html#sec-rls-mco).]{.nota}
+[Más formas de ajustar una recta en la [sección de mínimos cuadrados](https://ems270900.github.io/Libro_Estad-stica/25-regresion_simple.html#sec-rls-mco).]{.nota}
 
 # 7.3 Qué tan buena es la recta: ajuste, pruebas y predicción {#clase3 .separador background-color="#0f5560"}
 
@@ -1135,7 +1128,6 @@ ggplot(bandas, aes(densidad_veh_km)) +
 - La banda ancha (intervalo de predicción) dice dónde caerá un periodo nuevo. Suma la incertidumbre de la recta y la dispersión de cada dato: el "1 +" de la fórmula.
 - Las dos bandas se abren en los extremos: lejos de $\bar{x} = 42$ la recta es menos segura.
 
-[En R: `predict(modelo, nuevos, interval = "confidence")` o `interval = "prediction"`.]{.nota}
 :::
 ::::
 
@@ -1177,19 +1169,6 @@ Un $R^2$ de 0.99 no autoriza a extrapolar. Fuera del rango hay que ensayar o usa
 :::
 :::
 ::::
-
-## Cómo leer la salida de R
-
-```{r}
-#| echo: true
-modelo <- lm(velocidad_km_h ~ densidad_veh_km, data = tramo)
-summary(modelo)$coefficients     # b, SE(b), t y valor p de cada coeficiente
-c(R2 = summary(modelo)$r.squared, s = sigma(modelo))
-confint(modelo)                  # intervalos del 95 % para beta0 y beta1
-predict(modelo, data.frame(densidad_veh_km = 40), interval = "prediction")
-```
-
-[Cada número coincide con los cálculos a mano de esta clase. Guía completa de `summary()` en la [sección del libro](https://ems270900.github.io/Libro_Estad-stica/25-regresion_simple.html#sec-rls-summary).]{.nota}
 
 # 7.4 Regresión lineal múltiple {#clase4 .separador background-color="#0f5560"}
 
@@ -1503,23 +1482,6 @@ ggplot(inter, aes(x1, y, colour = grupo)) +
 
 [Ejemplos en las secciones de [predictores categóricos](https://ems270900.github.io/Libro_Estad-stica/26-regresion_multiple.html#sec-rlm-categoricos) y de [interacción](https://ems270900.github.io/Libro_Estad-stica/26-regresion_multiple.html#sec-rlm-interaccion), con un interactivo.]{.nota}
 
-## La regresión múltiple en R
-
-```{r}
-#| echo: true
-modelo <- lm(asentamiento_mm ~ altura_relleno_m + espesor_arcilla_m, data = relleno)
-
-# Forma matricial: b = (X'X)^-1 X'y
-X <- model.matrix(modelo)
-y <- relleno$asentamiento_mm
-solve(t(X) %*% X) %*% t(X) %*% y
-
-summary(modelo)$coefficients            # b, SE, t y valor p de cada coeficiente
-c(R2 = summary(modelo)$r.squared, R2_aj = summary(modelo)$adj.r.squared)
-```
-
-[`t()` transpone, `%*%` multiplica matrices y `solve()` invierte. Para el $VIF$: `car::vif(modelo)`.]{.nota}
-
 # 7.5 Supuestos, diagnóstico y medidas remediales {#clase5 .separador background-color="#0f5560"}
 
 Capítulo 27 del libro
@@ -1619,7 +1581,7 @@ Con diez puntos no se ve ningún patrón fuerte: el modelo es razonable.
 :::
 ::::
 
-[En R: `plot(modelo)`. Pruebas formales (Shapiro-Wilk, Breusch-Pagan, Durbin-Watson) en la [sección del libro](https://ems270900.github.io/Libro_Estad-stica/27-diagnostico_regresion.html#sec-diag-pruebas).]{.nota}
+[Pruebas formales (Shapiro-Wilk, Breusch-Pagan, Durbin-Watson) en la [sección del libro](https://ems270900.github.io/Libro_Estad-stica/27-diagnostico_regresion.html#sec-diag-pruebas).]{.nota}
 
 ## Atípicos, apalancamiento e influencia
 
