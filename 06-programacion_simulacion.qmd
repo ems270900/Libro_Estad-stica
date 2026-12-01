@@ -1,5 +1,5 @@
 ---
-title: "Programar sin miedo: funciones, condiciones, ciclos y simulación"
+title: "Programación y simulación en R"
 bibliography: references.bib
 suppress-bibliography: true
 ---
